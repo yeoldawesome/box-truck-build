@@ -117,7 +117,7 @@ Labels are off by default; **Doors** hides the entry door and rear swing doors.
 
 ## Layout
 
-Cab end: sideways **queen** bed with 6 clothes drawers + systems bay underneath. **Right side**, front to back: shower → 8 cu ft fridge (microwave above) → 54″ counter (sink under the window, induction cooktop) → toilet room in the rear corner. **Left side**: entry door right behind the bed, then a 42″ × 106″ lane for the Gold Wing loading through the rear swing doors; when the bike is out, the lane is a lounge with a fold-down bench and swing-arm table. With the bike in, the walkway beside it is ≈ 11–19″.
+Cab end: sideways **queen** bed with 6 clothes drawers + systems bay underneath. **Right side**, front to back: shower → 8 cu ft fridge (microwave above) → 54″ counter (sink under the window, induction cooktop) → toilet room in the rear corner. **Left side**: entry door right behind the bed, then a 42″ × 106″ lane for the Gold Wing loading through the rear swing doors. With the bike in, the walkway beside it is ≈ 11–19″.
 
 ## Toilet room
 
@@ -168,7 +168,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Roof | Solar, 5 × 400 W (2,000 W) | Renogy 400 W N-type bifacial (RSP400DCT) | 69.9 × 34.7 × 1.4 ea | Roof, crosswise |
 | Roof | 12 V A/C, 6,824 BTU | Dometic CoolAir RTX 2000 12 V + wiring kit 4450022959 + install kit 9100300152 | 33.86 × 25.4 × 12.1 | Roof, mid-length; 14.5″ × 15.5″ opening |
 | Bath | Gravity-flush RV toilet | Dometic 320 | 22 D × 19¾ H × 14¾ W | Toilet room, rear right, over a 40 gal black tank |
-| Garage | Motorcycle | 2003 Honda Gold Wing GL1800 | 103.7 × 37.2 × 57.2, ≈ 900 lb wet | 42″ left lane from the rear doors forward; bolt-down chock on floor E-track + D-rings. With the bike out, the lane is a lounge: fold-down 60″ bench + Lagun swing-arm table |
+| Garage | Motorcycle | 2003 Honda Gold Wing GL1800 | 103.7 × 37.2 × 57.2, ≈ 900 lb wet | 42″ left lane from the rear doors forward; bolt-down chock on floor E-track + D-rings. |
 | Kitchen | Induction cooktop, 2 burners front/back, 120 V 15 A | True Induction TI-2BN | 15 W × 23 D, cutout 14¼ × 22 | Counter between sink and microwave; plugs into a receptacle in the base cabinet |
 | 12 V | Alternator charging | Victron Orion XS 12/12-50 (already listed) + 4 AWG from the truck starter battery, fused at the battery | — | Cable runs under the box, up the left wall to the Orion, Orion → Lynx B |
 

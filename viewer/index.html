@@ -123,7 +123,7 @@ const rows=[
  ['Under-bed storage',`${fi(P.bedH-.75-5.5)} at header, ${fi(P.bedH-.75-3.5)} behind`],
  ['Open floor past bed',`${fi(finL-P.bedW)}`],
  ['Clothes drawers','6 × ≈26″ W × 22″ D × 9″ H'],
- ['Bike lane','42″ wide × 106″, left side (bench + table when empty)'],
+ ['Bike lane','42″ wide × 106″, left side'],
  ['Fresh / grey water','86 gal / 40 gal'],
  ['Battery','600 Ah 12 V LiFePO4 (7.7 kWh)'],
  ['Solar','5 × 400 W = 2,000 W'],
@@ -341,16 +341,6 @@ const bike=G.bike=grp('bike');
  B(rwx-2,y+33,zc-12,xr,y+48,zc+12,red,bike);
  B(fwx-15,y,zc-4,fwx+3,y+14,zc+4,mat(0x2a2a2a),bike);                                     // bolt-down wheel chock on E-track
 }
-// ---- Bike lane doubles as living space: fold-down bench on the left wall + Lagun swing-arm table (shown when the bike is hidden)
-const lounge=G.lounge=grp('lounge'),stow=G.stow=grp('stow');
-{const zr=zi-tw,y=yF,pine=mat(0xd9b27a,{roughness:.7});
- B(X0+118,y+17,-zr,X0+178,y+18.5,-zr+18,pine,lounge);                                     // bench seat 60 x 18, 18" high
- for(const x of[X0+124,X0+172])B(x,y,-zr+14,x+1.5,y+17,-zr+15.5,mat(0x777777,{metalness:.6}),lounge); // fold-down legs
- B(X0+118,y+18.5,-zr,X0+178,y+34,-zr+1.5,mat(0x8f9a7a),lounge);                           // back cushion on wall
- B(X0+136,y+29,-zr+18,X0+160,y+30.25,-zr+42,pine,lounge);                                 // Lagun-mounted table top 24 x 24
- B(X0+147,y+18,-zr+28,X0+149,y+29,-zr+30,mat(0x555555,{metalness:.7}),lounge);            // Lagun leg/arm
- B(X0+118,y+17,-zr,X0+178,y+35,-zr+1.6,pine,stow);                                        // bench folded flat to the wall (bike in)
-}
 
 // ---- Clothes drawers under the bed front: 2 cols x 3 rows on 22" Knape & Vogt KV8400 BRV22 RV stay-close slides ----
 // (the right third sits behind the shower, so it is a removable access panel instead of drawers)
@@ -509,7 +499,7 @@ L('Diesel heater',CX+45,yF+10,32);
 L('1500 W heater',xF+tw+130,yF+84,-zi+tw+2);
 L('Clothes drawers',xF+tw+P.bedW,yF+38,-20);
 L('Toilet room',(CX+P.ctrL+xRear)/2+1,yF+60,zi-tw-17);
-L('Gold Wing lane / lounge',X0+150,yF+50,-zi+tw+21);
+L('Gold Wing lane',X0+150,yF+50,-zi+tw+21);
 L('Induction cooktop',xF+tw+P.bedW+P.kOff+24.6+44,yF+42,zi-tw-12);
 L('Fridge',xF+tw+P.bedW+50,yF+64,zi-tw-14);
 L('Kitchen 74″',xF+tw+P.bedW+100,yF+40,zi-tw-12);
@@ -523,7 +513,6 @@ const T=[['roof','Roof',false],['left','Left wall',true],['right','Right wall',f
  ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Shower',true],['kit','Kitchen',true],['bath','Toilet room',true],['bike','Gold Wing',false],['doors','Doors',true],['top','Solar + A/C',true],['elec','Electrical',true],['plb','Plumbing',true],['heat','Heaters',true],['ins','Insulation',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
  for(const k of['roof','left','right','front','struct','grid','lbl','bed','drw','sys','shw','kit','bath','bike','top','elec','plb','heat'])if(G[k])G[k].visible=s[k];
- G.lounge.visible=!s.bike;G.stow.visible=s.bike;
  for(const d of G.rdoor){d.pv.rotation.y=s.open?d.s*Math.PI/2:0;d.pv.visible=s.doors;}
  lr.domElement.style.display=s.lbl?'':'none';   // CSS2D labels ignore parent visibility
  for(const p of parts)p.m.visible=(!p.side||s[p.side])&&(!p.kind||s[p.kind]);};
