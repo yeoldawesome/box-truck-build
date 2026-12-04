@@ -1,0 +1,3 @@
+build/
+*.stl
+.DS_Store

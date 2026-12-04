@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18 ft Box Model</title>
+<style>
+/* VOICE: shop drawing — plain, exact, measured.
+   IDEA: a fabricator's 3D takeoff of the cargo box.
+   PICTURE: the box itself, orbitable, cutaway by toggles.
+   COLOUR and TYPE: aluminium white, steel grey, deck oak, one orange accent for dims; Inter.
+   LAYOUT: full-bleed 3D view, spec/toggle panel overlaid (stacks below on phones). */
+:root{color-scheme:light dark;--bg:light-dark(#e9edf1,#0e1319);--ink:light-dark(#121820,#e6ecf2);--mut:light-dark(#566270,#94a2b0);--pan:light-dark(#ffffffee,#161d26ee);--line:light-dark(#d3d9e0,#26303b);--acc:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{position:relative;height:100dvh}
+#view{position:absolute;inset:0}
+#view canvas{display:block}
+.lbl{font:600 12px/1 Inter,system-ui,sans-serif;color:#fff;background:var(--acc);padding:4px 7px;border-radius:4px;white-space:nowrap;pointer-events:none}
+#pan{position:absolute;top:12px;left:12px;width:300px;max-height:calc(100dvh - 24px);overflow:auto;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:14px 16px;backdrop-filter:blur(8px)}
+h1{font-size:18px;line-height:1.2;margin:0 0 2px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}
+td{padding:4px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tg label{display:flex;align-items:center;gap:6px;min-height:36px;font-size:13px;cursor:pointer}
+.tg input{width:18px;height:18px;accent-color:var(--acc)}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+button{font:inherit;font-size:13px;min-height:36px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{color:var(--mut);font-size:12px;margin:10px 0 0}
+details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:32px;display:flex;align-items:center}
+@media(max-width:600px){
+ #app{height:auto}
+ body{overflow:auto}
+ #view{position:relative;height:62dvh}
+ #pan{position:static;width:auto;max-height:none;margin:10px;backdrop-filter:none}
+}
+</style>
+<div id="app">
+ <div id="view"></div>
+ <aside id="pan">
+  <h1>18 ft box truck — cargo box</h1>
+  <p class="sub">Shell only, before conversion. Drag to orbit, pinch/scroll to zoom.</p>
+  <table id="spec"></table>
+  <div class="tg" id="tg"></div>
+  <div class="btns">
+   <button data-v="iso">Iso</button><button data-v="rear">Rear</button><button data-v="top">Plan</button><button data-v="side">Side</button>
+  </div>
+  <details><summary>Assumptions</summary>
+   <p class="note">Typical dry-van box: 216″ (18′) outside length, 96″ outside width, 2″ sidewalls, 90″ interior height, 3″ steel crossmembers at 12″ o.c. on two longsills, 1⅛″ hardwood deck, roll-up rear door with 86″ × 84″ opening. Edit <code>P</code> in the script (and <code>cad/box.scad</code>) to match your actual box once measured.</p>
+  </details>
+ </aside>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
+
+// ---- Parameters (inches). Keep in sync with cad/box.scad ----
+const P={
+ extL:216, extW:96, wall:2, frontWall:3, rearFrame:4,
+ intH:90, roof:2, deck:1.125, xm:3, xmOC:12, sillH:6, sillW:3, sillGap:34,
+ doorW:86, doorH:84, slat:6
+};
+const intL=P.extL-P.frontWall-P.rearFrame, intW=P.extW-2*P.wall;
+const yDeckBot=P.sillH+P.xm, yDeck=yDeckBot+P.deck, yCeil=yDeck+P.intH, yTop=yCeil+P.roof;
+const xRear=P.extL-P.rearFrame;
+
+const fi=v=>{const f=Math.floor(v/12+1e-9),r=Math.round((v-f*12)*2)/2;return r===12?`${f+1}′ 0″`:`${f}′ ${r}″`};
+const cm=v=>(v*2.54/100).toFixed(2)+' m';
+const rows=[
+ ['Outside L × W × H',`${fi(P.extL)} × ${fi(P.extW)} × ${fi(yTop)}`],
+ ['Inside length',`${fi(intL)} (${cm(intL)})`],
+ ['Inside width',`${fi(intW)} (${cm(intW)})`],
+ ['Inside height',`${fi(P.intH)} (${cm(P.intH)})`],
+ ['Floor area',`${(intL*intW/144).toFixed(1)} ft² (${(intL*intW*0.00064516).toFixed(1)} m²)`],
+ ['Volume',`${(intL*intW*P.intH/1728).toFixed(0)} ft³`],
+ ['Rear door opening',`${fi(P.doorW)} × ${fi(P.doorH)}`],
+ ['Ceiling lost to door track',`${fi(P.intH-P.doorH)}`]
+];
+document.getElementById('spec').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+// ---- Scene ----
+const host=document.getElementById('view');
+const scene=new THREE.Scene();
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ren.shadowMap.enabled=true;
+host.appendChild(ren.domElement);
+const lr=new CSS2DRenderer();lr.domElement.style.cssText='position:absolute;inset:0;pointer-events:none';host.appendChild(lr.domElement);
+const cam=new THREE.PerspectiveCamera(40,1,1,5000);
+const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
+const C=new THREE.Vector3(P.extL/2,yTop/2,0);ctl.target.copy(C);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8f96,1.1));
+const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(P.extL*.3,300,180);sun.castShadow=true;
+Object.assign(sun.shadow.camera,{left:-200,right:200,top:200,bottom:-200,far:800});sun.shadow.mapSize.set(2048,2048);
+sun.target.position.copy(C);scene.add(sun,sun.target);
+
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1200,1200),new THREE.ShadowMaterial({opacity:.18}));
+ground.rotation.x=-Math.PI/2;ground.position.set(P.extL/2,-.01,0);ground.receiveShadow=true;scene.add(ground);
+
+const M={
+ skin:new THREE.MeshStandardMaterial({color:0xe3e7ea,roughness:.55,metalness:.25}),
+ roof:new THREE.MeshStandardMaterial({color:0xf4f6f7,roughness:.4,transparent:true,opacity:.55}),
+ steel:new THREE.MeshStandardMaterial({color:0x3b4148,roughness:.6,metalness:.6}),
+ deck:new THREE.MeshStandardMaterial({color:0xb07a45,roughness:.8}),
+ frame:new THREE.MeshStandardMaterial({color:0xb9c0c7,roughness:.35,metalness:.7}),
+ door:new THREE.MeshStandardMaterial({color:0xd6dadd,roughness:.5,metalness:.3})
+};
+// box from min/max corners
+const B=(x0,y0,z0,x1,y1,z1,m,g)=>{const s=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);
+ s.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);s.castShadow=s.receiveShadow=true;g.add(s);return s};
+const grp=n=>{const g=new THREE.Group();g.name=n;scene.add(g);return g};
+const G={struct:grp('struct'),deck:grp('deck'),front:grp('front'),left:grp('left'),right:grp('right'),roof:grp('roof'),rear:grp('rear'),doorC:grp('doorC'),doorO:grp('doorO'),grid:grp('grid'),lbl:grp('lbl')};
+const hw=P.extW/2;
+
+// understructure: longsills + crossmembers
+for(const z of[-P.sillGap/2,P.sillGap/2])B(0,0,z-P.sillW/2,P.extL,P.sillH,z+P.sillW/2,M.steel,G.struct);
+for(let x=P.xmOC/2;x<P.extL;x+=P.xmOC)B(x-1,P.sillH,-hw,x+1,yDeckBot,hw,M.steel,G.struct);
+// deck
+B(P.frontWall,yDeckBot,-hw+P.wall,xRear,yDeck,hw-P.wall,M.deck,G.deck);
+B(xRear,yDeckBot,-hw,P.extL,yDeck,hw,M.frame,G.rear); // rear sill/threshold
+// walls + roof
+B(0,yDeckBot,-hw,P.frontWall,yCeil,hw,M.skin,G.front);
+B(P.frontWall,yDeckBot,-hw,xRear,yCeil,-hw+P.wall,M.skin,G.left);
+B(P.frontWall,yDeckBot,hw-P.wall,xRear,yCeil,hw,M.skin,G.right);
+B(0,yCeil,-hw,P.extL,yTop,hw,M.roof,G.roof).castShadow=false;
+// rear frame: corner posts + header
+const pw=(P.extW-P.doorW)/2;
+B(xRear,yDeck,-hw,P.extL,yTop,-hw+pw,M.frame,G.rear);
+B(xRear,yDeck,hw-pw,P.extL,yTop,hw,M.frame,G.rear);
+B(xRear,yDeck+P.doorH,-hw+pw,P.extL,yTop,hw-pw,M.frame,G.rear);
+// roll-up door: closed (vertical slats) and open (stowed along ceiling track)
+const n=Math.ceil(P.doorH/P.slat);
+for(let i=0;i<n;i++){const y0=yDeck+i*P.slat,y1=Math.min(y0+P.slat-.4,yDeck+P.doorH);
+ B(xRear+.5,y0,-P.doorW/2,xRear+1.5,y1,P.doorW/2,M.door,G.doorC);
+ const x1=xRear-i*P.slat,x0=Math.max(x1-P.slat+.4,xRear-P.doorH);
+ B(x0,yDeck+P.doorH+1,-P.doorW/2,x1,yDeck+P.doorH+2,P.doorW/2,M.door,G.doorO);}
+for(const z of[-P.doorW/2-1,P.doorW/2+1]){ // tracks
+ B(xRear-1,yDeck,z-.75,xRear,yDeck+P.doorH+3,z+.75,M.steel,G.rear);
+ B(xRear-P.doorH-2,yDeck+P.doorH,z-.75,xRear,yDeck+P.doorH+3,z+.75,M.steel,G.rear);}
+
+// 1 ft layout grid on the deck
+const pts=[],gy=yDeck+.05;
+for(let x=P.frontWall;x<=xRear+.01;x+=12)pts.push(x,gy,-intW/2,x,gy,intW/2);
+for(let z=-intW/2;z<=intW/2+.01;z+=12)pts.push(P.frontWall,gy,z,xRear,gy,z);
+const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+G.grid.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x5a3a1c,transparent:true,opacity:.45})));
+
+// dimension labels
+const L=(t,x,y,z)=>{const d=document.createElement('div');d.className='lbl';d.textContent=t;const o=new CSS2DObject(d);o.position.set(x,y,z);G.lbl.add(o)};
+L(`${fi(P.extL)} outside`,P.extL/2,yTop+8,hw);
+L(`${fi(intL)} inside`,P.extL/2,yDeck+2,0);
+L(`${fi(intW)} inside`,P.extL+6,yDeck+2,0);
+L(`${fi(P.intH)} ceiling`,xRear-P.doorH-10,(yDeck+yCeil)/2,-hw+P.wall+2);
+L(`${fi(P.doorW)} × ${fi(P.doorH)} door`,P.extL+8,yDeck+P.doorH+8,0);
+
+// ---- Toggles ----
+const T=[['roof','Roof',false],['left','Left wall',true],['right','Right wall',false],['front','Front wall',true],
+ ['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Dimensions',true]];
+const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
+ for(const k of['roof','left','right','front','struct','grid','lbl'])G[k].visible=s[k];
+ G.doorO.visible=s.open;G.doorC.visible=!s.open;};
+document.getElementById('tg').innerHTML=T.map(([k,l,v])=>`<label><input type="checkbox" id="t-${k}" ${v?'checked':''}>${l}</label>`).join('');
+document.getElementById('tg').addEventListener('change',apply);apply();
+
+// ---- Views ----
+const V={iso:[P.extL*1.15,yTop*1.9,P.extW*2.6],rear:[P.extL+260,yDeck+40,0],top:[P.extL/2,520,1],side:[P.extL/2,yTop/2,380]};
+const go=k=>{cam.position.set(...V[k]);ctl.target.copy(C);ctl.update()};
+document.querySelector('.btns').addEventListener('click',e=>{const k=e.target.dataset.v;if(k)go(k)});
+go('iso');
+
+const size=()=>{const w=host.clientWidth,h=host.clientHeight;ren.setSize(w,h);lr.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};
+new ResizeObserver(size).observe(host);size();
+ren.setAnimationLoop(()=>{ctl.update();ren.render(scene,cam);lr.render(scene,cam)});
+</script>
+</body>
+</html>

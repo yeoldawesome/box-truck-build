@@ -1,0 +1,53 @@
+// 18 ft box truck cargo box — parametric shell (inches)
+// Keep parameters in sync with viewer/index.html.
+// Render/export: openscad -o build/box.stl cad/box.scad
+
+extL = 216;  extW = 96;
+wall = 2;    frontWall = 3;  rearFrame = 4;
+intH = 90;   roof = 2;       deck = 1.125;
+xm = 3;      xmOC = 12;      sillH = 6;  sillW = 3;  sillGap = 34;
+doorW = 86;  doorH = 84;
+doorOpen = true;          // roll-up door stowed on ceiling track
+showRoof = true;
+showRightWall = true;
+
+intL    = extL - frontWall - rearFrame;
+intW    = extW - 2*wall;
+yDeckBot= sillH + xm;
+yDeck   = yDeckBot + deck;
+yCeil   = yDeck + intH;
+yTop    = yCeil + roof;
+xRear   = extL - rearFrame;
+hw      = extW/2;
+pw      = (extW - doorW)/2;
+
+// OpenSCAD is Z-up: x = length (front→rear), y = width, z = height
+module blk(x0,y0,z0,x1,y1,z1) translate([x0,y0,z0]) cube([x1-x0,y1-y0,z1-z0]);
+
+module structure() {
+  color("DimGray") {
+    for (y = [-sillGap/2, sillGap/2]) blk(0, y-sillW/2, 0, extL, y+sillW/2, sillH);
+    for (x = [xmOC/2 : xmOC : extL]) blk(x-1, -hw, sillH, x+1, hw, yDeckBot);
+  }
+}
+module deckPlate() color("Peru") blk(frontWall, -hw+wall, yDeckBot, xRear, hw-wall, yDeck);
+module shell() color("Gainsboro") {
+  blk(0, -hw, yDeckBot, frontWall, hw, yCeil);                       // front wall
+  blk(frontWall, -hw, yDeckBot, xRear, -hw+wall, yCeil);             // left (street) wall
+  if (showRightWall) blk(frontWall, hw-wall, yDeckBot, xRear, hw, yCeil); // right (curb) wall
+  if (showRoof) color("WhiteSmoke", 0.6) blk(0, -hw, yCeil, extL, hw, yTop);
+}
+module rearFrameAssy() color("Silver") {
+  blk(xRear, -hw, yDeckBot, extL, hw, yDeck);           // threshold
+  blk(xRear, -hw, yDeck, extL, -hw+pw, yTop);           // posts
+  blk(xRear, hw-pw, yDeck, extL, hw, yTop);
+  blk(xRear, -hw+pw, yDeck+doorH, extL, hw-pw, yTop);   // header
+}
+module door() color("LightGray")
+  if (doorOpen) blk(xRear-doorH, -doorW/2, yDeck+doorH+1, xRear, doorW/2, yDeck+doorH+2);
+  else          blk(xRear+0.5, -doorW/2, yDeck, xRear+1.5, doorW/2, yDeck+doorH);
+
+structure(); deckPlate(); shell(); rearFrameAssy(); door();
+
+echo(str("Interior L x W x H (in): ", intL, " x ", intW, " x ", intH));
+echo(str("Floor area (sq ft): ", intL*intW/144));
