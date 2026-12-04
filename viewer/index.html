@@ -51,7 +51,7 @@ details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:32px;di
  <div id="view"><p id="msg">Loading 3D model…</p></div>
  <aside id="pan">
   <h1>2003 International 4200 — 18 ft box</h1>
-  <p class="sub">Shell only, before conversion. Drag to orbit, pinch/scroll to zoom.</p>
+  <p class="sub">Conversion layout. Drag to orbit, pinch to zoom, toggles below.</p>
   <table id="spec"></table>
   <div class="tg" id="tg"></div>
   <div class="btns">
@@ -219,7 +219,7 @@ for(const s of[-1,1]){const side=s<0?'left':'right',zo=s*zi,zs=s*(zi-P.stud),zp=
  A('roof','fin',xF+tw,yCeil-tc,-z,xRear,y0,z,plank(true,1,2*z/4));}
 
 // ---- King bed platform at cab end ----
-const bed=grp('bed');
+const bed=G.bed=grp('bed');
 {const x0=xF+tw,x1=x0+P.bedW,zr=zi-tw,yB=yF+P.bedH,yD=yB-.75,j=3.5;
  B(x0,yD,-zr,x1,yB,zr,M.ply,bed);                                       // 3/4" ply deck
  B(x1-3,yD-5.5,-zr,x1,yD,zr,M.fur,bed);                                  // doubled 2x6 header
@@ -236,7 +236,7 @@ const bed=grp('bed');
 
 // ---- Water + 12 V systems under the bed, shower beside it (real products, catalogue dims in inches) ----
 // x = along box (from cab), z = across (+ = right/curb side), y = up
-const sys=grp('sys'),shw=grp('shw');
+const sys=G.sys=grp('sys'),shw=G.shw=grp('shw');
 const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
 {const x0=xF+tw,zr=zi-tw,y=yF;
  // Elkhart Plastics EPI 0165W fresh tank, 86 gal: 54-3/4 x 21-3/4 x 17-3/4 — long side across the box, against cab wall
@@ -288,7 +288,7 @@ L(`${fi(P.doorW)} × ${fi(P.doorH)} door`,P.extL+8,yDeck+P.doorH+8,0);
 const T=[['roof','Roof',false],['left','Left wall',true],['right','Right wall',false],['front','Front wall',true],
  ['bed','Bed',true],['sys','Water + 12 V',true],['shw','Shower',true],['ins','Insulation',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Dimensions',true]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
- for(const k of['roof','left','right','front','struct','grid','lbl','bed','sys','shw'])G[k].visible=s[k];
+ for(const k of['roof','left','right','front','struct','grid','lbl','bed','sys','shw'])if(G[k])G[k].visible=s[k];
  G.doorO.visible=s.open;G.doorC.visible=!s.open;
  for(const p of parts)p.m.visible=(!p.side||s[p.side])&&s[p.kind];};
 document.getElementById('tg').innerHTML=T.map(([k,l,v])=>`<label><input type="checkbox" id="t-${k}" ${v?'checked':''}>${l}</label>`).join('');
