@@ -99,8 +99,7 @@ const finL=intL-tw, finW=intW-2*tw, finH=P.intH-tf-tc;
 const xF=P.frontWall, zi=intW/2, yF=yDeck+tf;
 const X0=xF+tw, CX=X0+P.bedW+P.kOff+24.6;                 // finished cab-wall face; kitchen counter start
 // wall openings [x0,y0,x1,y1]: 30x20 slider over sink; Lippert 24x72 entry door + 30x20 bedroom window on left
-const TX=X0+P.bedW+31.75;  /* toilet 84-99.5" from cab: clears the 22" drawer pull-out */                                 // toilet centreline (bathroom between bed and kitchen, left wall)
-const HOLES={right:[[CX+5,yF+41,CX+35,yF+61]],left:[[X0+182,yF,X0+206,yF+72],[X0+28,yF+58,X0+58,yF+78],[TX-6.85,yF+2,TX+6.85,yF+13.7]]};
+const HOLES={right:[[CX+5,yF+41,CX+35,yF+61]],left:[[X0+182,yF,X0+206,yF+72],[X0+28,yF+58,X0+58,yF+78]]};
 const cut=(r,hs)=>{let out=[r];for(const h of hs){const n=[];for(const q of out){
   if(h[0]>=q[2]||h[2]<=q[0]||h[1]>=q[3]||h[3]<=q[1]){n.push(q);continue}
   if(q[0]<h[0])n.push([q[0],q[1],h[0],q[3]]);if(h[2]<q[2])n.push([h[2],q[1],q[2],q[3]]);
@@ -123,12 +122,12 @@ const rows=[
  ['Headroom over mattress',`${fi(finH-P.bedH-P.matt)}`],
  ['Under-bed storage',`${fi(P.bedH-.75-5.5)} at header, ${fi(P.bedH-.75-3.5)} behind`],
  ['Open floor past bed',`${fi(finL-P.bedW)}`],
- ['Clothes drawers','6 × ≈26″ W × 22″ D × 9″ H'],
+ ['Clothes drawers','4 × ≈26″ W × 22″ D × 9″ H'],
  ['Fresh / grey water','86 gal / 40 gal'],
  ['Battery','600 Ah 12 V LiFePO4 (7.7 kWh)'],
  ['Solar','5 × 400 W = 2,000 W'],
  ['A/C','Dometic RTX 2000, 12 V, 6,824 BTU'],
- ['Toilet','Thetford C223-CS cassette, plumbed + 12 V'],
+ ['Toilet','Thetford Porta Potti 565E on 22″ pull-out under bed'],
  ['Cooktop','True Induction TI-2BN, 2-burner 120 V'],
  ['Bath wall','54¾″ × 94″, 2⅛″ (2×2 + pine), 22″ × 78″ opening, 24″ × 80″ barn door'],
  ['Lighting','10 × 12 V LED pods, 2 dimmed circuits'],
@@ -315,10 +314,6 @@ const kit=G.kit=grp('kit');
 const bath=G.bath=grp('bath');
 {const zr=zi-tw,y=yF,wh=mat(0xf7f7f5,{roughness:.3}),px=X0+P.bedW+P.bathL,pt=px+P.bwT,ceil=yF+finH,sz=zr-32,
    oz0=sz-22,oh=78;                                                    // door opening: 22" W x 78" H, right next to the shower stall
- B(TX-7.75,y,-zr,TX+7.75,y+16.5,-zr+22.9,wh,bath);                                   // C223-CS base / cassette housing
- B(TX-7.5,y+16.5,-zr+5,TX+7.5,y+18,-zr+22.5,mat(0xeeeeee),bath);                      // bowl + seat (swivel)
- B(TX-7.75,y+16.5,-zr,TX+7.75,y+21,-zr+5,wh,bath);                                     // back / control panel
- B(TX-6.85,y+2,-hw-.3,TX+6.85,y+13.7,-hw+.2,mat(0xf0f0f0),bath);                        // Thetford Service Door 3 (exterior)
  // bath wall: 2x2 studs (1-1/2") @16" + 5/16" T&G pine both faces = 2-1/8" thick, 54-3/4" long (left wall panel -> shower stall), full height 94"
  const fr=mat(0xe4c592,{roughness:.8});
  for(const z of[-zr,oz0-1.5,oz0-17.5])B(px+.3125,y,z,pt-.3125,ceil,z+1.5,fr,bath);    // studs: end, king at opening, mid
@@ -339,10 +334,22 @@ const drw=G.drw=grp('drw');
  B(xf-3.75,y,-zr,xf-3,y+4,zs,car,drw);                              // recessed toe-kick board
  for(const z of[-zr,(zs-zr)/2-.375,zs-.75])B(xb,y+4,z,xf,top-.75,z+.75,car,drw); // side/divider panels
  const cw=(zs+zr-2.25)/2,rows=[[4,14.5],[14.5,25],[25,35.5]];
- for(let c=0;c<2;c++){const z0=-zr+.75+c*(cw+.75);for(const[r0,r1]of rows){
+ for(let c=0;c<2;c++){const z0=-zr+.75+c*(cw+.75);for(const[r0,r1]of(c===0?[[25,35.5]]:rows)){
    B(xf-.75,y+r0+.1,z0+.1,xf,y+r1-.1,z0+cw-.1,pine,drw);
    B(xf,y+(r0+r1)/2-.4,z0+cw/2-3,xf+.9,y+(r0+r1)/2+.4,z0+cw/2+3,hnd,drw);}}
  B(xf-.75,y,zs,xf,top,zr,car,drw);                                   // access panel behind shower
+ // Pull-out toilet bay (left column, 24-1/2" tall opening): Thetford Porta Potti 565E (17.6 H x 15.2 W x 17.7 D) on a 3/4" ply tray
+ // with Thetford hold-down kit 92415, on Accuride 9308E 22" lock-in/lock-out slides (600 lb). 'Toilet out' toggle slides it 22".
+ const z0=-zr+.75,zc=z0+cw/2,pull=new THREE.Group();drw.add(pull);G.pull=pull;
+ B(xb+.75,y+4,z0+.75,xb+1.5,y+24.5,z0+cw-.75,mat(0xd8cdb8),drw);                     // bay back panel
+ B(xf-23,y+4,z0+.8,xf-.8,y+4.75,z0+cw-.8,M.ply,pull);                                // tray
+ for(const z of[z0+.1,z0+cw-.85])B(xf-22.5,y+5,z,xf-.8,y+6.5,z+.75,mat(0x9aa0a6,{metalness:.8}),pull); // slide members
+ const wt=mat(0xf6f6f4,{roughness:.35});
+ B(xf-19,y+4.75,zc-7.6,xf-1.3,y+4.75+13,zc+7.6,mat(0xdedede),pull);                   // waste tank (lower half)
+ B(xf-19,y+17.75,zc-7.6,xf-6,y+4.75+17.6,zc+7.6,wt,pull);                             // fresh-water tank / back
+ B(xf-10,y+17.75,zc-7.2,xf-1.3,y+19.6,zc+7.2,wt,pull);                                // seat + lid
+ B(xf-.75,y+4.1,z0+.1,xf,y+24.4,z0+cw-.1,pine,pull);                                  // drawer-style front
+ B(xf,y+14,zc-3,xf+.9,y+14.8,zc+3,hnd,pull);                                          // pull handle
 }
 
 // ---- Openings: 30x20 RV sliders (right over sink, left over bed) + Lippert 24x72 entry door ----
@@ -390,7 +397,6 @@ const el=G.elec=grp('elec');
  W([[x0+1.5,yF+22,4],[x0+1.5,yF+28,4],[x0+1.5,yF+28,cav-1.2],[cx+62,yF+28,cav-1.2],[cx+62,yF+5,cav-1.2]],O2);                                  // Webasto, own 15 A fuse
  W([[x0+1.5,yF+22,5.5],[x0+1.5,yF+21,5.5],[x0+1.5,yF+21,31],[x0+7,yF+21,31],[x0+7,yF+4.6,31]],O2);                              // pump 15 A
  W([[x0+1.5,yF+22,7],[x0+1.5,yF+27,7],[x0+1.5,yF+27,cav-.6],[cx+7,yF+27,cav-.6],[cx+7,yF+12.6,cav-.6]],O2);
- W([[x0+1.5,yF+23,0],[x0+1.5,yF+30.5,0],[x0+1.5,yF+30.5,-cav+.6],[TX,yF+30.5,-cav+.6],[TX,yF+18,-cav+.6]],O2);            // toilet flush/level, 5 A
  const RD=mat(0xb3261e),hv=(pts,r=.55)=>{for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]];
    B(Math.min(a[0],b[0])-r,Math.min(a[1],b[1])-r,Math.min(a[2],b[2])-r,Math.max(a[0],b[0])+r,Math.max(a[1],b[1])+r,Math.max(a[2],b[2])+r,RD,el);}};
  hv([[x0+3.2,yF+25,-18],[x0+25,yF+25,-18],[x0+25,yF+9.5,-18]]);                                 // battery bank -> Lynx (2/0)
@@ -423,7 +429,7 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
  // cold 3/4": pump -> over the diesel duct -> into right-wall cavity -> along to sink base
  pipe([[x0+12,y+3.5,32],[x0+16,y+3.5,32],[x0+16,y+3.5,cw],[cx+18,y+3.5,cw],[cx+18,y+18,cw],[cx+18,y+18,zr-2],[cx+18,y+33,zr-2]],CW,.45);
  pipe([[cx+3,y+3.5,cw],[cx+3,y+3.5,zr-1]],CW);                                      // cold -> Girard inlet (sink base)
- pipe([[x0+34,y+3.5,cw],[x0+34,y+3.5,-cw],[TX+8.75,y+3.5,-cw],[TX+8.75,y+3.5,-zr+2],[TX+8.75,y+8,-zr+2]],CW);  // cold -> C223-CS flush inlet
+
  pipe([[sx+17,y+3.5,cw],[sx+17,y+52,cw],[sx+17,y+52,zr]],CW);                       // shower valve, cold (in wall behind stall)
  // hot 1/2": Girard outlet -> cavity -> shower valve + sink
  pipe([[cx+11,y+6,zr-1],[cx+11,y+6,hwz],[cx+21.5,y+6,hwz],[cx+21.5,y+18,hwz],[cx+21.5,y+18,zr-2],[cx+21.5,y+33,zr-2]],HW);
@@ -482,7 +488,7 @@ L('120 V panel',xF+tw+46,yF+27,-zi+tw+4);
 L('Diesel heater',CX+62,yF+10,32);
 L('1500 W heater',xF+tw+130,yF+84,-zi+tw+2);
 L('Clothes drawers',xF+tw+P.bedW,yF+38,-20);
-L('Toilet',TX,yF+30,-zi+tw+12);
+L('Pull-out toilet',X0+P.bedW+4,yF+27,-zi+tw+14);
 {const px=X0+P.bedW+P.bathL+1,zr=zi-tw,sz=zr-32;
  L('Bath wall 54¾″ L × 94″ H × 2⅛″',px,yF+88,(sz-zr)/2);
  L('Opening 22″ × 78″',px+3,yF+40,sz-11);
@@ -498,9 +504,10 @@ L(`Swing doors ${fi(P.doorW)} × ${fi(P.doorH)}`,P.extL+8,yDeck+P.doorH+8,0);
 
 // ---- Toggles ----
 const T=[['roof','Roof',false],['left','Left wall',true],['right','Right wall',false],['front','Front wall',true],
- ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Shower',true],['kit','Kitchen',true],['bath','Toilet + bath wall',true],['doors','Doors',true],['top','Solar + A/C',true],['elec','Electrical',true],['plb','Plumbing',true],['heat','Heaters',true],['ins','Insulation',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
+ ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Shower',true],['kit','Kitchen',true],['bath','Bath wall',true],['tout','Toilet pulled out',false],['doors','Doors',true],['top','Solar + A/C',true],['elec','Electrical',true],['plb','Plumbing',true],['heat','Heaters',true],['ins','Insulation',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
  for(const k of['roof','left','right','front','struct','grid','lbl','bed','drw','sys','shw','kit','bath','top','elec','plb','heat'])if(G[k])G[k].visible=s[k];
+ G.pull.position.x=s.tout?22:0;
  for(const d of G.rdoor){d.pv.rotation.y=s.open?d.s*Math.PI/2:0;d.pv.visible=s.doors;}
  lr.domElement.style.display=s.lbl?'':'none';   // CSS2D labels ignore parent visibility
  for(const p of parts)p.m.visible=(!p.side||s[p.side])&&(!p.kind||s[p.kind]);};

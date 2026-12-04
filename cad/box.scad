@@ -124,8 +124,8 @@ module systems() {
   color("SteelBlue") blk(x0, -23.5, y+22, x0+3.2, -0.7, y+28.7);                   // 2x Victron Lynx Distributor (DC fuse centre)
   color("Gray") blk(cx+1, zr-15.5, y, cx+13.5, zr, y+12.5);                       // Girard GSWH-2 in sink base
   color("Black") blk(cx+37, zr-24, y+36, cx+52, zr-1, y+36.3);                     // True Induction TI-2BN cooktop
-  tx = x0 + bedW + 31.75;                                                            // Thetford C223-CS cassette toilet
-  color("White") blk(tx-7.75, -zr, y, tx+7.75, -zr+22.9, y+21);
+  // Thetford Porta Potti 565E on Accuride 9308E 22" pull-out, left column of the under-bed drawer bank (stowed)
+  color("White") blk(x0+bedW-19, -zr+0.75+13.1-7.6, y+4.75, x0+bedW-1.3, -zr+0.75+13.1+7.6, y+22.35);
   color("Wheat") difference() {                                                   // bath wall 54.75 x 94 x 2.125, 22x78 opening
     blk(x0+bedW+41.5, -zr, y, x0+bedW+43.625, zr-32, yc);
     blk(x0+bedW+41, zr-54, y-1, x0+bedW+44, zr-32+0.01, y+78);

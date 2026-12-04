@@ -121,7 +121,7 @@ Cab end: sideways **queen** bed (60″ deep, saves 16″ vs king) over the tank/
 
 ## Bathroom & bath wall
 
-Bath is the 41½″ strip between the bed front (60″ from the cab wall) and the bath wall (101½″). Shower on the right, Thetford C223-CS toilet on the left at 84–99½″ — clear of the clothes drawers, which pull out to 82″.
+Bath is the 41½″ strip between the bed front (60″ from the cab wall) and the bath wall (101½″). Shower on the right; the toilet lives under the bed (left bay) and slides out to 82″, leaving ≈ 19″ of knee room to the bath wall.
 
 | Bath wall item | Spec |
 |---|---|
@@ -138,7 +138,7 @@ Bath is the 41½″ strip between the bed front (60″ from the cab wall) and th
 |---|---|
 | 0–22″ | 86 gal fresh tank (center), Aquajet pump + fill (right); cab wall above tank: DC fuse centre + MultiPlus-II |
 | 22–37″ | 6 × Battle Born in one row across; left wall: MPPTs, Orion XS, 120 V panel |
-| 37–60″ | **Clothes drawers**: 6 drawers (2 wide × 3 high, ≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides; 4″ toe-kick carries the Webasto hot-air duct to a floor grille. Right third (behind the shower) is a removable access panel. Back panel is removable for service access. |
+| 37–60″ | **Pull-out toilet bay** (left, 24½″ tall opening) with one drawer above it, plus 3 drawers in the middle column (≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides; 4″ toe-kick carries the Webasto hot-air duct to a floor grille. Right third (behind the shower) is a removable access panel. Back panel is removable for service access. |
 
 Wiring and supply lines stay in the side-wall cavities or under the 52″ line, so nothing crosses the drawer box.
 
@@ -168,7 +168,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | 12 V | Alternator charger 50 A | Victron Orion XS 12/12-50 | 5.4 × 4.85 × 1.6 | Under bed, left wall |
 | Roof | Solar, 5 × 400 W (2,000 W) | Renogy 400 W N-type bifacial (RSP400DCT) | 69.9 × 34.7 × 1.4 ea | Roof, crosswise |
 | Roof | 12 V A/C, 6,824 BTU | Dometic CoolAir RTX 2000 12 V + wiring kit 4450022959 + install kit 9100300152 | 33.86 × 25.4 × 12.1 | Roof, mid-length; 14.5″ × 15.5″ opening |
-| Bath | Cassette toilet, electric flush, fed from fresh tank | Thetford C223-CS + Service Door 3 | 21 H × 15½ W × 22⅞ D | Left wall opposite shower; waste cassette slides out the exterior door — no black tank. Service door is rated for 0.9–1.5″ walls, so frame a thinner recess in the 1-13/16″ box wall |
+| Bath | Portable toilet, battery (6 × AA) flush, 4 gal fresh / 5.5 gal waste | Thetford Porta Potti 565E + hold-down kit 92415 | 17.6 H × 15.2 W × 17.7 D, 265 lb rating | Hides in the left bay under the bed on a ¾″ ply tray; pulls out 22″ into the bath on Accuride 9308E lock-in/lock-out slides (600 lb). Self-contained — no plumbing; carry the waste tank to a dump station or toilet |
 | Kitchen | Induction cooktop, 2 burners front/back, 120 V 15 A | True Induction TI-2BN | 15 W × 23 D, cutout 14¼ × 22 | Counter between sink and microwave; plugs into a receptacle in the base cabinet |
 | 12 V | Alternator charging | Victron Orion XS 12/12-50 (already listed) + 4 AWG from the truck starter battery, fused at the battery | — | Cable runs under the box, up the left wall to the Orion, Orion → Lynx B |
 
