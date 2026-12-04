@@ -67,6 +67,7 @@ details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:32px;di
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
 
 // ---- Parameters (inches). Keep in sync with cad/box.scad ----
@@ -79,6 +80,9 @@ const P={
  //  walls   2x3 studs (1.5 x 2.5) @16" o.c., 2-1/2" polyiso between, 5/16" T&G pine
  //  ceiling 2x2 joists (1.5 x 1.5) @16" o.c., 1-1/2" polyiso between, 5/16" T&G pine
  //  floor   1x3 sleepers on flat (0.75) @16" o.c., 3/4" polyiso between, 1/2" ply subfloor
+ // Bed: King 76 x 80 mattress turned sideways (80" across the box) at the cab end, centred side to side.
+ //  Platform: 3/4" ply on 2x4 joists @16" (cab-wall ledger -> doubled 2x6 header), 2x3 ledgers on side walls
+ bedW:76, bedL:80, matt:10, bedH:42,
  stud:2.5, studW:1.5, joist:1.5, joistW:1.5, fur:0.75, furW:2.5, OC:16, panel:0.3125, sub:0.5, rIn:5.6
 };
 const intL=P.extL-P.frontWall-P.rearFrame, intW=P.extW-2*P.wall;
@@ -100,6 +104,10 @@ const rows=[
  ['Walls: 2×3 + pine',`${tw}″ (R-${(P.stud*P.rIn).toFixed(0)})`],
  ['Ceiling: 2×2 + pine',`${tc}″ (R-${(P.joist*P.rIn).toFixed(1)})`],
  ['Floor: 1×3 sleepers + ply',`${tf}″ (R-${(P.fur*P.rIn).toFixed(1)})`],
+ ['King bed platform top',`${fi(P.bedH)} above floor`],
+ ['Headroom over mattress',`${fi(finH-P.bedH-P.matt)}`],
+ ['Under-bed storage',`${fi(P.bedH-.75-5.5)} at header, ${fi(P.bedH-.75-3.5)} behind`],
+ ['Open floor past bed',`${fi(finL-P.bedW)}`],
  ['Rear door opening',`${fi(P.doorW)} × ${fi(P.doorH)}`],
  ['Ceiling lost to door track',`${fi(P.intH-P.doorH)}`]
 ];
@@ -204,6 +212,22 @@ for(const s of[-1,1]){const side=s<0?'left':'right',zo=s*zi,zs=s*(zi-P.stud),zp=
  A('roof','ins',xRear-P.joistW,y0,-z,xRear,yCeil,z,M.fur);
  A('roof','fin',xF+tw,yCeil-tc,-z,xRear,y0,z,plank(true,1,2*z/4));}
 
+// ---- King bed platform at cab end ----
+const bed=grp('bed');
+{const x0=xF+tw,x1=x0+P.bedW,zr=zi-tw,yB=yF+P.bedH,yD=yB-.75,j=3.5;
+ B(x0,yD,-zr,x1,yB,zr,M.ply,bed);                                       // 3/4" ply deck
+ B(x1-3,yD-5.5,-zr,x1,yD,zr,M.fur,bed);                                  // doubled 2x6 header
+ B(x0,yD-j,-zr,x0+1.5,yD,zr,M.fur,bed);                                  // cab-wall ledger 2x4
+ for(const s of[-1,1])B(x0,yD-2.5,s*zr,x1-3,yD,s*(zr-1.5),M.fur,bed);    // side ledgers 2x3
+ for(let z=-zr+1.5+P.OC;z<zr-1.5;z+=P.OC)B(x0+1.5,yD-j,z-.75,x1-3,yD,z+.75,M.fur,bed); // joists
+ const soft=c=>new THREE.MeshStandardMaterial({color:c,roughness:.95});
+ const R_=(w,h,d,r,m,x,y,z)=>{const o=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,r),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;bed.add(o)};
+ const xc=(x0+x1)/2;
+ R_(P.bedW,P.matt,P.bedL,2,soft(0xf2f0ea),xc,yB+P.matt/2,0);             // mattress, centred across box
+ for(const dx of[-18,18])R_(34,5,19,2.2,soft(0xffffff),xc+dx,yB+P.matt+2.5,-P.bedL/2+11); // king pillows, head on left wall
+ R_(P.bedW-2,1.5,P.bedL*.62,.7,soft(0x5f7f8f),xc,yB+P.matt+.75,P.bedL*.19);              // duvet
+}
+
 // 1 ft layout grid on the finished floor
 const pts=[],gy=yF+.05,gz=zi-tw,gx=xF+tw;
 for(let x=gx;x<=xRear+.01;x+=12)pts.push(x,gy,-gz,x,gy,gz);
@@ -217,13 +241,14 @@ L(`${fi(P.extL)} outside`,P.extL/2,yTop+8,hw);
 L(`${fi(finL)} finished`,P.extL/2,yF+2,0);
 L(`${fi(finW)} finished`,P.extL+6,yF+2,0);
 L(`${fi(finH)} finished ceiling`,xRear-P.doorH-10,(yF+yCeil)/2,-zi+tw+2);
+L(`King ${P.bedW}″ × ${P.bedL}″ @ ${P.bedH}″`,xF+tw+P.bedW/2,yF+P.bedH+P.matt+10,0);
 L(`${fi(P.doorW)} × ${fi(P.doorH)} door`,P.extL+8,yDeck+P.doorH+8,0);
 
 // ---- Toggles ----
 const T=[['roof','Roof',false],['left','Left wall',true],['right','Right wall',false],['front','Front wall',true],
- ['ins','Insulation',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Dimensions',true]];
+ ['bed','Bed',true],['ins','Insulation',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Dimensions',true]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
- for(const k of['roof','left','right','front','struct','grid','lbl'])G[k].visible=s[k];
+ for(const k of['roof','left','right','front','struct','grid','lbl','bed'])G[k].visible=s[k];
  G.doorO.visible=s.open;G.doorC.visible=!s.open;
  for(const p of parts)p.m.visible=(!p.side||s[p.side])&&s[p.kind];};
 document.getElementById('tg').innerHTML=T.map(([k,l,v])=>`<label><input type="checkbox" id="t-${k}" ${v?'checked':''}>${l}</label>`).join('');

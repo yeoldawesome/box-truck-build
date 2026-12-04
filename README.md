@@ -52,10 +52,23 @@ R-values assume aged polyiso at R-5.6/in.
 
 Parameters live at the top of both `viewer/index.html` (`P`) and `cad/box.scad` — keep them in sync.
 
+## Bed
+
+King mattress (76″ × 80″, 10″ thick) turned sideways at the cab end — 80″ runs across the box, centred, 3⅜″ gap each side to the wall paneling.
+
+| Item | Value |
+|---|---|
+| Platform | ¾″ ply on 2×4 joists @ 16″, 2×4 ledger on cab wall, 2×3 ledgers on side walls, doubled 2×6 header at the open edge (no posts) |
+| Platform top | 42″ above finished floor |
+| Headroom over mattress | ≈ 42″ |
+| Under-bed storage | 35¾″ clear at header, 37¾″ behind, 76″ deep × 86¾″ wide |
+| Open floor past bed | ≈ 11′ 4½″ |
+
 ## Roadmap
 
 - [ ] Measure the actual box and update parameters
 - [ ] Insulation / framing layers (wall build-up eats interior width)
 - [ ] Openings: windows, side entry door, roof vents/fan
-- [ ] Interior layout: bed, kitchen, bath, storage
+- [x] Bed platform
+- [ ] Interior layout: kitchen, bath, storage
 - [ ] Electrical / solar / water placement

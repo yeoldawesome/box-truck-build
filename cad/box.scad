@@ -14,6 +14,9 @@ doorW = 88;  doorH = 91.25;
 //  floor   1x3 sleepers on flat (0.75) + 3/4" polyiso + 1/2" ply
 stud = 2.5;  joist = 1.5;  fur = 0.75;  panel = 0.3125;  sub = 0.5;
 showLining = true;
+// King bed sideways at cab end, centred: 76" (along box) x 80" (across), 10" mattress, platform top 42"
+bedW = 76;  bedL = 80;  matt = 10;  bedH = 42;
+showBed = true;
 doorOpen = true;          // roll-up door stowed on ceiling track
 showRoof = true;
 showRightWall = true;
@@ -73,8 +76,21 @@ module lining() {   // framing + foam drawn as one layer
   color("Tan")    blk(xF+tw, -(zi-tw), yCeil-tc, xRear, zi-tw, yCeil-joist);
 }
 
+module bed() {
+  x0 = xF + tw;  x1 = x0 + bedW;  zr = zi - tw;  yB = yF + bedH;  yD = yB - 0.75;
+  color("BurlyWood") blk(x0, -zr, yD, x1, zr, yB);                 // 3/4" ply deck
+  color("Tan") {
+    blk(x1-3, -zr, yD-5.5, x1, zr, yD);                            // doubled 2x6 header
+    blk(x0, -zr, yD-3.5, x0+1.5, zr, yD);                          // cab-wall ledger 2x4
+    for (s = [-1, 1]) blk(x0, s*zr, yD-2.5, x1-3, s*(zr-1.5), yD); // side ledgers 2x3
+    for (z = [-zr+1.5+16 : 16 : zr-1.5]) blk(x0+1.5, z-0.75, yD-3.5, x1-3, z+0.75, yD); // 2x4 joists
+  }
+  color("WhiteSmoke") blk(x0, -bedL/2, yB, x1, bedL/2, yB+matt);   // mattress
+}
+
 structure(); deckPlate(); shell(); rearFrameAssy(); door();
 if (showLining) lining();
+if (showBed) bed();
 
 echo(str("Interior L x W x H (in): ", intL, " x ", intW, " x ", intH));
 echo(str("Floor area (sq ft): ", intL*intW/144));
