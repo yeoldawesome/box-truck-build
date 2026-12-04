@@ -35,7 +35,7 @@ Built inward from the box's existing liner. All framing 16″ o.c. Rear roll-up 
 | | Walls (sides + cab wall) | Ceiling | Floor |
 |---|---|---|---|
 | Framing | 2×3 studs, vertical, top + bottom plate | 2×2 joists across | 1×3 sleepers on flat |
-| Insulation | 2½″ polyiso (≈ R-14) | 1½″ polyiso (≈ R-8.4) | ¾″ polyiso (≈ R-4.2) |
+| Insulation | Owens Corning R-13 PINK kraft-faced, 15″ × 93″ batts (3½″, compressed into 2½″ — ≈ R-10 est.) | 1½″ polyiso (≈ R-8.4) | ¾″ polyiso (≈ R-4.2) |
 | Finish | 5/16″ knotty pine T&G, vertical | 5/16″ knotty pine T&G, lengthwise | ½″ ply subfloor |
 | **Total** | **2-13/16″** | **1-13/16″** | **1-1/4″** |
 
@@ -64,6 +64,12 @@ King mattress (76″ × 80″, 10″ thick) turned sideways at the cab end — 8
 | Under-bed storage | 35¾″ clear at header, 37¾″ behind, 76″ deep × 86¾″ wide |
 | Open floor past bed | ≈ 11′ 4½″ |
 
+## Electrical runs
+
+- **12 V lights:** fuse block → up the left wall cavity behind the bed → ceiling (in the 2×2 joist/foam layer) → two rows of pods. Bedroom circuit dimmer at the bed, living circuit dimmer by the entry door. 16 AWG is plenty (10 × 2.5 W ≈ 2 A).
+- **12 V fridge:** dedicated fused run along the under-bed floor to the right wall.
+- **120 V:** MultiPlus-II AC-out → sub-panel. Kitchen 20 A circuit crosses under the bed floor, then runs horizontally through bored 2×3 studs (centered = 1¼″ from each face) to the counter GFCIs and the microwave outlet. General 15 A circuit runs the left wall, jumping over the entry-door header, to the bed and garage outlets.
+
 ## Layout
 
 Cab end: sideways king bed over the tank/electrical bay. Right (curb) side, front to back: shower → fridge → 74″ kitchen counter. Left (driver) side behind the bed: 42″ bike lane for the Gold Wing, loaded through the roll-up door. With the bike in, the aisle between bike and counters is ≈ 19″; with the bike out, the lane is living floor.
@@ -78,7 +84,15 @@ Cab end: sideways king bed over the tank/electrical bay. Right (curb) side, fron
 | Water | Water heater, tankless LP, 12 V controls | Girard GSWH-2 (2GWHAM) + door kit | 12½ × 12½ × 15½ | Under bed, right wall, 13″ × 13″ wall cut-out |
 | Bath | One-piece shower, 84″ | Laurel Mountain Sawatch LM3632ASH (Lowe's) | 36 × 32 × 84 | Right wall next to bed, 7″ trap platform |
 | Kitchen | 12 V fridge, 10 cu ft | Dometic DMC4101 | 23⅝ × 27½ × 59⅝ | Right side, behind shower |
-| Kitchen | Countertop | IKEA KARLBY oak, 74″ | 74 × 25⅝ × 1½ | Right side, to rear door; 23″ × 17″ sink |
+| Kitchen | Countertop | IKEA KARLBY oak, 74″ | 74 × 25⅝ × 1½ | Right side, to rear door; 23″ × 17″ sink under window |
+| Kitchen | Upper cabinets | IKEA SEKTION wall cabinet 30×15×30 + 15×15×30 | 45 W total | Flush to ceiling, right of window; add RV positive latches |
+| Kitchen | Microwave, 0.7 cu ft, 700 W, 120 V | Danby DDMW007501G1 (under-cabinet kit incl.) | 18 × 12.5 × 10.5 | Hung under the 30″ upper |
+| Openings | Window over sink | Lippert / RecPro 24″ × 15″ horizontal slider | 24 × 15 rough opening | Right wall; order clamp ring for total wall thickness or build a framed return |
+| Openings | Entry door with screen | Lippert 24″ × 72″ radius entry door (V000381467) | 24 × 72 rough opening | Left wall, between bed and bike; needs header in box wall + entry steps |
+| 12 V | Ceiling lights (×10) | Acegoo 2.75″ recessed LED, 12 V, 2.5 W, dimmable | 2¼″ cutout, 0.62″ deep | Two rows; bedroom (4) + living (6) circuits, each on a 12 V dimmer |
+| 12 V | DC fuse block | Blue Sea Systems 5026 (12 circuits + neg bus) | 6½ × 3 5/16 × 1½ | Left wall under bed |
+| 120 V | Breaker sub-panel off MultiPlus AC-out | small load center (e.g. Square D QO), 20 A kitchen + 15 A general | — | Left wall under bed |
+| 120 V | Outlets (×5) | 20 A GFCI at counter (×2) + duplex (microwave, bed, garage) | shallow boxes (≤ 2¼″) for 2×3 walls | See model |
 | 12 V | Batteries, 6 × 100 Ah (600 Ah / 7.7 kWh) | Battle Born BB10012 | 12.76 × 6.86 × 8.95 ea | Under bed, left |
 | 12 V | Inverter/charger 3000 VA | Victron MultiPlus-II 12/3000/120-50 | 22.8 × 10.9 × 5.8 | Under bed, left wall |
 | 12 V | Solar charge controllers (2) | Victron SmartSolar MPPT 150/60-MC4 | ≈ 9.8 × 8.4 × 4.0 | Under bed, left wall |

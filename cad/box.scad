@@ -68,10 +68,10 @@ module lining() {   // framing + foam drawn as one layer
   color("Silver")    blk(xF, -zi, yDeck, xRear, zi, yDeck+fur);              // floor
   color("BurlyWood") blk(xF, -zi, yDeck+fur, xRear, zi, yF);
   for (s = [-1, 1]) {                                                    // side walls
-    color("Silver") blk(xF, s*zi, yF, xRear, s*(zi-stud), yCeil);
+    color("Pink")   blk(xF, s*zi, yF, xRear, s*(zi-stud), yCeil);       // OC R-13 PINK (compressed)
     color("Tan")    blk(xF, s*(zi-stud), yF, xRear, s*(zi-tw), yCeil);
   }
-  color("Silver") blk(xF, -(zi-tw), yF, xF+stud, zi-tw, yCeil);           // front wall
+  color("Pink")   blk(xF, -(zi-tw), yF, xF+stud, zi-tw, yCeil);           // front wall
   color("Tan")    blk(xF+stud, -(zi-tw), yF, xF+tw, zi-tw, yCeil);
   color("Silver") blk(xF+tw, -(zi-tw), yCeil-joist, xRear, zi-tw, yCeil);  // ceiling
   color("Tan")    blk(xF+tw, -(zi-tw), yCeil-tc, xRear, zi-tw, yCeil-joist);
@@ -113,6 +113,11 @@ module systems() {
   cx = fx + 24.6;                                                                 // base cabinets + IKEA KARLBY 74"
   color("Linen") blk(cx, zr-24.625, y, cx+74, zr, y+34.5);
   color("Peru")  blk(cx, zr-25.625, y+34.5, cx+74, zr, y+36);
+  yc = yF + intH - tf - tc;                                                     // finished ceiling
+  color("Ivory") { blk(cx+29, zr-15, yc-30, cx+59, zr, yc); blk(cx+59, zr-15, yc-30, cx+74, zr, yc); } // SEKTION uppers
+  color("DimGray") blk(cx+35, zr-13.5, yc-40.5, cx+53, zr-1, yc-30);                 // Danby 0.7 cu ft microwave
+  color("LightBlue", 0.6) blk(cx+2, zr, y+42, cx+26, extW/2, y+57);                // 24x15 window over sink
+  color("White") blk(x0+79, -extW/2, y, x0+103, -zr, y+72);                         // Lippert 24x72 entry door
   // 2003 Gold Wing envelope 103.7 x 37.2 x 57.2, left side, rear at door
   color("DarkRed", 0.5) blk(xRear-2-103.7, -zr+2.4, y, xRear-2, -zr+39.6, y+57.2);
   // roof: 5x Renogy 400 W (69.9 x 34.7) + Dometic RTX 2000 (33.86 x 25.4 x 12.1)
