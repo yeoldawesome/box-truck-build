@@ -64,6 +64,25 @@ King mattress (76″ × 80″, 10″ thick) turned sideways at the cab end — 8
 | Under-bed storage | 35¾″ clear at header, 37¾″ behind, 76″ deep × 86¾″ wide |
 | Open floor past bed | ≈ 11′ 4½″ |
 
+## Water, 12 V and shower (bill of materials)
+
+Under-bed bay is 76″ deep × 86¾″ wide × 37¾″ clear. Fresh tank sits on the floor against the cab wall (≈ 720 lb full, over the front axle). Electrical on the left (driver) wall, water heater on the right (curb) wall next to the shower.
+
+| Item | Model | Size (in) | Where |
+|---|---|---|---|
+| Fresh water tank, 86 gal | Elkhart Plastics EPI 0165W (RecPro RP-0165W) | 54¾ × 21¾ × 17¾ | Under bed, against cab wall, centred |
+| Water pump, 12 V 3 GPM 55 psi | SHURflo Revolution 4008-101-E65 | 8.1 × 4.9 × 4.3 | Under bed, beside tank |
+| Water heater, tankless LP, 12 V (< 3 A) | Girard GSWH-2 (2GWHAM) + door kit | 12½ × 12½ × 15½ | Under bed, right wall; 13″ × 13″ cut-out through box wall |
+| Batteries, 3 × 100 Ah LiFePO4 (300 Ah) | Battle Born BB10012 | 12.76 × 6.86 × 8.95 each | Under bed, left, on floor |
+| Inverter/charger, 3000 VA, 120 V | Victron MultiPlus-II 12/3000/120-50 | 22.8 × 10.9 × 5.8 | Under bed, left wall |
+| Solar charge controller | Victron SmartSolar MPPT 100/50 | 5.1 × 7.3 × 2.8 | Under bed, left wall |
+| Alternator DC-DC charger, 50 A | Victron Orion XS 12/12-50 | 5.4 × 4.85 × 1.6 | Under bed, left wall |
+| Shower, one-piece, 84″ tall | Laurel Mountain Sawatch LM3632ASH (Lowe's) | 36 W × 32 D × 84 H | Right wall, next to bed; on 7″ platform for the P-trap, 3″ trim to ceiling |
+
+Alternative shower if you want the drain trap built in instead of a platform: Aquatic Everyday 1323CM AFR (32 × 32 × 75, 9″ skirt, Home Depot) — leaves ≈ 19″ to fill above it.
+
+Not yet modeled but required: propane tank + regulator for the water heater (vented exterior locker), gray (and black, if a flush toilet) holding tank under the box, accumulator, water filter, fuses/bus bars (e.g. Victron Lynx Distributor), shore-power inlet, solar panels. Install LP and 120 V work to code (NFPA 1192 / NEC 551).
+
 ## Roadmap
 
 - [ ] Measure the actual box and update parameters

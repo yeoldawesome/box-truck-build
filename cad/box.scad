@@ -17,6 +17,7 @@ showLining = true;
 // King bed sideways at cab end, centred: 76" (along box) x 80" (across), 10" mattress, platform top 42"
 bedW = 76;  bedL = 80;  matt = 10;  bedH = 42;
 showBed = true;
+showSystems = true;   // fresh tank, pump, batteries, Victron, water heater, shower (catalogue dims)
 doorOpen = true;          // roll-up door stowed on ceiling track
 showRoof = true;
 showRightWall = true;
@@ -88,9 +89,30 @@ module bed() {
   color("WhiteSmoke") blk(x0, -bedL/2, yB, x1, bedL/2, yB+matt);   // mattress
 }
 
+module systems() {
+  x0 = xF + tw;  zr = zi - tw;  y = yF;
+  color("WhiteSmoke") blk(x0, -54.75/2, y, x0+21.75, 54.75/2, y+17.75);          // EPI 0165W 86 gal tank
+  color("Black")      blk(x0+2, 54.75/2+2, y, x0+10.1, 54.75/2+6.9, y+4.3);       // SHURflo 4008 pump
+  for (i = [0:2]) color("DarkSlateGray")
+    blk(x0+1+i*7.1, -zr+1, y, x0+1+i*7.1+6.86, -zr+13.76, y+8.95);               // Battle Born BB10012 x3
+  color("SteelBlue") {
+    blk(x0+2,  -zr, y+13, x0+9.3,  -zr+2.8, y+18.1);                              // SmartSolar MPPT 100/50
+    blk(x0+12, -zr, y+13, x0+16.85, -zr+1.6, y+18.4);                             // Orion XS 12/12-50
+    blk(x0+26, -zr, y+6,  x0+36.9, -zr+5.83, y+28.76);                            // MultiPlus-II 12/3000/120-50
+  }
+  color("Gray") blk(x0+48, zr-15.5, y, x0+60.5, zr, y+12.5);                     // Girard GSWH-2
+  sx = x0 + bedW + 1;                                                             // Laurel Mountain LM3632ASH shower
+  color("BurlyWood") blk(sx, zr-32, y, sx+36, zr, y+7);                           // 7" plumbing platform
+  color("White") difference() {
+    blk(sx, zr-32, y+7, sx+36, zr, y+7+84);
+    blk(sx+1, zr-32-1, y+7+7.75, sx+35, zr-1, y+7+84+1);
+  }
+}
+
 structure(); deckPlate(); shell(); rearFrameAssy(); door();
 if (showLining) lining();
 if (showBed) bed();
+if (showSystems) systems();
 
 echo(str("Interior L x W x H (in): ", intL, " x ", intW, " x ", intH));
 echo(str("Floor area (sq ft): ", intL*intW/144));

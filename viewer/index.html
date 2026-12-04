@@ -23,6 +23,8 @@ body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple
 #app{position:relative;height:100dvh}
 #view{position:absolute;inset:0}
 #view canvas{display:block}
+#msg{position:absolute;inset:auto 0 0 0;margin:0;padding:12px 16px;font-size:14px;color:var(--mut);text-align:center}
+#msg.err{color:#c0392b;background:var(--pan)}
 .lbl{font:600 12px/1 Inter,system-ui,sans-serif;color:#fff;background:var(--acc);padding:4px 7px;border-radius:4px;white-space:nowrap;pointer-events:none}
 #pan{position:absolute;top:12px;left:12px;width:300px;max-height:calc(100dvh - 24px);overflow:auto;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:14px 16px;backdrop-filter:blur(8px)}
 h1{font-size:18px;line-height:1.2;margin:0 0 2px}
@@ -46,7 +48,7 @@ details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:32px;di
 }
 </style>
 <div id="app">
- <div id="view"></div>
+ <div id="view"><p id="msg">Loading 3D model…</p></div>
  <aside id="pan">
   <h1>2003 International 4200 — 18 ft box</h1>
   <p class="sub">Shell only, before conversion. Drag to orbit, pinch/scroll to zoom.</p>
@@ -61,14 +63,16 @@ details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:32px;di
  </aside>
 </div>
 
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+<script>
+{const m=()=>document.getElementById('msg');
+ addEventListener('error',e=>{const el=m();if(el){el.className='err';el.textContent='3D view failed to load: '+(e.message||(e.target&&e.target.src)||'script error')}},true);
+ setTimeout(()=>{const el=m();if(el&&!window.__ok){el.className='err';el.textContent='3D view still not loaded after 15 s — the three.js library from cdn.jsdelivr.net may be blocked on this network or device.'}},15000);}
 </script>
 <script type="module">
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
+import {RoundedBoxGeometry} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js/+esm';
+import {CSS2DRenderer,CSS2DObject} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS2DRenderer.js/+esm';
 
 // ---- Parameters (inches). Keep in sync with cad/box.scad ----
 const P={
@@ -108,6 +112,8 @@ const rows=[
  ['Headroom over mattress',`${fi(finH-P.bedH-P.matt)}`],
  ['Under-bed storage',`${fi(P.bedH-.75-5.5)} at header, ${fi(P.bedH-.75-3.5)} behind`],
  ['Open floor past bed',`${fi(finL-P.bedW)}`],
+ ['Fresh water','86 gal (≈ 720 lb full)'],
+ ['Battery','300 Ah 12 V LiFePO4'],
  ['Rear door opening',`${fi(P.doorW)} × ${fi(P.doorH)}`],
  ['Ceiling lost to door track',`${fi(P.intH-P.doorH)}`]
 ];
@@ -228,6 +234,36 @@ const bed=grp('bed');
  R_(P.bedW-2,1.5,P.bedL*.62,.7,soft(0x5f7f8f),xc,yB+P.matt+.75,P.bedL*.19);              // duvet
 }
 
+// ---- Water + 12 V systems under the bed, shower beside it (real products, catalogue dims in inches) ----
+// x = along box (from cab), z = across (+ = right/curb side), y = up
+const sys=grp('sys'),shw=grp('shw');
+const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
+{const x0=xF+tw,zr=zi-tw,y=yF;
+ // Elkhart Plastics EPI 0165W fresh tank, 86 gal: 54-3/4 x 21-3/4 x 17-3/4 — long side across the box, against cab wall
+ const T={l:54.75,w:21.75,h:17.75};
+ B(x0,y,-T.l/2,x0+T.w,y+T.h,T.l/2,mat(0xf1f1ee,{transparent:true,opacity:.92}),sys);
+ // SHURflo 4008-101-E65 pump, 8.1 x 4.9 x 4.3, floor beside tank (right)
+ B(x0+2,y,T.l/2+2,x0+10.1,y+4.3,T.l/2+6.9,mat(0x1d1d1d),sys);
+ // 3x Battle Born BB10012 100 Ah LiFePO4, 12.76 x 6.86 x 8.95, floor between tank and left wall
+ for(let i=0;i<3;i++)B(x0+1+i*7.1,y,-zr+1,x0+1+i*7.1+6.86,y+8.95,-zr+1+12.76,mat(0x2c3640),sys);
+ // Victron SmartSolar MPPT 100/50 (5.1 x 7.3 x 2.8) + Orion XS 12/12-50 (5.4 x 4.85 x 1.6) on left wall above batteries
+ B(x0+2,y+13,-zr,x0+2+7.3,y+18.1,-zr+2.8,mat(0x2f6fb0),sys);
+ B(x0+12,y+13,-zr,x0+12+4.85,y+18.4,-zr+1.6,mat(0x2f6fb0),sys);
+ // Victron MultiPlus-II 12/3000/120-50 120 V inverter/charger, 22.76 h x 10.9 w x 5.83 d, on left wall
+ B(x0+26,y+6,-zr,x0+26+10.9,y+6+22.76,-zr+5.83,mat(0x3b83bd),sys);
+ // Girard GSWH-2 (2GWHAM) tankless LP water heater, 12.5 w x 12.5 h x 15.5 d, on floor at right wall, vents through a 13 x 13 cut-out
+ const wx=x0+48;B(wx,y,zr-15.5,wx+12.5,y+12.5,zr,mat(0x9aa0a6,{metalness:.5}),sys);
+ B(wx-.25,y-.25,hw,wx+12.75,y+12.75,hw+.3,mat(0x30353a),sys);            // exterior access door
+ // Laurel Mountain Sawatch LM3632ASH one-piece shower, 36 w x 32 d x 84 h, on a 7" plumbing platform, right wall, opening to aisle
+ const sx=x0+P.bedW+1,sh=84,pl=7,sw=36,sd=32,t=1,wh=mat(0xf7f7f5,{roughness:.25});
+ B(sx,y,zr-sd,sx+sw,y+pl,zr,M.ply,shw);                                   // platform (houses P-trap)
+ const yb=y+pl;
+ B(sx,yb,zr-sd,sx+sw,yb+7.75,zr,wh,shw);                                  // base / threshold
+ B(sx,yb,zr-t,sx+sw,yb+sh,zr,wh,shw);                                     // back wall
+ B(sx,yb,zr-sd,sx+t,yb+sh,zr,wh,shw);B(sx+sw-t,yb,zr-sd,sx+sw,yb+sh,zr,wh,shw); // side walls
+ B(sx,yb+sh,zr-sd,sx+sw,yF+finH,zr,M.fur,shw);                            // trim header to ceiling
+}
+
 // 1 ft layout grid on the finished floor
 const pts=[],gy=yF+.05,gz=zi-tw,gx=xF+tw;
 for(let x=gx;x<=xRear+.01;x+=12)pts.push(x,gy,-gz,x,gy,gz);
@@ -242,13 +278,17 @@ L(`${fi(finL)} finished`,P.extL/2,yF+2,0);
 L(`${fi(finW)} finished`,P.extL+6,yF+2,0);
 L(`${fi(finH)} finished ceiling`,xRear-P.doorH-10,(yF+yCeil)/2,-zi+tw+2);
 L(`King ${P.bedW}″ × ${P.bedL}″ @ ${P.bedH}″`,xF+tw+P.bedW/2,yF+P.bedH+P.matt+10,0);
+L('86 gal fresh tank',xF+tw+11,yF+20,0);
+L('Girard tankless',xF+tw+54,yF+16,zi-tw-8);
+L('3×100 Ah + MultiPlus',xF+tw+20,yF+32,-zi+tw+6);
+L('Shower 36×32×84',xF+tw+P.bedW+19,yF+60,zi-tw-16);
 L(`${fi(P.doorW)} × ${fi(P.doorH)} door`,P.extL+8,yDeck+P.doorH+8,0);
 
 // ---- Toggles ----
 const T=[['roof','Roof',false],['left','Left wall',true],['right','Right wall',false],['front','Front wall',true],
- ['bed','Bed',true],['ins','Insulation',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Dimensions',true]];
+ ['bed','Bed',true],['sys','Water + 12 V',true],['shw','Shower',true],['ins','Insulation',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Dimensions',true]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
- for(const k of['roof','left','right','front','struct','grid','lbl','bed'])G[k].visible=s[k];
+ for(const k of['roof','left','right','front','struct','grid','lbl','bed','sys','shw'])G[k].visible=s[k];
  G.doorO.visible=s.open;G.doorC.visible=!s.open;
  for(const p of parts)p.m.visible=(!p.side||s[p.side])&&s[p.kind];};
 document.getElementById('tg').innerHTML=T.map(([k,l,v])=>`<label><input type="checkbox" id="t-${k}" ${v?'checked':''}>${l}</label>`).join('');
@@ -262,6 +302,7 @@ go('iso');
 
 const size=()=>{const w=host.clientWidth,h=host.clientHeight;ren.setSize(w,h);lr.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};
 new ResizeObserver(size).observe(host);size();
+window.__ok=true;document.getElementById('msg')?.remove();
 ren.setAnimationLoop(()=>{ctl.update();ren.render(scene,cam);lr.render(scene,cam)});
 </script>
 </body>
