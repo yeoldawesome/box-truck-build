@@ -118,7 +118,8 @@ const rows=[
  ['A/C','Dometic RTX 2000, 12 V, 6,824 BTU'],
  ['Bike lane / aisle (bike in)','42″ / ≈ 19″'],
  ['Lighting','10 × 12 V LED pods, 2 dimmed circuits'],
- ['120 V outlets','5 (2 GFCI at counter)'],
+ ['120 V outlets','6 (2 GFCI at counter, 1 heater)'],
+ ['Heat','Webasto 2 kW diesel + 1.5 kW electric'],
  ['Rear door opening',`${fi(P.doorW)} × ${fi(P.doorH)}`],
  ['Ceiling lost to door track',`${fi(P.intH-P.doorH)}`]
 ];
@@ -306,7 +307,7 @@ const el=G.elec=grp('elec');
  B(x0+60,yF+26,-zr,x0+66.5,yF+29.3,-zr+1.5,mat(0x1d1d1d),el);                        // Blue Sea 5026 fuse block 6.5 x 3.31 x 1.5
  B(x0+60,yF+9,-zr,x0+68,yF+21,-zr+3.5,mat(0x7d8288,{metalness:.5}),el);               // 120 V breaker sub-panel (approx.)
  const plate=(x,y,side)=>B(x-1.375,y-2.25,side*(zr-.05)-.15,x+1.375,y+2.25,side*(zr-.05)+.15,mat(0xfbfbfb),el);
- const outs=[[cx+33,yF+44,1],[cx+65,yF+44,1],[cx+50,yF+finH-8,1],[x0+30,yF+57,-1],[x0+195,yF+18,-1]];
+ const outs=[[cx+33,yF+44,1],[cx+65,yF+44,1],[cx+50,yF+finH-8,1],[x0+30,yF+57,-1],[x0+195,yF+18,-1],[x0+184,yF+70,-1]];
  for(const[x,y,s]of outs)plate(x,y,s);                                                  // 20 A GFCI / duplex outlets
  for(const[x,y]of[[x0+30,yF+66],[x0+107,yF+48]])plate(x,y,-1);                         // 12 V dimmers: bed, door
  // 12 V lighting (yellow): bedroom + living circuits, fridge feed (orange)
@@ -320,8 +321,40 @@ const el=G.elec=grp('elec');
  W([[x0+64,yF+9,-cav],[x0+64,yF+3,-cav],[x0+64,yF+3,cav],[x0+64,yF+12,cav],[cx+65,yF+12,cav],[cx+65,yF+44,cav]],K);
  W([[cx+33,yF+12,cav],[cx+33,yF+44,cav]],K);W([[cx+50,yF+12,cav],[cx+50,yF+finH-8,cav]],K);
  W([[x0+66,yF+12,-cav],[x0+77,yF+12,-cav],[x0+77,yF+76,-cav],[x0+105,yF+76,-cav],[x0+105,yF+12,-cav],[x0+195,yF+12,-cav],[x0+195,yF+18,-cav]],K);
- W([[x0+30,yF+12,-cav],[x0+30,yF+57,-cav]],K);W([[x0+30,yF+12,-cav],[x0+60,yF+12,-cav]],K);
+ W([[x0+30,yF+12,-cav],[x0+30,yF+57,-cav]],K);
+ W([[x0+67,yF+14,-cav],[x0+76,yF+14,-cav],[x0+76,yF+78,-cav],[x0+106,yF+78,-cav],[x0+106,yF+14,-cav],[x0+184,yF+14,-cav],[x0+184,yF+70,-cav]],0x8a1c1c); // heater 20 A circuitW([[x0+30,yF+12,-cav],[x0+60,yF+12,-cav]],K);
 }
+// ---- Plumbing (1/2" PEX, 3/4" trunk; 1-1/2" ABS drains) + heaters ----
+const plb=G.plb=grp('plb');
+{const x0=xF+tw,zr=zi-tw,y=yF,cx=x0+P.bedW+38+24.6,sx=x0+P.bedW+1;
+ const pipe=(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]];
+   B(Math.min(a[0],b[0])-r,Math.min(a[1],b[1])-r,Math.min(a[2],b[2])-r,Math.max(a[0],b[0])+r,Math.max(a[1],b[1])+r,Math.max(a[2],b[2])+r,m,plb);}};
+ const CW=0x2f7fd8,HW=0xd8402f,DR=0x6b6f73,FL=0x9a7b2c;
+ // fill: exterior gravity/city fill on right wall -> tank top
+ pipe([[x0+12,y+24,hw],[x0+12,y+24,zr-4],[x0+12,y+24,20],[x0+12,y+17.75,20]],0xbfc4c8,.6);
+ // tank -> pump -> cold trunk (3/4") along right side at floor, behind shower platform / fridge, into sink base
+ pipe([[x0+10,y+1.5,27.4],[x0+10,y+1.5,29.4]],CW,.45);
+ pipe([[x0+12,y+2.5,32],[x0+44,y+2.5,32],[x0+44,y+2.5,zr-2],[cx+14,y+2.5,zr-2],[cx+14,y+33,zr-2]],CW,.45);
+ pipe([[x0+44,y+2.5,zr-2],[x0+48,y+4,zr-2]],CW);                                  // cold -> Girard inlet
+ pipe([[sx+18,y+2.5,zr-2],[sx+18,y+55,zr-2]],CW);                                 // cold riser to shower valve
+ // hot (1/2"): Girard outlet -> shower valve -> sink
+ pipe([[x0+60.5,y+6,zr-3.2],[sx+16,y+6,zr-3.2],[sx+16,y+55,zr-3.2]],HW);
+ pipe([[sx+16,y+6,zr-3.2],[cx+15.5,y+6,zr-3.2],[cx+15.5,y+33,zr-3.2]],HW);
+ // drains (1-1/2"): shower drain -> P-trap in platform -> through floor -> grey tank; sink -> trap + AAV -> floor -> tank
+ pipe([[sx+18,y+7,zr-16],[sx+18,y+3,zr-16],[sx+18,-1,zr-16],[sx+18,-1,28]],DR,.9);
+ pipe([[cx+14,y+30,zr-11.5],[cx+14,y+22,zr-11.5],[cx+14,y+22,zr-5],[cx+14,-1,zr-5],[x0+150,-1,zr-5],[x0+150,-1,30]],DR,.9);
+ B(cx+12.5,y+24,zr-6.5,cx+15.5,y+29,zr-3.5,mat(0x2a2a2a),plb);                    // Oatey Sure-Vent AAV
+ // Webasto Air Top 2000 STC diesel heater (12.25 x 4.78 x 4.85) on floor under bed; ducted to aisle; fuel from truck tank
+ B(x0+24,y,33,x0+36.25,y+4.85,37.8,mat(0x3a3f45,{metalness:.4}),plb);
+ pipe([[x0+36.25,y+2.5,35],[x0+70,y+2.5,35],[x0+70,y+2.5,8],[x0+75.5,y+2.5,8]],0xc8b8a0,1.15); // 60 mm hot-air duct
+ B(x0+75.5,y+.5,5,x0+76,y+4.5,11,mat(0x222222),plb);                                // outlet vent
+ pipe([[x0+28,y,35],[x0+28,-6,35]],0x555555,.6);                                    // exhaust + combustion air through floor
+ pipe([[x0+33,y,36],[x0+33,-3,36],[x0+33,-3,-P.sillGap/2-2],[x0+120,-3,-P.sillGap/2-2]],FL,.2); // fuel line to standpipe in truck tank
+ // Heat Storm Phoenix HS-1500-PHX 1500 W 120 V wall heater (19 W x 16 H x 4 D), left wall above the bike, own 20 A outlet
+ B(x0+160,y+62,-zr,x0+179,y+78,-zr+4,mat(0xf0f0f0),plb);
+ B(x0+163,y+64,-zr+4,x0+176,y+70,-zr+4.1,mat(0x332222),plb);
+}
+
 // ---- 2003 Honda Gold Wing GL1800: 103.7 L x 37.2 W x 57.2 H, wheelbase 66.5, along left side, rear wheel at door ----
 const bike=G.bike=grp('bike');
 {const zr=zi-tw,y=yF,zc=-zr+21,xr=xRear-2,xf=xr-103.7,wb=66.5,rwx=xr-17,fwx=rwx-wb,red=mat(0x7a1020,{metalness:.4,roughness:.35}),blk=mat(0x1b1b1b);
@@ -365,6 +398,8 @@ L('Window 24×15',xF+tw+P.bedW+38+24.6+14,yF+60,zi-tw-2);
 L('Entry door 24×72',xF+tw+91,yF+80,-zi+tw+2);
 L('Microwave',xF+tw+P.bedW+38+24.6+44,yF+finH-36,zi-tw-14);
 L('Fuse block + 120 V panel',xF+tw+64,yF+32,-zi+tw+4);
+L('Diesel heater',xF+tw+30,yF+10,35);
+L('1500 W heater',xF+tw+170,yF+84,-zi+tw+2);
 L('Fridge',xF+tw+P.bedW+50,yF+64,zi-tw-14);
 L('Kitchen 74″',xF+tw+P.bedW+100,yF+40,zi-tw-12);
 L('2003 Gold Wing',xRear-52,yF+62,-zi+tw+21);
@@ -375,9 +410,9 @@ L(`${fi(P.doorW)} × ${fi(P.doorH)} door`,P.extL+8,yDeck+P.doorH+8,0);
 
 // ---- Toggles ----
 const T=[['roof','Roof',false],['left','Left wall',true],['right','Right wall',false],['front','Front wall',true],
- ['bed','Bed',true],['sys','Water + 12 V',true],['shw','Shower',true],['kit','Kitchen',true],['bike','Gold Wing',true],['top','Solar + A/C',true],['elec','Electrical',true],['ins','Insulation',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',true]];
+ ['bed','Bed',true],['sys','Water + 12 V',true],['shw','Shower',true],['kit','Kitchen',true],['bike','Gold Wing',true],['top','Solar + A/C',true],['elec','Electrical',true],['plb','Plumbing + heat',true],['ins','Insulation',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',true]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
- for(const k of['roof','left','right','front','struct','grid','lbl','bed','sys','shw','kit','bike','top','elec'])if(G[k])G[k].visible=s[k];
+ for(const k of['roof','left','right','front','struct','grid','lbl','bed','sys','shw','kit','bike','top','elec','plb'])if(G[k])G[k].visible=s[k];
  G.doorO.visible=s.open;G.doorC.visible=!s.open;
  lr.domElement.style.display=s.lbl?'':'none';   // CSS2D labels ignore parent visibility
  for(const p of parts)p.m.visible=(!p.side||s[p.side])&&(!p.kind||s[p.kind]);};

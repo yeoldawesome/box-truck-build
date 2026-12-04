@@ -64,6 +64,21 @@ King mattress (76″ × 80″, 10″ thick) turned sideways at the cab end — 8
 | Under-bed storage | 35¾″ clear at header, 37¾″ behind, 76″ deep × 86¾″ wide |
 | Open floor past bed | ≈ 11′ 4½″ |
 
+## Plumbing
+
+- **Supply:** exterior gravity/city fill (right wall) → 86 gal tank → Remco Aquajet → inline filter → ¾″ PEX cold trunk along the right side at floor level (under the shower platform, behind the fridge) → sink. ½″ branches: cold to the Girard inlet and the shower valve; hot from the Girard to the shower valve and sink. Keep supply lines on the interior side of the insulation to avoid freezing.
+- **Drains:** shower drain → P-trap inside the 7″ platform → straight down through the floor into the 40 gal grey tank (it sits directly below). Sink → P-trap + Oatey Sure-Vent air admittance valve in the sink base → through the floor → grey tank. 1½″ ABS. Grey dump valve at the tank's rear end.
+- **Fittings:** PEX-A (Uponor/SharkBite) or PEX-B with crimp rings; ¾″ trunk keeps the 5.3 GPM pump from being choked.
+
+## Heat
+
+| Heater | Model | Output | Power | Location |
+|---|---|---|---|---|
+| Diesel (primary, off-grid) | Webasto Air Top 2000 STC 12 V diesel kit (P/N 5012557; successor model Air Top Pro 25) | 3,100–7,000 BTU/h | 1.25–2.45 A @ 12 V; 0.03–0.06 gal/h diesel | Floor under bed, right side; exhaust + combustion air through floor; 60 mm duct to a vent at the bed opening; fuel via standpipe in the truck's diesel tank (if gas engine: separate small tank) |
+| Electric (shore power) | Heat Storm Phoenix HS-1500-PHX wall heater | 1500 W (≈ 5,200 BTU/h), 750 W low | 12.5 A @ 120 V — ≈ 130 A from the 12 V bank, so use on shore power or briefly | Left wall above the bike, dedicated 20 A outlet |
+
+Install the Webasto per its manual: exhaust away from the entry door, window and A/C intake; add a CO detector.
+
 ## Electrical runs
 
 - **12 V lights:** fuse block → up the left wall cavity behind the bed → ceiling (in the 2×2 joist/foam layer) → two rows of pods. Bedroom circuit dimmer at the bed, living circuit dimmer by the entry door. 16 AWG is plenty (10 × 2.5 W ≈ 2 A).
