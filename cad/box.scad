@@ -119,9 +119,10 @@ module systems() {
   color("DimGray") blk(cx+44.4, zr-13.5, yc-40.5, cx+62.4, zr-1, yc-30);             // Danby 0.7 cu ft microwave
   color("LightBlue", 0.4) blk(cx+5, zr, y+41, cx+35, extW/2, y+61);                // 30x20 window over sink
   color("LightBlue", 0.4) blk(x0+28, -extW/2, y+58, x0+58, -zr, y+78);            // 30x20 window over bed (left)
-  color("White") blk(x0+79, -extW/2, y, x0+103, -zr, y+72);                         // Lippert 24x72 entry door
+  color("White") blk(x0+182, -extW/2, y, x0+206, -zr, y+72);                        // Lippert 24x72 entry door (rear)
   color("DarkSlateGray") blk(x0+24, 33, y, x0+36.25, 37.8, y+4.85);              // Webasto Air Top 2000 STC
-  color("WhiteSmoke") blk(x0+160, -zr, y+62, x0+179, -zr+4, y+78);                 // Heat Storm HS-1500-PHX
+  color("WhiteSmoke") blk(x0+120, -zr, y+62, x0+139, -zr+4, y+78);                 // Heat Storm HS-1500-PHX
+  color("SteelBlue") blk(x0, -23.5, y+22, x0+3.2, -0.7, y+28.7);                   // 2x Victron Lynx Distributor (DC fuse centre)
   // 2003 Gold Wing envelope 103.7 x 37.2 x 57.2, left side, rear at door
   color("DarkRed", 0.5) blk(xRear-2-103.7, -zr+2.4, y, xRear-2, -zr+39.6, y+57.2);
   // roof: 5x Renogy 400 W (69.9 x 34.7) + Dometic RTX 2000 (33.86 x 25.4 x 12.1)

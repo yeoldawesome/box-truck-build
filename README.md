@@ -88,6 +88,28 @@ The MultiPlus passes shore power through to all 120 V outlets and charges the 60
 
 Install the Webasto per its manual: exhaust away from the entry door, window and A/C intake; add a CO detector.
 
+## Fusing / distribution
+
+All DC protection lives in one **DC fuse centre** on the cab wall above the fresh tank (reachable from the bed-front access). All 120 V lives in **one breaker panel** fed from the MultiPlus-II AC-out.
+
+| Device | Protects | Fuse |
+|---|---|---|
+| Class-T fuse at battery positive | Whole bank / main cables | 400 A |
+| Victron Lynx Distributor A (MEGA) | MultiPlus-II 12/3000 | 400 A (Victron spec) |
+|  | **Dometic RTX 2000 A/C** (own fuse) | 80 A (supplied with Dometic harness 4450022959) |
+|  | Blue Sea 5026 feed | 100 A (block max) |
+| Victron Lynx Distributor B (MEGA) | MPPT 1, MPPT 2, Orion XS | per Victron manuals |
+| Blue Sea 5026 12-circuit ATC block | **Fridge** (own fuse) | 20 A |
+|  | **Webasto diesel heater** (own fuse) | 15 A (Webasto spec) |
+|  | Water pump / Girard / lights bed / lights living / A/C control | 15 / 5 / 5 / 5 / 2 A |
+| 120 V panel (one panel, all 120 V) | Main from MultiPlus AC-out; kitchen GFCI + microwave 20 A; general outlets 15 A; electric heater 20 A | — |
+
+Note: one panel for all 120 V is fine; a single breaker for everything is not — 15/20 A outlets need branch breakers matched to their wire, and the microwave + 1500 W heater together (~21 A) would trip a single 20 A breaker.
+
+## Viewer toggles
+
+Labels and the Gold Wing are off by default; **Doors** hides the entry door and rear swing doors.
+
 ## Electrical runs
 
 - **12 V lights:** fuse block → up the left wall cavity behind the bed → ceiling (in the 2×2 joist/foam layer) → two rows of pods. Bedroom circuit dimmer at the bed, living circuit dimmer by the entry door. 16 AWG is plenty (10 × 2.5 W ≈ 2 A).
@@ -123,7 +145,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Kitchen | Microwave, 0.7 cu ft, 700 W, 120 V | Danby DDMW007501G1 (under-cabinet kit incl.) | 18 × 12.5 × 10.5 | Hung under the rear 36″ upper |
 | Openings | Windows (×2) | 30″ × 20″ RV horizontal slider, clear glass (Lippert / AP Products) | 30 × 20 rough opening | Right wall over sink; left wall over bed. Order clamp ring for total wall thickness or build a framed return |
 | Openings | Rear doors | Double swing-out doors replacing the roll-up — body-shop rear-frame swap (Morgan/Supreme-style swing door frame, Powerbrace lock rods) | 88 × 91¼ opening | Removing the roll-up track frees ≈ 6″ of ceiling at the rear |
-| Openings | Entry door with screen | Lippert 24″ × 72″ radius entry door (V000381467) | 24 × 72 rough opening | Left wall, between bed and bike; needs header in box wall + entry steps |
+| Openings | Entry door with screen | Lippert 24″ × 72″ radius entry door (V000381467) | 24 × 72 rough opening | Left wall near the rear (≈ 15–17′ back); blocked while the Gold Wing is loaded — use the swing doors then. Needs header in box wall + entry steps |
 | 12 V | Ceiling lights (×10) | Acegoo 2.75″ recessed LED, 12 V, 2.5 W, dimmable | 2¼″ cutout, 0.62″ deep | Two rows; bedroom (4) + living (6) circuits, each on a 12 V dimmer |
 | 12 V | DC fuse block | Blue Sea Systems 5026 (12 circuits + neg bus) | 6½ × 3 5/16 × 1½ | Left wall under bed |
 | 120 V | Breaker sub-panel off MultiPlus AC-out | small load center (e.g. Square D QO), 20 A kitchen + 15 A general | — | Left wall under bed |
