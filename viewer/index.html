@@ -48,7 +48,7 @@ details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:32px;di
 <div id="app">
  <div id="view"></div>
  <aside id="pan">
-  <h1>18 ft box truck — cargo box</h1>
+  <h1>2003 International 4200 — 18 ft box</h1>
   <p class="sub">Shell only, before conversion. Drag to orbit, pinch/scroll to zoom.</p>
   <table id="spec"></table>
   <div class="tg" id="tg"></div>
@@ -56,7 +56,7 @@ details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:32px;di
    <button data-v="iso">Iso</button><button data-v="rear">Rear</button><button data-v="top">Plan</button><button data-v="side">Side</button>
   </div>
   <details><summary>Assumptions</summary>
-   <p class="note">Typical dry-van box: 216″ (18′) outside length, 96″ outside width, 2″ sidewalls, 90″ interior height, 3″ steel crossmembers at 12″ o.c. on two longsills, 1⅛″ hardwood deck, roll-up rear door with 86″ × 84″ opening. Edit <code>P</code> in the script (and <code>cad/box.scad</code>) to match your actual box once measured.</p>
+   <p class="note">International built the 4200 chassis only; the box is aftermarket (Morgan, Supreme, etc.). This uses Morgan Gold Star GVSD97 published dims: 18′ 5⅝″ outside length, 17′ 11½″ inside, 96″ wide (92⅜″ inside), 97⅛″ inside height, 88″ × 91¼″ roll-up opening. Same body also came 85″/91″/103″ tall — check the body maker's plate on the front wall or door frame. 3″ crossmembers @ 12″ o.c. on longsills spaced for the 34″ chassis frame. Edit <code>P</code> in the script (and <code>cad/box.scad</code>) to match your actual box once measured.</p>
   </details>
  </aside>
 </div>
@@ -71,9 +71,10 @@ import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js
 
 // ---- Parameters (inches). Keep in sync with cad/box.scad ----
 const P={
- extL:216, extW:96, wall:2, frontWall:3, rearFrame:4,
- intH:90, roof:2, deck:1.125, xm:3, xmOC:12, sillH:6, sillW:3, sillGap:34,
- doorW:86, doorH:84, slat:6
+ // Baseline: Morgan Gold Star GVSD97, 18 ft, 96" wide (typical aftermarket body for a 4200)
+ extL:221.625, extW:96, wall:1.8125, frontWall:1.625, rearFrame:4.5,
+ intH:97.125, roof:2.125, deck:1.125, xm:3, xmOC:12, sillH:6, sillW:3, sillGap:34,
+ doorW:88, doorH:91.25, slat:6
 };
 const intL=P.extL-P.frontWall-P.rearFrame, intW=P.extW-2*P.wall;
 const yDeckBot=P.sillH+P.xm, yDeck=yDeckBot+P.deck, yCeil=yDeck+P.intH, yTop=yCeil+P.roof;

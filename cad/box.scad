@@ -1,12 +1,13 @@
-// 18 ft box truck cargo box — parametric shell (inches)
+// 2003 International 4200 — 18 ft cargo box — parametric shell (inches)
 // Keep parameters in sync with viewer/index.html.
 // Render/export: openscad -o build/box.stl cad/box.scad
 
-extL = 216;  extW = 96;
-wall = 2;    frontWall = 3;  rearFrame = 4;
-intH = 90;   roof = 2;       deck = 1.125;
+// Baseline: Morgan Gold Star GVSD97 18 ft body (typical aftermarket body for a 4200)
+extL = 221.625;  extW = 96;
+wall = 1.8125;   frontWall = 1.625;  rearFrame = 4.5;
+intH = 97.125;   roof = 2.125;       deck = 1.125;
 xm = 3;      xmOC = 12;      sillH = 6;  sillW = 3;  sillGap = 34;
-doorW = 86;  doorH = 84;
+doorW = 88;  doorH = 91.25;
 doorOpen = true;          // roll-up door stowed on ceiling track
 showRoof = true;
 showRightWall = true;
