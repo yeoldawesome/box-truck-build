@@ -117,28 +117,27 @@ Labels are off by default; **Doors** hides the entry door and rear swing doors.
 
 ## Layout
 
-Cab end: sideways **queen** bed (60″ deep, saves 16″ vs king) over the tank/electrical bay and clothes drawers. Next, a full-width **bathroom**: shower on the right, Thetford cassette toilet on the left, closed off by a bath wall with a 24″ sliding door. Then the kitchen on the right (fridge → 74″ counter with sink under the window, induction cooktop, microwave above) and open living floor on the left with the entry door near the rear. The Gold Wing is no longer carried inside.
+Cab end: sideways **queen** bed with 6 clothes drawers + systems bay underneath. **Right side**, front to back: shower → 8 cu ft fridge (microwave above) → 54″ counter (sink under the window, induction cooktop) → toilet room in the rear corner. **Left side**: entry door right behind the bed, then a 42″ × 106″ lane for the Gold Wing loading through the rear swing doors; when the bike is out, the lane is a lounge with a fold-down bench and swing-arm table. With the bike in, the walkway beside it is ≈ 11–19″.
 
-## Bathroom & bath wall
+## Toilet room
 
-Bath is the 41½″ strip between the bed front (60″ from the cab wall) and the bath wall (101½″). Shower on the right; the toilet lives under the bed (left bay) and slides out to 82″, leaving ≈ 19″ of knee room to the bath wall.
+Rear-right corner, far from the bed: 33″ × 34″ inside, walls of 2×2 studs + 5/16″ pine both faces (2⅛″), 22″ × 78″ opening with a 24″ vinyl accordion door, full 94″ height.
 
-| Bath wall item | Spec |
+| Item | Spec |
 |---|---|
-| Length | 54¾″ — left-wall paneling to the shower stall side |
-| Height | 94″ (finished floor to finished ceiling) |
-| Build / thickness | 2×2 studs (1½″) @ ≤ 16″, top + bottom plate, 5/16″ T&G pine both faces = **2⅛″** |
-| Fixed section | 32¾″ wide (door slides over it) |
-| Door opening | **22″ W × 78″ H**, next to the shower; 2×2 header at 78″, 16″ pine panel above |
-| Door | Standard 24″ × 80″ × 1⅜″ hollow-core interior slab, hung barn-style on the living-room side on a 48″ flat track; add a floor guide and a travel latch |
+| Toilet | **Dometic 320** gravity-flush RV toilet, foot-pedal flush, ceramic elongated bowl — 22″ D × 19¾″ H × 14¾″ W, 11″ minimum rough-in |
+| Water | ½″ PEX cold from the right-wall trunk to the toilet's water valve |
+| Waste | 3″ flange straight down into a 40 gal holding tank (63 × 24 × 8, e.g. RecPro H1064003) under the rear-right of the box; dump via a 3″ valve, grey tank tees in with its own 1½″ valve |
+| Vent | 1½″ ABS black-tank vent up the right-wall cavity to a sidewall vent (keeps the roof clear for solar) |
+| Check | Rear axle / spring hangers / bumper vs. the black tank position before buying |
 
-## Under-bed layout (front to back)
+## Under-bed layout## Under-bed layout (front to back)
 
 | Zone (from cab wall) | Contents |
 |---|---|
 | 0–22″ | 86 gal fresh tank (center), Aquajet pump + fill (right); cab wall above tank: DC fuse centre + MultiPlus-II |
 | 22–37″ | 6 × Battle Born in one row across; left wall: MPPTs, Orion XS, 120 V panel |
-| 37–60″ | **Pull-out toilet bay** (left, 24½″ tall opening) with one drawer above it, plus 3 drawers in the middle column (≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides; 4″ toe-kick carries the Webasto hot-air duct to a floor grille. Right third (behind the shower) is a removable access panel. Back panel is removable for service access. |
+| 37–60″ | **Clothes drawers**: 6 drawers (2 wide × 3 high, ≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides; 4″ toe-kick carries the Webasto hot-air duct to a floor grille. Right third (behind the shower) is a removable access panel. Back panel is removable for service access. |
 
 Wiring and supply lines stay in the side-wall cavities or under the 52″ line, so nothing crosses the drawer box.
 
@@ -151,13 +150,13 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Water | Grey tank, 40 gal | RecPro H1064003 holding tank | 63 × 24 × 8 | Under box, outboard of right frame rail (confirm vs. wheelbase/fuel tank) |
 | Water | Water heater, tankless LP, 12 V controls | Girard GSWH-2 (2GWHAM) + door kit | 12½ × 12½ × 15½ | Kitchen sink base, right wall, 13″ × 13″ wall cut-out |
 | Bath | One-piece shower, 84″ | Laurel Mountain Sawatch LM3632ASH (Lowe's) | 36 × 32 × 84 | Right wall next to bed, 7″ trap platform |
-| Kitchen | 12 V fridge, 10 cu ft | Dometic DMC4101 | 23⅝ × 27½ × 59⅝ | Right side, behind shower |
-| Kitchen | Countertop | IKEA KARLBY oak, 74″ | 74 × 25⅝ × 1½ | Right side, to rear door; 23″ × 17″ sink under window |
-| Kitchen | Upper cabinets | IKEA SEKTION wall cabinets 24×15×30 + 2× 36×15×30 + 2⅝″ filler | 98⅝″ run | Flush to ceiling from over the fridge to the rear end; bottoms at 64″ clear the window; add RV positive latches |
-| Kitchen | Microwave, 0.7 cu ft, 700 W, 120 V | Danby DDMW007501G1 (under-cabinet kit incl.) | 18 × 12.5 × 10.5 | Hung under the rear 36″ upper |
+| Kitchen | 12 V fridge, 8 cu ft | Dometic DMC4081 | 23.62 W × 27.48 D × 53.54 H | Right side, behind shower; microwave cubby above |
+| Kitchen | Countertop | IKEA KARLBY oak, cut to 54″ | 54 × 25⅝ × 1½ | Sink under the window + induction cooktop |
+| Kitchen | Upper cabinets | IKEA SEKTION 24×15×15 (over microwave cubby) + 36×15×30 + 18×15×30 | 78″ run | Flush to ceiling from over the fridge to the counter end; add RV positive latches |
+| Kitchen | Microwave, 0.7 cu ft, 700 W, 120 V | Danby DDMW007501G1 (under-cabinet kit incl.) | 18 × 12.5 × 10.5 | On a shelf in the cubby over the fridge |
 | Openings | Windows (×2) | 30″ × 20″ RV horizontal slider, clear glass (Lippert / AP Products) | 30 × 20 rough opening | Right wall over sink; left wall over bed. Order clamp ring for total wall thickness or build a framed return |
 | Openings | Rear doors | Double swing-out doors replacing the roll-up — body-shop rear-frame swap (Morgan/Supreme-style swing door frame, Powerbrace lock rods) | 88 × 91¼ opening | Removing the roll-up track frees ≈ 6″ of ceiling at the rear |
-| Openings | Entry door with screen | Lippert 24″ × 72″ radius entry door (V000381467) | 24 × 72 rough opening | Left wall near the rear (≈ 15–17′ back). Needs header in box wall + entry steps |
+| Openings | Entry door with screen | Lippert 24″ × 72″ radius entry door (V000381467) | 24 × 72 rough opening | Left wall right behind the bed (64–88″), so it stays usable with the bike loaded. Needs header in box wall + entry steps |
 | 12 V | Ceiling lights (×10) | Acegoo 2.75″ recessed LED, 12 V, 2.5 W, dimmable | 2¼″ cutout, 0.62″ deep | Two rows; bedroom (4) + living (6) circuits, each on a 12 V dimmer |
 | 12 V | DC fuse block | Blue Sea Systems 5026 (12 circuits + neg bus) | 6½ × 3 5/16 × 1½ | Left wall under bed |
 | 120 V | Breaker sub-panel off MultiPlus AC-out | small load center (e.g. Square D QO), 20 A kitchen + 15 A general | — | Left wall under bed |
@@ -168,7 +167,8 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | 12 V | Alternator charger 50 A | Victron Orion XS 12/12-50 | 5.4 × 4.85 × 1.6 | Under bed, left wall |
 | Roof | Solar, 5 × 400 W (2,000 W) | Renogy 400 W N-type bifacial (RSP400DCT) | 69.9 × 34.7 × 1.4 ea | Roof, crosswise |
 | Roof | 12 V A/C, 6,824 BTU | Dometic CoolAir RTX 2000 12 V + wiring kit 4450022959 + install kit 9100300152 | 33.86 × 25.4 × 12.1 | Roof, mid-length; 14.5″ × 15.5″ opening |
-| Bath | Portable toilet, battery (6 × AA) flush, 4 gal fresh / 5.5 gal waste | Thetford Porta Potti 565E + hold-down kit 92415 | 17.6 H × 15.2 W × 17.7 D, 265 lb rating | Hides in the left bay under the bed on a ¾″ ply tray; pulls out 22″ into the bath on Accuride 9308E lock-in/lock-out slides (600 lb). Self-contained — no plumbing; carry the waste tank to a dump station or toilet |
+| Bath | Gravity-flush RV toilet | Dometic 320 | 22 D × 19¾ H × 14¾ W | Toilet room, rear right, over a 40 gal black tank |
+| Garage | Motorcycle | 2003 Honda Gold Wing GL1800 | 103.7 × 37.2 × 57.2, ≈ 900 lb wet | 42″ left lane from the rear doors forward; bolt-down chock on floor E-track + D-rings. With the bike out, the lane is a lounge: fold-down 60″ bench + Lagun swing-arm table |
 | Kitchen | Induction cooktop, 2 burners front/back, 120 V 15 A | True Induction TI-2BN | 15 W × 23 D, cutout 14¼ × 22 | Counter between sink and microwave; plugs into a receptacle in the base cabinet |
 | 12 V | Alternator charging | Victron Orion XS 12/12-50 (already listed) + 4 AWG from the truck starter battery, fused at the battery | — | Cable runs under the box, up the left wall to the Orion, Orion → Lynx B |
 

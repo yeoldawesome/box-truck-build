@@ -108,28 +108,31 @@ module systems() {
     blk(sx, zr-32, y+7, sx+36, zr, y+7+84);
     blk(sx+1, zr-32-1, y+7+7.75, sx+35, zr-1, y+7+84+1);
   }
-  fx = x0 + bedW + 44;                                                            // Dometic DMC4101 fridge
-  color("Silver") blk(fx, zr-27.5, y, fx+23.625, zr, y+59.625);
-  cx = fx + 24.6;                                                                 // base cabinets + IKEA KARLBY 74"
-  color("Linen") blk(cx, zr-24.625, y, cx+74, zr, y+34.5);
-  color("Peru")  blk(cx, zr-25.625, y+34.5, cx+74, zr, y+36);
+  fx = x0 + bedW + 38;                                                            // Dometic DMC4081 8 cu ft fridge
+  color("Silver") blk(fx, zr-27.5, y, fx+23.62, zr, y+53.54);
+  cx = fx + 24.6;  ctrL = 54;                                                     // base cabinets + IKEA KARLBY cut to 54"
+  color("Linen") blk(cx, zr-24.625, y, cx+ctrL, zr, y+34.5);
+  color("Peru")  blk(cx, zr-25.625, y+34.5, cx+ctrL, zr, y+36);
   yc = yF + intH - tf - tc;                                                     // finished ceiling
-  color("Ivory") blk(cx-24.6, zr-15, yc-30, cx+74, zr, yc);                       // SEKTION uppers 24+36+36 + filler, fridge to rear
-  color("DimGray") blk(cx+53.4, zr-13.5, yc-40.5, cx+71.4, zr-1, yc-30);             // Danby 0.7 cu ft microwave
+  color("Ivory") { blk(cx-24.6, zr-15, yc-15, cx-0.6, zr, yc);                    // 24x15x15 over fridge
+                   blk(cx-0.6, zr-15, yc-30, cx+53.4, zr, yc); }                  // 36 + 18 x15x30 over counter
+  color("DimGray") blk(cx-21.6, zr-13.5, y+55.25, cx-3.6, zr-1, y+65.75);           // Danby microwave in cubby over fridge
   color("LightBlue", 0.4) blk(cx+5, zr, y+41, cx+35, extW/2, y+61);                // 30x20 window over sink
   color("LightBlue", 0.4) blk(x0+28, -extW/2, y+58, x0+58, -zr, y+78);            // 30x20 window over bed (left)
-  color("White") blk(x0+182, -extW/2, y, x0+206, -zr, y+72);                        // Lippert 24x72 entry door (rear)
-  color("DarkSlateGray") blk(cx+56, 30, y, cx+68.25, 34.78, y+4.85);             // Webasto Air Top 2000 STC (kitchen base)
+  color("White") blk(x0+64, -extW/2, y, x0+88, -zr, y+72);                          // Lippert 24x72 entry door (behind bed)
+  color("DarkSlateGray") blk(cx+39, 30, y, cx+51.25, 34.78, y+4.85);             // Webasto Air Top 2000 STC (under cooktop)
   color("WhiteSmoke") blk(x0+120, -zr, y+62, x0+139, -zr+4, y+78);                 // Heat Storm HS-1500-PHX
   color("SteelBlue") blk(x0, -23.5, y+22, x0+3.2, -0.7, y+28.7);                   // 2x Victron Lynx Distributor (DC fuse centre)
   color("Gray") blk(cx+1, zr-15.5, y, cx+13.5, zr, y+12.5);                       // Girard GSWH-2 in sink base
   color("Black") blk(cx+37, zr-24, y+36, cx+52, zr-1, y+36.3);                     // True Induction TI-2BN cooktop
-  // Thetford Porta Potti 565E on Accuride 9308E 22" pull-out, left column of the under-bed drawer bank (stowed)
-  color("White") blk(x0+bedW-19, -zr+0.75+13.1-7.6, y+4.75, x0+bedW-1.3, -zr+0.75+13.1+7.6, y+22.35);
-  color("Wheat") difference() {                                                   // bath wall 54.75 x 94 x 2.125, 22x78 opening
-    blk(x0+bedW+41.5, -zr, y, x0+bedW+43.625, zr-32, yc);
-    blk(x0+bedW+41, zr-54, y-1, x0+bedW+44, zr-32+0.01, y+78);
-  }
+  // toilet room, rear right: 2-1/8" walls, 33 x 34 inside, Dometic 320 gravity toilet over 40 gal black tank
+  x1 = cx + ctrL + 1;  x2 = x1 + 2.125;  zf = zr - 34 - 2.125;  tx = (x2 + xRear)/2;
+  color("Wheat") { blk(x1, zf, y, x2, zr, yc);
+                   difference() { blk(x2, zf, y, xRear, zf+2.125, yc); blk(x2+2, zf-1, y-1, x2+24, zf+3, y+78); } }
+  color("White") blk(tx-7.4, zr-22, y, tx+7.4, zr, y+19.75);
+  color("DarkSlateGray") blk(xRear-64, sillGap/2+3, -8, xRear-1, sillGap/2+27, 0); // 40 gal black tank (under box)
+  // 2003 Gold Wing envelope 103.7 x 37.2 x 57.2, left lane, rear at swing doors
+  color("DarkRed", 0.5) blk(xRear-2-103.7, -zr+2.4, y, xRear-2, -zr+39.6, y+57.2);
   // roof: 5x Renogy 400 W (69.9 x 34.7) + Dometic RTX 2000 (33.86 x 25.4 x 12.1)
   for (i = [0:5]) let(px = 4 + i*36.2)
     if (i == 3) color("White") blk(px, -16.93, yTop, px+25.4, 16.93, yTop+12.1);
