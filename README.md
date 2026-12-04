@@ -64,24 +64,43 @@ King mattress (76″ × 80″, 10″ thick) turned sideways at the cab end — 8
 | Under-bed storage | 35¾″ clear at header, 37¾″ behind, 76″ deep × 86¾″ wide |
 | Open floor past bed | ≈ 11′ 4½″ |
 
-## Water, 12 V and shower (bill of materials)
+## Layout
 
-Under-bed bay is 76″ deep × 86¾″ wide × 37¾″ clear. Fresh tank sits on the floor against the cab wall (≈ 720 lb full, over the front axle). Electrical on the left (driver) wall, water heater on the right (curb) wall next to the shower.
+Cab end: sideways king bed over the tank/electrical bay. Right (curb) side, front to back: shower → fridge → 74″ kitchen counter. Left (driver) side behind the bed: 42″ bike lane for the Gold Wing, loaded through the roll-up door. With the bike in, the aisle between bike and counters is ≈ 19″; with the bike out, the lane is living floor.
 
-| Item | Model | Size (in) | Where |
+## Bill of materials
+
+| System | Item | Model | Size (in) | Where |
+|---|---|---|---|---|
+| Water | Fresh tank, 86 gal | Elkhart Plastics EPI 0165W (RecPro RP-0165W) | 54¾ × 21¾ × 17¾ | Under bed, against cab wall |
+| Water | Pump, 5.3 GPM / 65 psi, variable speed | Remco Aquajet 55AQUAJET-ARV | 10 × 4.84 × 4.55 | Under bed, beside tank |
+| Water | Grey tank, 40 gal | RecPro H1064003 holding tank | 63 × 24 × 8 | Under box, outboard of right frame rail (confirm vs. wheelbase/fuel tank) |
+| Water | Water heater, tankless LP, 12 V controls | Girard GSWH-2 (2GWHAM) + door kit | 12½ × 12½ × 15½ | Under bed, right wall, 13″ × 13″ wall cut-out |
+| Bath | One-piece shower, 84″ | Laurel Mountain Sawatch LM3632ASH (Lowe's) | 36 × 32 × 84 | Right wall next to bed, 7″ trap platform |
+| Kitchen | 12 V fridge, 10 cu ft | Dometic DMC4101 | 23⅝ × 27½ × 59⅝ | Right side, behind shower |
+| Kitchen | Countertop | IKEA KARLBY oak, 74″ | 74 × 25⅝ × 1½ | Right side, to rear door; 23″ × 17″ sink |
+| 12 V | Batteries, 6 × 100 Ah (600 Ah / 7.7 kWh) | Battle Born BB10012 | 12.76 × 6.86 × 8.95 ea | Under bed, left |
+| 12 V | Inverter/charger 3000 VA | Victron MultiPlus-II 12/3000/120-50 | 22.8 × 10.9 × 5.8 | Under bed, left wall |
+| 12 V | Solar charge controllers (2) | Victron SmartSolar MPPT 150/60-MC4 | ≈ 9.8 × 8.4 × 4.0 | Under bed, left wall |
+| 12 V | Alternator charger 50 A | Victron Orion XS 12/12-50 | 5.4 × 4.85 × 1.6 | Under bed, left wall |
+| Roof | Solar, 5 × 400 W (2,000 W) | Renogy 400 W N-type bifacial (RSP400DCT) | 69.9 × 34.7 × 1.4 ea | Roof, crosswise |
+| Roof | 12 V A/C, 6,824 BTU | Dometic CoolAir RTX 2000 12 V + wiring kit 4450022959 + install kit 9100300152 | 33.86 × 25.4 × 12.1 | Roof, mid-length; 14.5″ × 15.5″ opening |
+| Garage | Motorcycle | 2003 Honda Gold Wing GL1800 | 103.7 × 37.2 × 57.2, ≈ 900 lb wet | Left lane, rear wheel at door; bolt-down front-wheel chock + floor E-track/D-rings |
+
+### Power budget (rough)
+
+| Load | Avg draw | Hours | Ah/day |
 |---|---|---|---|
-| Fresh water tank, 86 gal | Elkhart Plastics EPI 0165W (RecPro RP-0165W) | 54¾ × 21¾ × 17¾ | Under bed, against cab wall, centred |
-| Water pump, 12 V 3 GPM 55 psi | SHURflo Revolution 4008-101-E65 | 8.1 × 4.9 × 4.3 | Under bed, beside tank |
-| Water heater, tankless LP, 12 V (< 3 A) | Girard GSWH-2 (2GWHAM) + door kit | 12½ × 12½ × 15½ | Under bed, right wall; 13″ × 13″ cut-out through box wall |
-| Batteries, 3 × 100 Ah LiFePO4 (300 Ah) | Battle Born BB10012 | 12.76 × 6.86 × 8.95 each | Under bed, left, on floor |
-| Inverter/charger, 3000 VA, 120 V | Victron MultiPlus-II 12/3000/120-50 | 22.8 × 10.9 × 5.8 | Under bed, left wall |
-| Solar charge controller | Victron SmartSolar MPPT 100/50 | 5.1 × 7.3 × 2.8 | Under bed, left wall |
-| Alternator DC-DC charger, 50 A | Victron Orion XS 12/12-50 | 5.4 × 4.85 × 1.6 | Under bed, left wall |
-| Shower, one-piece, 84″ tall | Laurel Mountain Sawatch LM3632ASH (Lowe's) | 36 W × 32 D × 84 H | Right wall, next to bed; on 7″ platform for the P-trap, 3″ trim to ceiling |
+| RTX 2000 A/C (Eco ≈ 19 A) | 19–30 A | 10 (night) | 190–300 |
+| DMC4101 fridge (13 A max, cycling) | ≈ 4 A | 24 | ≈ 100 |
+| Pump, lights, fans, water heater, phones | — | — | ≈ 50 |
+| **Total** | | | **≈ 340–450 of 600 Ah** |
 
-Alternative shower if you want the drain trap built in instead of a platform: Aquatic Everyday 1323CM AFR (32 × 32 × 75, 9″ skirt, Home Depot) — leaves ≈ 19″ to fill above it.
+2,000 W of solar ≈ 400–600 Ah/day in good sun; Orion XS adds up to 50 A while driving.
 
-Not yet modeled but required: propane tank + regulator for the water heater (vented exterior locker), gray (and black, if a flush toilet) holding tank under the box, accumulator, water filter, fuses/bus bars (e.g. Victron Lynx Distributor), shore-power inlet, solar panels. Install LP and 120 V work to code (NFPA 1192 / NEC 551).
+### Still needed (not modeled)
+
+Propane tank + regulator in a vented exterior locker; Victron Lynx Distributor/SmartShunt + Class-T fuse; water filter; tank heating pads for winter; roof vent fan; motorcycle ramp (measure deck height — ~4 ft wants a 10–12 ft ramp). **Check the truck's GVWR door sticker:** water (≈ 720 lb) + Gold Wing (≈ 900 lb) + batteries/build add up fast. LP and 120 V work to NFPA 1192 / NEC 551.
 
 ## Roadmap
 
@@ -90,4 +109,5 @@ Not yet modeled but required: propane tank + regulator for the water heater (ven
 - [ ] Openings: windows, side entry door, roof vents/fan
 - [x] Bed platform
 - [ ] Interior layout: kitchen, bath, storage
-- [ ] Electrical / solar / water placement
+- [x] Water, 12 V, solar, A/C placement
+- [ ] Rear wall / door, ramp, propane locker

@@ -112,8 +112,11 @@ const rows=[
  ['Headroom over mattress',`${fi(finH-P.bedH-P.matt)}`],
  ['Under-bed storage',`${fi(P.bedH-.75-5.5)} at header, ${fi(P.bedH-.75-3.5)} behind`],
  ['Open floor past bed',`${fi(finL-P.bedW)}`],
- ['Fresh water','86 gal (≈ 720 lb full)'],
- ['Battery','300 Ah 12 V LiFePO4'],
+ ['Fresh / grey water','86 gal / 40 gal'],
+ ['Battery','600 Ah 12 V LiFePO4 (7.7 kWh)'],
+ ['Solar','5 × 400 W = 2,000 W'],
+ ['A/C','Dometic RTX 2000, 12 V, 6,824 BTU'],
+ ['Bike lane / aisle (bike in)','42″ / ≈ 19″'],
  ['Rear door opening',`${fi(P.doorW)} × ${fi(P.doorH)}`],
  ['Ceiling lost to door track',`${fi(P.intH-P.doorH)}`]
 ];
@@ -242,15 +245,17 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
  // Elkhart Plastics EPI 0165W fresh tank, 86 gal: 54-3/4 x 21-3/4 x 17-3/4 — long side across the box, against cab wall
  const T={l:54.75,w:21.75,h:17.75};
  B(x0,y,-T.l/2,x0+T.w,y+T.h,T.l/2,mat(0xf1f1ee,{transparent:true,opacity:.92}),sys);
- // SHURflo 4008-101-E65 pump, 8.1 x 4.9 x 4.3, floor beside tank (right)
- B(x0+2,y,T.l/2+2,x0+10.1,y+4.3,T.l/2+6.9,mat(0x1d1d1d),sys);
- // 3x Battle Born BB10012 100 Ah LiFePO4, 12.76 x 6.86 x 8.95, floor between tank and left wall
- for(let i=0;i<3;i++)B(x0+1+i*7.1,y,-zr+1,x0+1+i*7.1+6.86,y+8.95,-zr+1+12.76,mat(0x2c3640),sys);
- // Victron SmartSolar MPPT 100/50 (5.1 x 7.3 x 2.8) + Orion XS 12/12-50 (5.4 x 4.85 x 1.6) on left wall above batteries
- B(x0+2,y+13,-zr,x0+2+7.3,y+18.1,-zr+2.8,mat(0x2f6fb0),sys);
- B(x0+12,y+13,-zr,x0+12+4.85,y+18.4,-zr+1.6,mat(0x2f6fb0),sys);
+ // Remco Aquajet 55AQUAJET-ARV variable-speed pump, 5.3 GPM / 65 psi, 10 x 4.84 x 4.55, floor beside tank (right)
+ B(x0+2,y,T.l/2+2,x0+12,y+4.55,T.l/2+6.84,mat(0x1d1d1d),sys);
+ // 6x Battle Born BB10012 100 Ah LiFePO4 (600 Ah), 12.76 x 6.86 x 8.95, floor along left wall, 2 rows of 3
+ for(let i=0;i<6;i++){const bx=x0+1+i*7.1+(i>2?1:0);B(bx,y,-zr+1,bx+6.86,y+8.95,-zr+1+12.76,mat(0x2c3640),sys);}
+ // 2x Victron SmartSolar MPPT 150/60-MC4 (≈ 9.8 h x 8.4 w x 4.0 d per Victron drawing) + Orion XS 12/12-50 (5.4 x 4.85 x 1.6), left wall above batteries
+ for(const mx of[2,12])B(x0+mx,y+14,-zr,x0+mx+8.4,y+23.8,-zr+4,mat(0x2f6fb0),sys);
+ B(x0+22,y+14,-zr,x0+22+4.85,y+19.4,-zr+1.6,mat(0x2f6fb0),sys);
  // Victron MultiPlus-II 12/3000/120-50 120 V inverter/charger, 22.76 h x 10.9 w x 5.83 d, on left wall
- B(x0+26,y+6,-zr,x0+26+10.9,y+6+22.76,-zr+5.83,mat(0x3b83bd),sys);
+ B(x0+46,y+8,-zr,x0+46+10.9,y+8+22.76,-zr+5.83,mat(0x3b83bd),sys);
+ // Grey water: 40 gal holding tank 63 x 24 x 8 (RecPro H1064003), hung under the box outboard of the right frame rail
+ B(x0+90,-8,P.sillGap/2+3,x0+153,0,P.sillGap/2+27,mat(0x8a8f94),sys);
  // Girard GSWH-2 (2GWHAM) tankless LP water heater, 12.5 w x 12.5 h x 15.5 d, on floor at right wall, vents through a 13 x 13 cut-out
  const wx=x0+48;B(wx,y,zr-15.5,wx+12.5,y+12.5,zr,mat(0x9aa0a6,{metalness:.5}),sys);
  B(wx-.25,y-.25,hw,wx+12.75,y+12.75,hw+.3,mat(0x30353a),sys);            // exterior access door
@@ -262,6 +267,39 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
  B(sx,yb,zr-t,sx+sw,yb+sh,zr,wh,shw);                                     // back wall
  B(sx,yb,zr-sd,sx+t,yb+sh,zr,wh,shw);B(sx+sw-t,yb,zr-sd,sx+sw,yb+sh,zr,wh,shw); // side walls
  B(sx,yb+sh,zr-sd,sx+sw,yF+finH,zr,M.fur,shw);                            // trim header to ceiling
+}
+
+// ---- Kitchen (right side, behind shower): Dometic DMC4101 fridge + IKEA KARLBY 74" counter with sink ----
+const kit=G.kit=grp('kit');
+{const x0=xF+tw,zr=zi-tw,y=yF,fx=x0+P.bedW+38;
+ B(fx,y,zr-27.5,fx+23.625,y+59.625,zr,mat(0xc9ccd0,{metalness:.6,roughness:.3}),kit);   // fridge 23-5/8 W x 27-1/2 D x 59-5/8 H
+ const cx=fx+24.6,cL=Math.min(74,xRear-cx),cd=25.625;
+ B(cx,y,zr-cd+1,cx+cL,y+34.5,zr,mat(0xe9e5dc),kit);                                   // base cabinets 34.5"
+ B(cx,y+34.5,zr-cd,cx+cL,y+36,zr,mat(0xb98a54),kit);                                  // KARLBY oak 1-1/2"
+ B(cx+20,y+35.9,zr-cd+3,cx+20+23,y+36.05,zr-cd+3+17,mat(0x8e9499,{metalness:.8,roughness:.25}),kit); // 23 x 17 sink cut-out
+ B(cx+30,y+36,zr-3,cx+31.5,y+50,zr-1.5,mat(0x8e9499,{metalness:.8}),kit);             // faucet
+}
+// ---- 2003 Honda Gold Wing GL1800: 103.7 L x 37.2 W x 57.2 H, wheelbase 66.5, along left side, rear wheel at door ----
+const bike=G.bike=grp('bike');
+{const zr=zi-tw,y=yF,zc=-zr+21,xr=xRear-2,xf=xr-103.7,wb=66.5,rwx=xr-17,fwx=rwx-wb,red=mat(0x7a1020,{metalness:.4,roughness:.35}),blk=mat(0x1b1b1b);
+ const wheel=(x,d,w)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(d/2,d/2,w,28),blk);m.rotation.x=Math.PI/2;m.position.set(x,y+d/2,zc);m.castShadow=true;bike.add(m)};
+ wheel(fwx,25,5);wheel(rwx,24.5,7);
+ B(fwx+8,y+12,zc-12,rwx-4,y+30,zc+12,mat(0x555a60,{metalness:.6}),bike);          // engine / frame
+ B(fwx-2,y+24,zc-18.6,fwx+22,y+44,zc+18.6,red,bike);                               // fairing (widest point)
+ B(fwx+6,y+44,zc-10,fwx+14,y+57.2,zc+10,mat(0x9fb4c4,{transparent:true,opacity:.5}),bike); // windshield
+ B(fwx+22,y+26,zc-13,rwx-6,y+38,zc+13,red,bike);                                   // tank / body
+ B(fwx+32,y+29,zc-10,rwx-2,y+35,zc+10,blk,bike);                                   // seat
+ B(rwx-14,y+16,zc-18,rwx+10,y+33,zc+18,red,bike);                                  // saddlebags
+ B(rwx-2,y+33,zc-12,xr,y+48,zc+12,red,bike);                                       // trunk
+ B(fwx-15,y,zc-4,fwx+3,y+14,zc+4,mat(0x2a2a2a),bike);                            // bolt-down front-wheel chock
+}
+// ---- Roof: Dometic RTX 2000 12 V A/C + 5x Renogy 400 W panels (69.9 x 34.7 x 1.4) ----
+const top=G.top=grp('top');
+{const pv=mat(0x1a2a44,{metalness:.3,roughness:.35}),yr=yTop+3;let x=4;
+ const place=w=>{const x1=x+w;x=x1+1.5;return[x1-w,x1]};
+ for(let i=0;i<6;i++){if(i===3){const[a,b]=place(25.4);B(a,yTop,-16.93,b,yTop+12.1,16.93,mat(0xf2f2f2),top);continue}
+  const[a,b]=place(34.7);B(a,yr,-34.95,b,yr+1.4,34.95,pv,top);
+  for(const z of[-30,30])B(a,yTop,z-.75,b,yr,z+.75,mat(0x9aa0a6,{metalness:.7}),top);}
 }
 
 // 1 ft layout grid on the finished floor
@@ -280,15 +318,19 @@ L(`${fi(finH)} finished ceiling`,xRear-P.doorH-10,(yF+yCeil)/2,-zi+tw+2);
 L(`King ${P.bedW}″ × ${P.bedL}″ @ ${P.bedH}″`,xF+tw+P.bedW/2,yF+P.bedH+P.matt+10,0);
 L('86 gal fresh tank',xF+tw+11,yF+20,0);
 L('Girard tankless',xF+tw+54,yF+16,zi-tw-8);
-L('3×100 Ah + MultiPlus',xF+tw+20,yF+32,-zi+tw+6);
+L('Fridge',xF+tw+P.bedW+50,yF+64,zi-tw-14);
+L('Kitchen 74″',xF+tw+P.bedW+100,yF+40,zi-tw-12);
+L('2003 Gold Wing',xRear-52,yF+62,-zi+tw+21);
+L('40 gal grey (under)',xF+tw+121,-12,P.sillGap/2+15);
+L('6×100 Ah + MultiPlus',xF+tw+20,yF+32,-zi+tw+6);
 L('Shower 36×32×84',xF+tw+P.bedW+19,yF+60,zi-tw-16);
 L(`${fi(P.doorW)} × ${fi(P.doorH)} door`,P.extL+8,yDeck+P.doorH+8,0);
 
 // ---- Toggles ----
 const T=[['roof','Roof',false],['left','Left wall',true],['right','Right wall',false],['front','Front wall',true],
- ['bed','Bed',true],['sys','Water + 12 V',true],['shw','Shower',true],['ins','Insulation',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Dimensions',true]];
+ ['bed','Bed',true],['sys','Water + 12 V',true],['shw','Shower',true],['kit','Kitchen',true],['bike','Gold Wing',true],['top','Solar + A/C',true],['ins','Insulation',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Dimensions',true]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
- for(const k of['roof','left','right','front','struct','grid','lbl','bed','sys','shw'])if(G[k])G[k].visible=s[k];
+ for(const k of['roof','left','right','front','struct','grid','lbl','bed','sys','shw','kit','bike','top'])if(G[k])G[k].visible=s[k];
  G.doorO.visible=s.open;G.doorC.visible=!s.open;
  for(const p of parts)p.m.visible=(!p.side||s[p.side])&&s[p.kind];};
 document.getElementById('tg').innerHTML=T.map(([k,l,v])=>`<label><input type="checkbox" id="t-${k}" ${v?'checked':''}>${l}</label>`).join('');

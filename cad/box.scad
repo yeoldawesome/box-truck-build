@@ -17,7 +17,7 @@ showLining = true;
 // King bed sideways at cab end, centred: 76" (along box) x 80" (across), 10" mattress, platform top 42"
 bedW = 76;  bedL = 80;  matt = 10;  bedH = 42;
 showBed = true;
-showSystems = true;   // fresh tank, pump, batteries, Victron, water heater, shower (catalogue dims)
+showSystems = true;   // tanks, pump, 12 V, water heater, shower, kitchen, Gold Wing envelope, solar + A/C
 doorOpen = true;          // roll-up door stowed on ceiling track
 showRoof = true;
 showRightWall = true;
@@ -91,22 +91,34 @@ module bed() {
 
 module systems() {
   x0 = xF + tw;  zr = zi - tw;  y = yF;
-  color("WhiteSmoke") blk(x0, -54.75/2, y, x0+21.75, 54.75/2, y+17.75);          // EPI 0165W 86 gal tank
-  color("Black")      blk(x0+2, 54.75/2+2, y, x0+10.1, 54.75/2+6.9, y+4.3);       // SHURflo 4008 pump
-  for (i = [0:2]) color("DarkSlateGray")
-    blk(x0+1+i*7.1, -zr+1, y, x0+1+i*7.1+6.86, -zr+13.76, y+8.95);               // Battle Born BB10012 x3
+  color("WhiteSmoke") blk(x0, -54.75/2, y, x0+21.75, 54.75/2, y+17.75);          // EPI 0165W 86 gal fresh tank
+  color("Black")      blk(x0+2, 54.75/2+2, y, x0+12, 54.75/2+6.84, y+4.55);       // Remco Aquajet 55AQUAJET-ARV
+  for (i = [0:5]) let(bx = x0+1+i*7.1+(i>2?1:0)) color("DarkSlateGray")
+    blk(bx, -zr+1, y, bx+6.86, -zr+13.76, y+8.95);                               // Battle Born BB10012 x6
   color("SteelBlue") {
-    blk(x0+2,  -zr, y+13, x0+9.3,  -zr+2.8, y+18.1);                              // SmartSolar MPPT 100/50
-    blk(x0+12, -zr, y+13, x0+16.85, -zr+1.6, y+18.4);                             // Orion XS 12/12-50
-    blk(x0+26, -zr, y+6,  x0+36.9, -zr+5.83, y+28.76);                            // MultiPlus-II 12/3000/120-50
+    for (mx = [2, 12]) blk(x0+mx, -zr, y+14, x0+mx+8.4, -zr+4, y+23.8);          // SmartSolar MPPT 150/60 x2
+    blk(x0+22, -zr, y+14, x0+26.85, -zr+1.6, y+19.4);                             // Orion XS 12/12-50
+    blk(x0+46, -zr, y+8,  x0+56.9, -zr+5.83, y+30.76);                            // MultiPlus-II 12/3000/120-50
   }
   color("Gray") blk(x0+48, zr-15.5, y, x0+60.5, zr, y+12.5);                     // Girard GSWH-2
+  color("DimGray") blk(x0+90, sillGap/2+3, -8, x0+153, sillGap/2+27, 0);          // 40 gal grey tank (under box)
   sx = x0 + bedW + 1;                                                             // Laurel Mountain LM3632ASH shower
-  color("BurlyWood") blk(sx, zr-32, y, sx+36, zr, y+7);                           // 7" plumbing platform
+  color("BurlyWood") blk(sx, zr-32, y, sx+36, zr, y+7);
   color("White") difference() {
     blk(sx, zr-32, y+7, sx+36, zr, y+7+84);
     blk(sx+1, zr-32-1, y+7+7.75, sx+35, zr-1, y+7+84+1);
   }
+  fx = x0 + bedW + 38;                                                            // Dometic DMC4101 fridge
+  color("Silver") blk(fx, zr-27.5, y, fx+23.625, zr, y+59.625);
+  cx = fx + 24.6;                                                                 // base cabinets + IKEA KARLBY 74"
+  color("Linen") blk(cx, zr-24.625, y, cx+74, zr, y+34.5);
+  color("Peru")  blk(cx, zr-25.625, y+34.5, cx+74, zr, y+36);
+  // 2003 Gold Wing envelope 103.7 x 37.2 x 57.2, left side, rear at door
+  color("DarkRed", 0.5) blk(xRear-2-103.7, -zr+2.4, y, xRear-2, -zr+39.6, y+57.2);
+  // roof: 5x Renogy 400 W (69.9 x 34.7) + Dometic RTX 2000 (33.86 x 25.4 x 12.1)
+  for (i = [0:5]) let(px = 4 + i*36.2)
+    if (i == 3) color("White") blk(px, -16.93, yTop, px+25.4, 16.93, yTop+12.1);
+    else color("MidnightBlue") blk(px - (i > 3 ? 9.3 : 0), -34.95, yTop+3, px - (i > 3 ? 9.3 : 0) + 34.7, 34.95, yTop+4.4);
 }
 
 structure(); deckPlate(); shell(); rearFrameAssy(); door();
