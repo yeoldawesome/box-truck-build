@@ -30,23 +30,25 @@ Structure (assumed): two longsills on the 34″ chassis frame, 3″ crossmembers
 
 ## Insulation & interior finish
 
-Built inward from the box's existing liner. Rear roll-up door left as-is for now.
+Built inward from the box's existing liner. All framing 16″ o.c. Rear roll-up door left as-is for now.
 
-| Layer | Walls / front / ceiling | Floor |
-|---|---|---|
-| Framing | 1×3 on flat (¾″ × 2½″) @ 16″ o.c., screwed to box posts/roof bows | 1×3 sleepers on flat @ 16″ o.c. |
-| Insulation | ¾″ foil-faced polyiso between furring (≈ R-4.2) | ¾″ polyiso between sleepers (≈ R-4.2) |
-| Finish | 5/16″ knotty pine T&G, 4″ planks (vertical on walls, lengthwise on ceiling) | ½″ ply subfloor |
-| **Total** | **1-1/16″** | **1-1/4″** |
+| | Walls (sides + cab wall) | Ceiling | Floor |
+|---|---|---|---|
+| Framing | 2×3 studs, vertical, top + bottom plate | 2×2 joists across | 1×3 sleepers on flat |
+| Insulation | 2½″ polyiso (≈ R-14) | 1½″ polyiso (≈ R-8.4) | ¾″ polyiso (≈ R-4.2) |
+| Finish | 5/16″ knotty pine T&G, vertical | 5/16″ knotty pine T&G, lengthwise | ½″ ply subfloor |
+| **Total** | **2-13/16″** | **1-13/16″** | **1-1/4″** |
+
+Why 2×3 walls: a hole bored at stud center sits 1¼″ from each face, meeting NEC 300.4 clearance for cable without nail plates. Ceiling stays 2×2 to save headroom; run light wiring in channels cut in the ceiling foam (nail plates where cable crosses a joist face). RV-classed builds fall under NEC Art. 551 / NFPA 1192 — confirm which applies.
 
 | Finished interior | in | ft-in |
 |---|---|---|
-| Length | 214-7/16 | 17′ 10-7/16″ |
-| Width | 90¼ | 7′ 6¼″ |
-| Height | 94-13/16 | 7′ 10¾″ |
-| Floor area | — | ≈ 134 ft² |
+| Length | 212-11/16 | 17′ 8-11/16″ |
+| Width | 86¾ | 7′ 2¾″ |
+| Height | 94-1/16 | 7′ 10-1/16″ |
+| Floor area | — | ≈ 128 ft² |
 
-R-value assumes aged polyiso at R-5.6/in. To add R without losing room: pull the box liner, fill the wall-post cavity (≈1½″ on a 1-13/16″ wall — measure) with polyiso, reinstall the liner, then furr out as above.
+R-values assume aged polyiso at R-5.6/in.
 
 Parameters live at the top of both `viewer/index.html` (`P`) and `cad/box.scad` — keep them in sync.
 

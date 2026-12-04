@@ -56,7 +56,7 @@ details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:32px;di
    <button data-v="iso">Iso</button><button data-v="rear">Rear</button><button data-v="top">Plan</button><button data-v="side">Side</button>
   </div>
   <details><summary>Assumptions</summary>
-   <p class="note">International built the 4200 chassis only; the box is aftermarket (Morgan, Supreme, etc.). This uses Morgan Gold Star GVSD97 published dims: 18′ 5⅝″ outside length, 17′ 11½″ inside, 96″ wide (92⅜″ inside), 97⅛″ inside height, 88″ × 91¼″ roll-up opening. Same body also came 85″/91″/103″ tall — check the body maker's plate on the front wall or door frame. 3″ crossmembers @ 12″ o.c. on longsills spaced for the 34″ chassis frame. Edit <code>P</code> in the script (and <code>cad/box.scad</code>) to match your actual box once measured.</p>
+   <p class="note">International built the 4200 chassis only; the box is aftermarket (Morgan, Supreme, etc.). This uses Morgan Gold Star GVSD97 published dims: 18′ 5⅝″ outside length, 17′ 11½″ inside, 96″ wide (92⅜″ inside), 97⅛″ inside height, 88″ × 91¼″ roll-up opening. Conversion: 2×3 stud walls @16″ with 2½″ polyiso, 2×2 ceiling joists with 1½″ polyiso, 1×3 sleeper floor with ¾″ polyiso + ½″ ply, 5/16″ knotty-pine T&G on walls and ceiling. Same body also came 85″/91″/103″ tall — check the body maker's plate on the front wall or door frame. 3″ crossmembers @ 12″ o.c. on longsills spaced for the 34″ chassis frame. Edit <code>P</code> in the script (and <code>cad/box.scad</code>) to match your actual box once measured.</p>
   </details>
  </aside>
 </div>
@@ -75,14 +75,17 @@ const P={
  extL:221.625, extW:96, wall:1.8125, frontWall:1.625, rearFrame:4.5,
  intH:97.125, roof:2.125, deck:1.125, xm:3, xmOC:12, sillH:6, sillW:3, sillGap:34,
  doorW:88, doorH:91.25, slat:6,
- // Conversion build-up: 1x3 furring on flat @16" o.c., 3/4" foil polyiso between, 5/16" T&G pine; floor gets 1/2" ply subfloor
- fur:0.75, furW:2.5, furOC:16, panel:0.3125, sub:0.5, rIn:5.6
+ // Conversion build-up (actual lumber sizes):
+ //  walls   2x3 studs (1.5 x 2.5) @16" o.c., 2-1/2" polyiso between, 5/16" T&G pine
+ //  ceiling 2x2 joists (1.5 x 1.5) @16" o.c., 1-1/2" polyiso between, 5/16" T&G pine
+ //  floor   1x3 sleepers on flat (0.75) @16" o.c., 3/4" polyiso between, 1/2" ply subfloor
+ stud:2.5, studW:1.5, joist:1.5, joistW:1.5, fur:0.75, furW:2.5, OC:16, panel:0.3125, sub:0.5, rIn:5.6
 };
 const intL=P.extL-P.frontWall-P.rearFrame, intW=P.extW-2*P.wall;
 const yDeckBot=P.sillH+P.xm, yDeck=yDeckBot+P.deck, yCeil=yDeck+P.intH, yTop=yCeil+P.roof;
 const xRear=P.extL-P.rearFrame;
-const tw=P.fur+P.panel, tf=P.fur+P.sub;            // wall/ceiling and floor build-up
-const finL=intL-tw, finW=intW-2*tw, finH=P.intH-tf-tw;
+const tw=P.stud+P.panel, tc=P.joist+P.panel, tf=P.fur+P.sub;   // wall, ceiling, floor build-up
+const finL=intL-tw, finW=intW-2*tw, finH=P.intH-tf-tc;
 const xF=P.frontWall, zi=intW/2, yF=yDeck+tf;
 
 const fi=v=>{const f=Math.floor(v/12+1e-9),r=Math.round((v-f*12)*2)/2;return r===12?`${f+1}′ 0″`:`${f}′ ${r}″`};
@@ -94,8 +97,9 @@ const rows=[
  ['Finished width',`${fi(finW)} (${cm(finW)})`],
  ['Finished height',`${fi(finH)} (${cm(finH)})`],
  ['Finished floor area',`${(finL*finW/144).toFixed(1)} ft² (${(finL*finW*0.00064516).toFixed(1)} m²)`],
- ['Wall / ceiling build-up',`${tw}″ (R-${(P.fur*P.rIn).toFixed(1)})`],
- ['Floor build-up',`${tf}″ (R-${(P.fur*P.rIn).toFixed(1)})`],
+ ['Walls: 2×3 + pine',`${tw}″ (R-${(P.stud*P.rIn).toFixed(0)})`],
+ ['Ceiling: 2×2 + pine',`${tc}″ (R-${(P.joist*P.rIn).toFixed(1)})`],
+ ['Floor: 1×3 sleepers + ply',`${tf}″ (R-${(P.fur*P.rIn).toFixed(1)})`],
  ['Rear door opening',`${fi(P.doorW)} × ${fi(P.doorH)}`],
  ['Ceiling lost to door track',`${fi(P.intH-P.doorH)}`]
 ];
@@ -173,27 +177,32 @@ for(const z of[-P.doorW/2-1,P.doorW/2+1]){ // tracks
  B(xRear-1,yDeck,z-.75,xRear,yDeck+P.doorH+3,z+.75,M.steel,G.rear);
  B(xRear-P.doorH-2,yDeck+P.doorH,z-.75,xRear,yDeck+P.doorH+3,z+.75,M.steel,G.rear);}
 
-// ---- Conversion: insulation, furring, paneling ----
+// ---- Conversion: insulation, framing, paneling ----
 const parts=[];const lay=grp('lay');
 const A=(side,kind,...a)=>{const m=B(...a,lay);parts.push({m,side,kind});return m};
 // floor: 1x3 sleepers across, polyiso between, 1/2" ply subfloor
 A(null,'ins',xF,yDeck,-zi,xRear,yDeck+P.fur-.02,zi,M.foam);
-for(let x=xF+1;x<xRear-P.furW;x+=P.furOC)A(null,'ins',x,yDeck,-zi,x+P.furW,yDeck+P.fur,zi,M.fur);
+for(let x=xF+1;x<xRear-P.furW;x+=P.OC)A(null,'ins',x,yDeck,-zi,x+P.furW,yDeck+P.fur,zi,M.fur);
 A(null,'fin',xF,yDeck+P.fur,-zi,xRear,yF,zi,M.ply);
-// side walls: horizontal furring, full height finished floor → box ceiling
-for(const s of[-1,1]){const side=s<0?'left':'right',zo=s*zi,zf=s*(zi-P.fur),zp=s*(zi-tw);
- A(side,'ins',xF,yF,zo,xRear,yCeil,zf+s*.02,M.foam);
- for(let y=yF+.5;y<yCeil-P.furW;y+=P.furOC)A(side,'ins',xF,y,zo,xRear,y+P.furW,zf,M.fur);
- A(side,'ins',xF,yCeil-P.furW,zo,xRear,yCeil,zf,M.fur);
- A(side,'fin',xF,yF,zf,xRear,yCeil,zp,plank(false,(xRear-xF)/4,1));}
-// front (cab) wall, between side-wall panels
-{const z=zi-tw;A('front','ins',xF,yF,-z,xF+P.fur-.02,yCeil,z,M.foam);
- for(let y=yF+.5;y<yCeil-P.furW;y+=P.furOC)A('front','ins',xF,y,-z,xF+P.fur,y+P.furW,z,M.fur);
- A('front','fin',xF+P.fur,yF,-z,xF+tw,yCeil,z,plank(false,2*z/4,1));}
-// ceiling: furring across, planks run lengthwise
-{const z=zi-tw;A('roof','ins',xF+tw,yCeil-P.fur+.02,-z,xRear,yCeil,z,M.foam);
- for(let x=xF+tw+1;x<xRear-P.furW;x+=P.furOC)A('roof','ins',x,yCeil-P.fur,-z,x+P.furW,yCeil,z,M.fur);
- A('roof','fin',xF+tw,yCeil-tw,-z,xRear,yCeil-P.fur,z,plank(true,1,2*z/4));}
+// side walls: 2x3 studs vertical, bottom + top plate, foam between, pine planks
+for(const s of[-1,1]){const side=s<0?'left':'right',zo=s*zi,zs=s*(zi-P.stud),zp=s*(zi-tw);
+ A(side,'ins',xF,yF,zo,xRear,yCeil,zs+s*.02,M.foam);
+ A(side,'ins',xF,yF,zo,xRear,yF+P.studW,zs,M.fur);
+ A(side,'ins',xF,yCeil-P.studW,zo,xRear,yCeil,zs,M.fur);
+ const xs=[];for(let x=xF;x<xRear-P.studW;x+=P.OC)xs.push(x);xs.push(xRear-P.studW);
+ for(const x of xs)A(side,'ins',x,yF+P.studW,zo,x+P.studW,yCeil-P.studW,zs,M.fur);
+ A(side,'fin',xF,yF,zs,xRear,yCeil,zp,plank(false,(xRear-xF)/4,1));}
+// front (cab) wall, 2x3 studs between side-wall panels
+{const z=zi-tw,x1=xF+P.stud;A('front','ins',xF,yF,-z,x1-.02,yCeil,z,M.foam);
+ A('front','ins',xF,yF,-z,x1,yF+P.studW,z,M.fur);A('front','ins',xF,yCeil-P.studW,-z,x1,yCeil,z,M.fur);
+ const zs=[];for(let q=-z;q<z-P.studW;q+=P.OC)zs.push(q);zs.push(z-P.studW);
+ for(const q of zs)A('front','ins',xF,yF+P.studW,q,x1,yCeil-P.studW,q+P.studW,M.fur);
+ A('front','fin',x1,yF,-z,xF+tw,yCeil,z,plank(false,2*z/4,1));}
+// ceiling: 2x2 joists across @16", foam between, planks run lengthwise
+{const z=zi-tw,y0=yCeil-P.joist;A('roof','ins',xF+tw,y0+.02,-z,xRear,yCeil,z,M.foam);
+ for(let x=xF+tw;x<xRear-P.joistW;x+=P.OC)A('roof','ins',x,y0,-z,x+P.joistW,yCeil,z,M.fur);
+ A('roof','ins',xRear-P.joistW,y0,-z,xRear,yCeil,z,M.fur);
+ A('roof','fin',xF+tw,yCeil-tc,-z,xRear,y0,z,plank(true,1,2*z/4));}
 
 // 1 ft layout grid on the finished floor
 const pts=[],gy=yF+.05,gz=zi-tw,gx=xF+tw;
