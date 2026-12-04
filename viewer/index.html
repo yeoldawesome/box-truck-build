@@ -292,11 +292,13 @@ const kit=G.kit=grp('kit');
  B(cx,y+34.5,zr-cd,cx+cL,y+36,zr,mat(0xb98a54),kit);                                  // KARLBY oak 1-1/2"
  B(cx+8.5,y+35.9,zr-cd+3,cx+8.5+23,y+36.05,zr-cd+3+17,mat(0x8e9499,{metalness:.8,roughness:.25}),kit); // 23 x 17 sink, centred under window
  B(cx+19.25,y+36,zr-3,cx+20.75,y+40,zr-1.5,mat(0x8e9499,{metalness:.8}),kit);         // faucet (below sill)
- // IKEA SEKTION wall cabinet 30x15x30, flush to ceiling, at the rear end of the counter
+ // IKEA SEKTION wall cabinets, 15" deep x 30" tall, flush to ceiling, continuous from over the fridge to the rear:
+ // 24" over fridge + 36" over window + 36" (microwave below) + 2-5/8" filler. Bottoms at 64" clear the 61" window head.
  const yc=yF+finH,cab=mat(0xf3f1ec),door=mat(0xe4dfd5);
- for(const[a,w]of[[44,30]]){B(cx+a,yc-30,zr-15,cx+a+w,yc,zr,cab,kit);B(cx+a+.1,yc-29.9,zr-15.75,cx+a+w-.1,yc-.1,zr-15,door,kit);}
+ B(cx+71.4,yc-30,zr-15,cx+74,yc,zr,cab,kit);                                          // filler to rear end
+ for(const[a,w]of[[-24.6,24],[-0.6,36],[35.4,36]]){B(cx+a,yc-30,zr-15,cx+a+w,yc,zr,cab,kit);B(cx+a+.1,yc-29.9,zr-15.75,cx+a+w-.1,yc-.1,zr-15,door,kit);}
  // Danby DDMW007501G1 0.7 cu ft 700 W microwave (18 W x 12.5 D x 10.5 H), hung under the 30" cabinet with its kit
- B(cx+50,yc-40.5,zr-13.5,cx+68,yc-30,zr-1,mat(0x2d3135,{metalness:.5,roughness:.4}),kit);
+ B(cx+44.4,yc-40.5,zr-13.5,cx+62.4,yc-30,zr-1,mat(0x2d3135,{metalness:.5,roughness:.4}),kit);
 }
 // ---- Openings: 30x20 RV sliders (right over sink, left over bed) + Lippert 24x72 entry door ----
 {const lay=G.open=grp('open');

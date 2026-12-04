@@ -109,8 +109,8 @@ Cab end: sideways king bed over the tank/electrical bay. Right (curb) side, fron
 | Bath | One-piece shower, 84″ | Laurel Mountain Sawatch LM3632ASH (Lowe's) | 36 × 32 × 84 | Right wall next to bed, 7″ trap platform |
 | Kitchen | 12 V fridge, 10 cu ft | Dometic DMC4101 | 23⅝ × 27½ × 59⅝ | Right side, behind shower |
 | Kitchen | Countertop | IKEA KARLBY oak, 74″ | 74 × 25⅝ × 1½ | Right side, to rear door; 23″ × 17″ sink under window |
-| Kitchen | Upper cabinet | IKEA SEKTION wall cabinet 30×15×30 | 30 W | Flush to ceiling at the rear end of the counter; add RV positive latches |
-| Kitchen | Microwave, 0.7 cu ft, 700 W, 120 V | Danby DDMW007501G1 (under-cabinet kit incl.) | 18 × 12.5 × 10.5 | Hung under the 30″ upper |
+| Kitchen | Upper cabinets | IKEA SEKTION wall cabinets 24×15×30 + 2× 36×15×30 + 2⅝″ filler | 98⅝″ run | Flush to ceiling from over the fridge to the rear end; bottoms at 64″ clear the window; add RV positive latches |
+| Kitchen | Microwave, 0.7 cu ft, 700 W, 120 V | Danby DDMW007501G1 (under-cabinet kit incl.) | 18 × 12.5 × 10.5 | Hung under the rear 36″ upper |
 | Openings | Windows (×2) | 30″ × 20″ RV horizontal slider, clear glass (Lippert / AP Products) | 30 × 20 rough opening | Right wall over sink; left wall over bed. Order clamp ring for total wall thickness or build a framed return |
 | Openings | Rear doors | Double swing-out doors replacing the roll-up — body-shop rear-frame swap (Morgan/Supreme-style swing door frame, Powerbrace lock rods) | 88 × 91¼ opening | Removing the roll-up track frees ≈ 6″ of ceiling at the rear |
 | Openings | Entry door with screen | Lippert 24″ × 72″ radius entry door (V000381467) | 24 × 72 rough opening | Left wall, between bed and bike; needs header in box wall + entry steps |

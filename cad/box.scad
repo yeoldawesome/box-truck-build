@@ -114,8 +114,8 @@ module systems() {
   color("Linen") blk(cx, zr-24.625, y, cx+74, zr, y+34.5);
   color("Peru")  blk(cx, zr-25.625, y+34.5, cx+74, zr, y+36);
   yc = yF + intH - tf - tc;                                                     // finished ceiling
-  color("Ivory") blk(cx+44, zr-15, yc-30, cx+74, zr, yc);                         // SEKTION 30x15x30 upper
-  color("DimGray") blk(cx+50, zr-13.5, yc-40.5, cx+68, zr-1, yc-30);                 // Danby 0.7 cu ft microwave
+  color("Ivory") blk(cx-24.6, zr-15, yc-30, cx+74, zr, yc);                       // SEKTION uppers 24+36+36 + filler, fridge to rear
+  color("DimGray") blk(cx+44.4, zr-13.5, yc-40.5, cx+62.4, zr-1, yc-30);             // Danby 0.7 cu ft microwave
   color("LightBlue", 0.4) blk(cx+5, zr, y+41, cx+35, extW/2, y+61);                // 30x20 window over sink
   color("LightBlue", 0.4) blk(x0+28, -extW/2, y+58, x0+58, -zr, y+78);            // 30x20 window over bed (left)
   color("White") blk(x0+79, -extW/2, y, x0+103, -zr, y+72);                         // Lippert 24x72 entry door
