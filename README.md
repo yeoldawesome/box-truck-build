@@ -61,7 +61,7 @@ Queen mattress (60″ × 80″, 10″ thick) turned sideways at the cab end — 
 | Platform | ¾″ ply on 2×4 joists @ 16″, 2×4 ledger on cab wall, 2×3 ledgers on side walls, doubled 2×6 header at the open edge (no posts) |
 | Platform top | 42″ above finished floor |
 | Headroom over mattress | ≈ 42″ |
-| Under the bed | Systems bay (0–37″) + clothes drawers (37–60″) |
+| Under the bed | Systems bay (0–37″) + 5 clothes drawers + pull-out nightstand (37–60″) |
 
 ## Shore power
 
@@ -75,7 +75,7 @@ The MultiPlus passes shore power through to all 120 V outlets and charges the 60
 ## Plumbing
 
 - **Supply:** exterior gravity/city fill (right wall) → 86 gal tank → Remco Aquajet → inline filter → ¾″ PEX cold trunk into the right-wall stud cavity (behind the paneling, room side of the insulation) → stub-outs to the shower valve and into the sink base. ½″ branches: cold to the Girard inlet and the shower valve; hot from the Girard to the shower valve and sink. Keep supply lines on the interior side of the insulation to avoid freezing.
-- **Drains:** shower drain → P-trap inside the 7″ platform → straight down through the floor into the 40 gal grey tank (it sits directly below). Sink → P-trap + Oatey Sure-Vent air admittance valve in the sink base → through the floor → grey tank. 1½″ ABS. Grey dump valve at the tank's rear end.
+- **Drains:** shower drain → P-trap inside the 7″ platform → down through the floor, then 1½″ ABS at ¼″/ft fall back past the rear axle to the 40 gal grey tank. Sink → P-trap + Oatey Sure-Vent air admittance valve in the sink base → through the floor → grey tank. 1½″ ABS. Grey dump valve at the tank's rear end.
 - **Fittings:** PEX-A (Uponor/SharkBite) or PEX-B with crimp rings; ¾″ trunk keeps the 5.3 GPM pump from being choked.
 
 ## Heat
@@ -101,7 +101,7 @@ All DC protection lives in one **DC fuse centre** on the cab wall above the fres
 | Blue Sea 5026 12-circuit ATC block | **Fridge** (own fuse) | 20 A |
 |  | **Webasto diesel heater** (own fuse) | 15 A (Webasto spec) |
 |  | Water pump / Girard / toilet / lights bed / lights living / A/C control | 15 / 5 / 5 / 5 / 5 / 2 A |
-| 120 V panel (one panel, all 120 V) | Main from MultiPlus AC-out; kitchen GFCI + microwave 20 A; general outlets 15 A; electric heater 20 A | — |
+| 120 V panel (one panel, all 120 V) | Main 30 A from MultiPlus AC-out; dedicated 20 A each: counter GFCI, cooktop, microwave, electric heater (12 AWG); general 15 A bed + garage (14 AWG) | — |
 
 Note: one panel for all 120 V is fine; a single breaker for everything is not — 15/20 A outlets need branch breakers matched to their wire, and the microwave + 1500 W heater together (~21 A) would trip a single 20 A breaker.
 
@@ -137,7 +137,7 @@ Rear-right corner, far from the bed: 33″ × 34″ inside, walls of 2×2 studs 
 |---|---|
 | 0–22″ | 86 gal fresh tank (center), Aquajet pump + fill (right); cab wall above tank: DC fuse centre + MultiPlus-II |
 | 22–37″ | 6 × Battle Born in one row across; left wall: MPPTs, Orion XS, 120 V panel |
-| 37–60″ | **Clothes drawers**: 6 drawers (2 wide × 3 high, ≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides; 4″ toe-kick carries the Webasto hot-air duct to a floor grille. Right third (behind the shower) is a removable access panel. Back panel is removable for service access. |
+| 37–60″ | **Clothes drawers + nightstand**: top-left slot is a pull-out nightstand/table (¾″ ply top with lip, Accuride 9308E 22″ lock-in/lock-out slides, 20″ travel); 5 drawers (2 wide × 3 high, ≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides; 4″ toe-kick carries the Webasto hot-air duct to a floor grille. Right third (behind the shower) is a removable access panel. Back panel is removable for service access. |
 
 Wiring and supply lines stay in the side-wall cavities or under the 52″ line, so nothing crosses the drawer box.
 
@@ -147,7 +147,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 |---|---|---|---|---|
 | Water | Fresh tank, 86 gal | Elkhart Plastics EPI 0165W (RecPro RP-0165W) | 54¾ × 21¾ × 17¾ | Under bed, against cab wall |
 | Water | Pump, 5.3 GPM / 65 psi, variable speed | Remco Aquajet 55AQUAJET-ARV | 10 × 4.84 × 4.55 | Under bed, beside tank |
-| Water | Grey tank, 40 gal | RecPro H1064003 holding tank | 63 × 24 × 8 | Under box, outboard of right frame rail (confirm vs. wheelbase/fuel tank) |
+| Water | Grey tank, 40 gal | RecPro H1064003 holding tank | 63 × 24 × 8 | Under box, left of frame behind rear axle (black tank mirrors it on the right) |
 | Water | Water heater, tankless LP, 12 V controls | Girard GSWH-2 (2GWHAM) + door kit | 12½ × 12½ × 15½ | Kitchen sink base, right wall, 13″ × 13″ wall cut-out |
 | Bath | One-piece shower, 84″ | Laurel Mountain Sawatch LM3632ASH (Lowe's) | 36 × 32 × 84 | Right wall next to bed, 7″ trap platform |
 | Kitchen | 12 V fridge, 8 cu ft | Dometic DMC4081 | 23.62 W × 27.48 D × 53.54 H | Right side, behind shower; microwave cubby above |
@@ -156,10 +156,10 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Kitchen | Microwave, 0.7 cu ft, 700 W, 120 V | Danby DDMW007501G1 (under-cabinet kit incl.) | 18 × 12.5 × 10.5 | On a shelf in the cubby over the fridge |
 | Openings | Windows (×2) | 30″ × 20″ RV horizontal slider, clear glass (Lippert / AP Products) | 30 × 20 rough opening | Right wall over sink; left wall over bed. Order clamp ring for total wall thickness or build a framed return |
 | Openings | Rear doors | Double swing-out doors replacing the roll-up — body-shop rear-frame swap (Morgan/Supreme-style swing door frame, Powerbrace lock rods) | 88 × 91¼ opening | Removing the roll-up track frees ≈ 6″ of ceiling at the rear |
-| Openings | Entry door with screen | Lippert 24″ × 72″ radius entry door (V000381467) | 24 × 72 rough opening | Left wall right behind the bed (64–88″), so it stays usable with the bike loaded. Needs header in box wall + entry steps |
+| Openings | Entry door with screen | Lippert 24″ × 72″ radius entry door (V000381467) | 24 × 72 rough opening | Left wall near the rear (182–206″), opens into the bike lane, so it stays usable with the bike loaded. Needs header in box wall + entry steps |
 | 12 V | Ceiling lights (×10) | Acegoo 2.75″ recessed LED, 12 V, 2.5 W, dimmable | 2¼″ cutout, 0.62″ deep | Two rows; bedroom (4) + living (6) circuits, each on a 12 V dimmer |
 | 12 V | DC fuse block | Blue Sea Systems 5026 (12 circuits + neg bus) | 6½ × 3 5/16 × 1½ | Left wall under bed |
-| 120 V | Breaker sub-panel off MultiPlus AC-out | small load center (e.g. Square D QO), 20 A kitchen + 15 A general | — | Left wall under bed |
+| 120 V | Breaker sub-panel off MultiPlus AC-out | small load center (e.g. Square D QO), 30 A main; 20 A counter GFCI, 20 A cooktop, 20 A microwave, 20 A heater, 15 A general | — | Left wall under bed |
 | 120 V | Outlets (×5) | 20 A GFCI at counter (×2) + duplex (microwave, bed, garage) | shallow boxes (≤ 2¼″) for 2×3 walls | See model |
 | 12 V | Batteries, 6 × 100 Ah (600 Ah / 7.7 kWh) | Battle Born BB10012 | 12.76 × 6.86 × 8.95 ea | Under bed, left |
 | 12 V | Inverter/charger 3000 VA | Victron MultiPlus-II 12/3000/120-50 | 22.8 × 10.9 × 5.8 | Under bed, left wall |
@@ -196,3 +196,24 @@ Propane tank + regulator in a vented exterior locker; Victron Lynx Distributor/S
 - [ ] Interior layout: kitchen, bath, storage
 - [x] Water, 12 V, solar, A/C placement
 - [ ] Rear wall / door, ramp, propane locker
+
+## Chassis fit (tanks vs. wheels, diesel supply)
+
+The 4200's frame varies by wheelbase: 128″ WB has 39″ axle-to-end-of-frame; longer wheelbases have 63″ or 75″ (187″ WB → 213″ back-of-cab to end of frame). **Measure your truck's rear-axle centre to the box front** and set `axleX` in the viewer (default estimate 104″).
+
+- Both 40 gal tanks (63″ long) sit **behind the rear axle**, outboard of the frame rails: grey left, black right. They need ≥ 63″ from the axle to the rear frame end — they fit 63/75″ overhangs; on a 39″ overhang, shorten to 30–36″ tanks or move them ahead of the duals.
+- Leave ≥ 3″ above the suspension's full-bump tire travel; nothing hangs below the frame bottom + 2″ (departure angle).
+- **Diesel heater fuel:** Webasto standpipe (fuel pickup) in the truck's own tank on the left frame rail behind the cab → DP42 metering pump mounted on the rail (≈ 15–35° incline, per manual) → 2 mm fuel line to the heater. Its standpipe draws from the top ~¼ of the tank depth, so the heater quits before the engine runs dry.
+
+## 120 V circuits
+
+| Breaker | Load | Wire |
+|---|---|---|
+| 30 A main | MultiPlus-II AC-out | 10 AWG |
+| 20 A | Counter GFCI ×2 | 12 AWG |
+| 20 A | Induction cooktop (dedicated) | 12 AWG |
+| 20 A | Microwave (dedicated) | 12 AWG |
+| 20 A | Heat Storm heater (dedicated) | 12 AWG |
+| 15 A | General: bed + garage outlets | 14 AWG |
+
+Off-grid the MultiPlus-II 3000 (≈ 2,400 W continuous) can't run cooktop + heater + microwave together: use one big load at a time on the inverter.

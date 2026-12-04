@@ -100,8 +100,8 @@ module systems() {
     blk(x0+22, -zr, y+14, x0+26.85, -zr+1.6, y+19.4);                             // Orion XS 12/12-50
     blk(x0, -38.5, y+10, x0+5.83, -27.6, y+32.76);   // on cab wall                            // MultiPlus-II 12/3000/120-50
   }
-  color("Tan") blk(x0+bedW-23, -zr, y, x0+bedW, zr-32, y+35.5);                  // 6 clothes drawers (KV8400 BRV22 slides)
-  color("DimGray") blk(x0+76, sillGap/2+3, -8, x0+139, sillGap/2+27, 0);          // 40 gal grey tank (under box)
+  color("Tan") blk(x0+bedW-23, -zr, y, x0+bedW, zr-32, y+35.5);                  // 5 clothes drawers + pull-out nightstand (top-left, Accuride 9308E)
+  color("DimGray") blk(xRear-64, -(sillGap/2+27), -8, xRear-1, -(sillGap/2+3), 0);   // 40 gal grey tank (left, behind rear axle)
   sx = x0 + bedW + 1;                                                             // Laurel Mountain LM3632ASH shower
   color("BurlyWood") blk(sx, zr-32, y, sx+36, zr, y+7);
   color("White") difference() {
@@ -119,7 +119,7 @@ module systems() {
   color("DimGray") blk(cx-21.6, zr-13.5, y+55.25, cx-3.6, zr-1, y+65.75);           // Danby microwave in cubby over fridge
   color("LightBlue", 0.4) blk(cx+5, zr, y+41, cx+35, extW/2, y+61);                // 30x20 window over sink
   color("LightBlue", 0.4) blk(x0+28, -extW/2, y+58, x0+58, -zr, y+78);            // 30x20 window over bed (left)
-  color("White") blk(x0+64, -extW/2, y, x0+88, -zr, y+72);                          // Lippert 24x72 entry door (behind bed)
+  color("White") blk(x0+182, -extW/2, y, x0+206, -zr, y+72);                        // Lippert 24x72 entry door (rear, opens into bike lane)
   color("DarkSlateGray") blk(cx+39, 30, y, cx+51.25, 34.78, y+4.85);             // Webasto Air Top 2000 STC (under cooktop)
   color("WhiteSmoke") blk(x0+120, -zr, y+62, x0+139, -zr+4, y+78);                 // Heat Storm HS-1500-PHX
   color("SteelBlue") blk(x0, -23.5, y+22, x0+3.2, -0.7, y+28.7);                   // 2x Victron Lynx Distributor (DC fuse centre)
