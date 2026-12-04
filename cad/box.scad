@@ -18,7 +18,7 @@ showLining = true;
 bedW = 76;  bedL = 80;  matt = 10;  bedH = 42;
 showBed = true;
 showSystems = true;   // tanks, pump, 12 V, water heater, shower, kitchen, Gold Wing envelope, solar + A/C
-doorOpen = true;          // roll-up door stowed on ceiling track
+doorOpen = true;          // swing doors folded back
 showRoof = true;
 showRightWall = true;
 
@@ -60,9 +60,9 @@ module rearFrameAssy() color("Silver") {
   blk(xRear, hw-pw, yDeck, extL, hw, yTop);
   blk(xRear, -hw+pw, yDeck+doorH, extL, hw-pw, yTop);   // header
 }
-module door() color("LightGray")
-  if (doorOpen) blk(xRear-doorH, -doorW/2, yDeck+doorH+1, xRear, doorW/2, yDeck+doorH+2);
-  else          blk(xRear+0.5, -doorW/2, yDeck, xRear+1.5, doorW/2, yDeck+doorH);
+module door() color("LightGray")      // double swing-out rear doors (closed, or folded flat against the sides)
+  if (doorOpen) for (s = [-1, 1]) blk(extL-49.5, s*(extW/2+0.1), yDeck, extL, s*(extW/2+1.6), yDeck+doorH+2);
+  else          blk(extL, -extW/2-1.5, yDeck, extL+1.5, extW/2+1.5, yDeck+doorH+2);
 
 module lining() {   // framing + foam drawn as one layer
   color("Silver")    blk(xF, -zi, yDeck, xRear, zi, yDeck+fur);              // floor
@@ -114,9 +114,10 @@ module systems() {
   color("Linen") blk(cx, zr-24.625, y, cx+74, zr, y+34.5);
   color("Peru")  blk(cx, zr-25.625, y+34.5, cx+74, zr, y+36);
   yc = yF + intH - tf - tc;                                                     // finished ceiling
-  color("Ivory") { blk(cx+29, zr-15, yc-30, cx+59, zr, yc); blk(cx+59, zr-15, yc-30, cx+74, zr, yc); } // SEKTION uppers
-  color("DimGray") blk(cx+35, zr-13.5, yc-40.5, cx+53, zr-1, yc-30);                 // Danby 0.7 cu ft microwave
-  color("LightBlue", 0.6) blk(cx+2, zr, y+42, cx+26, extW/2, y+57);                // 24x15 window over sink
+  color("Ivory") blk(cx+44, zr-15, yc-30, cx+74, zr, yc);                         // SEKTION 30x15x30 upper
+  color("DimGray") blk(cx+50, zr-13.5, yc-40.5, cx+68, zr-1, yc-30);                 // Danby 0.7 cu ft microwave
+  color("LightBlue", 0.4) blk(cx+5, zr, y+41, cx+35, extW/2, y+61);                // 30x20 window over sink
+  color("LightBlue", 0.4) blk(x0+28, -extW/2, y+58, x0+58, -zr, y+78);            // 30x20 window over bed (left)
   color("White") blk(x0+79, -extW/2, y, x0+103, -zr, y+72);                         // Lippert 24x72 entry door
   color("DarkSlateGray") blk(x0+24, 33, y, x0+36.25, 37.8, y+4.85);              // Webasto Air Top 2000 STC
   color("WhiteSmoke") blk(x0+160, -zr, y+62, x0+179, -zr+4, y+78);                 // Heat Storm HS-1500-PHX

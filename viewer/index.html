@@ -95,6 +95,14 @@ const xRear=P.extL-P.rearFrame;
 const tw=P.stud+P.panel, tc=P.joist+P.panel, tf=P.fur+P.sub;   // wall, ceiling, floor build-up
 const finL=intL-tw, finW=intW-2*tw, finH=P.intH-tf-tc;
 const xF=P.frontWall, zi=intW/2, yF=yDeck+tf;
+const X0=xF+tw, CX=X0+P.bedW+38+24.6;                 // finished cab-wall face; kitchen counter start
+// wall openings [x0,y0,x1,y1]: 30x20 slider over sink; Lippert 24x72 entry door + 30x20 bedroom window on left
+const HOLES={right:[[CX+5,yF+41,CX+35,yF+61]],left:[[X0+79,yF,X0+103,yF+72],[X0+28,yF+58,X0+58,yF+78]]};
+const cut=(r,hs)=>{let out=[r];for(const h of hs){const n=[];for(const q of out){
+  if(h[0]>=q[2]||h[2]<=q[0]||h[1]>=q[3]||h[3]<=q[1]){n.push(q);continue}
+  if(q[0]<h[0])n.push([q[0],q[1],h[0],q[3]]);if(h[2]<q[2])n.push([h[2],q[1],q[2],q[3]]);
+  const a=Math.max(q[0],h[0]),b=Math.min(q[2],h[2]);
+  if(q[1]<h[1])n.push([a,q[1],b,h[1]]);if(h[3]<q[3])n.push([a,h[3],b,q[3]]);}out=n}return out};
 
 const fi=v=>{const f=Math.floor(v/12+1e-9),r=Math.round((v-f*12)*2)/2;return r===12?`${f+1}′ 0″`:`${f}′ ${r}″`};
 const cm=v=>(v*2.54/100).toFixed(2)+' m';
@@ -120,8 +128,8 @@ const rows=[
  ['Lighting','10 × 12 V LED pods, 2 dimmed circuits'],
  ['120 V outlets','6 (2 GFCI at counter, 1 heater)'],
  ['Heat','Webasto 2 kW diesel + 1.5 kW electric'],
- ['Rear door opening',`${fi(P.doorW)} × ${fi(P.doorH)}`],
- ['Ceiling lost to door track',`${fi(P.intH-P.doorH)}`]
+ ['Rear doors','Double swing-out, 88″ × 91¼″ opening'],
+ ['Shore power','30 A inlet + 15 A dogbone for house outlets']
 ];
 document.getElementById('spec').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
 
@@ -180,23 +188,23 @@ B(P.frontWall,yDeckBot,-hw+P.wall,xRear,yDeck,hw-P.wall,M.deck,G.deck);
 B(xRear,yDeckBot,-hw,P.extL,yDeck,hw,M.frame,G.rear); // rear sill/threshold
 // walls + roof
 B(0,yDeckBot,-hw,P.frontWall,yCeil,hw,M.skin,G.front);
-B(P.frontWall,yDeckBot,-hw,xRear,yCeil,-hw+P.wall,M.skin,G.left);
-B(P.frontWall,yDeckBot,hw-P.wall,xRear,yCeil,hw,M.skin,G.right);
+for(const q of cut([P.frontWall,yDeckBot,xRear,yCeil],HOLES.left))B(q[0],q[1],-hw,q[2],q[3],-hw+P.wall,M.skin,G.left);
+for(const q of cut([P.frontWall,yDeckBot,xRear,yCeil],HOLES.right))B(q[0],q[1],hw-P.wall,q[2],q[3],hw,M.skin,G.right);
 B(0,yCeil,-hw,P.extL,yTop,hw,M.roof,G.roof).castShadow=false;
 // rear frame: corner posts + header
 const pw=(P.extW-P.doorW)/2;
 B(xRear,yDeck,-hw,P.extL,yTop,-hw+pw,M.frame,G.rear);
 B(xRear,yDeck,hw-pw,P.extL,yTop,hw,M.frame,G.rear);
 B(xRear,yDeck+P.doorH,-hw+pw,P.extL,yTop,hw-pw,M.frame,G.rear);
-// roll-up door: closed (vertical slats) and open (stowed along ceiling track)
-const n=Math.ceil(P.doorH/P.slat);
-for(let i=0;i<n;i++){const y0=yDeck+i*P.slat,y1=Math.min(y0+P.slat-.4,yDeck+P.doorH);
- B(xRear+.5,y0,-P.doorW/2,xRear+1.5,y1,P.doorW/2,M.door,G.doorC);
- const x1=xRear-i*P.slat,x0=Math.max(x1-P.slat+.4,xRear-P.doorH);
- B(x0,yDeck+P.doorH+1,-P.doorW/2,x1,yDeck+P.doorH+2,P.doorW/2,M.door,G.doorO);}
-for(const z of[-P.doorW/2-1,P.doorW/2+1]){ // tracks
- B(xRear-1,yDeck,z-.75,xRear,yDeck+P.doorH+3,z+.75,M.steel,G.rear);
- B(xRear-P.doorH-2,yDeck+P.doorH,z-.75,xRear,yDeck+P.doorH+3,z+.75,M.steel,G.rear);}
+// double swing-out rear doors, hinged on the outside of the corner posts; 'Door open' folds them 270° flat against the sides
+const leaves=[];
+for(const s of[-1,1]){const pv=new THREE.Group();pv.position.set(P.extL+1.5,yDeck,s*(hw+1.5));scene.add(pv);
+ const L=49.5,lf=new THREE.Group();pv.add(lf);
+ B(-1.5,0,0,0,P.doorH+2,-s*L,M.door,lf);                                         // leaf
+ for(const zz of[-s*12,-s*36])B(0,2,zz-.6,.6,P.doorH,zz+.6,M.steel,lf);          // lock rods
+ for(const yy of[8,P.doorH/2,P.doorH-8])B(-.2,yy,-s*1,.5,yy+3,-s*5,M.steel,lf); // hinges
+ leaves.push({pv,s});}
+G.rdoor=leaves;
 
 // ---- Conversion: insulation, framing, paneling ----
 const parts=[];const lay=grp('lay');
@@ -205,14 +213,16 @@ const A=(side,kind,...a)=>{const m=B(...a,lay);parts.push({m,side,kind});return 
 A(null,'ins',xF,yDeck,-zi,xRear,yDeck+P.fur-.02,zi,M.foam);
 for(let x=xF+1;x<xRear-P.furW;x+=P.OC)A(null,'ins',x,yDeck,-zi,x+P.furW,yDeck+P.fur,zi,M.fur);
 A(null,'fin',xF,yDeck+P.fur,-zi,xRear,yF,zi,M.ply);
-// side walls: 2x3 studs vertical, bottom + top plate, foam between, pine planks
-for(const s of[-1,1]){const side=s<0?'left':'right',zo=s*zi,zs=s*(zi-P.stud),zp=s*(zi-tw);
- A(side,'ins',xF,yF,zo,xRear,yCeil,zs+s*.02,M.pink);   // Owens Corning R-13 PINK, compressed into 2x3 cavity
- A(side,'ins',xF,yF,zo,xRear,yF+P.studW,zs,M.fur);
- A(side,'ins',xF,yCeil-P.studW,zo,xRear,yCeil,zs,M.fur);
+// side walls: 2x3 studs vertical, plates, pink between, pine planks — all cut around openings
+for(const s of[-1,1]){const side=s<0?'left':'right',zo=s*zi,zs=s*(zi-P.stud),zp=s*(zi-tw),H=HOLES[side];
+ const S=(r,za,zb,m,kind)=>{for(const q of cut(r,H))A(side,kind,q[0],q[1],za,q[2],q[3],zb,typeof m==='function'?m(q):m)};
+ S([xF,yF,xRear,yCeil],zo,zs+s*.02,M.pink,'ins');                                  // Owens Corning R-13 PINK, compressed into 2x3 cavity
+ S([xF,yF,xRear,yF+P.studW],zo,zs,M.fur,'ins');S([xF,yCeil-P.studW,xRear,yCeil],zo,zs,M.fur,'ins');
  const xs=[];for(let x=xF;x<xRear-P.studW;x+=P.OC)xs.push(x);xs.push(xRear-P.studW);
- for(const x of xs)A(side,'ins',x,yF+P.studW,zo,x+P.studW,yCeil-P.studW,zs,M.fur);
- A(side,'fin',xF,yF,zs,xRear,yCeil,zp,plank(false,(xRear-xF)/4,1));}
+ for(const x of xs)S([x,yF+P.studW,x+P.studW,yCeil-P.studW],zo,zs,M.fur,'ins');
+ for(const h of H){A(side,'ins',h[0]-P.studW,yF+P.studW,zo,h[0],yCeil-P.studW,zs,M.fur);A(side,'ins',h[2],yF+P.studW,zo,h[2]+P.studW,yCeil-P.studW,zs,M.fur);
+  A(side,'ins',h[0],h[3],zo,h[2],h[3]+P.studW,zs,M.fur);if(h[1]>yF+1)A(side,'ins',h[0],h[1]-P.studW,zo,h[2],h[1],zs,M.fur);}
+ S([xF,yF,xRear,yCeil],zs,zp,q=>plank(false,(q[2]-q[0])/4,1),'fin');}
 // front (cab) wall, 2x3 studs between side-wall panels
 {const z=zi-tw,x1=xF+P.stud;A('front','ins',xF,yF,-z,x1-.02,yCeil,z,M.pink);
  A('front','ins',xF,yF,-z,x1,yF+P.studW,z,M.fur);A('front','ins',xF,yCeil-P.studW,-z,x1,yCeil,z,M.fur);
@@ -280,20 +290,28 @@ const kit=G.kit=grp('kit');
  const cx=fx+24.6,cL=Math.min(74,xRear-cx),cd=25.625;
  B(cx,y,zr-cd+1,cx+cL,y+34.5,zr,mat(0xe9e5dc),kit);                                   // base cabinets 34.5"
  B(cx,y+34.5,zr-cd,cx+cL,y+36,zr,mat(0xb98a54),kit);                                  // KARLBY oak 1-1/2"
- B(cx+2.5,y+35.9,zr-cd+3,cx+2.5+23,y+36.05,zr-cd+3+17,mat(0x8e9499,{metalness:.8,roughness:.25}),kit); // 23 x 17 sink, centred under window
- B(cx+13.25,y+36,zr-3,cx+14.75,y+48,zr-1.5,mat(0x8e9499,{metalness:.8}),kit);         // faucet
- // IKEA SEKTION wall cabinets 30x15x30 + 15x15x30, flush to ceiling, right of window
+ B(cx+8.5,y+35.9,zr-cd+3,cx+8.5+23,y+36.05,zr-cd+3+17,mat(0x8e9499,{metalness:.8,roughness:.25}),kit); // 23 x 17 sink, centred under window
+ B(cx+19.25,y+36,zr-3,cx+20.75,y+40,zr-1.5,mat(0x8e9499,{metalness:.8}),kit);         // faucet (below sill)
+ // IKEA SEKTION wall cabinet 30x15x30, flush to ceiling, at the rear end of the counter
  const yc=yF+finH,cab=mat(0xf3f1ec),door=mat(0xe4dfd5);
- for(const[a,w]of[[29,30],[59,15]]){B(cx+a,yc-30,zr-15,cx+a+w,yc,zr,cab,kit);B(cx+a+.1,yc-29.9,zr-15.75,cx+a+w-.1,yc-.1,zr-15,door,kit);}
+ for(const[a,w]of[[44,30]]){B(cx+a,yc-30,zr-15,cx+a+w,yc,zr,cab,kit);B(cx+a+.1,yc-29.9,zr-15.75,cx+a+w-.1,yc-.1,zr-15,door,kit);}
  // Danby DDMW007501G1 0.7 cu ft 700 W microwave (18 W x 12.5 D x 10.5 H), hung under the 30" cabinet with its kit
- B(cx+35,yc-40.5,zr-13.5,cx+53,yc-30,zr-1,mat(0x2d3135,{metalness:.5,roughness:.4}),kit);
+ B(cx+50,yc-40.5,zr-13.5,cx+68,yc-30,zr-1,mat(0x2d3135,{metalness:.5,roughness:.4}),kit);
 }
-// ---- Openings: 24x15 RV slider over sink (right wall), Lippert 24x72 entry door (left wall, between bed and bike) ----
-{const x0=xF+tw,cx=x0+P.bedW+38+24.6,zr=zi-tw,lay=G.open=grp('open');
+// ---- Openings: 30x20 RV sliders (right over sink, left over bed) + Lippert 24x72 entry door ----
+{const lay=G.open=grp('open');
  const O=(side,...a)=>{const m=B(...a,lay);parts.push({m,side,kind:null});return m};
- O('right',cx+2,yF+42,zr-.15,cx+26,yF+57,hw+.25,mat(0x2a3540,{transparent:true,opacity:.55,metalness:.6,roughness:.1}));
- O('left',x0+79,yF,-hw-.25,x0+103,yF+72,-zr+.15,mat(0xf4f4f2,{roughness:.5}));
- O('left',x0+83,yF+44,-hw-.35,x0+99,yF+64,-zr+.25,mat(0x2a3540,{transparent:true,opacity:.7}));  // door window
+ const glass=mat(0xd6ecff,{transparent:true,opacity:.18,roughness:.05,depthWrite:false}),frm=mat(0x1f2328,{metalness:.5});
+ const win=(side,h)=>{const s=side==='left'?-1:1,zA=s*(zi-tw),zB=s*(hw+.3),t=1.25,m=(h[0]+h[2])/2;
+  O(side,h[0],h[1],zA,h[2],h[1]+t,zB,frm);O(side,h[0],h[3]-t,zA,h[2],h[3],zB,frm);
+  O(side,h[0],h[1],zA,h[0]+t,h[3],zB,frm);O(side,h[2]-t,h[1],zA,h[2],h[3],zB,frm);
+  O(side,m-.6,h[1],s*(hw-.5),m+.6,h[3],s*(hw+.2),frm);                                 // slider meeting rail
+  O(side,h[0]+t,h[1]+t,s*(hw-.25),h[2]-t,h[3]-t,s*(hw-.15),glass);};
+ win('right',HOLES.right[0]);win('left',HOLES.left[1]);
+ const d=HOLES.left[0];
+ O('left',d[0],d[1],-hw-.25,d[2],d[3],-hw+1.5,mat(0xf4f4f2,{roughness:.5}));          // door slab
+ O('left',d[0]+4,d[1]+44,-hw-.3,d[2]-4,d[1]+64,-hw+1.55,mat(0x6f8796,{transparent:true,opacity:.6,depthWrite:false}));
+ for(const[a0,a1,b0,b1]of[[d[0],d[0]+1,d[1],d[3]],[d[2]-1,d[2],d[1],d[3]],[d[0],d[2],d[3]-1,d[3]]])O('left',a0,b0,-hw,a1,b1,-(zi-tw),frm); // jamb trim
 }
 // ---- Electrical: Acegoo 12 V pod lights, Blue Sea 5026 fuse block, 120 V sub-panel, outlets, wiring runs ----
 const el=G.elec=grp('elec');
@@ -307,52 +325,61 @@ const el=G.elec=grp('elec');
  B(x0+60,yF+26,-zr,x0+66.5,yF+29.3,-zr+1.5,mat(0x1d1d1d),el);                        // Blue Sea 5026 fuse block 6.5 x 3.31 x 1.5
  B(x0+60,yF+9,-zr,x0+68,yF+21,-zr+3.5,mat(0x7d8288,{metalness:.5}),el);               // 120 V breaker sub-panel (approx.)
  const plate=(x,y,side)=>B(x-1.375,y-2.25,side*(zr-.05)-.15,x+1.375,y+2.25,side*(zr-.05)+.15,mat(0xfbfbfb),el);
- const outs=[[cx+33,yF+44,1],[cx+65,yF+44,1],[cx+50,yF+finH-8,1],[x0+30,yF+57,-1],[x0+195,yF+18,-1],[x0+184,yF+70,-1]];
+ const outs=[[cx+40,yF+44,1],[cx+70,yF+44,1],[cx+50,yF+finH-8,1],[x0+20,yF+57,-1],[x0+195,yF+18,-1],[x0+184,yF+70,-1]];
  for(const[x,y,s]of outs)plate(x,y,s);                                                  // 20 A GFCI / duplex outlets
- for(const[x,y]of[[x0+30,yF+66],[x0+107,yF+48]])plate(x,y,-1);                         // 12 V dimmers: bed, door
+ for(const[x,y]of[[x0+20,yF+66],[x0+107,yF+48]])plate(x,y,-1);                         // 12 V dimmers: bed, door
  // 12 V lighting (yellow): bedroom + living circuits, fridge feed (orange)
  const Y=0xf2c230,O2=0xe07a1f,K=0x222222;
  W([[x0+62,yF+29,-cav],[x0+62,yC,-cav],[x0+62,yC,-20],[x0+18,yC,-20],[x0+18,yC,20],[x0+56,yC,20]],Y);
- W([[x0+30,yC,-20],[x0+30,yC,-cav],[x0+30,yF+66,-cav]],Y);
+ W([[x0+20,yC,-20],[x0+20,yC,-cav],[x0+20,yF+66,-cav]],Y);
  W([[x0+65,yF+29,-cav],[x0+65,yC-1,-cav],[x0+65,yC-1,-19],[x0+200,yC-1,-19],[x0+200,yC-1,21],[x0+130,yC-1,21]],Y);
  W([[x0+107,yC-1,-19],[x0+107,yC-1,-cav],[x0+107,yF+48,-cav]],Y);
- W([[x0+63,yF+26,-cav],[x0+63,yF+1.5,-cav],[x0+63,yF+1.5,cav],[x0+P.bedW+38+12,yF+1.5,cav],[x0+P.bedW+38+12,yF+8,cav]],O2);
+ W([[x0+63,yF+26,-cav],[x0+63,yF+10,-cav],[x0+63,yF+10,cav],[x0+P.bedW+38+12,yF+10,cav]],O2);
  // 120 V (black): kitchen circuit across under-bed floor, then in right-wall cavity; general circuit in left wall, over the door
- W([[x0+64,yF+9,-cav],[x0+64,yF+3,-cav],[x0+64,yF+3,cav],[x0+64,yF+12,cav],[cx+65,yF+12,cav],[cx+65,yF+44,cav]],K);
- W([[cx+33,yF+12,cav],[cx+33,yF+44,cav]],K);W([[cx+50,yF+12,cav],[cx+50,yF+finH-8,cav]],K);
+ W([[x0+64,yF+9,-cav],[x0+64,yF+8,-cav],[x0+64,yF+8,cav],[x0+64,yF+12,cav],[cx+70,yF+12,cav],[cx+70,yF+44,cav]],K);
+ W([[cx+40,yF+12,cav],[cx+40,yF+44,cav]],K);W([[cx+50,yF+12,cav],[cx+50,yF+finH-8,cav]],K);
  W([[x0+66,yF+12,-cav],[x0+77,yF+12,-cav],[x0+77,yF+76,-cav],[x0+105,yF+76,-cav],[x0+105,yF+12,-cav],[x0+195,yF+12,-cav],[x0+195,yF+18,-cav]],K);
- W([[x0+30,yF+12,-cav],[x0+30,yF+57,-cav]],K);
- W([[x0+67,yF+14,-cav],[x0+76,yF+14,-cav],[x0+76,yF+78,-cav],[x0+106,yF+78,-cav],[x0+106,yF+14,-cav],[x0+184,yF+14,-cav],[x0+184,yF+70,-cav]],0x8a1c1c); // heater 20 A circuitW([[x0+30,yF+12,-cav],[x0+60,yF+12,-cav]],K);
+ W([[x0+20,yF+12,-cav],[x0+20,yF+57,-cav]],K);
+ W([[x0+67,yF+14,-cav],[x0+76,yF+14,-cav],[x0+76,yF+78,-cav],[x0+106,yF+78,-cav],[x0+106,yF+14,-cav],[x0+184,yF+14,-cav],[x0+184,yF+70,-cav]],0x8a1c1c); // heater 20 A circuit
+ W([[x0+20,yF+12,-cav],[x0+60,yF+12,-cav]],K);
+ // shore power: Furrion F30INS 30 A inlet (≈ 4 x 4.5 face) on the left wall outside, 10/3 to MultiPlus-II AC-in
+ B(x0+36,yF+16,-hw-1.2,x0+40,yF+20.5,-hw,mat(0x1d1d1d),el);
+ W([[x0+38,yF+18,-cav],[x0+44,yF+18,-cav],[x0+44,yF+18,-zr+3],[x0+46,yF+18,-zr+3]],0x444444);
 }
-// ---- Plumbing (1/2" PEX, 3/4" trunk; 1-1/2" ABS drains) + heaters ----
+// ---- Plumbing: 3/4" PEX trunk + 1/2" branches run in the right-wall cavity (warm side), 1-1/2" ABS drains ----
 const plb=G.plb=grp('plb');
-{const x0=xF+tw,zr=zi-tw,y=yF,cx=x0+P.bedW+38+24.6,sx=x0+P.bedW+1;
- const pipe=(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]];
-   B(Math.min(a[0],b[0])-r,Math.min(a[1],b[1])-r,Math.min(a[2],b[2])-r,Math.max(a[0],b[0])+r,Math.max(a[1],b[1])+r,Math.max(a[2],b[2])+r,m,plb);}};
- const CW=0x2f7fd8,HW=0xd8402f,DR=0x6b6f73,FL=0x9a7b2c;
- // fill: exterior gravity/city fill on right wall -> tank top
- pipe([[x0+12,y+24,hw],[x0+12,y+24,zr-4],[x0+12,y+24,20],[x0+12,y+17.75,20]],0xbfc4c8,.6);
- // tank -> pump -> cold trunk (3/4") along right side at floor, behind shower platform / fridge, into sink base
- pipe([[x0+10,y+1.5,27.4],[x0+10,y+1.5,29.4]],CW,.45);
- pipe([[x0+12,y+2.5,32],[x0+44,y+2.5,32],[x0+44,y+2.5,zr-2],[cx+14,y+2.5,zr-2],[cx+14,y+33,zr-2]],CW,.45);
- pipe([[x0+44,y+2.5,zr-2],[x0+48,y+4,zr-2]],CW);                                  // cold -> Girard inlet
- pipe([[sx+18,y+2.5,zr-2],[sx+18,y+55,zr-2]],CW);                                 // cold riser to shower valve
- // hot (1/2"): Girard outlet -> shower valve -> sink
- pipe([[x0+60.5,y+6,zr-3.2],[sx+16,y+6,zr-3.2],[sx+16,y+55,zr-3.2]],HW);
- pipe([[sx+16,y+6,zr-3.2],[cx+15.5,y+6,zr-3.2],[cx+15.5,y+33,zr-3.2]],HW);
- // drains (1-1/2"): shower drain -> P-trap in platform -> through floor -> grey tank; sink -> trap + AAV -> floor -> tank
+const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]];
+  B(Math.min(a[0],b[0])-r,Math.min(a[1],b[1])-r,Math.min(a[2],b[2])-r,Math.max(a[0],b[0])+r,Math.max(a[1],b[1])+r,Math.max(a[2],b[2])+r,m,g);}};
+{const x0=X0,zr=zi-tw,y=yF,cx=CX,sx=x0+P.bedW+1,pipe=pipeTo(plb),cw=zi-P.stud+.45,hwz=zi-.5;
+ const CW=0x2f7fd8,HW=0xd8402f,DR=0x6b6f73;
+ pipe([[x0+12,y+24,hw],[x0+12,y+24,20],[x0+12,y+17.75,20]],0xbfc4c8,.6);           // exterior fill -> tank
+ pipe([[x0+10,y+1.5,27.4],[x0+10,y+1.5,29.4]],CW,.45);                              // tank -> pump
+ // cold 3/4": pump -> over the diesel duct -> into right-wall cavity -> along to sink base
+ pipe([[x0+12,y+3,32],[x0+14,y+7,32],[x0+44,y+7,32],[x0+44,y+7,cw],[x0+44,y+3.5,cw],[cx+18,y+3.5,cw],[cx+18,y+18,cw],[cx+18,y+18,zr-2],[cx+18,y+33,zr-2]],CW,.45);
+ pipe([[x0+47,y+3.5,cw],[x0+47,y+4,zr-1]],CW);                                      // cold -> Girard inlet (rear)
+ pipe([[sx+17,y+3.5,cw],[sx+17,y+52,cw],[sx+17,y+52,zr]],CW);                       // shower valve, cold (in wall behind stall)
+ // hot 1/2": Girard outlet -> cavity -> shower valve + sink
+ pipe([[x0+59,y+6,zr-1],[x0+59,y+6,hwz],[cx+21.5,y+6,hwz],[cx+21.5,y+18,hwz],[cx+21.5,y+18,zr-2],[cx+21.5,y+33,zr-2]],HW);
+ pipe([[sx+19,y+6,hwz],[sx+19,y+52,hwz],[sx+19,y+52,zr]],HW);
+ // drains: shower -> trap in platform -> grey tank directly below; sink -> trap + AAV -> floor -> tank
  pipe([[sx+18,y+7,zr-16],[sx+18,y+3,zr-16],[sx+18,-1,zr-16],[sx+18,-1,28]],DR,.9);
- pipe([[cx+14,y+30,zr-11.5],[cx+14,y+22,zr-11.5],[cx+14,y+22,zr-5],[cx+14,-1,zr-5],[x0+150,-1,zr-5],[x0+150,-1,30]],DR,.9);
- B(cx+12.5,y+24,zr-6.5,cx+15.5,y+29,zr-3.5,mat(0x2a2a2a),plb);                    // Oatey Sure-Vent AAV
- // Webasto Air Top 2000 STC diesel heater (12.25 x 4.78 x 4.85) on floor under bed; ducted to aisle; fuel from truck tank
- B(x0+24,y,33,x0+36.25,y+4.85,37.8,mat(0x3a3f45,{metalness:.4}),plb);
- pipe([[x0+36.25,y+2.5,35],[x0+70,y+2.5,35],[x0+70,y+2.5,8],[x0+75.5,y+2.5,8]],0xc8b8a0,1.15); // 60 mm hot-air duct
- B(x0+75.5,y+.5,5,x0+76,y+4.5,11,mat(0x222222),plb);                                // outlet vent
- pipe([[x0+28,y,35],[x0+28,-6,35]],0x555555,.6);                                    // exhaust + combustion air through floor
- pipe([[x0+33,y,36],[x0+33,-3,36],[x0+33,-3,-P.sillGap/2-2],[x0+120,-3,-P.sillGap/2-2]],FL,.2); // fuel line to standpipe in truck tank
- // Heat Storm Phoenix HS-1500-PHX 1500 W 120 V wall heater (19 W x 16 H x 4 D), left wall above the bike, own 20 A outlet
- B(x0+160,y+62,-zr,x0+179,y+78,-zr+4,mat(0xf0f0f0),plb);
- B(x0+163,y+64,-zr+4,x0+176,y+70,-zr+4.1,mat(0x332222),plb);
+ pipe([[cx+20,y+30,zr-11.5],[cx+20,y+22,zr-11.5],[cx+20,y+22,zr-5],[cx+20,-1,zr-5],[x0+150,-1,zr-5],[x0+150,-1,30]],DR,.9);
+ B(cx+22.5,y+24,zr-6.5,cx+25.5,y+29,zr-3.5,mat(0x2a2a2a),plb);                      // Oatey Sure-Vent AAV
+}
+// ---- Heat: Webasto Air Top 2000 STC diesel AIR heater (cabin heat only, no water) + Heat Storm 1500 W electric ----
+const heat=G.heat=grp('heat');
+{const x0=X0,zr=zi-tw,y=yF,duct=pipeTo(heat);
+ B(x0+24,y,33,x0+36.25,y+4.85,37.8,mat(0x3a3f45,{metalness:.4}),heat);              // heater 12.25 x 4.78 x 4.85
+ duct([[x0+36.25,y+2.5,35],[x0+40,y+2.5,35],[x0+40,y+2.5,20],[x0+70,y+2.5,20],[x0+70,y+2.5,4],[x0+75.5,y+2.5,4]],0xc8b8a0,1.18); // 60 mm hot-air duct
+ B(x0+75.5,y+.4,0,x0+76.2,y+4.6,8,mat(0x222222),heat);                              // hot-air outlet at bed front
+ B(x0+20.5,y+.5,34,x0+24,y+4.4,37,mat(0x222222),heat);                              // recirc (cold-air) intake grille
+ duct([[x0+27,y,35],[x0+27,-5,35],[x0+27,-5,46],[x0+27,-9,46]],0x7a7a7a,.5);         // exhaust: through floor, out under right side
+ B(x0+22,-7.5,44,x0+32,-4.5,48,mat(0x666666,{metalness:.6}),heat);                   // exhaust silencer
+ duct([[x0+33,y,36],[x0+33,-4,36],[x0+33,-4,24]],0x4a4a4a,.45);                      // combustion-air intake (separate, under floor)
+ duct([[x0+35,y,34],[x0+35,-3,34],[x0+35,-3,-P.sillGap/2-2],[x0+120,-3,-P.sillGap/2-2]],0x9a7b2c,.2); // fuel line -> DP42 pump -> standpipe
+ B(x0+100,-6,-P.sillGap/2-5,x0+104,-2,-P.sillGap/2-1,mat(0x333333),heat);           // DP42 metering pump on frame
+ B(x0+160,y+62,-zr,x0+179,y+78,-zr+4,mat(0xf0f0f0),heat);                            // Heat Storm HS-1500-PHX
+ B(x0+163,y+64,-zr+4,x0+176,y+70,-zr+4.1,mat(0x332222),heat);
 }
 
 // ---- 2003 Honda Gold Wing GL1800: 103.7 L x 37.2 W x 57.2 H, wheelbase 66.5, along left side, rear wheel at door ----
@@ -406,14 +433,14 @@ L('2003 Gold Wing',xRear-52,yF+62,-zi+tw+21);
 L('40 gal grey (under)',xF+tw+121,-12,P.sillGap/2+15);
 L('6×100 Ah + MultiPlus',xF+tw+20,yF+32,-zi+tw+6);
 L('Shower 36×32×84',xF+tw+P.bedW+19,yF+60,zi-tw-16);
-L(`${fi(P.doorW)} × ${fi(P.doorH)} door`,P.extL+8,yDeck+P.doorH+8,0);
+L(`Swing doors ${fi(P.doorW)} × ${fi(P.doorH)}`,P.extL+8,yDeck+P.doorH+8,0);
 
 // ---- Toggles ----
 const T=[['roof','Roof',false],['left','Left wall',true],['right','Right wall',false],['front','Front wall',true],
- ['bed','Bed',true],['sys','Water + 12 V',true],['shw','Shower',true],['kit','Kitchen',true],['bike','Gold Wing',true],['top','Solar + A/C',true],['elec','Electrical',true],['plb','Plumbing + heat',true],['ins','Insulation',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',true]];
+ ['bed','Bed',true],['sys','Water + 12 V',true],['shw','Shower',true],['kit','Kitchen',true],['bike','Gold Wing',true],['top','Solar + A/C',true],['elec','Electrical',true],['plb','Plumbing',true],['heat','Heaters',true],['ins','Insulation',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',true]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
- for(const k of['roof','left','right','front','struct','grid','lbl','bed','sys','shw','kit','bike','top','elec','plb'])if(G[k])G[k].visible=s[k];
- G.doorO.visible=s.open;G.doorC.visible=!s.open;
+ for(const k of['roof','left','right','front','struct','grid','lbl','bed','sys','shw','kit','bike','top','elec','plb','heat'])if(G[k])G[k].visible=s[k];
+ for(const d of G.rdoor)d.pv.rotation.y=s.open?d.s*Math.PI/2:0;
  lr.domElement.style.display=s.lbl?'':'none';   // CSS2D labels ignore parent visibility
  for(const p of parts)p.m.visible=(!p.side||s[p.side])&&(!p.kind||s[p.kind]);};
 document.getElementById('tg').innerHTML=T.map(([k,l,v])=>`<label><input type="checkbox" id="t-${k}" ${v?'checked':''}>${l}</label>`).join('');

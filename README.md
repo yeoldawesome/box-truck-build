@@ -64,9 +64,18 @@ King mattress (76″ × 80″, 10″ thick) turned sideways at the cab end — 8
 | Under-bed storage | 35¾″ clear at header, 37¾″ behind, 76″ deep × 86¾″ wide |
 | Open floor past bed | ≈ 11′ 4½″ |
 
+## Shore power
+
+| Use | Part | Notes |
+|---|---|---|
+| Campground pedestal | Furrion 30 A inlet (F30INS / F30ITS), 30 A RV cord | 10/3 to MultiPlus-II AC-in through a 30 A breaker |
+| House wall outlet | Camco PowerGrip dogbone 55163 (15 A male → 30 A female) | Set the MultiPlus input current limit to ≈ 12–15 A (VictronConnect) so it charges without tripping the house breaker |
+
+The MultiPlus passes shore power through to all 120 V outlets and charges the 600 Ah bank at the same time.
+
 ## Plumbing
 
-- **Supply:** exterior gravity/city fill (right wall) → 86 gal tank → Remco Aquajet → inline filter → ¾″ PEX cold trunk along the right side at floor level (under the shower platform, behind the fridge) → sink. ½″ branches: cold to the Girard inlet and the shower valve; hot from the Girard to the shower valve and sink. Keep supply lines on the interior side of the insulation to avoid freezing.
+- **Supply:** exterior gravity/city fill (right wall) → 86 gal tank → Remco Aquajet → inline filter → ¾″ PEX cold trunk into the right-wall stud cavity (behind the paneling, room side of the insulation) → stub-outs to the shower valve and into the sink base. ½″ branches: cold to the Girard inlet and the shower valve; hot from the Girard to the shower valve and sink. Keep supply lines on the interior side of the insulation to avoid freezing.
 - **Drains:** shower drain → P-trap inside the 7″ platform → straight down through the floor into the 40 gal grey tank (it sits directly below). Sink → P-trap + Oatey Sure-Vent air admittance valve in the sink base → through the floor → grey tank. 1½″ ABS. Grey dump valve at the tank's rear end.
 - **Fittings:** PEX-A (Uponor/SharkBite) or PEX-B with crimp rings; ¾″ trunk keeps the 5.3 GPM pump from being choked.
 
@@ -74,7 +83,7 @@ King mattress (76″ × 80″, 10″ thick) turned sideways at the cab end — 8
 
 | Heater | Model | Output | Power | Location |
 |---|---|---|---|---|
-| Diesel (primary, off-grid) | Webasto Air Top 2000 STC 12 V diesel kit (P/N 5012557; successor model Air Top Pro 25) | 3,100–7,000 BTU/h | 1.25–2.45 A @ 12 V; 0.03–0.06 gal/h diesel | Floor under bed, right side; exhaust + combustion air through floor; 60 mm duct to a vent at the bed opening; fuel via standpipe in the truck's diesel tank (if gas engine: separate small tank) |
+| Diesel (cabin air heat only — not plumbed to water) | Webasto Air Top 2000 STC 12 V diesel kit (P/N 5012557; successor model Air Top Pro 25) | 3,100–7,000 BTU/h | 1.25–2.45 A @ 12 V; 0.03–0.06 gal/h diesel | Floor under bed, right side; exhaust + combustion air through floor; 60 mm duct to a vent at the bed opening; fuel via standpipe in the truck's diesel tank (if gas engine: separate small tank) |
 | Electric (shore power) | Heat Storm Phoenix HS-1500-PHX wall heater | 1500 W (≈ 5,200 BTU/h), 750 W low | 12.5 A @ 120 V — ≈ 130 A from the 12 V bank, so use on shore power or briefly | Left wall above the bike, dedicated 20 A outlet |
 
 Install the Webasto per its manual: exhaust away from the entry door, window and A/C intake; add a CO detector.
@@ -100,9 +109,10 @@ Cab end: sideways king bed over the tank/electrical bay. Right (curb) side, fron
 | Bath | One-piece shower, 84″ | Laurel Mountain Sawatch LM3632ASH (Lowe's) | 36 × 32 × 84 | Right wall next to bed, 7″ trap platform |
 | Kitchen | 12 V fridge, 10 cu ft | Dometic DMC4101 | 23⅝ × 27½ × 59⅝ | Right side, behind shower |
 | Kitchen | Countertop | IKEA KARLBY oak, 74″ | 74 × 25⅝ × 1½ | Right side, to rear door; 23″ × 17″ sink under window |
-| Kitchen | Upper cabinets | IKEA SEKTION wall cabinet 30×15×30 + 15×15×30 | 45 W total | Flush to ceiling, right of window; add RV positive latches |
+| Kitchen | Upper cabinet | IKEA SEKTION wall cabinet 30×15×30 | 30 W | Flush to ceiling at the rear end of the counter; add RV positive latches |
 | Kitchen | Microwave, 0.7 cu ft, 700 W, 120 V | Danby DDMW007501G1 (under-cabinet kit incl.) | 18 × 12.5 × 10.5 | Hung under the 30″ upper |
-| Openings | Window over sink | Lippert / RecPro 24″ × 15″ horizontal slider | 24 × 15 rough opening | Right wall; order clamp ring for total wall thickness or build a framed return |
+| Openings | Windows (×2) | 30″ × 20″ RV horizontal slider, clear glass (Lippert / AP Products) | 30 × 20 rough opening | Right wall over sink; left wall over bed. Order clamp ring for total wall thickness or build a framed return |
+| Openings | Rear doors | Double swing-out doors replacing the roll-up — body-shop rear-frame swap (Morgan/Supreme-style swing door frame, Powerbrace lock rods) | 88 × 91¼ opening | Removing the roll-up track frees ≈ 6″ of ceiling at the rear |
 | Openings | Entry door with screen | Lippert 24″ × 72″ radius entry door (V000381467) | 24 × 72 rough opening | Left wall, between bed and bike; needs header in box wall + entry steps |
 | 12 V | Ceiling lights (×10) | Acegoo 2.75″ recessed LED, 12 V, 2.5 W, dimmable | 2¼″ cutout, 0.62″ deep | Two rows; bedroom (4) + living (6) circuits, each on a 12 V dimmer |
 | 12 V | DC fuse block | Blue Sea Systems 5026 (12 circuits + neg bus) | 6½ × 3 5/16 × 1½ | Left wall under bed |
