@@ -98,6 +98,16 @@ Install the Webasto per its manual: exhaust away from the entry door, window and
 
 Cab end: sideways king bed over the tank/electrical bay. Right (curb) side, front to back: shower → fridge → 74″ kitchen counter. Left (driver) side behind the bed: 42″ bike lane for the Gold Wing, loaded through the roll-up door. With the bike in, the aisle between bike and counters is ≈ 19″; with the bike out, the lane is living floor.
 
+## Under-bed layout (front to back)
+
+| Zone (from cab wall) | Contents |
+|---|---|
+| 0–22″ | 86 gal fresh tank (center), Aquajet pump + fill (right), 6 × Battle Born (left) |
+| 22–52″ | Left wall: MPPTs, Orion, MultiPlus-II, Blue Sea fuse block, 120 V sub-panel. Right: Webasto diesel heater, Girard water heater (exterior door) |
+| 53–76″ | **Clothes drawers**: 6 drawers (2 wide × 3 high, ≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides; 4″ toe-kick carries the Webasto hot-air duct to a floor grille. Right third (behind the shower) is a removable access panel. Back panel is removable for service access. |
+
+Wiring and supply lines stay in the side-wall cavities or under the 52″ line, so nothing crosses the drawer box.
+
 ## Bill of materials
 
 | System | Item | Model | Size (in) | Where |

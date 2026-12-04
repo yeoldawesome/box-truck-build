@@ -98,9 +98,10 @@ module systems() {
   color("SteelBlue") {
     for (mx = [2, 12]) blk(x0+mx, -zr, y+14, x0+mx+8.4, -zr+4, y+23.8);          // SmartSolar MPPT 150/60 x2
     blk(x0+22, -zr, y+14, x0+26.85, -zr+1.6, y+19.4);                             // Orion XS 12/12-50
-    blk(x0+46, -zr, y+8,  x0+56.9, -zr+5.83, y+30.76);                            // MultiPlus-II 12/3000/120-50
+    blk(x0+30, -zr, y+10, x0+40.9, -zr+5.83, y+32.76);                            // MultiPlus-II 12/3000/120-50
   }
-  color("Gray") blk(x0+48, zr-15.5, y, x0+60.5, zr, y+12.5);                     // Girard GSWH-2
+  color("Gray") blk(x0+38, zr-15.5, y, x0+50.5, zr, y+12.5);                     // Girard GSWH-2
+  color("Tan") blk(x0+53, -zr, y, x0+76, zr-32, y+35.5);                          // 6 clothes drawers (KV8400 BRV22 slides)
   color("DimGray") blk(x0+90, sillGap/2+3, -8, x0+153, sillGap/2+27, 0);          // 40 gal grey tank (under box)
   sx = x0 + bedW + 1;                                                             // Laurel Mountain LM3632ASH shower
   color("BurlyWood") blk(sx, zr-32, y, sx+36, zr, y+7);
