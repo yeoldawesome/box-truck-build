@@ -83,8 +83,8 @@ The MultiPlus passes shore power through to all 120 V outlets and charges the 60
 
 | Heater | Model | Output | Power | Location |
 |---|---|---|---|---|
-| Diesel (cabin air heat only — not plumbed to water) | Webasto Air Top 2000 STC 12 V diesel kit (P/N 5012557; successor model Air Top Pro 25) | 3,100–7,000 BTU/h | 1.25–2.45 A @ 12 V; 0.03–0.06 gal/h diesel | Floor under bed, right side; exhaust + combustion air through floor; 60 mm duct to a vent at the bed opening; fuel via standpipe in the truck's diesel tank (if gas engine: separate small tank) |
-| Electric (shore power) | Heat Storm Phoenix HS-1500-PHX wall heater | 1500 W (≈ 5,200 BTU/h), 750 W low | 12.5 A @ 120 V — ≈ 130 A from the 12 V bank, so use on shore power or briefly | Left wall above the bike, dedicated 20 A outlet |
+| Diesel (cabin air heat only — not plumbed to water) | Webasto Air Top 2000 STC 12 V diesel kit (P/N 5012557; successor model Air Top Pro 25) | 3,100–7,000 BTU/h | 1.25–2.45 A @ 12 V; 0.03–0.06 gal/h diesel | Kitchen base cabinet; exhaust + combustion air through floor; 60 mm duct to a toe-kick grille; fuel via standpipe in the truck's diesel tank (if gas engine: separate small tank) |
+| Electric (shore power) | Heat Storm Phoenix HS-1500-PHX wall heater | 1500 W (≈ 5,200 BTU/h), 750 W low | 12.5 A @ 120 V — ≈ 130 A from the 12 V bank, so use on shore power or briefly | Left wall in the living area, dedicated 20 A outlet |
 
 Install the Webasto per its manual: exhaust away from the entry door, window and A/C intake; add a CO detector.
 
@@ -101,14 +101,14 @@ All DC protection lives in one **DC fuse centre** on the cab wall above the fres
 | Victron Lynx Distributor B (MEGA) | MPPT 1, MPPT 2, Orion XS | per Victron manuals |
 | Blue Sea 5026 12-circuit ATC block | **Fridge** (own fuse) | 20 A |
 |  | **Webasto diesel heater** (own fuse) | 15 A (Webasto spec) |
-|  | Water pump / Girard / lights bed / lights living / A/C control | 15 / 5 / 5 / 5 / 2 A |
+|  | Water pump / Girard / toilet / lights bed / lights living / A/C control | 15 / 5 / 5 / 5 / 5 / 2 A |
 | 120 V panel (one panel, all 120 V) | Main from MultiPlus AC-out; kitchen GFCI + microwave 20 A; general outlets 15 A; electric heater 20 A | — |
 
 Note: one panel for all 120 V is fine; a single breaker for everything is not — 15/20 A outlets need branch breakers matched to their wire, and the microwave + 1500 W heater together (~21 A) would trip a single 20 A breaker.
 
 ## Viewer toggles
 
-Labels and the Gold Wing are off by default; **Doors** hides the entry door and rear swing doors.
+Labels are off by default; **Doors** hides the entry door and rear swing doors.
 
 ## Electrical runs
 
@@ -118,15 +118,15 @@ Labels and the Gold Wing are off by default; **Doors** hides the entry door and 
 
 ## Layout
 
-Cab end: sideways king bed over the tank/electrical bay. Right (curb) side, front to back: shower → fridge → 74″ kitchen counter. Left (driver) side behind the bed: 42″ bike lane for the Gold Wing, loaded through the roll-up door. With the bike in, the aisle between bike and counters is ≈ 19″; with the bike out, the lane is living floor.
+Cab end: sideways **queen** bed (60″ deep, saves 16″ vs king) over the tank/electrical bay and clothes drawers. Next, a full-width **bathroom**: shower on the right, Thetford cassette toilet on the left, closed off by a bath wall with a 24″ sliding door. Then the kitchen on the right (fridge → 74″ counter with sink under the window, induction cooktop, microwave above) and open living floor on the left with the entry door near the rear. The Gold Wing is no longer carried inside.
 
 ## Under-bed layout (front to back)
 
 | Zone (from cab wall) | Contents |
 |---|---|
-| 0–22″ | 86 gal fresh tank (center), Aquajet pump + fill (right), 6 × Battle Born (left) |
-| 22–52″ | Left wall: MPPTs, Orion, MultiPlus-II, Blue Sea fuse block, 120 V sub-panel. Right: Webasto diesel heater, Girard water heater (exterior door) |
-| 53–76″ | **Clothes drawers**: 6 drawers (2 wide × 3 high, ≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides; 4″ toe-kick carries the Webasto hot-air duct to a floor grille. Right third (behind the shower) is a removable access panel. Back panel is removable for service access. |
+| 0–22″ | 86 gal fresh tank (center), Aquajet pump + fill (right); cab wall above tank: DC fuse centre + MultiPlus-II |
+| 22–37″ | 6 × Battle Born in one row across; left wall: MPPTs, Orion XS, 120 V panel |
+| 37–60″ | **Clothes drawers**: 6 drawers (2 wide × 3 high, ≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides; 4″ toe-kick carries the Webasto hot-air duct to a floor grille. Right third (behind the shower) is a removable access panel. Back panel is removable for service access. |
 
 Wiring and supply lines stay in the side-wall cavities or under the 52″ line, so nothing crosses the drawer box.
 
@@ -137,7 +137,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Water | Fresh tank, 86 gal | Elkhart Plastics EPI 0165W (RecPro RP-0165W) | 54¾ × 21¾ × 17¾ | Under bed, against cab wall |
 | Water | Pump, 5.3 GPM / 65 psi, variable speed | Remco Aquajet 55AQUAJET-ARV | 10 × 4.84 × 4.55 | Under bed, beside tank |
 | Water | Grey tank, 40 gal | RecPro H1064003 holding tank | 63 × 24 × 8 | Under box, outboard of right frame rail (confirm vs. wheelbase/fuel tank) |
-| Water | Water heater, tankless LP, 12 V controls | Girard GSWH-2 (2GWHAM) + door kit | 12½ × 12½ × 15½ | Under bed, right wall, 13″ × 13″ wall cut-out |
+| Water | Water heater, tankless LP, 12 V controls | Girard GSWH-2 (2GWHAM) + door kit | 12½ × 12½ × 15½ | Kitchen sink base, right wall, 13″ × 13″ wall cut-out |
 | Bath | One-piece shower, 84″ | Laurel Mountain Sawatch LM3632ASH (Lowe's) | 36 × 32 × 84 | Right wall next to bed, 7″ trap platform |
 | Kitchen | 12 V fridge, 10 cu ft | Dometic DMC4101 | 23⅝ × 27½ × 59⅝ | Right side, behind shower |
 | Kitchen | Countertop | IKEA KARLBY oak, 74″ | 74 × 25⅝ × 1½ | Right side, to rear door; 23″ × 17″ sink under window |
@@ -145,7 +145,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Kitchen | Microwave, 0.7 cu ft, 700 W, 120 V | Danby DDMW007501G1 (under-cabinet kit incl.) | 18 × 12.5 × 10.5 | Hung under the rear 36″ upper |
 | Openings | Windows (×2) | 30″ × 20″ RV horizontal slider, clear glass (Lippert / AP Products) | 30 × 20 rough opening | Right wall over sink; left wall over bed. Order clamp ring for total wall thickness or build a framed return |
 | Openings | Rear doors | Double swing-out doors replacing the roll-up — body-shop rear-frame swap (Morgan/Supreme-style swing door frame, Powerbrace lock rods) | 88 × 91¼ opening | Removing the roll-up track frees ≈ 6″ of ceiling at the rear |
-| Openings | Entry door with screen | Lippert 24″ × 72″ radius entry door (V000381467) | 24 × 72 rough opening | Left wall near the rear (≈ 15–17′ back); blocked while the Gold Wing is loaded — use the swing doors then. Needs header in box wall + entry steps |
+| Openings | Entry door with screen | Lippert 24″ × 72″ radius entry door (V000381467) | 24 × 72 rough opening | Left wall near the rear (≈ 15–17′ back). Needs header in box wall + entry steps |
 | 12 V | Ceiling lights (×10) | Acegoo 2.75″ recessed LED, 12 V, 2.5 W, dimmable | 2¼″ cutout, 0.62″ deep | Two rows; bedroom (4) + living (6) circuits, each on a 12 V dimmer |
 | 12 V | DC fuse block | Blue Sea Systems 5026 (12 circuits + neg bus) | 6½ × 3 5/16 × 1½ | Left wall under bed |
 | 120 V | Breaker sub-panel off MultiPlus AC-out | small load center (e.g. Square D QO), 20 A kitchen + 15 A general | — | Left wall under bed |
@@ -156,7 +156,9 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | 12 V | Alternator charger 50 A | Victron Orion XS 12/12-50 | 5.4 × 4.85 × 1.6 | Under bed, left wall |
 | Roof | Solar, 5 × 400 W (2,000 W) | Renogy 400 W N-type bifacial (RSP400DCT) | 69.9 × 34.7 × 1.4 ea | Roof, crosswise |
 | Roof | 12 V A/C, 6,824 BTU | Dometic CoolAir RTX 2000 12 V + wiring kit 4450022959 + install kit 9100300152 | 33.86 × 25.4 × 12.1 | Roof, mid-length; 14.5″ × 15.5″ opening |
-| Garage | Motorcycle | 2003 Honda Gold Wing GL1800 | 103.7 × 37.2 × 57.2, ≈ 900 lb wet | Left lane, rear wheel at door; bolt-down front-wheel chock + floor E-track/D-rings |
+| Bath | Cassette toilet, electric flush, fed from fresh tank | Thetford C223-CS + Service Door 3 | 21 H × 15½ W × 22⅞ D | Left wall opposite shower; waste cassette slides out the exterior door — no black tank. Service door is rated for 0.9–1.5″ walls, so frame a thinner recess in the 1-13/16″ box wall |
+| Kitchen | Induction cooktop, 2 burners front/back, 120 V 15 A | True Induction TI-2BN | 15 W × 23 D, cutout 14¼ × 22 | Counter between sink and microwave; plugs into a receptacle in the base cabinet |
+| 12 V | Alternator charging | Victron Orion XS 12/12-50 (already listed) + 4 AWG from the truck starter battery, fused at the battery | — | Cable runs under the box, up the left wall to the Orion, Orion → Lynx B |
 
 ### Power budget (rough)
 
@@ -171,7 +173,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 
 ### Still needed (not modeled)
 
-Propane tank + regulator in a vented exterior locker; Victron Lynx Distributor/SmartShunt + Class-T fuse; water filter; tank heating pads for winter; roof vent fan; motorcycle ramp (measure deck height — ~4 ft wants a 10–12 ft ramp). **Check the truck's GVWR door sticker:** water (≈ 720 lb) + Gold Wing (≈ 900 lb) + batteries/build add up fast. LP and 120 V work to NFPA 1192 / NEC 551.
+Propane tank + regulator in a vented exterior locker; Victron Lynx Distributor/SmartShunt + Class-T fuse; water filter; tank heating pads for winter; roof vent fan; motorcycle carrier for the Gold Wing (≈ 900 lb — beyond most hitch carriers; would need a frame-mounted lift rated for it). **Check the truck's GVWR door sticker:** water (≈ 720 lb) + batteries/build add up fast. LP and 120 V work to NFPA 1192 / NEC 551.
 
 ## Roadmap
 

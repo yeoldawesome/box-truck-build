@@ -14,8 +14,8 @@ doorW = 88;  doorH = 91.25;
 //  floor   1x3 sleepers on flat (0.75) + 3/4" polyiso + 1/2" ply
 stud = 2.5;  joist = 1.5;  fur = 0.75;  panel = 0.3125;  sub = 0.5;
 showLining = true;
-// King bed sideways at cab end, centred: 76" (along box) x 80" (across), 10" mattress, platform top 42"
-bedW = 76;  bedL = 80;  matt = 10;  bedH = 42;
+// Queen bed sideways at cab end, centred: 76" (along box) x 80" (across), 10" mattress, platform top 42"
+bedW = 60;  bedL = 80;  matt = 10;  bedH = 42;
 showBed = true;
 showSystems = true;   // tanks, pump, 12 V, water heater, shower, kitchen, Gold Wing envelope, solar + A/C
 doorOpen = true;          // swing doors folded back
@@ -93,16 +93,15 @@ module systems() {
   x0 = xF + tw;  zr = zi - tw;  y = yF;
   color("WhiteSmoke") blk(x0, -54.75/2, y, x0+21.75, 54.75/2, y+17.75);          // EPI 0165W 86 gal fresh tank
   color("Black")      blk(x0+2, 54.75/2+2, y, x0+12, 54.75/2+6.84, y+4.55);       // Remco Aquajet 55AQUAJET-ARV
-  for (i = [0:5]) let(bx = x0+1+i*7.1+(i>2?1:0)) color("DarkSlateGray")
-    blk(bx, -zr+1, y, bx+6.86, -zr+13.76, y+8.95);                               // Battle Born BB10012 x6
+  for (i = [0:5]) let(bz = -38.7+i*12.9) color("DarkSlateGray")
+    blk(x0+22.5, bz, y, x0+29.36, bz+12.76, y+8.95);                              // Battle Born BB10012 x6 (row behind tank)
   color("SteelBlue") {
     for (mx = [2, 12]) blk(x0+mx, -zr, y+14, x0+mx+8.4, -zr+4, y+23.8);          // SmartSolar MPPT 150/60 x2
     blk(x0+22, -zr, y+14, x0+26.85, -zr+1.6, y+19.4);                             // Orion XS 12/12-50
-    blk(x0+30, -zr, y+10, x0+40.9, -zr+5.83, y+32.76);                            // MultiPlus-II 12/3000/120-50
+    blk(x0, -38.5, y+10, x0+5.83, -27.6, y+32.76);   // on cab wall                            // MultiPlus-II 12/3000/120-50
   }
-  color("Gray") blk(x0+38, zr-15.5, y, x0+50.5, zr, y+12.5);                     // Girard GSWH-2
-  color("Tan") blk(x0+53, -zr, y, x0+76, zr-32, y+35.5);                          // 6 clothes drawers (KV8400 BRV22 slides)
-  color("DimGray") blk(x0+90, sillGap/2+3, -8, x0+153, sillGap/2+27, 0);          // 40 gal grey tank (under box)
+  color("Tan") blk(x0+bedW-23, -zr, y, x0+bedW, zr-32, y+35.5);                  // 6 clothes drawers (KV8400 BRV22 slides)
+  color("DimGray") blk(x0+76, sillGap/2+3, -8, x0+139, sillGap/2+27, 0);          // 40 gal grey tank (under box)
   sx = x0 + bedW + 1;                                                             // Laurel Mountain LM3632ASH shower
   color("BurlyWood") blk(sx, zr-32, y, sx+36, zr, y+7);
   color("White") difference() {
@@ -116,15 +115,18 @@ module systems() {
   color("Peru")  blk(cx, zr-25.625, y+34.5, cx+74, zr, y+36);
   yc = yF + intH - tf - tc;                                                     // finished ceiling
   color("Ivory") blk(cx-24.6, zr-15, yc-30, cx+74, zr, yc);                       // SEKTION uppers 24+36+36 + filler, fridge to rear
-  color("DimGray") blk(cx+44.4, zr-13.5, yc-40.5, cx+62.4, zr-1, yc-30);             // Danby 0.7 cu ft microwave
+  color("DimGray") blk(cx+53.4, zr-13.5, yc-40.5, cx+71.4, zr-1, yc-30);             // Danby 0.7 cu ft microwave
   color("LightBlue", 0.4) blk(cx+5, zr, y+41, cx+35, extW/2, y+61);                // 30x20 window over sink
   color("LightBlue", 0.4) blk(x0+28, -extW/2, y+58, x0+58, -zr, y+78);            // 30x20 window over bed (left)
   color("White") blk(x0+182, -extW/2, y, x0+206, -zr, y+72);                        // Lippert 24x72 entry door (rear)
-  color("DarkSlateGray") blk(x0+24, 33, y, x0+36.25, 37.8, y+4.85);              // Webasto Air Top 2000 STC
+  color("DarkSlateGray") blk(cx+56, 30, y, cx+68.25, 34.78, y+4.85);             // Webasto Air Top 2000 STC (kitchen base)
   color("WhiteSmoke") blk(x0+120, -zr, y+62, x0+139, -zr+4, y+78);                 // Heat Storm HS-1500-PHX
   color("SteelBlue") blk(x0, -23.5, y+22, x0+3.2, -0.7, y+28.7);                   // 2x Victron Lynx Distributor (DC fuse centre)
-  // 2003 Gold Wing envelope 103.7 x 37.2 x 57.2, left side, rear at door
-  color("DarkRed", 0.5) blk(xRear-2-103.7, -zr+2.4, y, xRear-2, -zr+39.6, y+57.2);
+  color("Gray") blk(cx+1, zr-15.5, y, cx+13.5, zr, y+12.5);                       // Girard GSWH-2 in sink base
+  color("Black") blk(cx+37, zr-24, y+36, cx+52, zr-1, y+36.3);                     // True Induction TI-2BN cooktop
+  tx = x0 + bedW + 19;                                                            // Thetford C223-CS cassette toilet
+  color("White") blk(tx-7.75, -zr, y, tx+7.75, -zr+22.9, y+21);
+  color("Wheat") blk(x0+bedW+37.5, -zr, y, x0+bedW+38.5, -12, yc);                // bath wall
   // roof: 5x Renogy 400 W (69.9 x 34.7) + Dometic RTX 2000 (33.86 x 25.4 x 12.1)
   for (i = [0:5]) let(px = 4 + i*36.2)
     if (i == 3) color("White") blk(px, -16.93, yTop, px+25.4, 16.93, yTop+12.1);
