@@ -28,6 +28,26 @@ International built the 4200 as a cab-chassis; the box is an aftermarket body (M
 
 Structure (assumed): two longsills on the 34″ chassis frame, 3″ crossmembers @ 12″ o.c., 1⅛″ hardwood deck.
 
+## Insulation & interior finish
+
+Built inward from the box's existing liner. Rear roll-up door left as-is for now.
+
+| Layer | Walls / front / ceiling | Floor |
+|---|---|---|
+| Framing | 1×3 on flat (¾″ × 2½″) @ 16″ o.c., screwed to box posts/roof bows | 1×3 sleepers on flat @ 16″ o.c. |
+| Insulation | ¾″ foil-faced polyiso between furring (≈ R-4.2) | ¾″ polyiso between sleepers (≈ R-4.2) |
+| Finish | 5/16″ knotty pine T&G, 4″ planks (vertical on walls, lengthwise on ceiling) | ½″ ply subfloor |
+| **Total** | **1-1/16″** | **1-1/4″** |
+
+| Finished interior | in | ft-in |
+|---|---|---|
+| Length | 214-7/16 | 17′ 10-7/16″ |
+| Width | 90¼ | 7′ 6¼″ |
+| Height | 94-13/16 | 7′ 10¾″ |
+| Floor area | — | ≈ 134 ft² |
+
+R-value assumes aged polyiso at R-5.6/in. To add R without losing room: pull the box liner, fill the wall-post cavity (≈1½″ on a 1-13/16″ wall — measure) with polyiso, reinstall the liner, then furr out as above.
+
 Parameters live at the top of both `viewer/index.html` (`P`) and `cad/box.scad` — keep them in sync.
 
 ## Roadmap

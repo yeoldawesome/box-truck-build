@@ -74,21 +74,28 @@ const P={
  // Baseline: Morgan Gold Star GVSD97, 18 ft, 96" wide (typical aftermarket body for a 4200)
  extL:221.625, extW:96, wall:1.8125, frontWall:1.625, rearFrame:4.5,
  intH:97.125, roof:2.125, deck:1.125, xm:3, xmOC:12, sillH:6, sillW:3, sillGap:34,
- doorW:88, doorH:91.25, slat:6
+ doorW:88, doorH:91.25, slat:6,
+ // Conversion build-up: 1x3 furring on flat @16" o.c., 3/4" foil polyiso between, 5/16" T&G pine; floor gets 1/2" ply subfloor
+ fur:0.75, furW:2.5, furOC:16, panel:0.3125, sub:0.5, rIn:5.6
 };
 const intL=P.extL-P.frontWall-P.rearFrame, intW=P.extW-2*P.wall;
 const yDeckBot=P.sillH+P.xm, yDeck=yDeckBot+P.deck, yCeil=yDeck+P.intH, yTop=yCeil+P.roof;
 const xRear=P.extL-P.rearFrame;
+const tw=P.fur+P.panel, tf=P.fur+P.sub;            // wall/ceiling and floor build-up
+const finL=intL-tw, finW=intW-2*tw, finH=P.intH-tf-tw;
+const xF=P.frontWall, zi=intW/2, yF=yDeck+tf;
 
 const fi=v=>{const f=Math.floor(v/12+1e-9),r=Math.round((v-f*12)*2)/2;return r===12?`${f+1}′ 0″`:`${f}′ ${r}″`};
 const cm=v=>(v*2.54/100).toFixed(2)+' m';
 const rows=[
  ['Outside L × W × H',`${fi(P.extL)} × ${fi(P.extW)} × ${fi(yTop)}`],
- ['Inside length',`${fi(intL)} (${cm(intL)})`],
- ['Inside width',`${fi(intW)} (${cm(intW)})`],
- ['Inside height',`${fi(P.intH)} (${cm(P.intH)})`],
- ['Floor area',`${(intL*intW/144).toFixed(1)} ft² (${(intL*intW*0.00064516).toFixed(1)} m²)`],
- ['Volume',`${(intL*intW*P.intH/1728).toFixed(0)} ft³`],
+ ['Bare box inside L × W × H',`${fi(intL)} × ${fi(intW)} × ${fi(P.intH)}`],
+ ['Finished length',`${fi(finL)} (${cm(finL)})`],
+ ['Finished width',`${fi(finW)} (${cm(finW)})`],
+ ['Finished height',`${fi(finH)} (${cm(finH)})`],
+ ['Finished floor area',`${(finL*finW/144).toFixed(1)} ft² (${(finL*finW*0.00064516).toFixed(1)} m²)`],
+ ['Wall / ceiling build-up',`${tw}″ (R-${(P.fur*P.rIn).toFixed(1)})`],
+ ['Floor build-up',`${tf}″ (R-${(P.fur*P.rIn).toFixed(1)})`],
  ['Rear door opening',`${fi(P.doorW)} × ${fi(P.doorH)}`],
  ['Ceiling lost to door track',`${fi(P.intH-P.doorH)}`]
 ];
@@ -120,10 +127,21 @@ const M={
  steel:new THREE.MeshStandardMaterial({color:0x3b4148,roughness:.6,metalness:.6}),
  deck:new THREE.MeshStandardMaterial({color:0xb07a45,roughness:.8}),
  frame:new THREE.MeshStandardMaterial({color:0xb9c0c7,roughness:.35,metalness:.7}),
- door:new THREE.MeshStandardMaterial({color:0xd6dadd,roughness:.5,metalness:.3})
+ door:new THREE.MeshStandardMaterial({color:0xd6dadd,roughness:.5,metalness:.3}),
+ foam:new THREE.MeshStandardMaterial({color:0xc6cace,roughness:.35,metalness:.7}),
+ fur:new THREE.MeshStandardMaterial({color:0xe4c592,roughness:.8}),
+ ply:new THREE.MeshStandardMaterial({color:0xcfa66b,roughness:.85})
 };
+// knotty-pine T&G plank texture, one 4" plank per tile; h = grooves run horizontally in UV
+const plank=(h,rx,ry)=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
+ g.fillStyle='#dcb57f';g.fillRect(0,0,64,64);
+ for(let i=0;i<14;i++){g.fillStyle=`rgba(125,80,38,${.04+Math.random()*.08})`;h?g.fillRect(0,Math.random()*64,64,1.2):g.fillRect(Math.random()*64,0,1.2,64)}
+ g.fillStyle='#7a4f27';h?g.fillRect(0,0,64,2):g.fillRect(0,0,2,64);
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;t.repeat.set(rx,ry);
+ return new THREE.MeshStandardMaterial({map:t,roughness:.7})};
 // box from min/max corners
-const B=(x0,y0,z0,x1,y1,z1,m,g)=>{const s=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);
+const B=(a0,b0,c0,a1,b1,c1,m,g)=>{const[x0,x1]=[Math.min(a0,a1),Math.max(a0,a1)],[y0,y1]=[Math.min(b0,b1),Math.max(b0,b1)],[z0,z1]=[Math.min(c0,c1),Math.max(c0,c1)];
+ const s=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);
  s.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);s.castShadow=s.receiveShadow=true;g.add(s);return s};
 const grp=n=>{const g=new THREE.Group();g.name=n;scene.add(g);return g};
 const G={struct:grp('struct'),deck:grp('deck'),front:grp('front'),left:grp('left'),right:grp('right'),roof:grp('roof'),rear:grp('rear'),doorC:grp('doorC'),doorO:grp('doorO'),grid:grp('grid'),lbl:grp('lbl')};
@@ -155,27 +173,50 @@ for(const z of[-P.doorW/2-1,P.doorW/2+1]){ // tracks
  B(xRear-1,yDeck,z-.75,xRear,yDeck+P.doorH+3,z+.75,M.steel,G.rear);
  B(xRear-P.doorH-2,yDeck+P.doorH,z-.75,xRear,yDeck+P.doorH+3,z+.75,M.steel,G.rear);}
 
-// 1 ft layout grid on the deck
-const pts=[],gy=yDeck+.05;
-for(let x=P.frontWall;x<=xRear+.01;x+=12)pts.push(x,gy,-intW/2,x,gy,intW/2);
-for(let z=-intW/2;z<=intW/2+.01;z+=12)pts.push(P.frontWall,gy,z,xRear,gy,z);
+// ---- Conversion: insulation, furring, paneling ----
+const parts=[];const lay=grp('lay');
+const A=(side,kind,...a)=>{const m=B(...a,lay);parts.push({m,side,kind});return m};
+// floor: 1x3 sleepers across, polyiso between, 1/2" ply subfloor
+A(null,'ins',xF,yDeck,-zi,xRear,yDeck+P.fur-.02,zi,M.foam);
+for(let x=xF+1;x<xRear-P.furW;x+=P.furOC)A(null,'ins',x,yDeck,-zi,x+P.furW,yDeck+P.fur,zi,M.fur);
+A(null,'fin',xF,yDeck+P.fur,-zi,xRear,yF,zi,M.ply);
+// side walls: horizontal furring, full height finished floor → box ceiling
+for(const s of[-1,1]){const side=s<0?'left':'right',zo=s*zi,zf=s*(zi-P.fur),zp=s*(zi-tw);
+ A(side,'ins',xF,yF,zo,xRear,yCeil,zf+s*.02,M.foam);
+ for(let y=yF+.5;y<yCeil-P.furW;y+=P.furOC)A(side,'ins',xF,y,zo,xRear,y+P.furW,zf,M.fur);
+ A(side,'ins',xF,yCeil-P.furW,zo,xRear,yCeil,zf,M.fur);
+ A(side,'fin',xF,yF,zf,xRear,yCeil,zp,plank(false,(xRear-xF)/4,1));}
+// front (cab) wall, between side-wall panels
+{const z=zi-tw;A('front','ins',xF,yF,-z,xF+P.fur-.02,yCeil,z,M.foam);
+ for(let y=yF+.5;y<yCeil-P.furW;y+=P.furOC)A('front','ins',xF,y,-z,xF+P.fur,y+P.furW,z,M.fur);
+ A('front','fin',xF+P.fur,yF,-z,xF+tw,yCeil,z,plank(false,2*z/4,1));}
+// ceiling: furring across, planks run lengthwise
+{const z=zi-tw;A('roof','ins',xF+tw,yCeil-P.fur+.02,-z,xRear,yCeil,z,M.foam);
+ for(let x=xF+tw+1;x<xRear-P.furW;x+=P.furOC)A('roof','ins',x,yCeil-P.fur,-z,x+P.furW,yCeil,z,M.fur);
+ A('roof','fin',xF+tw,yCeil-tw,-z,xRear,yCeil-P.fur,z,plank(true,1,2*z/4));}
+
+// 1 ft layout grid on the finished floor
+const pts=[],gy=yF+.05,gz=zi-tw,gx=xF+tw;
+for(let x=gx;x<=xRear+.01;x+=12)pts.push(x,gy,-gz,x,gy,gz);
+for(let z=-gz;z<=gz+.01;z+=12)pts.push(gx,gy,z,xRear,gy,z);
 const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
 G.grid.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x5a3a1c,transparent:true,opacity:.45})));
 
 // dimension labels
 const L=(t,x,y,z)=>{const d=document.createElement('div');d.className='lbl';d.textContent=t;const o=new CSS2DObject(d);o.position.set(x,y,z);G.lbl.add(o)};
 L(`${fi(P.extL)} outside`,P.extL/2,yTop+8,hw);
-L(`${fi(intL)} inside`,P.extL/2,yDeck+2,0);
-L(`${fi(intW)} inside`,P.extL+6,yDeck+2,0);
-L(`${fi(P.intH)} ceiling`,xRear-P.doorH-10,(yDeck+yCeil)/2,-hw+P.wall+2);
+L(`${fi(finL)} finished`,P.extL/2,yF+2,0);
+L(`${fi(finW)} finished`,P.extL+6,yF+2,0);
+L(`${fi(finH)} finished ceiling`,xRear-P.doorH-10,(yF+yCeil)/2,-zi+tw+2);
 L(`${fi(P.doorW)} × ${fi(P.doorH)} door`,P.extL+8,yDeck+P.doorH+8,0);
 
 // ---- Toggles ----
 const T=[['roof','Roof',false],['left','Left wall',true],['right','Right wall',false],['front','Front wall',true],
- ['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Dimensions',true]];
+ ['ins','Insulation',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Dimensions',true]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
  for(const k of['roof','left','right','front','struct','grid','lbl'])G[k].visible=s[k];
- G.doorO.visible=s.open;G.doorC.visible=!s.open;};
+ G.doorO.visible=s.open;G.doorC.visible=!s.open;
+ for(const p of parts)p.m.visible=(!p.side||s[p.side])&&s[p.kind];};
 document.getElementById('tg').innerHTML=T.map(([k,l,v])=>`<label><input type="checkbox" id="t-${k}" ${v?'checked':''}>${l}</label>`).join('');
 document.getElementById('tg').addEventListener('change',apply);apply();
 
