@@ -108,7 +108,7 @@ module systems() {
     blk(sx, zr-32, y+7, sx+36, zr, y+7+84);
     blk(sx+1, zr-32-1, y+7+7.75, sx+35, zr-1, y+7+84+1);
   }
-  fx = x0 + bedW + 38;                                                            // Dometic DMC4101 fridge
+  fx = x0 + bedW + 44;                                                            // Dometic DMC4101 fridge
   color("Silver") blk(fx, zr-27.5, y, fx+23.625, zr, y+59.625);
   cx = fx + 24.6;                                                                 // base cabinets + IKEA KARLBY 74"
   color("Linen") blk(cx, zr-24.625, y, cx+74, zr, y+34.5);
@@ -124,9 +124,12 @@ module systems() {
   color("SteelBlue") blk(x0, -23.5, y+22, x0+3.2, -0.7, y+28.7);                   // 2x Victron Lynx Distributor (DC fuse centre)
   color("Gray") blk(cx+1, zr-15.5, y, cx+13.5, zr, y+12.5);                       // Girard GSWH-2 in sink base
   color("Black") blk(cx+37, zr-24, y+36, cx+52, zr-1, y+36.3);                     // True Induction TI-2BN cooktop
-  tx = x0 + bedW + 19;                                                            // Thetford C223-CS cassette toilet
+  tx = x0 + bedW + 31.75;                                                            // Thetford C223-CS cassette toilet
   color("White") blk(tx-7.75, -zr, y, tx+7.75, -zr+22.9, y+21);
-  color("Wheat") blk(x0+bedW+37.5, -zr, y, x0+bedW+38.5, -12, yc);                // bath wall
+  color("Wheat") difference() {                                                   // bath wall 54.75 x 94 x 2.125, 22x78 opening
+    blk(x0+bedW+41.5, -zr, y, x0+bedW+43.625, zr-32, yc);
+    blk(x0+bedW+41, zr-54, y-1, x0+bedW+44, zr-32+0.01, y+78);
+  }
   // roof: 5x Renogy 400 W (69.9 x 34.7) + Dometic RTX 2000 (33.86 x 25.4 x 12.1)
   for (i = [0:5]) let(px = 4 + i*36.2)
     if (i == 3) color("White") blk(px, -16.93, yTop, px+25.4, 16.93, yTop+12.1);

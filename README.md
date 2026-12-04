@@ -119,6 +119,19 @@ Labels are off by default; **Doors** hides the entry door and rear swing doors.
 
 Cab end: sideways **queen** bed (60″ deep, saves 16″ vs king) over the tank/electrical bay and clothes drawers. Next, a full-width **bathroom**: shower on the right, Thetford cassette toilet on the left, closed off by a bath wall with a 24″ sliding door. Then the kitchen on the right (fridge → 74″ counter with sink under the window, induction cooktop, microwave above) and open living floor on the left with the entry door near the rear. The Gold Wing is no longer carried inside.
 
+## Bathroom & bath wall
+
+Bath is the 41½″ strip between the bed front (60″ from the cab wall) and the bath wall (101½″). Shower on the right, Thetford C223-CS toilet on the left at 84–99½″ — clear of the clothes drawers, which pull out to 82″.
+
+| Bath wall item | Spec |
+|---|---|
+| Length | 54¾″ — left-wall paneling to the shower stall side |
+| Height | 94″ (finished floor to finished ceiling) |
+| Build / thickness | 2×2 studs (1½″) @ ≤ 16″, top + bottom plate, 5/16″ T&G pine both faces = **2⅛″** |
+| Fixed section | 32¾″ wide (door slides over it) |
+| Door opening | **22″ W × 78″ H**, next to the shower; 2×2 header at 78″, 16″ pine panel above |
+| Door | Standard 24″ × 80″ × 1⅜″ hollow-core interior slab, hung barn-style on the living-room side on a 48″ flat track; add a floor guide and a travel latch |
+
 ## Under-bed layout (front to back)
 
 | Zone (from cab wall) | Contents |
