@@ -101,7 +101,7 @@ module systems() {
     blk(x0, -38.5, y+10, x0+5.83, -27.6, y+32.76);   // on cab wall                            // MultiPlus-II 12/3000/120-50
   }
   color("Tan") blk(x0+bedW-23, -zr, y, x0+bedW, zr-32, y+35.5);                  // 5 clothes drawers + pull-out nightstand (top-left, Accuride 9308E)
-  color("DimGray") blk(xRear-64, -(sillGap/2+27), -8, xRear-1, -(sillGap/2+3), 0);   // 40 gal grey tank (left, behind rear axle)
+  color("DimGray") blk(xRear-48.5, -12.25, -4.5, xRear-1, 12.25, 3.5);            // 30 gal grey tank EPI 4692, between frame rails behind axle
   sx = x0 + bedW + 1;                                                             // Laurel Mountain LM3632ASH shower
   color("BurlyWood") blk(sx, zr-32, y, sx+36, zr, y+7);
   color("White") difference() {
@@ -125,12 +125,12 @@ module systems() {
   color("SteelBlue") blk(x0, -23.5, y+22, x0+3.2, -0.7, y+28.7);                   // 2x Victron Lynx Distributor (DC fuse centre)
   color("Gray") blk(cx+1, zr-15.5, y, cx+13.5, zr, y+12.5);                       // Girard GSWH-2 in sink base
   color("Black") blk(cx+37, zr-24, y+36, cx+52, zr-1, y+36.3);                     // True Induction TI-2BN cooktop
-  // toilet room, rear right: 2-1/8" walls, 33 x 34 inside, Dometic 320 gravity toilet over 40 gal black tank
+  // toilet room, rear right: 2-1/8" walls, 33 x 34 inside, Dometic 320 gravity toilet over 30 gal black tank
   x1 = cx + ctrL + 1;  x2 = x1 + 2.125;  zf = zr - 34 - 2.125;  tx = (x2 + xRear)/2;
   color("Wheat") { blk(x1, zf, y, x2, zr, yc);
                    difference() { blk(x2, zf, y, xRear, zf+2.125, yc); blk(x2+2, zf-1, y-1, x2+24, zf+3, y+78); } }
   color("White") blk(tx-7.4, zr-22, y, tx+7.4, zr, y+19.75);
-  color("DarkSlateGray") blk(xRear-64, sillGap/2+3, -8, xRear-1, sillGap/2+27, 0); // 40 gal black tank (under box)
+  color("DarkSlateGray") blk(xRear-48.5, sillGap/2+3, -2, xRear-1, sillGap/2+27.5, 6); // 30 gal black tank (under box)
   // 2003 Gold Wing envelope 103.7 x 37.2 x 57.2, left lane, rear at swing doors
   color("DarkRed", 0.5) blk(xRear-2-103.7, -zr+2.4, y, xRear-2, -zr+39.6, y+57.2);
   // roof: 5x Renogy 400 W (69.9 x 34.7) + Dometic RTX 2000 (33.86 x 25.4 x 12.1)

@@ -89,7 +89,7 @@ const P={
  bedW:60, bedL:80, matt:10, bedH:42,
  // Right side after the bed: shower (36) | fridge (kOff from bed edge) | 54" counter | toilet room to the rear
  kOff:38, ctrL:54, wallT:2.125,
- axleX:104,   // rear axle centre, inches from box front (estimate; measure)
+ axleX:140,   // rear axle centre from box front: NTEA rule of thumb puts 60-70% of the body ahead of the axle (133-155"); measure yours
  stud:2.5, studW:1.5, joist:1.5, joistW:1.5, fur:0.75, furW:2.5, OC:16, panel:0.3125, sub:0.5, rIn:5.6
 };
 const intL=P.extL-P.frontWall-P.rearFrame, intW=P.extW-2*P.wall;
@@ -125,12 +125,12 @@ const rows=[
  ['Open floor past bed',`${fi(finL-P.bedW)}`],
  ['Clothes drawers','6 × ≈26″ W × 22″ D × 9″ H'],
  ['Bike lane','42″ wide × 106″, left side'],
- ['Fresh / grey water','86 gal / 40 gal'],
+ ['Fresh / grey / black','86 / 30 / 30 gal'],
  ['Battery','600 Ah 12 V LiFePO4 (7.7 kWh)'],
  ['Solar','5 × 400 W = 2,000 W'],
  ['A/C','Dometic RTX 2000, 12 V, 6,824 BTU'],
- ['Toilet','Dometic 320 gravity flush, rear-right room, 40 gal black tank'],
- ['Holding tanks','Grey (left) + black (right), both behind rear axle'],
+ ['Toilet','Dometic 320 gravity flush, rear-right room, 30 gal black tank'],
+ ['Holding tanks','Black outboard right rail, grey between rails — both behind rear axle, tucked under the floor'],
  ['120 V circuits','Main 30 A · counter GFCI 20 · cooktop 20 · microwave 20 · heater 20 · general 15'],
  ['Cooktop','True Induction TI-2BN, 2-burner 120 V'],
  ['Toilet room','33″ × 34″ inside, 2⅛″ walls, 22″ × 78″ opening'],
@@ -278,9 +278,12 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
  B(x0+22,y+14,-zr,x0+22+4.85,y+19.4,-zr+1.6,mat(0x2f6fb0),sys);
  // Victron MultiPlus-II 12/3000/120-50 120 V inverter/charger, 22.76 h x 10.9 w x 5.83 d, on left wall
  B(x0,y+10,-38.5,x0+5.83,y+10+22.76,-38.5+10.9,mat(0x3b83bd),sys);                 // on cab wall, left of the fuse centre
- // Grey water: 40 gal holding tank 63 x 24 x 8 (RecPro H1064003), hung under the box outboard of the right frame rail
- B(xRear-64,-8,-(P.sillGap/2+27),xRear-1,0,-(P.sillGap/2+3),mat(0x8a8f94),sys);   // grey: 40 gal 63 x 24 x 8, left side behind rear axle
- B(xRear-64,-8,P.sillGap/2+3,xRear-1,0,P.sillGap/2+27,mat(0x3a3d40),sys);            // black: 40 gal 63 x 24 x 8 holding tank under the toilet
+ // Holding tanks: 2x Elkhart Plastics EPI 4692 (30 gal, 47.5 x 24.5 x 8) behind the rear axle, tops tight to the floor framing, bottoms above the frame-rail bottoms
+ B(xRear-48.5,-4.5,-12.25,xRear-1,3.5,12.25,mat(0x8a8f94),sys);   // grey: EPI 4692 30 gal 47.5 x 24.5 x 8, BETWEEN the frame rails behind the rear axle (no driveshaft there), top just under the drain run
+ B(xRear-48.5,-2,P.sillGap/2+3,xRear-1,6,P.sillGap/2+27.5,mat(0x3a3d40),sys);            // black: EPI 4692 30 gal 47.5 x 24.5 x 8, outboard right rail, tight under the crossmembers
+ // 3" dump: black tank rear outlet -> knife valve -> curb-side bayonet; grey 1-1/2" valve tees in under the right rail
+ {const m=mat(0x6b6f73);B(xRear-6,-3.5,P.sillGap/2+24,xRear-3,-.5,hw-2,m,sys);B(xRear-6.5,-4,hw-5,xRear-2.5,0,hw-3.5,mat(0x222222),sys);
+  B(xRear-5,-11.5,-1,xRear-3,-4.5,1,m,sys);B(xRear-5,-11.5,1,xRear-3,-9.5,P.sillGap/2+24,m,sys);B(xRear-5,-11.5,P.sillGap/2+22,xRear-3,-3.5,P.sillGap/2+24,m,sys);}
  // Laurel Mountain Sawatch LM3632ASH one-piece shower, 36 w x 32 d x 84 h, on a 7" plumbing platform, right wall, opening to aisle
  const sx=x0+P.bedW+1,sh=84,pl=7,sw=36,sd=32,t=1,wh=mat(0xf7f7f5,{roughness:.25});
  B(sx,y,zr-sd,sx+sw,y+pl,zr,M.ply,shw);                                   // platform (houses P-trap)
@@ -316,10 +319,10 @@ const kit=G.kit=grp('kit');
  B(cx-21.6,y+55.25,zr-13.5,cx-3.6,y+65.75,zr-1,mat(0x2d3135,{metalness:.5,roughness:.4}),kit);
 }
 // ---- Toilet room, rear right corner: Dometic 320 gravity-flush RV toilet (14.75 W x 22 D x 19.75 H, 11" min rough-in)
-//      over a 40 gal black tank; 2x2 + pine walls (2-1/8"), 24" accordion door. Room: 33" x 34" inside.
+//      over a 30 gal black tank; 2x2 + pine walls (2-1/8"), 24" accordion door. Room: 33" x 34" inside.
 const bath=G.bath=grp('bath');
 {const zr=zi-tw,y=yF,ceil=yF+finH,x1=CX+P.ctrL+1,x2=x1+P.wallT,zf=zr-34-P.wallT,wh=mat(0xf7f7f5,{roughness:.3}),
-   wall=q=>plank(false,q/4,1),fr=mat(0xe4c592,{roughness:.8}),tx=(x2+xRear)/2,dz=x2+13,dw=24;   // 22" opening from x2+2 to x2+24
+   wall=q=>plank(false,q/4,1),fr=mat(0xe4c592,{roughness:.8}),tx=Math.floor((x2+xRear)/2/P.xmOC)*P.xmOC+P.xmOC,dz=x2+13,dw=24;   // 22" opening from x2+2 to x2+24
  B(x1,y,zf,x2,ceil,zr,wall(34),bath);                                                    // side wall (behind counter end) 34" + thickness
  B(x2,y,zf,dz-dw/2+1,ceil,zf+P.wallT,wall(6),bath);                                       // front wall, left of door
  B(dz+dw/2-1,y,zf,xRear,ceil,zf+P.wallT,wall(8),bath);                                    // front wall, right of door
@@ -329,6 +332,14 @@ const bath=G.bath=grp('bath');
  B(tx-7.4,y,zr-22,tx+7.4,y+14,zr-6,wh,bath);                                               // bowl / pedestal
  B(tx-7.4,y+14,zr-22,tx+7.4,y+18,zr-4,mat(0xece7dc),bath);                                // seat (enamelled wood)
  B(tx-6.5,y+14,zr-6,tx+6.5,y+19.75,zr,wh,bath);                                           // back / water valve housing
+ // storage over the toilet: 12" deep wall cabinet, full room width, 50" up to the ceiling (2 doors, 1 shelf) + open TP/towel shelf below
+ {const cb=mat(0xe8dcc6),ln=mat(0xd9b27a,{roughness:.7}),k=mat(0x2b2b2b,{metalness:.6}),a=x2+.5,b=xRear-.5,y0=y+50,y1=ceil-.5,z0=zr-12;
+  B(a,y0,z0,b,y0+.75,zr,ln,bath);B(a,y1-.75,z0,b,y1,zr,ln,bath);                          // bottom / top
+  for(const x of[a,b-.75])B(x,y0,z0,x+.75,y1,zr,ln,bath);                                 // ends
+  B(a+.75,(y0+y1)/2,z0+.75,b-.75,(y0+y1)/2+.75,zr,ln,bath);                                // shelf
+  const m=(a+b)/2;B(a,y0,z0-.75,m-.1,y1,z0,cb,bath);B(m+.1,y0,z0-.75,b,y1,z0,cb,bath);   // doors
+  for(const x of[m-2,m+1.4])B(x,y0+3,z0-1.5,x+.6,y0+9,z0-.75,k,bath);                     // pulls
+  B(a,y+40,zr-7,b,y+40.75,zr,ln,bath);}                                                    // open shelf (TP, towel), above the seated head line at the back
 }
 // ---- 2003 Honda Gold Wing GL1800: 103.7 L x 37.2 W x 57.2 H, wheelbase 66.5 — left lane, rear wheel at the swing doors ----
 const bike=G.bike=grp('bike');
@@ -449,18 +460,18 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
  // cold 3/4": pump -> over the diesel duct -> into right-wall cavity -> along to sink base
  pipe([[x0+12,y+3.5,32],[x0+16,y+3.5,32],[x0+16,y+3.5,cw],[cx+18,y+3.5,cw],[cx+18,y+18,cw],[cx+18,y+18,zr-2],[cx+18,y+33,zr-2]],CW,.45);
  pipe([[cx+3,y+3.5,cw],[cx+3,y+3.5,zr-1]],CW);                                      // cold -> Girard inlet (sink base)
- {const tx=(CX+P.ctrL+1+P.wallT+xRear)/2;
+ {const tx=Math.floor((CX+P.ctrL+1+P.wallT+xRear)/2/P.xmOC)*P.xmOC+P.xmOC;   // flange centred between crossmembers
   pipe([[cx+18,y+3.5,cw],[tx+4,y+3.5,cw],[tx+4,y+9,cw],[tx+4,y+9,zr-1]],CW);         // cold -> Dometic 320 water valve
-  pipe([[tx,y,zr-11],[tx,-1,zr-11]],DR,1.6);                                          // 3" flange straight down into black tank
-  pipe([[tx-6,-1,zr-3],[tx-6,yF,zr-3],[tx-6,yF,zi-1.25],[tx-6,yCeil-8,zi-1.25],[tx-6,yCeil-8,hw+1.5]],0x555555,.95);} // 1-1/2" black-tank vent up the wall cavity to a sidewall vent (clear of solar)
+  pipe([[tx,y,zr-11],[tx,6,zr-11]],DR,1.75);                                           // 3" flange straight down into black tank (no elbows)
+  pipe([[tx-8,6,zr-3],[tx-8,yF,zr-3],[tx-6,yF,zi-1.25],[tx-6,yCeil-8,zi-1.25],[tx-6,yCeil-8,hw+1.5]],0x555555,.95);} // 1-1/2" black-tank vent up the wall cavity to a sidewall vent (clear of solar)
 
  pipe([[sx+17,y+3.5,cw],[sx+17,y+52,cw],[sx+17,y+52,zr]],CW);                       // shower valve, cold (in wall behind stall)
  // hot 1/2": Girard outlet -> cavity -> shower valve + sink
  pipe([[cx+11,y+6,zr-1],[cx+11,y+6,hwz],[cx+21.5,y+6,hwz],[cx+21.5,y+18,hwz],[cx+21.5,y+18,zr-2],[cx+21.5,y+33,zr-2]],HW);
  pipe([[cx+11,y+6,hwz],[sx+19,y+6,hwz],[sx+19,y+52,hwz],[sx+19,y+52,zr]],HW);
  // drains: shower -> trap in platform -> grey tank directly below; sink -> trap + AAV -> floor -> tank
- pipe([[sx+18,y+7,zr-16],[sx+18,-1.5,zr-16],[sx+18,-1.5,0],[xRear-58,-1.5,0],[xRear-58,-1.5,-24]],DR,.9);   // shower -> grey (runs back past the axle, 1/4"/ft fall)
- pipe([[cx+20,y+30,zr-11.5],[cx+20,y+22,zr-11.5],[cx+20,y+22,zr-5],[cx+20,-3,zr-5],[cx+20,-3,-2],[xRear-52,-3,-2],[xRear-52,-3,-24]],DR,.9); // sink -> grey
+ pipe([[sx+18,y+7,zr-16],[sx+18,7.6,zr-16],[sx+18,7.6,10],[sx+18,5,10],[xRear-44,3.6,10],[xRear-44,3.5,6]],DR,.95);   // shower -> grey: bay crossing over the right longsill, then aft between the sills at 1/4"/ft
+ pipe([[cx+20,y+30,zr-11.5],[cx+20,y+22,zr-11.5],[cx+20,y+22,zr-5],[cx+20,7.6,zr-5],[cx+20,7.6,10],[cx+20,4.4,10]],DR,.95); // sink -> wye into the shower run
  B(cx+22.5,y+24,zr-6.5,cx+25.5,y+29,zr-3.5,mat(0x2a2a2a),plb);                      // Oatey Sure-Vent AAV
 }
 // ---- Heat: Webasto Air Top 2000 STC diesel AIR heater (cabin heat only, no water) + Heat Storm 1500 W electric ----
@@ -479,11 +490,10 @@ const heat=G.heat=grp('heat');
  B(x0+123,y+64,-zr+4,x0+136,y+70,-zr+4.1,mat(0x332222),heat);
 }
 
-// ---- Chassis (APPROXIMATE — measure yours): 2001-07 4200 cab-chassis with ~175" WB, ~171" back-of-cab to end of frame,
-//      63" axle to end of frame -> rear axle ~104" behind box front; 11R22.5 duals (~41.6" dia); deck ~48" above ground.
+// ---- Chassis (APPROXIMATE — measure yours): rear axle ~140" behind box front (60-70% of an 18 ft body ahead of the axle); 11R22.5 duals (~41.6" dia); deck ~48" above ground.
 const chas=G.chas=grp('chas');
 {const ax=P.axleX,gy=yDeck-48,r=20.8,cy=gy+r,tm=mat(0x161616,{roughness:.9}),fr=mat(0x2b2f33,{metalness:.5});
- for(const z of[-P.sillGap/2,P.sillGap/2])B(-30,-10,z-1.5,ax+63,0,z+1.5,fr,chas);        // frame rails (end ~63" past axle)
+ for(const z of[-P.sillGap/2,P.sillGap/2])B(-30,-10,z-1.5,P.extL-2,0,z+1.5,fr,chas);        // frame rails run to the rear sill
  for(const s of[-1,1])for(const zc of[s*25,s*36.5]){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,10,28),tm);m.rotation.x=Math.PI/2;m.position.set(ax,cy,zc);chas.add(m);}
  B(ax-3,cy-3,-30,ax+3,cy+3,30,fr,chas);                                                   // axle housing
  for(const s of[-1,1])B(ax-28,-14,s*17-1.5,ax+28,-10,s*17+1.5,mat(0x444a50),chas);       // leaf springs / hangers
@@ -528,13 +538,14 @@ L('Diesel heater',CX+45,yF+10,32);
 L('1500 W heater',xF+tw+130,yF+84,-zi+tw+2);
 L('Pull-out nightstand',xF+tw+P.bedW+2,yF+38,-zi+tw+14);
 L('Clothes drawers',xF+tw+P.bedW,yF+38,-20);
+L('Cabinet over toilet',(CX+P.ctrL+xRear)/2+1,yF+75,zi-tw-14);
 L('Toilet room',(CX+P.ctrL+xRear)/2+1,yF+60,zi-tw-17);
 L('Gold Wing lane',X0+150,yF+50,-zi+tw+21);
 L('Induction cooktop',xF+tw+P.bedW+P.kOff+24.6+44,yF+42,zi-tw-12);
 L('Fridge',xF+tw+P.bedW+50,yF+64,zi-tw-14);
 L('Kitchen 74″',xF+tw+P.bedW+100,yF+40,zi-tw-12);
-L('40 gal grey (under, left)',xRear-32,-12,-(P.sillGap/2+15));
-L('40 gal black (under, right)',xRear-32,-12,P.sillGap/2+15);
+L('30 gal grey (between rails)',xRear-32,-10,0);
+L('30 gal black (under, right)',xRear-32,-12,P.sillGap/2+15);
 L('6×100 Ah + MultiPlus',xF+tw+20,yF+32,-zi+tw+6);
 L('Shower 36×32×84',xF+tw+P.bedW+19,yF+60,zi-tw-16);
 L(`Swing doors ${fi(P.doorW)} × ${fi(P.doorH)}`,P.extL+8,yDeck+P.doorH+8,0);

@@ -75,7 +75,7 @@ The MultiPlus passes shore power through to all 120 V outlets and charges the 60
 ## Plumbing
 
 - **Supply:** exterior gravity/city fill (right wall) → 86 gal tank → Remco Aquajet → inline filter → ¾″ PEX cold trunk into the right-wall stud cavity (behind the paneling, room side of the insulation) → stub-outs to the shower valve and into the sink base. ½″ branches: cold to the Girard inlet and the shower valve; hot from the Girard to the shower valve and sink. Keep supply lines on the interior side of the insulation to avoid freezing.
-- **Drains:** shower drain → P-trap inside the 7″ platform → down through the floor, then 1½″ ABS at ¼″/ft fall back past the rear axle to the 40 gal grey tank. Sink → P-trap + Oatey Sure-Vent air admittance valve in the sink base → through the floor → grey tank. 1½″ ABS. Grey dump valve at the tank's rear end.
+- **Drains:** shower drain → P-trap inside the 7″ platform → down through the floor, then 1½″ ABS at ¼″/ft fall back past the rear axle to the 30 gal grey tank. Sink → P-trap + Oatey Sure-Vent air admittance valve in the sink base → through the floor → grey tank. 1½″ ABS. Grey dump valve at the tank's rear end.
 - **Fittings:** PEX-A (Uponor/SharkBite) or PEX-B with crimp rings; ¾″ trunk keeps the 5.3 GPM pump from being choked.
 
 ## Heat
@@ -127,7 +127,7 @@ Rear-right corner, far from the bed: 33″ × 34″ inside, walls of 2×2 studs 
 |---|---|
 | Toilet | **Dometic 320** gravity-flush RV toilet, foot-pedal flush, ceramic elongated bowl — 22″ D × 19¾″ H × 14¾″ W, 11″ minimum rough-in |
 | Water | ½″ PEX cold from the right-wall trunk to the toilet's water valve |
-| Waste | 3″ flange straight down into a 40 gal holding tank (63 × 24 × 8, e.g. RecPro H1064003) under the rear-right of the box; dump via a 3″ valve, grey tank tees in with its own 1½″ valve |
+| Waste | 3″ flange straight down into a 30 gal holding tank (47½ × 24½ × 8, Elkhart Plastics EPI 4692) under the rear-right of the box; dump via a 3″ valve, grey tank tees in with its own 1½″ valve |
 | Vent | 1½″ ABS black-tank vent up the right-wall cavity to a sidewall vent (keeps the roof clear for solar) |
 | Check | Rear axle / spring hangers / bumper vs. the black tank position before buying |
 
@@ -147,7 +147,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 |---|---|---|---|---|
 | Water | Fresh tank, 86 gal | Elkhart Plastics EPI 0165W (RecPro RP-0165W) | 54¾ × 21¾ × 17¾ | Under bed, against cab wall |
 | Water | Pump, 5.3 GPM / 65 psi, variable speed | Remco Aquajet 55AQUAJET-ARV | 10 × 4.84 × 4.55 | Under bed, beside tank |
-| Water | Grey tank, 40 gal | RecPro H1064003 holding tank | 63 × 24 × 8 | Under box, left of frame behind rear axle (black tank mirrors it on the right) |
+| Water | Grey + black tanks, 30 gal each | Elkhart Plastics EPI 4692 (RecPro RP-4692) | 47½ × 24½ × 8 | Behind rear axle: grey between rails, black outboard right |
 | Water | Water heater, tankless LP, 12 V controls | Girard GSWH-2 (2GWHAM) + door kit | 12½ × 12½ × 15½ | Kitchen sink base, right wall, 13″ × 13″ wall cut-out |
 | Bath | One-piece shower, 84″ | Laurel Mountain Sawatch LM3632ASH (Lowe's) | 36 × 32 × 84 | Right wall next to bed, 7″ trap platform |
 | Kitchen | 12 V fridge, 8 cu ft | Dometic DMC4081 | 23.62 W × 27.48 D × 53.54 H | Right side, behind shower; microwave cubby above |
@@ -167,7 +167,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | 12 V | Alternator charger 50 A | Victron Orion XS 12/12-50 | 5.4 × 4.85 × 1.6 | Under bed, left wall |
 | Roof | Solar, 5 × 400 W (2,000 W) | Renogy 400 W N-type bifacial (RSP400DCT) | 69.9 × 34.7 × 1.4 ea | Roof, crosswise |
 | Roof | 12 V A/C, 6,824 BTU | Dometic CoolAir RTX 2000 12 V + wiring kit 4450022959 + install kit 9100300152 | 33.86 × 25.4 × 12.1 | Roof, mid-length; 14.5″ × 15.5″ opening |
-| Bath | Gravity-flush RV toilet | Dometic 320 | 22 D × 19¾ H × 14¾ W | Toilet room, rear right, over a 40 gal black tank |
+| Bath | Gravity-flush RV toilet | Dometic 320 | 22 D × 19¾ H × 14¾ W | Toilet room, rear right, over a 30 gal black tank |
 | Garage | Motorcycle | 2003 Honda Gold Wing GL1800 | 103.7 × 37.2 × 57.2, ≈ 900 lb wet | 42″ left lane from the rear doors forward; bolt-down chock on floor E-track + D-rings. |
 | Kitchen | Induction cooktop, 2 burners front/back, 120 V 15 A | True Induction TI-2BN | 15 W × 23 D, cutout 14¼ × 22 | Counter between sink and microwave; plugs into a receptacle in the base cabinet |
 | 12 V | Alternator charging | Victron Orion XS 12/12-50 (already listed) + 4 AWG from the truck starter battery, fused at the battery | — | Cable runs under the box, up the left wall to the Orion, Orion → Lynx B |
@@ -197,13 +197,22 @@ Propane tank + regulator in a vented exterior locker; Victron Lynx Distributor/S
 - [x] Water, 12 V, solar, A/C placement
 - [ ] Rear wall / door, ramp, propane locker
 
-## Chassis fit (tanks vs. wheels, diesel supply)
+## Chassis fit (tanks vs. wheels, frame, diesel supply)
 
-The 4200's frame varies by wheelbase: 128″ WB has 39″ axle-to-end-of-frame; longer wheelbases have 63″ or 75″ (187″ WB → 213″ back-of-cab to end of frame). **Measure your truck's rear-axle centre to the box front** and set `axleX` in the viewer (default estimate 104″).
+Rear-axle position depends on the wheelbase; body-builder practice (NTEA) puts 60–70 % of the body ahead of the rear axle, i.e. ≈ 133–155″ back from the box front on this 221½″ box. The model uses 140″ (`axleX`) — **measure yours**.
 
-- Both 40 gal tanks (63″ long) sit **behind the rear axle**, outboard of the frame rails: grey left, black right. They need ≥ 63″ from the axle to the rear frame end — they fit 63/75″ overhangs; on a 39″ overhang, shorten to 30–36″ tanks or move them ahead of the duals.
-- Leave ≥ 3″ above the suspension's full-bump tire travel; nothing hangs below the frame bottom + 2″ (departure angle).
-- **Diesel heater fuel:** Webasto standpipe (fuel pickup) in the truck's own tank on the left frame rail behind the cab → DP42 metering pump mounted on the rail (≈ 15–35° incline, per manual) → 2 mm fuel line to the heater. Its standpipe draws from the top ~¼ of the tank depth, so the heater quits before the engine runs dry.
+- Duals (11R22.5, ≈ 41.6″ dia) then end ≈ 161″ from the box front, leaving ≈ 55″ behind them. 63″ tanks don't fit, so both holding tanks are **Elkhart Plastics EPI 4692, 30 gal, 47½ × 24½ × 8** (RecPro RP-4692), starting ≈ 169″:
+  - **Black:** outboard of the right rail, top tight under the floor crossmembers; the Dometic 320 flange drops straight in (no elbows), centred in a crossmember bay.
+  - **Grey:** between the frame rails (no driveshaft behind the axle), top just under the drain run.
+- Tank bottoms stay above the frame-rail bottoms → no loss of ground clearance/departure angle. Hang each on steel straps/angle bolted to the crossmembers (never to the floor), with rubber isolators.
+- **Drains "down with the frame":** shower and sink drop through the floor, cross over the box longsill inside a crossmember bay (just under the floor), then run aft *between* the longsills, above the frame rails and driveshaft, at ¼″/ft to the grey tank. Nothing is drilled through a frame rail.
+- **Dump:** 3″ knife valve on the black tank exits curb side; grey's 1½″ valve tees in under the right rail → one bayonet.
+- Winter: exposed tanks need 12 V tank-heater pads or skirting.
+- **Diesel heater fuel:** Webasto standpipe in the truck's own tank (left rail behind the cab) → DP42 pump on the rail → 2 mm line to the heater. The standpipe stops short of the tank bottom, so the heater quits before the engine runs dry.
+
+## Toilet room storage
+
+Wall cabinet over the toilet: 12″ deep, full room width (≈ 32″), 50″ above the floor to the ceiling, 2 doors + 1 shelf; open TP/towel shelf at 40″ along the back wall.
 
 ## 120 V circuits
 
