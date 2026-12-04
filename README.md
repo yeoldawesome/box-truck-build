@@ -54,15 +54,14 @@ Parameters live at the top of both `viewer/index.html` (`P`) and `cad/box.scad` 
 
 ## Bed
 
-King mattress (76″ × 80″, 10″ thick) turned sideways at the cab end — 80″ runs across the box, centred, 3⅜″ gap each side to the wall paneling.
+Queen mattress (60″ × 80″, 10″ thick) turned sideways at the cab end — 80″ runs across the box, centred; the bed is 60″ deep.
 
 | Item | Value |
 |---|---|
 | Platform | ¾″ ply on 2×4 joists @ 16″, 2×4 ledger on cab wall, 2×3 ledgers on side walls, doubled 2×6 header at the open edge (no posts) |
 | Platform top | 42″ above finished floor |
 | Headroom over mattress | ≈ 42″ |
-| Under-bed storage | 35¾″ clear at header, 37¾″ behind, 76″ deep × 86¾″ wide |
-| Open floor past bed | ≈ 11′ 4½″ |
+| Under the bed | Systems bay (0–37″) + clothes drawers (37–60″) |
 
 ## Shore power
 
