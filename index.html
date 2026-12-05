@@ -58,8 +58,8 @@ details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:32px;di
   <div class="btns">
    <button data-v="iso">Iso</button><button data-v="rear">Rear</button><button data-v="top">Plan</button><button data-v="side">Side</button>
   </div>
-  <div class="btns"><a class="blink" id="budLink" href="budget.html">Budget breakdown →</a></div>
-  <script>if(/\/viewer\/(index\.html)?$/.test(location.pathname))document.getElementById('budLink').href='../budget.html'</script>
+  <div class="btns"><a class="blink" id="docLink" href="details.html">Project details →</a><a class="blink" id="budLink" href="budget.html">Budget breakdown →</a></div>
+  <script>if(/\/viewer\/(index\.html)?$/.test(location.pathname)){document.getElementById('docLink').href='../details.html';document.getElementById('budLink').href='../budget.html'}</script>
   <details><summary>Assumptions</summary>
    <p class="note">International built the 4200 chassis only; the box is aftermarket (Morgan, Supreme, etc.). This uses Morgan Gold Star GVSD97 published dims: 18′ 5⅝″ outside length, 17′ 11½″ inside, 96″ wide (92⅜″ inside), 97⅛″ inside height, 88″ × 91¼″ roll-up opening. Conversion: 2×3 stud walls @16″ with 2½″ polyiso, 2×2 ceiling joists with 1½″ polyiso, 1×3 sleeper floor with ¾″ polyiso + ½″ ply, 5/16″ knotty-pine T&G on walls and ceiling. Same body also came 85″/91″/103″ tall — check the body maker's plate on the front wall or door frame. 3″ crossmembers @ 12″ o.c. on longsills spaced for the 34″ chassis frame. Edit <code>P</code> in the script (and <code>cad/box.scad</code>) to match your actual box once measured.</p>
   </details>
