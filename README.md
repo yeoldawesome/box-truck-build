@@ -30,14 +30,14 @@ Structure (assumed): two longsills on the 34″ chassis frame, 3″ crossmembers
 
 ## Insulation & interior finish
 
-Built inward from the box's existing liner. All framing 16″ o.c. Rear roll-up door left as-is for now.
+Built inward from the box's existing liner. All framing 16″ o.c. Rear roll-up door replaced by swing doors (see BOM).
 
 | | Walls (sides + cab wall) | Ceiling | Floor |
 |---|---|---|---|
-| Framing | 2×3 studs, vertical, top + bottom plate | 2×2 joists across | 1×3 sleepers on flat |
-| Insulation | Owens Corning R-13 PINK kraft-faced, 15″ × 93″ batts (3½″, compressed into 2½″ — ≈ R-10 est.) | 1½″ polyiso (≈ R-8.4) | ¾″ polyiso (≈ R-4.2) |
-| Finish | 5/16″ knotty pine T&G, vertical | 5/16″ knotty pine T&G, lengthwise | ½″ ply subfloor |
-| **Total** | **2-13/16″** | **1-13/16″** | **1-1/4″** |
+| Framing | 2×3 studs, vertical, top + bottom plate | 2×2 joists across | 2×4 sleepers on flat (1½″) |
+| Insulation | Owens Corning R-13 PINK kraft-faced, 15″ × 93″ batts (3½″, compressed into 2½″ — ≈ R-10 est.) | 1½″ polyiso (≈ R-8.4) | 1½″ Owens Corning FOAMULAR 250 XPS (R-7.5; moisture-proof, 25 psi — carries the bike) |
+| Finish | 5/16″ knotty pine T&G, vertical | 5/16″ knotty pine T&G, lengthwise | ¾″ ply subfloor (glued + screwed to sleepers) |
+| **Total** | **2-13/16″** | **1-13/16″** | **2-1/4″** |
 
 Why 2×3 walls: a hole bored at stud center sits 1¼″ from each face, meeting NEC 300.4 clearance for cable without nail plates. Ceiling stays 2×2 to save headroom; run light wiring in channels cut in the ceiling foam (nail plates where cable crosses a joist face). RV-classed builds fall under NEC Art. 551 / NFPA 1192 — confirm which applies.
 
@@ -111,9 +111,31 @@ Labels are off by default; **Doors** hides the entry door and rear swing doors.
 
 ## Electrical runs
 
+**Wall wiring practice** (shown in the model):
+- Bore ¾″–1″ holes at stud centre (1¼″ from each face of a 2×3) and add a **16 ga steel nail plate** on the stud face at every crossing anyway — paneling nails/screws and vibration are the usual way a cable gets nicked in a vehicle.
+- 120 V (NM-B 12/2 or 14/2) runs low (≈ 10–22″), 12 V runs high (≈ 35″+ and in the ceiling) — separate holes, never bundled together.
+- Staple/strap within 12″ of every box and every ≤ 4½ ft; leave a small service loop at each box; use shallow (≤ 2¼″) old-work or RV boxes.
+- Rubber grommets wherever a cable passes through metal (box skin, cab wall posts); cable glands at the shore-power inlet.
+- Ceiling: lights run in channels cut in the 1½″ foam between joists — not through the 2×2 joists.
+- Photograph every wall with a tape measure in frame before paneling.
+
 - **12 V lights:** fuse block → up the left wall cavity behind the bed → ceiling (in the 2×2 joist/foam layer) → two rows of pods. Bedroom circuit dimmer at the bed, living circuit dimmer by the entry door. 16 AWG is plenty (10 × 2.5 W ≈ 2 A).
 - **12 V fridge:** dedicated fused run along the under-bed floor to the right wall.
 - **120 V:** MultiPlus-II AC-out → sub-panel. Kitchen 20 A circuit crosses under the bed floor, then runs horizontally through bored 2×3 studs (centered = 1¼″ from each face) to the counter GFCIs and the microwave outlet. General 15 A circuit runs the left wall, jumping over the entry-door header, to the bed and garage outlets.
+
+## Floor, sealing and sound deadening
+
+**Order of work:** seal → sound deadening → MLV → sleepers + XPS → subfloor → walls/ceiling framing + insulation → wiring → paneling.
+
+| Step | Product | Where |
+|---|---|---|
+| Seal skin seams | Sikaflex-221 polyurethane sealant | Every interior joint: deck-to-wall, wall-to-roof, cab-wall corners, rear frame, rivet lines that weep. Outside: Eternabond tape over roof seams/rail joints. |
+| Seal penetrations | Sikaflex-221 + Great Stuff Window & Door foam | Window/door frames, vents, A/C cut-out, shore inlet, Girard door, drain/fill holes |
+| Air-seal foam | Foil tape on XPS/polyiso seams; low-expansion foam at edges | Floor, ceiling |
+| Sound deadening | **Noico 80 mil** butyl CLD (0.08″, ≈ 0.7 lb/ft²) | On the aluminium skin around the bed: both side walls to 82″ back, the whole cab wall, ceiling over the bed — ≈ 50 % coverage (deadening needs coverage on the panel centres, not 100 %) → ≈ 3 boxes of 36 ft² |
+| Floor sound | 1 lb/ft² mass-loaded vinyl, seams taped | On the deck under the bed zone, below the XPS (road + driveline noise) |
+
+Sound deadening goes on the bare skin *under* the insulation, so it must be in before framing. Box skins are usually aluminium or FRP over posts; CLD sticks to both after a degrease.
 
 ## Layout
 

@@ -11,8 +11,8 @@ doorW = 88;  doorH = 91.25;
 // Conversion build-up (actual lumber sizes), all @16" o.c.:
 //  walls   2x3 studs (2.5 deep) + 2-1/2" polyiso + 5/16" T&G pine
 //  ceiling 2x2 joists (1.5 deep) + 1-1/2" polyiso + 5/16" T&G pine
-//  floor   1x3 sleepers on flat (0.75) + 3/4" polyiso + 1/2" ply
-stud = 2.5;  joist = 1.5;  fur = 0.75;  panel = 0.3125;  sub = 0.5;
+//  floor   2x4 sleepers on flat (1.5) + 1-1/2" FOAMULAR 250 XPS + 3/4" ply (MLV under the bed zone)
+stud = 2.5;  joist = 1.5;  fur = 1.5;  panel = 0.3125;  sub = 0.75;
 showLining = true;
 // Queen bed sideways at cab end, centred: 76" (along box) x 80" (across), 10" mattress, platform top 42"
 bedW = 76;  bedL = 80;  matt = 10;  bedH = 42;
@@ -65,7 +65,7 @@ module door() color("LightGray")      // double swing-out rear doors (closed, or
   else          blk(extL, -extW/2-1.5, yDeck, extL+1.5, extW/2+1.5, yDeck+doorH+2);
 
 module lining() {   // framing + foam drawn as one layer
-  color("Silver")    blk(xF, -zi, yDeck, xRear, zi, yDeck+fur);              // floor
+  color("Pink")      blk(xF, -zi, yDeck, xRear, zi, yDeck+fur);              // floor XPS
   color("BurlyWood") blk(xF, -zi, yDeck+fur, xRear, zi, yF);
   for (s = [-1, 1]) {                                                    // side walls
     color("Pink")   blk(xF, s*zi, yF, xRear, s*(zi-stud), yCeil);       // OC R-13 PINK (compressed)
