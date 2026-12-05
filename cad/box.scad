@@ -96,8 +96,7 @@ module systems() {
   for (i = [0:2]) let(bz = -32.3+i*21.55) color("DarkSlateGray")
     blk(x0+22.5, bz, y, x0+31.95, bz+20.55, y+8.58);                              // LiTime 12V 280Ah x3 (row behind tank)
   color("SteelBlue") {
-    for (mx = [2, 12.3]) blk(x0+mx, -zr, y+14, x0+mx+9.29, -zr+4.69, y+27.39);   // EPEver Tracer 6415AN x2
-    blk(x0+22, -zr, y+14, x0+26.85, -zr+1.6, y+19.4);                             // Orion XS 12/12-50
+    for (mx = [9, 19.3]) blk(x0+mx, -zr, y+14, x0+mx+9.29, -zr+4.69, y+27.39);   // EPEver Tracer 6415AN x2
     blk(x0, -38.5, y+10, x0+7.09, -31.22, y+26.54);  // on cab wall                            // LiTime 3000 W inverter charger
   }
   color("Tan") blk(x0+bedW-23, -zr, y, x0+bedW, zr-32, y+35.5);                  // 5 clothes drawers + pull-out nightstand (top-left, Accuride 9308E)

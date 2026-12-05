@@ -8,7 +8,7 @@
 |---|---|
 | `BUILD.md` | Build instructions: order of work, opening positions, full cut list (shown by `details.html?doc=build`). |
 | `bay.html` | Detailed 3D guide to the under-bed systems bay: every battery, fuse, controller and cable, tap for spec — the viewer's **Under-bed systems →** button. |
-| `schematic.html` | 2D one-line electrical schematic: solar, alternator, battery bank, fuses, 12 V and 120 V circuits with ratings and wire gauges. |
+| `schematic.html` | 2D one-line electrical schematic: solar, battery bank, fuses, 12 V and 120 V circuits with ratings and wire gauges. |
 | `details.html` | Renders this README as a web page — the viewer's **Project details →** button. |
 | `budget.html` | Budget breakdown page (reads the CSV; filter, category subtotals, download) — linked from the viewer's **Budget breakdown →** button. |
 | `index.html` | GitHub Pages entry (Deploy from branch `main`, root) — a copy of `viewer/index.html`, so the 3D model opens right at https://yeoldawesome.github.io/box-truck-build/ (keep the two in sync). |
@@ -98,9 +98,9 @@ DC protection lives in one **fuse centre** on the cab wall above the fresh tank;
 | Cab-wall fuse centre | Device |
 |---|---|
 | Top row (y 31–34″) | Class-T 400 A → **manual main battery switch** (Blue Sea m-Series on/off) → LiTime 500 A battery-monitor shunt |
-| Lower row (y 22–29″) | + bus bar (Blue Sea 600 A PowerBar) with 6 MEGA fuse holders, − bus bar (Blue Sea 600 A PowerBar), Blue Sea 5026 fuse block |
+| Lower row (y 22–29″) | + bus bar (Blue Sea 600 A PowerBar) with 5 MEGA fuse holders, − bus bar (Blue Sea 600 A PowerBar), Blue Sea 5026 fuse block |
 
-**Main shut-off:** a plain manual on/off battery switch right after the Class-T fuse at the cab-wall fuse centre. Off = every DC load and the inverter. Solar and the Orion feed the + bus bar through their own MEGA fuses — pull those (or their breakers) too when servicing.
+**Main shut-off:** a plain manual on/off battery switch right after the Class-T fuse at the cab-wall fuse centre. Off = every DC load and the inverter. Solar feeds the + bus bar through its own MEGA fuses — open the PV breakers too when servicing.
 
 **Bed-frame display:** LiTime 500 A battery monitor screen (≈ 2.7″ square, approx.) on the front of the bed header beside the nightstand — battery %, volts, amps, watts, time-to-go. Its cable runs from the shunt at the fuse centre, under the platform, to the header.
 
@@ -109,7 +109,7 @@ DC protection lives in one **fuse centre** on the cab wall above the fresh tank;
 | Class-T fuse at battery positive | Whole bank / main cables | 400 A |
 | + bus bar, MEGA holder | inverter charger | 400 A |
 |  | Blue Sea 5026 feed | 100 A (block max) |
-| + bus bar, MEGA holders | MPPT 1, MPPT 2, MPPT 3, Orion XS | 60 / 60 / 40 / 60 A |
+| + bus bar, MEGA holders | MPPT 1, MPPT 2, MPPT 3 | 60 / 60 / 40 A |
 | Blue Sea 5026 12-circuit ATC block | **Fridge** (own fuse) | 20 A |
 |  | Water pump / Girard / lights bed / lights living / battery monitor | 15 / 5 / 5 / 5 / 1 A |
 | 120 V panel (one panel, all 120 V) | Main 30 A from inverter charger AC-out; dedicated 20 A each: counter GFCI, cooktop, microwave (12 AWG); **mini split 15 A** (14 AWG); general 15 A bed + garage (14 AWG) | — |
@@ -164,7 +164,7 @@ Cab end: sideways **king** bed with 2 clothes drawers, a pull-out nightstand, a 
 | Zone (from cab wall) | Contents |
 |---|---|
 | 0–22″ | 86 gal fresh tank (center), Aquajet pump + fill (right); cab wall: inverter charger |
-| 22–37″ | 3 × LiTime 280 Ah across the box under a ¾″ ply lid; left wall: MPPTs, Orion XS, 120 V breaker panel |
+| 22–37″ | 3 × LiTime 280 Ah across the box under a ¾″ ply lid; left wall: MPPTs, 120 V breaker panel |
 | 37–76″ | **Head-side column** (street side): 2 clothes drawers (≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides + top slot = pull-out nightstand/table (¾″ ply top with lip, Accuride 9308E 22″ lock-in/lock-out slides, 20″ travel). **Shower-side column**: full-height hinged door (≈ 26″ × 31″, piano hinge + RV push-latch) into one open bin ≈ 59″ wide × 39″ deep × 31″ high — back to the systems-bay wall at 37″ and across into the corner behind the shower. |
 
 Wiring and supply lines stay in the side-wall cavities or under the 52″ line, so nothing crosses the drawer box.
@@ -192,16 +192,14 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | 12 V | Batteries, 3 × 280 Ah (840 Ah / 10.75 kWh) | LiTime 12V 280Ah Plus (200 A BMS, low-temp cut-off) | 20.55 × 9.45 × 8.58 ea | Under bed, behind the tank |
 | 12 V | Inverter charger 3000 W | LiTime 3000 W 12 V pure-sine inverter charger (5–45 A charger, auto transfer) | 16.54 × 7.28 × 7.09 | Under bed, cab wall |
 | 12 V | Solar charge controllers (3) | 2 × EPEver Tracer 6415AN, 150 V / 60 A (rated 750 W each at 12 V) + 1 × EPEver Tracer 4210AN, 100 V / 40 A (5th panel) | 13.39 × 9.29 × 4.69 | Under bed, left wall |
-| 12 V | Alternator charger 50 A | Victron Orion XS 12/12-50 | 5.4 × 4.85 × 1.6 | Under bed, left wall |
 | Roof | Solar, 5 × ≈400 W **used** (≈ 2,000 W) | Facebook Marketplace / Craigslist 72-cell or 108-half-cell residential panels; check for cracks, browned cells, burnt junction boxes; test Voc/Isc in sun before paying | ≈ 79 × 40 × 1.4 ea (varies) | 2 × 2 on Z-brackets/rails; wire 2 in series per EPEver 6415AN (≈ 100 V cold Voc, under its 150 V limit) |
 | A/C | Ductless mini split heat pump, 9,000 BTU, 23 SEER2, 115 V | Pioneer Quantum Ultra 9,000 BTU (WYT009ALSI24RL), ≈ $1,008–1,098 | head 32¼ W × 12 H × 7⅝ D; condenser 31⅞ W × 21⅝ H × 12 D | Head high on the cab wall over the bed; condenser on a steel bracket on the box front above the cab roof; line set through the cab wall. Needs a vacuum + charge check by an HVAC tech. |
 | 12 V | Main battery switch | Blue Sea m-Series manual on/off (≈ 300 A continuous class) | — | Cab-wall fuse centre |
-| 12 V | Bus bars | 2 × Blue Sea 600 A PowerBar + 6 MEGA fuse holders | — | Cab-wall fuse centre |
+| 12 V | Bus bars | 2 × Blue Sea 600 A PowerBar + 5 MEGA fuse holders | — | Cab-wall fuse centre |
 | 12 V | Battery monitor | LiTime 500 A battery monitor with shunt | screen ≈ 2.7″ (approx.) | Bed-frame header; shunt at the cab-wall fuse centre |
 | Bath | Cassette toilet (no plumbing) | Thetford Porta Potti 565E | 17.6 H × 15.2 W × 17.7 D | Pull-out tray in the rear counter bay |
 | Garage | Motorcycle | 2003 Honda Gold Wing GL1800 | 103.7 × 37.2 × 57.2, ≈ 900 lb wet | 42″ left lane from the rear doors forward; bolt-down chock on floor E-track + D-rings. |
 | Kitchen | Induction cooktop, 2 burners front/back, 120 V 15 A | True Induction TI-2BN | 15 W × 23 D, cutout 14¼ × 22 | Counter between sink and microwave; plugs into a receptacle in the base cabinet |
-| 12 V | Alternator charging | Victron Orion XS 12/12-50 (already listed) + 4 AWG from the truck starter battery, fused at the battery | — | Cable runs under the box, up the left wall to the Orion, Orion → Lynx B |
 
 ### Power budget (rough)
 
@@ -213,7 +211,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Pump, lights, fans, water heater, phones | — | — | ≈ 50 |
 | **Total** | | | **≈ 515–685 Ah on a hot Arizona night cooling the whole box; ≈ 275–400 with the bed curtain closed; ≈ 125–150 without A/C** |
 
-≈ 2,000 W of used solar ≈ 380–600 Ah/day in good sun (used panels often make ~10–15 % under their label); Orion XS adds up to 50 A while driving.
+≈ 2,000 W of used solar ≈ 380–600 Ah/day in good sun (used panels often make ~10–15 % under their label); no alternator charging (removed to save cost) — top up on shore power if you get a run of cloudy days.
 
 ### Still needed (not modeled)
 
@@ -265,7 +263,7 @@ Insulated thermal curtain on a ceiling track along the bed's front edge, from th
 | Face frame | ¾″ × 1½″ pine stiles at the outer edge, the column split and the shower edge; rail under the top |
 | Head-side column | 2 drawer boxes (½″ ply, ≈ 25″ W × 22″ D × 8½″ H) on Knape & Vogt KV8400 22″ RV stay-close slides; pull-out nightstand on top (Accuride 9308E lock-in/out) |
 | Shower-side column | Full-height door (≈ 26″ × 31″, piano hinge + RV push latch) into an open bin with **no back wall** — crawl straight through to the systems bay and the fuse centre |
-| Systems bay (behind) | Fresh tank, pump, batteries (ply lid), inverter charger, fuse centre on the cab wall; MPPTs/Orion and 120 V panel on the left wall |
+| Systems bay (behind) | Fresh tank, pump, batteries (ply lid), inverter charger, fuse centre on the cab wall; MPPTs and 120 V panel on the left wall |
 | Bed frame front | LiTime battery-monitor screen in the doubled 2×6 header, beside the nightstand |
 
 ## Budget (parts, DIY labour, no truck) — Dec 2026
@@ -277,7 +275,7 @@ Line-by-line breakdown (≈ 100 items, qty × unit price, low/high, source): [`d
 | 3 × LiTime 12V 280Ah Plus (840 Ah) | 1,338 | 1,740 | $446–580 ea (LiTime listings) |
 | LiTime 3000 W 12 V inverter charger | 550 | 750 | estimate — check current price |
 | 2 × EPEver Tracer 6415AN MPPT | 472 | 500 | $236–250 ea |
-| Orion XS, 2 bus bars + MEGA holders, Class-T, 5026 block, 2/0 + branch cable | 1,050 | 1,500 | estimate |
+| 2 bus bars + MEGA holders, Class-T, 5026 block, 2/0 + branch cable | 700 | 1,100 | estimate |
 | Manual main battery switch | 30 | 50 | estimate |
 | LiTime 500 A battery monitor | 100 | 130 | LiTime listing ($99.99 sale) |
 | **Used solar, 4 × ≈400 W** | 160 | 960 | $0.10–0.60/W used-market range |
@@ -300,6 +298,6 @@ Line-by-line breakdown (≈ 100 items, qty × unit price, low/high, source): [`d
 | King mattress (already owned) | 0 | 0 | — |
 | Bed platform, drawers, storage door, nightstand hardware | 700 | 1,200 | estimate |
 | Misc. hardware, CO/smoke detector, fire extinguisher | 500 | 1,000 | estimate |
-| **Total** | **≈ 15,900** | **≈ 23,900** | |
+| **Total** | **≈ 15,500** | **≈ 23,400** | |
 
 **Remaining savings if needed:** pine T&G → painted ply/beadboard · 120 V electric water heater instead of Girard + propane · smaller fresh tank · DIY ply cabinets · hold used panels to ≤ $0.25/W.

@@ -49,7 +49,6 @@ Seal every cut with sealant + butyl tape; foam the gaps after the frame/door goe
 ### 3 — Under the floor
 1. Hang the **grey tank** under the shower area, outboard of the right frame rail: steel strap/angle bolted to the floor crossmembers (never the floor), rubber isolators, tank top tight under the crossmembers, bottom above the frame-rail bottom.
 2. Fit the 1½″ dump valve + 3″ bayonet at the curb side, just ahead of the rear wheels.
-3. Run the alternator 4 AWG (fused at the truck's starter battery) under the box to the left wall at the cab end.
 
 ### 4 — Floor
 1. Lay **2×4 sleepers flat** across the box, 16″ o.c., first one 1″ off the front wall (14 total).
@@ -78,7 +77,7 @@ Ceiling first (planks lengthwise), then walls (vertical). In the rear track zone
 
 ### 9 — Bed + under-bed cabinet + power system
 1. Ledgers, doubled 2×6 header, 2×4 joists, ¾″ ply deck (platform top at **42″**).
-2. In the systems bay: fresh tank, pump, battery row (3 × 280 Ah) under a ¾″ ply lid, inverter charger + fuse centre on the cab wall, MPPTs/Orion/120 V panel on the left wall. Keep the first 9″ of left wall clear (the inverter charger sits there) — layout from the cab wall: MPPT 1 at 9″, MPPT 2 at 19¼″, 4210AN above MPPT 1, PV breaker box above MPPT 2, Orion at 30″ (28″ up), 120 V panel at 30–38″. See `bay.html` for the 3D guide.
+2. In the systems bay: fresh tank, pump, battery row (3 × 280 Ah) under a ¾″ ply lid, inverter charger + fuse centre on the cab wall, MPPTs/120 V panel on the left wall. Keep the first 9″ of left wall clear (the inverter charger sits there) — layout from the cab wall: MPPT 1 at 9″, MPPT 2 at 19¼″, 4210AN above MPPT 1, PV breaker box above MPPT 2, 120 V panel at 30–38″. See `bay.html` for the 3D guide.
 3. Under-bed cabinet: carcass, face frame, 2 drawers, nightstand pull-out, storage door (crawl-through to the systems bay), battery-monitor screen in the header.
 4. Bed curtain track along the bed's front edge.
 
@@ -95,7 +94,7 @@ See **Solar wiring** below for the strings, breakers and wire sizes.
 
 ### 12 — Commission
 1. With the main switch off: check every fuse size, torque every lug, check polarity.
-2. Set charge profiles to LiTime's recommended LiFePO4 values on the inverter charger, all three MPPTs and the Orion (no equalise, no temperature compensation).
+2. Set charge profiles to LiTime's recommended LiFePO4 values on the inverter charger, all three MPPTs (no equalise, no temperature compensation).
 3. Main switch on → 12 V loads one at a time → inverter → 120 V circuits; test both GFCIs.
 4. Water: fill, run every tap, check for leaks under load for a day. LP: leak-test again.
 5. Drive it, then re-check every fastener, strap and lug.
