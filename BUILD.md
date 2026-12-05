@@ -38,7 +38,6 @@ Circular saw + track/straightedge, jigsaw, oscillating multi-tool, drill/driver 
 | Left (street) window, over the bed | 30¾–60¾″ from front wall; 58–78″ above floor (size to your window) |
 | Entry door, left wall | ≈ 184¾–208¾″ from front wall; floor to 72″ (size to your door) |
 | Right (curb) window, over the sink | ≈ 146⅜–176⅜″ from front wall; 41–61″ above floor |
-| Girard water-heater door, right wall | ≈ 142–155″ from front wall, 13 × 13″ at floor level |
 | Fresh-water fill, right wall | ≈ 15″ from front wall, ≈ 24″ up |
 | Shore inlet, left wall | ≈ 7″ from front wall, ≈ 18″ up |
 | Mini-split line set, front wall | right of centre (≈ 8–11″), ≈ 83″ up — behind the indoor head |
@@ -64,7 +63,7 @@ Seal every cut with sealant + butyl tape; foam the gaps after the frame/door goe
 
 ### 6 — Rough-in (before insulation)
 1. **Plumbing:** ¾″ PEX trunk in the right-wall cavity from the pump to the kitchen, ½″ branches; sink drain along the kitchen toe-kick, under the fridge plinth, wye into the shower drain in the platform; vent with an AAV in the sink base. Pressure-test to 60–80 psi for an hour.
-2. **Propane** for the Girard: exterior vented locker, two-stage regulator, sealed line to the heater; leak-test with soapy water. Fit the LP/CO detector.
+2. **Water-heater circuit:** 12/2 from a 20 A breaker to a switched outlet in the sink base (heater draws 12 A).
 3. **120 V:** NM-B in the left-wall cavity, low (≈ 10–22″), 20 A runs in 12/2, 15 A in 14/2; bored at stud centre + **steel nail plate** at every stud.
 4. **12 V:** high in the walls (lights ≈ 4–6″ below the ceiling) and across the ceiling *between* joists in foam channels; separate holes from 120 V.
 5. Mini-split power (15 A) up the cab-wall cavity to the head location; line-set sleeve through the front wall.
@@ -85,7 +84,7 @@ Ceiling first (planks lengthwise), then walls (vertical). In the rear track zone
 ### 10 — Bathroom & kitchen
 1. Set the one-piece shower on its platform (per the manufacturer), connect valve + drain.
 2. Fridge on its plinth (strap it to blocking), microwave cubby, IKEA base cabinets, KARLBY counter cut to 72″ with sink and cooktop cut-outs, faucet, uppers (tops 1½″ below the stowed roll-up door), LED strip.
-3. Girard into the sink base + exterior door; toilet tray on lock-in/out slides.
+3. Rheem 6 gal water heater on the sink-base floor (T&P drain line routed to the floor), ¾″ NPT → ½″ PEX adapters; toilet tray on lock-in/out slides.
 
 ### 11 — Mini split + solar
 1. Indoor head on the cab wall, condenser on its bracket on the box front; HVAC tech to vacuum and charge-check.
@@ -97,7 +96,7 @@ See **Solar wiring** below for the strings, breakers and wire sizes.
 1. With the main switch off: check every fuse size, torque every lug, check polarity.
 2. Set charge profiles to LiTime's recommended LiFePO4 values on the inverter charger, all three MPPTs and the Orion (no equalise, no temperature compensation).
 3. Main switch on → 12 V loads one at a time → inverter → 120 V circuits; test both GFCIs.
-4. Water: fill, run every tap, check for leaks under load for a day. LP: leak-test again.
+4. Water: fill, run every tap, check for leaks under load for a day. Fill the water heater **before** switching it on (dry-firing burns out the element).
 5. Drive it, then re-check every fastener, strap and lug.
 
 ## Cut list

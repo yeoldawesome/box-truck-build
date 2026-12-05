@@ -122,7 +122,7 @@ module systems() {
   color("White") blk(x0+182, -extW/2, y, x0+206, -zr, y+72);                        // Lippert 24x72 entry door (rear, opens into bike lane)
   color("DarkSlateGray") blk(cx+39, 30, y, cx+51.25, 34.78, y+4.85);             // Webasto Air Top 2000 STC (under cooktop)
   color("SteelBlue") blk(x0, -23.5, y+22, x0+3.2, -0.7, y+28.7);                   // 2x Victron Lynx Distributor (DC fuse centre)
-  color("Gray") blk(cx+1, zr-15.5, y, cx+13.5, zr, y+12.5);                       // Girard GSWH-2 in sink base
+  color("White") blk(cx+1, zr-14.19, y, cx+14.86, zr, y+20.83);                    // Rheem XE06MT06U0 6 gal electric in sink base
   color("Black") blk(cx+37, zr-24, y+36, cx+52, zr-1, y+36.3);                     // True Induction TI-2BN cooktop
   // Thetford Porta Potti 565E (17.6 H x 15.2 W x 17.7 D) on a pull-out tray in the last 18" counter bay
   color("White") blk(cx+ctrL-17.35, zr-24.125, y+1.35, cx+ctrL-2.15, zr-6.425, y+18.95);

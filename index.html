@@ -326,9 +326,9 @@ const kit=G.kit=grp('kit');
  // True Induction TI-2BN 120 V 2-burner induction cooktop, 15 W x 23 D, front/back burners, cutout 14-1/4 x 22
  B(cx+37,y+36,zr-24,cx+52,y+36.3,zr-1,mat(0x111317,{metalness:.3,roughness:.15}),kit);
  for(const zz of[zr-18,zr-7])B(cx+40.5,y+36.31,zz-3.5,cx+48.5,y+36.33,zz+3.5,mat(0x3a3f46),kit);
- // Girard GSWH-2 tankless LP water heater (12.5 x 12.5 x 15.5) in the sink base against the right wall; 13 x 13 exterior cut-out
- B(cx+1,y,zr-15.5,cx+13.5,y+12.5,zr,mat(0x9aa0a6,{metalness:.5}),kit);
- B(cx+.75,y-.25,hw,cx+13.75,y+12.75,hw+.3,mat(0x30353a),kit);
+ // Rheem XE06MT06U0 6 gal 120 V 1440 W plug-in mini-tank (20.83 H x 13.86 W x 14.19 D, 3/4" NPT on top), on the floor of the sink base against the right wall; no exterior opening
+ B(cx+1,y,zr-14.19,cx+14.86,y+20.83,zr,mat(0xeeeeea),kit);
+ B(cx+3,y+20.83,zr-8,cx+12.86,y+21.4,zr-6,mat(0x9aa0a6,{metalness:.6}),kit);
  // IKEA SEKTION uppers, 15" deep, 20" tall, tops held 1.5" below the stowed roll-up door; open microwave cubby over the fridge;
  // over the counter 36x15x30 (over window) + 18x15x30 + 18x15x30 (rear). Bottoms at 64" clear the 61" window head.
  const yc=yDeck+P.doorH-1.5,cab=mat(0xf3f1ec),door=mat(0xe4dfd5);   // yc = top of the uppers (under the door)
@@ -448,7 +448,7 @@ const el=G.elec=grp('elec');
  // DC distribution (fuse centre on the cab wall):
  //  + bus bar (Blue Sea 600 A PowerBar) -> MEGA fuse holders: inverter 400 A | MPPT 1 60 A | MPPT 2 60 A | MPPT 3 40 A | Orion XS 60 A | 5026 100 A
  //  - bus bar (Blue Sea 600 A PowerBar): all negatives, via the LiTime monitor shunt
- //  Blue Sea 5026 (ATC): fridge 20 | pump 15 | Girard 5 | lights bed 5 | lights living 5 | battery monitor 1 | spares
+ //  Blue Sea 5026 (ATC): fridge 20 | pump 15 | spare 5 | lights bed 5 | lights living 5 | battery monitor 1 | spares
  // DC fuse centre on the cab wall above the fresh tank (reach it by crawling through the storage door):
  //  row y 31-34: Class-T 400 A -> manual main battery switch (Blue Sea m-Series, on/off) -> LiTime 500 A monitor shunt
  //  row y 22-29: + bus bar with MEGA fuse holders | - bus bar | Blue Sea 5026 fuse block
@@ -486,7 +486,6 @@ const el=G.elec=grp('elec');
  W([[x0+178,yl,-cav],[x0+178,yF+48,-cav]],Y);
  W([[x0+1.5,yF+24,6],[xc,yF+24,6],[xc,yF+26,6],[xc,yF+26,cav],[x0+P.bedW+P.kOff+12,yF+26,cav],[x0+P.bedW+P.kOff+12,yF+10,cav]],O2);   // fridge, own 20 A fuse (cab wall -> right-wall cavity)
  W([[x0+1.5,yF+22,5.5],[xc,yF+22,5.5],[xc,yF+21,5.5],[xc,yF+21,31],[x0+7,yF+21,31],[x0+7,yF+4.6,31]],O2);                              // pump 15 A
- W([[x0+1.5,yF+22,7],[xc,yF+22,7],[xc,yF+27,7],[xc,yF+27,cav-.3],[cx+7,yF+27,cav-.3],[cx+7,yF+12.6,cav-.3]],O2);                              // Girard 5 A
  const RD=mat(0xb3261e),hv=(pts,r=.55)=>{for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]];
    B(Math.min(a[0],b[0])-r,Math.min(a[1],b[1])-r,Math.min(a[2],b[2])-r,Math.max(a[0],b[0])+r,Math.max(a[1],b[1])+r,Math.max(a[2],b[2])+r,RD,el);}};
  // battery bank (2/0) -> Class-T -> main switch -> + bus bar; negatives -> shunt -> - bus bar. Up over the fresh tank to the cab wall.
@@ -523,10 +522,13 @@ const el=G.elec=grp('elec');
  W([[x0+34,yF+24,-41],[x0+34,yF+24,-cav],[x0+34,yF+36,-cav],[xc,yF+36,-cav],[xc,yCeil-tc-8,-cav],[xc,yCeil-tc-8,12],[x0+.5,yCeil-tc-8,12]],0x1f6f4a); // mini split 15 A
  // alternator charging: truck starter battery (+ fuse at battery) -> 4 AWG under the box -> up into left wall -> Orion XS 12/12-50 -> MEGA holder
  hv([[-40,-3,-22],[x0+32,-3,-22],[x0+32,-3,-41.5],[x0+32,yF+28,-41.5]],.35);
- B(-44,-5,-24,-36,-1,-20,mat(0x1d1d1d),el);                                                   // starter-battery fuse (in chassis, ahead of box)                        // Girard 5 A
+ B(-44,-5,-24,-36,-1,-20,mat(0x1d1d1d),el);                                                   // starter-battery fuse (in chassis, ahead of box)
  // 120 V (black): kitchen circuit across under-bed floor, then in right-wall cavity; general circuit in left wall, over the door
  W([[x0+38,yF+14,-cav],[x0+33,yF+14,-cav],[x0+33,yF+10,-cav],[x0+33,yF+10,cav],[x0+33,yF+12,cav],[cx+50,yF+12,cav],[cx+50,yF+44,cav]],K);
- W([[cx+40,yF+12,cav],[cx+40,yF+44,cav]],K);                                                   // kitchen counter GFCI #2 (same 20 A circuit)
+ W([[cx+40,yF+12,cav],[cx+40,yF+44,cav]],K);
+ // water heater: dedicated 20 A, 12/2 -> switched outlet in the sink base (switch it on only in sun hours / on shore power)
+ W([[x0+38,yF+23,-cav],[x0+36,yF+23,-cav],[x0+36,yF+9.5,-cav],[x0+36,yF+9.5,cav],[x0+36,yF+11,cav],[cx+8,yF+11,cav],[cx+8,yF+24,cav]],0xc9a227);
+ B(cx+6.9,yF+23,zi-tw-.4,cx+9.1,yF+27,zi-tw,mat(0xf4f4f0),el);                                                   // kitchen counter GFCI #2 (same 20 A circuit)
  W([[x0+38,yF+20,-cav],[x0+31.5,yF+20,-cav],[x0+31.5,yF+11.5,-cav],[x0+31.5,yF+11.5,cav],[x0+31.5,yF+13.5,cav],[cx+44,yF+13.5,cav],[cx+44,yF+20,cav]],0x7a4a1e); // cooktop: dedicated 20 A, 12 AWG
  W([[x0+38,yF+22,-cav],[x0+30.5,yF+22,-cav],[x0+30.5,yF+13,-cav],[x0+30.5,yF+13,cav],[x0+30.5,yF+15,cav],[cx-12,yF+15,cav],[cx-12,yF+70,cav]],0x5b2a86); // microwave: dedicated 20 A, 12 AWG
  W([[x0+38,yF+17,-cav],[x0+170,yF+17,-cav],[x0+170,yF+18,-cav]],K);                       // general 15 A: bed + garage outlets
@@ -547,12 +549,12 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
  pipe([[x0+10,y+1.5,27.4],[x0+10,y+1.5,29.4]],CW,.45);                              // tank -> pump
  // cold 3/4": pump -> over the diesel duct -> into right-wall cavity -> along to sink base
  pipe([[x0+12,y+3.5,32],[x0+16,y+3.5,32],[x0+16,y+3.5,cw],[cx+18,y+3.5,cw],[cx+18,y+18,cw],[cx+18,y+18,zr-2],[cx+18,y+33,zr-2]],CW,.45);
- pipe([[cx+3,y+3.5,cw],[cx+3,y+3.5,zr-1]],CW);                                      // cold -> Girard inlet (sink base)
+ pipe([[cx+3,y+3.5,cw],[cx+3,y+23,cw],[cx+3,y+23,zr-7],[cx+4,y+23,zr-7],[cx+4,y+21.4,zr-7]],CW);   // cold -> water-heater inlet (top)
  // (no toilet plumbing: cassette toilet)
 
  pipe([[sx+17,y+3.5,cw],[sx+17,y+52,cw],[sx+17,y+52,zr]],CW);                       // shower valve, cold (in wall behind stall)
- // hot 1/2": Girard outlet -> cavity -> shower valve + sink
- pipe([[cx+11,y+6,zr-1],[cx+11,y+6,hwz],[cx+21.5,y+6,hwz],[cx+21.5,y+18,hwz],[cx+21.5,y+18,zr-2],[cx+21.5,y+33,zr-2]],HW);
+ // hot 1/2": water-heater outlet (top) -> cavity -> shower valve + sink
+ pipe([[cx+11.5,y+21.4,zr-7],[cx+11.5,y+24,zr-7],[cx+11.5,y+24,hwz],[cx+11,y+24,hwz],[cx+11,y+6,hwz],[cx+21.5,y+6,hwz],[cx+21.5,y+18,hwz],[cx+21.5,y+18,zr-2],[cx+21.5,y+33,zr-2]],HW);
  pipe([[cx+11,y+6,hwz],[sx+19,y+6,hwz],[sx+19,y+52,hwz],[sx+19,y+52,zr]],HW);
  // drains: shower -> trap in platform -> grey tank directly below; sink -> trap + AAV -> floor -> tank
  pipe([[sx+18,y+7,zr-16],[sx+18,6,zr-16]],DR,.95);                                    // shower: P-trap in the platform, straight down into the grey tank
@@ -622,7 +624,7 @@ L(`${fi(finW)} finished`,P.extL+6,yF+2,0);
 L(`${fi(finH)} finished ceiling`,xRear-P.doorH-10,(yF+yCeil)/2,-zi+tw+2);
 L(`King ${P.bedW}″ × ${P.bedL}″ @ ${P.bedH}″`,xF+tw+P.bedW/2,yF+P.bedH+P.matt+10,0);
 L('86 gal fresh tank',xF+tw+11,yF+20,0);
-L('Girard tankless',xF+tw+54,yF+16,zi-tw-8);
+L('6 gal electric water heater',xF+tw+54,yF+16,zi-tw-8);
 L('Window 24×15',xF+tw+P.bedW+P.kOff+24.6+14,yF+60,zi-tw-2);
 L('Entry door 24×72',xF+tw+194,yF+80,-zi+tw+2);
 L('Microwave',xF+tw+P.bedW+P.kOff+12,yF+76,zi-tw-14);
