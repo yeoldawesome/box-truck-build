@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Box Truck Budget</title>
+<style>
+   LAYOUT: full-bleed 3D view, spec/toggle panel overlaid (stacks below on phones). */
+:root{color-scheme:light dark;--bg:light-dark(#e9edf1,#0e1319);--ink:light-dark(#121820,#e6ecf2);--mut:light-dark(#566270,#94a2b0);--pan:light-dark(#ffffffee,#161d26ee);--line:light-dark(#d3d9e0,#26303b);--acc:#ff7a1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--pan);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+h1{font-size:18px;margin:0}
+.act{display:flex;gap:8px;flex-wrap:wrap}
+a.btn{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:6px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px}
+a.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:16px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.card span{color:var(--mut);font-size:13px}
+input[type=search]{width:100%;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--pan);color:var(--ink);font:inherit;margin-bottom:12px}
+.tw{overflow:auto;background:var(--pan);border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{position:sticky;top:0;background:var(--pan);text-align:left;padding:8px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.cat td{font-weight:700;background:color-mix(in srgb,var(--acc) 10%,transparent)}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.mut{color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <h1>Parts budget — 18 ft box conversion</h1>
+ <div class="act"><a class="btn pri" href="index.html">← Back to 3D model</a><a class="btn" id="dl" href="#" download="Box Truck Budget.csv">Download CSV</a></div>
+</header>
+<main>
+ <div class="sum" id="sum"></div>
+ <input type="search" id="q" placeholder="Filter items (e.g. solar, plumbing, IKEA)…" aria-label="Filter items">
+ <div class="tw"><table id="t"><tbody><tr><td class="mut">Loading…</td></tr></tbody></table></div>
+ <p class="mut" id="foot"></p>
+</main>
+<script>
+const SRC=['budget.csv','docs/Box%20Truck%20Budget.csv','../docs/Box%20Truck%20Budget.csv','https://raw.githubusercontent.com/yeoldawesome/box-truck-build/main/docs/Box%20Truck%20Budget.csv'],
+ GH='https://github.com/yeoldawesome/box-truck-build/blob/main/docs/Box%20Truck%20Budget.csv';
+const parse=t=>{const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c;}
+ if(f||r.length){r.push(f);rows.push(r)}return rows};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+let D=[],TOT=[];
+const draw=()=>{const q=document.getElementById('q').value.trim().toLowerCase(),cats={};
+ const rows=D.filter(x=>!q||x.slice(0,3).concat(x[9]).join(' ').toLowerCase().includes(q));
+ for(const x of rows){(cats[x[0]]=cats[x[0]]||[]).push(x)}
+ let h='<thead><tr><th>Item</th><th>Model / spec</th><th class="n">Qty</th><th class="n">Unit low</th><th class="n">Unit high</th><th class="n">Total low</th><th class="n">Total high</th><th>Basis</th></tr></thead><tbody>';
+ for(const[c,xs]of Object.entries(cats)){const lo=xs.filter(x=>!x[10]).reduce((a,x)=>a+ +x[7],0),hi=xs.filter(x=>!x[10]).reduce((a,x)=>a+ +x[8],0);
+  h+=`<tr class="cat"><td colspan="5">${esc(c)}</td><td class="n">${$(lo)}</td><td class="n">${$(hi)}</td><td></td></tr>`;
+  for(const x of xs)h+=`<tr><td>${esc(x[1])}${x[10]?` <em>(${esc(x[10])})</em>`:''}${x[11]?`<div class="mut">${esc(x[11])}</div>`:''}</td><td>${esc(x[2])}</td><td class="n">${esc(x[3])} ${esc(x[4])}</td><td class="n">${$(x[5])}</td><td class="n">${$(x[6])}</td><td class="n">${$(x[7])}</td><td class="n">${$(x[8])}</td><td class="mut">${esc(x[9])}</td></tr>`}
+ if(!q)for(const t of TOT)h+=`<tr class="tot"><td colspan="5">${esc(t[0])}</td><td class="n">${$(t[7])}</td><td class="n">${$(t[8])}</td><td></td></tr>`;
+ document.getElementById('t').innerHTML=h+'</tbody>';};
+(async()=>{for(const u of SRC){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const rows=parse(await r.text());
+  D=rows.slice(1).filter(x=>x.length>8&&x[1]&&!/^TOTAL/.test(x[0]));TOT=rows.filter(x=>/^TOTAL/.test(x[0]||''));
+  const req=TOT[0],cats=new Set(D.map(x=>x[0].split(' - ')[0].split(' (')[0]));
+  document.getElementById('sum').innerHTML=`<div class="card"><b>${$(req[7])} – ${$(req[8])}</b><span>Total, parts (DIY)</span></div><div class="card"><b>${D.length}</b><span>line items</span></div><div class="card"><b>${cats.size}</b><span>categories</span></div>`;
+  const f=rows.find(x=>/^Excludes/.test(x[0]||''));document.getElementById('foot').textContent=f?f[0]:'';
+  document.getElementById('dl').href=u;draw();return}catch(e){}}
+ document.getElementById('t').innerHTML=`<tbody><tr><td>Couldn't load the budget. <a href="${GH}">Open it on GitHub</a>.</td></tr></tbody>`;document.getElementById('dl').href=GH;})();
+document.getElementById('q').addEventListener('input',draw);
+</script>
+</body>
+</html>
