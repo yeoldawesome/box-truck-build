@@ -18,7 +18,7 @@ showLining = true;
 bedW = 76;  bedL = 80;  matt = 10;  bedH = 42;
 showBed = true;
 showSystems = true;   // tanks, pump, 12 V, water heater, shower, kitchen, Gold Wing envelope, solar + A/C
-doorOpen = true;          // swing doors folded back
+doorOpen = true;          // roll-up stowed overhead
 showRoof = true;
 showRightWall = true;
 
@@ -60,9 +60,9 @@ module rearFrameAssy() color("Silver") {
   blk(xRear, hw-pw, yDeck, extL, hw, yTop);
   blk(xRear, -hw+pw, yDeck+doorH, extL, hw-pw, yTop);   // header
 }
-module door() color("LightGray")      // double swing-out rear doors (closed, or folded flat against the sides)
-  if (doorOpen) for (s = [-1, 1]) blk(extL-49.5, s*(extW/2+0.1), yDeck, extL, s*(extW/2+1.6), yDeck+doorH+2);
-  else          blk(extL, -extW/2-1.5, yDeck, extL+1.5, extW/2+1.5, yDeck+doorH+2);
+module door() color("LightGray")      // stock roll-up rear door: closed, or stowed on its ceiling tracks
+  if (doorOpen) blk(xRear-doorH, -doorW/2, yDeck+doorH+1, xRear, doorW/2, yDeck+doorH+2);
+  else          blk(xRear+0.5, -doorW/2, yDeck, xRear+1.5, doorW/2, yDeck+doorH);
 
 module lining() {   // framing + foam drawn as one layer
   color("Pink")      blk(xF, -zi, yDeck, xRear, zi, yDeck+fur);              // floor XPS
@@ -93,12 +93,12 @@ module systems() {
   x0 = xF + tw;  zr = zi - tw;  y = yF;
   color("WhiteSmoke") blk(x0, -54.75/2, y, x0+21.75, 54.75/2, y+17.75);          // EPI 0165W 86 gal fresh tank
   color("Black")      blk(x0+2, 54.75/2+2, y, x0+12, 54.75/2+6.84, y+4.55);       // Remco Aquajet 55AQUAJET-ARV
-  for (i = [0:5]) let(bz = -38.7+i*12.9) color("DarkSlateGray")
-    blk(x0+22.5, bz, y, x0+29.36, bz+12.76, y+8.95);                              // Battle Born BB10012 x6 (row behind tank)
+  for (i = [0:2]) let(bz = -32.3+i*21.55) color("DarkSlateGray")
+    blk(x0+22.5, bz, y, x0+31.95, bz+20.55, y+8.58);                              // LiTime 12V 280Ah x3 (row behind tank)
   color("SteelBlue") {
-    for (mx = [2, 12]) blk(x0+mx, -zr, y+14, x0+mx+8.4, -zr+4, y+23.8);          // SmartSolar MPPT 150/60 x2
+    for (mx = [2, 12.3]) blk(x0+mx, -zr, y+14, x0+mx+9.29, -zr+4.69, y+27.39);   // EPEver Tracer 6415AN x2
     blk(x0+22, -zr, y+14, x0+26.85, -zr+1.6, y+19.4);                             // Orion XS 12/12-50
-    blk(x0, -38.5, y+10, x0+5.83, -27.6, y+32.76);   // on cab wall                            // MultiPlus-II 12/3000/120-50
+    blk(x0, -38.5, y+10, x0+7.09, -31.22, y+26.54);  // on cab wall                            // LiTime 3000 W inverter charger
   }
   color("Tan") blk(x0+bedW-23, -zr, y, x0+bedW, zr-32, y+35.5);                  // 5 clothes drawers + pull-out nightstand (top-left, Accuride 9308E)
   color("DimGray") blk(65.7, sillGap/2+3, -2, 113.2, sillGap/2+27.5, 6);              // 30 gal grey tank EPI 4692, under the shower, outboard right rail
@@ -126,7 +126,7 @@ module systems() {
   color("Black") blk(cx+37, zr-24, y+36, cx+52, zr-1, y+36.3);                     // True Induction TI-2BN cooktop
   // Thetford Porta Potti 565E (17.6 H x 15.2 W x 17.7 D) on a pull-out tray in the last 18" counter bay
   color("White") blk(cx+ctrL-17.35, zr-24.125, y+1.35, cx+ctrL-2.15, zr-6.425, y+18.95);
-  // 2003 Gold Wing envelope 103.7 x 37.2 x 57.2, left lane, rear at swing doors
+  // 2003 Gold Wing envelope 103.7 x 37.2 x 57.2, left lane, rear at the roll-up door
   color("DarkRed", 0.5) blk(xRear-2-103.7, -zr+2.4, y, xRear-2, -zr+39.6, y+57.2);
   // roof: 4 used ~400 W panels (~79 x 40), 2 x 2
   for (px = [8, 88.5], pz = [-40.75, 0.75])

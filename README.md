@@ -30,7 +30,7 @@ Structure (assumed): two longsills on the 34″ chassis frame, 3″ crossmembers
 
 ## Insulation & interior finish
 
-Built inward from the box's existing liner. All framing 16″ o.c. Rear roll-up door replaced by swing doors (see BOM).
+Built inward from the box's existing liner. All framing 16″ o.c. Rear roll-up door kept (cheapest); the top of both side walls is left clear for its ceiling tracks over the rear ≈ 93″, and the kitchen uppers sit under it.
 
 | | Walls (sides + cab wall) | Ceiling | Floor |
 |---|---|---|---|
@@ -67,10 +67,10 @@ King mattress (76″ × 80″, 10″ thick) turned sideways at the cab end — 8
 
 | Use | Part | Notes |
 |---|---|---|
-| Campground pedestal | Furrion 30 A inlet (F30INS / F30ITS), 30 A RV cord | 10/3 to MultiPlus-II AC-in through a 30 A breaker |
-| House wall outlet | Camco PowerGrip dogbone 55163 (15 A male → 30 A female) | Set the MultiPlus input current limit to ≈ 12–15 A (VictronConnect) so it charges without tripping the house breaker |
+| Campground pedestal | Furrion 30 A inlet (F30INS / F30ITS), 30 A RV cord | 10/3 to inverter charger AC-in through a 30 A breaker |
+| House wall outlet | Camco PowerGrip dogbone 55163 (15 A male → 30 A female) | Set the inverter charger's charge current low (≈ 15–20 A) on a house outlet (LiTime setting; was VictronConnect) so it charges without tripping the house breaker |
 
-The MultiPlus passes shore power through to all 120 V outlets and charges the 600 Ah bank at the same time.
+The inverter charger passes shore power through to all 120 V outlets and charges the 840 Ah bank (45 A max — solar does most of the charging) at the same time.
 
 ## Plumbing
 
@@ -101,18 +101,18 @@ DC protection lives in one **fuse centre** on the cab wall above the fresh tank;
 | Device | Protects | Fuse |
 |---|---|---|
 | Class-T fuse at battery positive | Whole bank / main cables | 400 A |
-| Victron Lynx Distributor A (MEGA) | MultiPlus-II 12/3000 | 400 A (Victron spec) |
+| Victron Lynx Distributor A (MEGA) | inverter charger | 400 A (Victron spec) |
 |  | Blue Sea 5026 feed | 100 A (block max) |
 | Victron Lynx Distributor B (MEGA) | MPPT 1, MPPT 2, Orion XS | per Victron manuals |
 | Blue Sea 5026 12-circuit ATC block | **Fridge** (own fuse) | 20 A |
 |  | Water pump / Girard / lights bed / lights living / BMV / RBS control | 15 / 5 / 5 / 5 / 1 / 2 A |
-| 120 V panel (one panel, all 120 V) | Main 30 A from MultiPlus AC-out; dedicated 20 A each: counter GFCI, cooktop, microwave (12 AWG); **mini split 15 A** (14 AWG); general 15 A bed + garage (14 AWG) | — |
+| 120 V panel (one panel, all 120 V) | Main 30 A from inverter charger AC-out; dedicated 20 A each: counter GFCI, cooktop, microwave (12 AWG); **mini split 15 A** (14 AWG); general 15 A bed + garage (14 AWG) | — |
 
 Note: one panel for all 120 V is fine; a single breaker for everything is not — 15/20 A outlets need branch breakers matched to their wire, and the microwave + 1500 W heater together (~21 A) would trip a single 20 A breaker.
 
 ## Viewer toggles
 
-Labels are off by default; **Doors** hides the entry door and rear swing doors.
+Labels are off by default; **Doors** hides the entry door and the roll-up door; **Door open** shows the roll-up stowed on its ceiling tracks.
 
 ## Electrical runs
 
@@ -127,7 +127,7 @@ Labels are off by default; **Doors** hides the entry door and rear swing doors.
 - **12 V lights:** fuse block → cab-wall cavity → left-wall cavity → a run just under the top plate (bedroom circuit 4″ down, living circuit 6″ down) → at each pod, up through the top plate and across the ceiling *between* two joists in a channel cut in the foam → pods. Nothing crosses a joist and nothing is exposed. Bed dimmer at the bed, living dimmer by the entry door. 16 AWG
 - **A/C:** 120 V mini split on its own 15 A breaker → through the cab-wall cavity → up to the indoor head over the bed.
 - **12 V fridge:** dedicated fused run along the under-bed floor to the right wall.
-- **120 V:** MultiPlus-II AC-out → sub-panel. Kitchen 20 A circuit crosses under the bed floor, then runs horizontally through bored 2×3 studs (centered = 1¼″ from each face) to the counter GFCIs and the microwave outlet. General 15 A circuit runs the left wall, jumping over the entry-door header, to the bed and garage outlets.
+- **120 V:** inverter charger AC-out → sub-panel. Kitchen 20 A circuit crosses under the bed floor, then runs horizontally through bored 2×3 studs (centered = 1¼″ from each face) to the counter GFCIs and the microwave outlet. General 15 A circuit runs the left wall, jumping over the entry-door header, to the bed and garage outlets.
 
 ## Floor and sealing
 
@@ -141,7 +141,7 @@ Labels are off by default; **Doors** hides the entry door and rear swing doors.
 
 ## Layout
 
-Cab end: sideways **king** bed with 2 clothes drawers, a pull-out nightstand, a storage door into a deep corner bin and a systems bay underneath. **Right side**, front to back: shower (grey tank below) → 8 cu ft fridge on a 3″ plinth (microwave above) → 72″ counter to the rear doors (sink under the window, induction cooktop, toilet drawer in the last 18″ bay — the counter over it is prep space). **Left side**: 42″ × ≈ 137″ lane for the Gold Wing, loading through the rear swing doors; entry door near the rear, opening into the lane.
+Cab end: sideways **king** bed with 2 clothes drawers, a pull-out nightstand, a storage door into a deep corner bin and a systems bay underneath. **Right side**, front to back: shower (grey tank below) → 8 cu ft fridge on a 3″ plinth (microwave above) → 72″ counter to the rear doors (sink under the window, induction cooktop, toilet drawer in the last 18″ bay — the counter over it is prep space). **Left side**: 42″ × ≈ 137″ lane for the Gold Wing, loading through the rear roll-up door; entry door near the rear, opening into the lane.
 
 ## Toilet (no plumbing)
 
@@ -157,8 +157,8 @@ Cab end: sideways **king** bed with 2 clothes drawers, a pull-out nightstand, a 
 
 | Zone (from cab wall) | Contents |
 |---|---|
-| 0–22″ | 86 gal fresh tank (center), Aquajet pump + fill (right); cab wall: MultiPlus-II |
-| 22–37″ | 6 × Battle Born in one row across under a ¾″ ply lid; left wall: MPPTs, Orion XS, 120 V breaker panel |
+| 0–22″ | 86 gal fresh tank (center), Aquajet pump + fill (right); cab wall: inverter charger |
+| 22–37″ | 3 × LiTime 280 Ah across the box under a ¾″ ply lid; left wall: MPPTs, Orion XS, 120 V breaker panel |
 | 37–76″ | **Head-side column** (street side): 2 clothes drawers (≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides + top slot = pull-out nightstand/table (¾″ ply top with lip, Accuride 9308E 22″ lock-in/lock-out slides, 20″ travel). **Shower-side column**: full-height hinged door (≈ 26″ × 31″, piano hinge + RV push-latch) into one open bin ≈ 59″ wide × 39″ deep × 31″ high — back to the systems-bay wall at 37″ and across into the corner behind the shower. |
 
 Wiring and supply lines stay in the side-wall cavities or under the 52″ line, so nothing crosses the drawer box.
@@ -177,17 +177,17 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Kitchen | Upper cabinets | IKEA SEKTION 24×15×15 (over microwave cubby) + 36×15×30 + 18×15×30 | 78″ run | Flush to ceiling from over the fridge to the counter end; add RV positive latches |
 | Kitchen | Microwave, 0.7 cu ft, 700 W, 120 V | Danby DDMW007501G1 (under-cabinet kit incl.) | 18 × 12.5 × 10.5 | On a shelf in the cubby over the fridge |
 | Openings | Windows (×2) | 30″ × 20″ RV horizontal slider, clear glass (Lippert / AP Products) | 30 × 20 rough opening | Right wall over sink; left wall over bed. Order clamp ring for total wall thickness or build a framed return |
-| Openings | Rear doors | Double swing-out doors replacing the roll-up — body-shop rear-frame swap (Morgan/Supreme-style swing door frame, Powerbrace lock rods) | 88 × 91¼ opening | Removing the roll-up track frees ≈ 6″ of ceiling at the rear |
+| Openings | Rear door | **Stock roll-up kept.** Open, it stows on side tracks ≈ 1–5″ under the ceiling for ≈ 93″ forward — so no wall framing/insulation in that strip, no ceiling lights there, and the kitchen uppers are 20″ boxes with tops 1½″ below the stowed door. Add a removable foam-board panel inside it for Arizona heat. | 88 × 91¼ opening | Rear |
 | Openings | Entry door with screen | Lippert 24″ × 72″ radius entry door (V000381467) | 24 × 72 rough opening | Left wall near the rear (182–206″), opens into the bike lane, so it stays usable with the bike loaded. Needs header in box wall + entry steps |
 | 12 V | Ceiling lights (×10) | Acegoo 2.75″ recessed LED, 12 V, 2.5 W, dimmable | 2¼″ cutout, 0.62″ deep | Two rows; bedroom (4) + living (6) circuits, each on a 12 V dimmer |
 | 12 V | DC fuse block | Blue Sea Systems 5026 (12 circuits + neg bus) | 6½ × 3 5/16 × 1½ | Cab wall (fuse centre) |
-| 120 V | Breaker panel off MultiPlus AC-out | small load center (e.g. Square D QO), 30 A main; 20 A counter GFCI, 20 A cooktop, 20 A microwave, 15 A mini split, 15 A general | — | Left wall, systems bay |
+| 120 V | Breaker panel off inverter charger AC-out | small load center (e.g. Square D QO), 30 A main; 20 A counter GFCI, 20 A cooktop, 20 A microwave, 15 A mini split, 15 A general | — | Left wall, systems bay |
 | 120 V | Outlets (×7) | 20 A GFCI at counter (×2) + duplex (cooktop, microwave, bed, TV at the foot of the bed, garage) | shallow boxes (≤ 2¼″) for 2×3 walls | See model |
-| 12 V | Batteries, 6 × 100 Ah (600 Ah / 7.7 kWh) | Battle Born BB10012 | 12.76 × 6.86 × 8.95 ea | Under bed, left |
-| 12 V | Inverter/charger 3000 VA | Victron MultiPlus-II 12/3000/120-50 | 22.8 × 10.9 × 5.8 | Under bed, left wall |
-| 12 V | Solar charge controllers (2) | Victron SmartSolar MPPT 150/60-MC4 | ≈ 9.8 × 8.4 × 4.0 | Under bed, left wall |
+| 12 V | Batteries, 3 × 280 Ah (840 Ah / 10.75 kWh) | LiTime 12V 280Ah Plus (200 A BMS, low-temp cut-off) | 20.55 × 9.45 × 8.58 ea | Under bed, behind the tank |
+| 12 V | Inverter charger 3000 W | LiTime 3000 W 12 V pure-sine inverter charger (5–45 A charger, auto transfer) | 16.54 × 7.28 × 7.09 | Under bed, cab wall |
+| 12 V | Solar charge controllers (2) | EPEver Tracer 6415AN, 150 V / 60 A (rated 750 W each at 12 V) | 13.39 × 9.29 × 4.69 | Under bed, left wall |
 | 12 V | Alternator charger 50 A | Victron Orion XS 12/12-50 | 5.4 × 4.85 × 1.6 | Under bed, left wall |
-| Roof | Solar, 4 × ≈400 W **used** (≈ 1,600 W) | Facebook Marketplace / Craigslist 72-cell or 108-half-cell residential panels; check for cracks, browned cells, burnt junction boxes; test Voc/Isc in sun before paying | ≈ 79 × 40 × 1.4 ea (varies) | 2 × 2 on Z-brackets/rails; wire 2 in series per SmartSolar 150/60 (≈ 100 V cold Voc, under its 150 V limit) |
+| Roof | Solar, 4 × ≈400 W **used** (≈ 1,600 W) | Facebook Marketplace / Craigslist 72-cell or 108-half-cell residential panels; check for cracks, browned cells, burnt junction boxes; test Voc/Isc in sun before paying | ≈ 79 × 40 × 1.4 ea (varies) | 2 × 2 on Z-brackets/rails; wire 2 in series per EPEver 6415AN (≈ 100 V cold Voc, under its 150 V limit) |
 | A/C | Ductless mini split heat pump, 9,000 BTU, 23 SEER2, 115 V | Pioneer Quantum Ultra 9,000 BTU (WYT009ALSI24RL), ≈ $1,008–1,098 | head 32¼ W × 12 H × 7⅝ D; condenser 31⅞ W × 21⅝ H × 12 D | Head high on the cab wall over the bed; condenser on a steel bracket on the box front above the cab roof; line set through the cab wall. Needs a vacuum + charge check by an HVAC tech. |
 | 12 V | Main battery switch | Blue Sea 7700 ML-RBS 500 A + 2145 remote Contura | — | Cab-wall fuse centre; rocker on the bed frame |
 | 12 V | Battery monitor | Victron BMV-712 Smart (500 A shunt) | head 69 × 69 mm bezel | Bed-frame header; shunt at the cab-wall fuse centre |
@@ -203,7 +203,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | 9k 23 SEER2 mini split via inverter (≈ 250–450 W avg — estimate) | ≈ 25–40 A | 10 (night) | 250–400 |
 | GE 12 V fridge (cycling — estimate) | ≈ 3–4 A | 24 | ≈ 75–100 |
 | Pump, lights, fans, water heater, phones | — | — | ≈ 50 |
-| **Total** | | | **≈ 375–550 of 600 Ah with A/C all night; ≈ 125–150 without it** |
+| **Total** | | | **≈ 515–685 Ah on a hot Arizona night with A/C — fits the 840 Ah bank; ≈ 125–150 without it** |
 
 ≈ 1,600 W of used solar ≈ 300–480 Ah/day in good sun (used panels often make ~10–15 % under their label); Orion XS adds up to 50 A while driving.
 
@@ -237,13 +237,13 @@ Rear-axle position depends on the wheelbase; body-builder practice (NTEA) puts 6
 
 | Breaker | Load | Wire |
 |---|---|---|
-| 30 A main | MultiPlus-II AC-out | 10 AWG |
+| 30 A main | inverter charger AC-out | 10 AWG |
 | 20 A | Counter GFCI ×2 | 12 AWG |
 | 20 A | Induction cooktop (dedicated) | 12 AWG |
 | 20 A | Microwave (dedicated) | 12 AWG |
 | 15 A | General: bed, TV (foot of bed, right wall, 67″ up) + garage outlets | 14 AWG |
 
-Off-grid the MultiPlus-II 3000 (≈ 2,400 W continuous) can't run the cooktop, microwave and mini split all at once: use one big load at a time on the inverter.
+Off-grid the 3000 W inverter can't run the cooktop, microwave and mini split all at once: use one big load at a time on the inverter.
 
 ## Under-bed cabinet
 
@@ -253,16 +253,17 @@ Off-grid the MultiPlus-II 3000 (≈ 2,400 W continuous) can't run the cooktop, m
 | Face frame | ¾″ × 1½″ pine stiles at the outer edge, the column split and the shower edge; rail under the top |
 | Head-side column | 2 drawer boxes (½″ ply, ≈ 25″ W × 22″ D × 8½″ H) on Knape & Vogt KV8400 22″ RV stay-close slides; pull-out nightstand on top (Accuride 9308E lock-in/out) |
 | Shower-side column | Full-height door (≈ 26″ × 31″, piano hinge + RV push latch) into an open bin with **no back wall** — crawl straight through to the systems bay and the fuse centre |
-| Systems bay (behind) | Fresh tank, pump, batteries (ply lid), MultiPlus, fuse centre on the cab wall; MPPTs/Orion and 120 V panel on the left wall |
+| Systems bay (behind) | Fresh tank, pump, batteries (ply lid), inverter charger, fuse centre on the cab wall; MPPTs/Orion and 120 V panel on the left wall |
 | Bed frame front | BMV-712 display + main-switch rocker in the doubled 2×6 header, beside the nightstand |
 
 ## Budget (parts, DIY labour, no truck) — Dec 2026
 
 | Item | Low | High | Basis |
 |---|---|---|---|
-| 6 × Battle Born BB10012 | 4,794 | 4,794 | $799 ea (Battle Born sale price) |
-| Victron MultiPlus-II 12/3000 | 1,006 | 1,006 | retail listing |
-| 2 × MPPT 150/60, Orion XS, 2 × Lynx, Class-T, 5026 block, 2/0 + branch cable | 2,000 | 2,700 | estimate |
+| 3 × LiTime 12V 280Ah Plus (840 Ah) | 1,338 | 1,740 | $446–580 ea (LiTime listings) |
+| LiTime 3000 W 12 V inverter charger | 550 | 750 | estimate — check current price |
+| 2 × EPEver Tracer 6415AN MPPT | 472 | 500 | $236–250 ea |
+| Orion XS, 2 × Lynx, Class-T, 5026 block, 2/0 + branch cable | 1,200 | 1,700 | estimate |
 | Blue Sea 7700 ML-RBS main switch | 239 | 239 | retail listing |
 | Victron BMV-712 Smart | 160 | 170 | retail listings |
 | **Used solar, 4 × ≈400 W** | 160 | 960 | $0.10–0.60/W used-market range |
@@ -282,10 +283,9 @@ Off-grid the MultiPlus-II 3000 (≈ 2,400 W continuous) can't run the cooktop, m
 | Framing, R-13, polyiso, XPS floor, ply, pine T&G | 2,800 | 3,800 | estimate |
 | Sealants (Sikaflex-221, Eternabond, foam, foil tape) | 100 | 200 | estimate |
 | 2 windows + entry door | 1,100 | 1,900 | estimate |
-| Rear swing-door conversion (body shop) | 2,500 | 6,000 | estimate |
 | King mattress | 500 | 1,200 | estimate |
 | Bed platform, drawers, storage door, nightstand hardware | 700 | 1,200 | estimate |
 | Misc. hardware, CO/smoke detector, fire extinguisher | 500 | 1,000 | estimate |
-| **Total** | **≈ 24,300** | **≈ 36,000** | |
+| **Total** | **≈ 17,600** | **≈ 26,200** | |
 
-**Biggest remaining savings:** keep the roll-up door (−$2.5–6k) · generic 100 Ah LiFePO4 instead of Battle Born (≈ −$1,450 for six) · used appliances from Marketplace · swap the shower stall for a DIY tiled or FRP pan.
+**Remaining savings if needed:** cheaper bus bars instead of Victron Lynx · used appliances from Marketplace · skip the BMV/remote switch (free battery apps + a manual switch).
