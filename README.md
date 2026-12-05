@@ -6,7 +6,7 @@
 
 | Path | What |
 |---|---|
-| `index.html` | GitHub Pages entry (Pages → Deploy from branch `main`, root): redirects to the 3D viewer. Live at https://yeoldawesome.github.io/box-truck-build/ |
+| `index.html` | GitHub Pages entry (Deploy from branch `main`, root) — a copy of `viewer/index.html`, so the 3D model opens right at https://yeoldawesome.github.io/box-truck-build/ (keep the two in sync). |
 | `viewer/index.html` | Interactive three.js model. Open in a browser (or serve with `npx serve viewer`). Cutaway toggles, 1 ft floor grid, dimension labels. |
 | `cad/box.scad` | Same box in OpenSCAD for CAD / STL export: `openscad -o build/box.stl cad/box.scad` |
 | `docs/` | Measurements, notes, layout ideas |
