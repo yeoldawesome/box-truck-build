@@ -452,19 +452,25 @@ const el=G.elec=grp('elec');
  for(const[x,y]of[[x0+20,yF+66],[x0+178,yF+48]])plate(x,y,-1);                         // 12 V dimmers: bed, door
  // 12 V lighting (yellow): bedroom + living circuits, fridge feed (orange)
  const Y=0xf2c230,O2=0xe07a1f,K=0x222222;
- W([[x0+1.5,yF+25,3],[x0+1.5,yF+36.5,3],[x0+1.5,yF+36.5,-cav],[x0+60.3,yF+36.5,-cav],[x0+60.3,yC,-cav],[x0+60.3,yC,-20],[x0+20,yC,-20],[x0+20,yC,20],[x0+56,yC,20]],Y);
- W([[x0+20,yC,-20],[x0+20,yC,-cav],[x0+20,yF+66,-cav]],Y);
- W([[x0+1.5,yF+25,5],[x0+1.5,yF+35.3,5],[x0+1.5,yF+35.3,-cav],[x0+61.4,yF+35.3,-cav],[x0+61.4,yC-1,-cav],[x0+61.4,yC-1,-19],[x0+P.bedW+19,yC-1,-19],[x0+200,yC-1,-19],[x0+200,yC-1,21],[x0+130,yC-1,21]],Y);
- W([[x0+178,yC-1,-19],[x0+178,yC-1,-cav],[x0+178,yF+48,-cav]],Y);
- W([[x0+1.5,yF+24,6],[x0+1.5,yF+26,6],[x0+1.5,yF+26,cav],[x0+P.bedW+P.kOff+12,yF+26,cav],[x0+P.bedW+P.kOff+12,yF+10,cav]],O2);   // fridge, own 20 A fuse
- W([[x0+1.5,yF+22,4],[x0+1.5,yF+28,4],[x0+1.5,yF+28,cav-1.2],[cx+45,yF+28,cav-1.2],[cx+45,yF+5,cav-1.2]],O2);                                  // Webasto, own 15 A fuse
- W([[x0+1.5,yF+22,5.5],[x0+1.5,yF+21,5.5],[x0+1.5,yF+21,31],[x0+7,yF+21,31],[x0+7,yF+4.6,31]],O2);                              // pump 15 A
- W([[x0+1.5,yF+22,7],[x0+1.5,yF+27,7],[x0+1.5,yF+27,cav-.6],[cx+7,yF+27,cav-.6],[cx+7,yF+12.6,cav-.6]],O2);
+ // 12 V lighting, all concealed: fuse block -> into the cab-wall cavity (xc) -> left-wall cavity -> up to a run just under the
+ // top plate -> at each pod x, up through the top plate and ACROSS the ceiling between two joists (parallel to them, in a channel
+ // cut in the foam) -> pods. No ceiling run crosses a joist.
+ const xc=xF+P.stud/2,yb=yCeil-4,yl=yCeil-6,yc1=yCeil-.55,yc2=yCeil-1;
+ W([[x0+1.5,yF+25,3],[xc,yF+25,3],[xc,yF+25,-cav],[xc,yb,-cav],[x0+56,yb,-cav]],Y);                  // bedroom circuit along the left wall
+ for(const x of[20,56])W([[x0+x,yb,-cav],[x0+x,yc1,-cav],[x0+x,yc1,20]],Y);                          // bedroom drops: across the ceiling to both pods
+ W([[x0+20,yb,-cav],[x0+20,yF+66,-cav]],Y);                                                            // bed dimmer leg
+ W([[x0+1.5,yF+25,5],[xc,yF+25,5],[xc,yF+25.8,5],[xc,yF+25.8,-cav],[xc,yl,-cav],[x0+200,yl,-cav]],Y);   // living circuit along the left wall (over the door header)
+ for(const[x,z]of[[P.bedW+19,-20],[130,20],[165,20],[200,20]])W([[x0+x,yl,-cav],[x0+x,yc2,-cav],[x0+x,yc2,z]],Y); // living drops
+ W([[x0+178,yl,-cav],[x0+178,yF+48,-cav]],Y);                                                           // living dimmer by the entry door
+ W([[x0+1.5,yF+24,6],[xc,yF+24,6],[xc,yF+26,6],[xc,yF+26,cav],[x0+P.bedW+P.kOff+12,yF+26,cav],[x0+P.bedW+P.kOff+12,yF+10,cav]],O2);   // fridge, own 20 A fuse (cab wall -> right-wall cavity)
+ W([[x0+1.5,yF+22,4],[xc,yF+22,4],[xc,yF+28,4],[xc,yF+28,cav-.6],[cx+45,yF+28,cav-.6],[cx+45,yF+5,cav-.6]],O2);                                  // Webasto, own 15 A fuse
+ W([[x0+1.5,yF+22,5.5],[xc,yF+22,5.5],[xc,yF+21,5.5],[xc,yF+21,31],[x0+7,yF+21,31],[x0+7,yF+4.6,31]],O2);                              // pump 15 A
+ W([[x0+1.5,yF+22,7],[xc,yF+22,7],[xc,yF+27,7],[xc,yF+27,cav-.3],[cx+7,yF+27,cav-.3],[cx+7,yF+12.6,cav-.3]],O2);                              // Girard 5 A
  const RD=mat(0xb3261e),hv=(pts,r=.55)=>{for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]];
    B(Math.min(a[0],b[0])-r,Math.min(a[1],b[1])-r,Math.min(a[2],b[2])-r,Math.max(a[0],b[0])+r,Math.max(a[1],b[1])+r,Math.max(a[2],b[2])+r,RD,el);}};
  hv([[x0+3.2,yF+25,-18],[x0+25,yF+25,-18],[x0+25,yF+9.5,-18]]);                                 // battery bank -> Lynx (2/0)
  hv([[x0+3.2,yF+28,-20],[x0+6.5,yF+28,-20],[x0+6.5,yF+28,-30],[x0+5.83,yF+28,-30]]);                                                  // Lynx MEGA 400 A -> MultiPlus (2/0)
- hv([[x0+3.2,yF+28,-8],[x0+3.2,yC-2,-8],[x0+120,yC-2,-8],[x0+120,yC,-8]],.35);                                                   // Lynx MEGA 80 A -> RTX 2000 (4 AWG, Dometic harness)
+ hv([[x0+3.2,yF+28,-8],[xc,yF+28,-8],[xc,yF+28,-cav],[xc,yCeil-8,-cav],[x0+120,yCeil-8,-cav],[x0+120,yc1,-cav],[x0+120,yc1,-8],[x0+120,yCeil,-8]],.35); // Lynx 80 A -> RTX 2000: cab wall -> left-wall cavity -> up through the top plate -> across one ceiling bay to the A/C
  hv([[x0+3.2,yF+23,-1],[x0+3.2,yF+23,1]],.3);                                                                                   // Lynx MEGA 100 A -> Blue Sea 5026
  hv([[x0+2,yF+23.8,-40],[x0+2,yF+26,-40],[x0+2,yF+26,-23.5]],.35);                                                              // MPPTs / Orion -> Lynx B
  // alternator charging: truck starter battery (+ fuse at battery) -> 4 AWG under the box -> up into left wall -> Orion XS 12/12-50 -> Lynx B

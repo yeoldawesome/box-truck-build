@@ -119,7 +119,8 @@ Labels are off by default; **Doors** hides the entry door and rear swing doors.
 - Ceiling: lights run in channels cut in the 1½″ foam between joists — not through the 2×2 joists.
 - Photograph every wall with a tape measure in frame before paneling.
 
-- **12 V lights:** fuse block → up the left wall cavity behind the bed → ceiling (in the 2×2 joist/foam layer) → two rows of pods. Bedroom circuit dimmer at the bed, living circuit dimmer by the entry door. 16 AWG is plenty (10 × 2.5 W ≈ 2 A).
+- **12 V lights:** fuse block → cab-wall cavity → left-wall cavity → a run just under the top plate (bedroom circuit 4″ down, living circuit 6″ down) → at each pod, up through the top plate and across the ceiling *between* two joists in a channel cut in the foam → pods. Nothing crosses a joist and nothing is exposed. Bed dimmer at the bed, living dimmer by the entry door. 16 AWG
+- **12 V A/C (RTX 2000):** Lynx 80 A → 4 AWG through the cab-wall cavity → left-wall cavity 8″ below the ceiling → up through the top plate → across one ceiling bay to the A/C. All other 12 V feeds (fridge, Webasto, pump, Girard) leave the fuse block into the cab-wall cavity, then the right-wall cavity.
 - **12 V fridge:** dedicated fused run along the under-bed floor to the right wall.
 - **120 V:** MultiPlus-II AC-out → sub-panel. Kitchen 20 A circuit crosses under the bed floor, then runs horizontally through bored 2×3 studs (centered = 1¼″ from each face) to the counter GFCIs and the microwave outlet. General 15 A circuit runs the left wall, jumping over the entry-door header, to the bed and garage outlets.
 
