@@ -40,6 +40,18 @@ button{font:inherit;font-size:13px;min-height:36px;padding:0 12px;border-radius:
 button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .note{color:var(--mut);font-size:12px;margin:10px 0 0}
 details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:32px;display:flex;align-items:center}
+#bud{width:min(980px,94vw);max-height:88dvh;border:1px solid var(--line);border-radius:10px;padding:0;background:var(--pan);color:var(--ink)}
+#bud::backdrop{background:rgba(0,0,0,.45)}
+#bud header{position:sticky;top:0;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--pan);border-bottom:1px solid var(--line)}
+#bud h2{font-size:16px;margin:0}
+#bud .bw{overflow:auto;max-height:calc(88dvh - 60px);padding:0 16px 16px}
+#bud table{font-size:12px}
+#bud th{position:sticky;top:0;background:var(--pan);text-align:left;padding:6px 6px 6px 0;border-bottom:1px solid var(--line);font-weight:600}
+#bud td{padding:4px 6px 4px 0;vertical-align:top}
+#bud td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#bud tr.cat td{font-weight:600;padding-top:10px;color:var(--acc)}
+#bud tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+#bud a{color:var(--acc)}
 @media(max-width:600px){
  #app{height:auto}
  body{overflow:auto}
@@ -47,6 +59,35 @@ details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:32px;di
  #pan{position:static;width:auto;max-height:none;margin:10px;backdrop-filter:none}
 }
 </style>
+<dialog id="bud" aria-labelledby="budT">
+ <header><h2 id="budT">Parts budget</h2><span><a id="budDl" href="#" download="Box Truck Budget.csv">Download CSV</a> &nbsp; <button id="budX" type="button">Close</button></span></header>
+ <div class="bw" id="budBody"><p class="note">Loading…</p></div>
+</dialog>
+<script>
+// Budget viewer: loads budget.csv next to this page (GitHub Pages build), else the copy in the GitHub repo.
+(()=>{const SRC=['budget.csv','https://raw.githubusercontent.com/yeoldawesome/box-truck-build/main/docs/Box%20Truck%20Budget.csv'],
+ GH='https://github.com/yeoldawesome/box-truck-build/blob/main/docs/Box%20Truck%20Budget.csv';
+ const parse=t=>{const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+   if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+   else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c;}
+  if(f||r.length){r.push(f);rows.push(r)}return rows};
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const $=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+ let loaded=false;
+ const load=async()=>{const body=document.getElementById('budBody'),dl=document.getElementById('budDl');
+  for(const u of SRC){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const rows=parse(await r.text());
+    const h=rows[0],d=rows.slice(1).filter(x=>x.length>8&&x[1]),tot=rows.filter(x=>/^TOTAL/.test(x[0]||'')),foot=rows.find(x=>/^Excludes/.test(x[0]||''));
+    let html='<table><thead><tr><th>Item</th><th>Model / spec</th><th>Qty</th><th class="n">Low</th><th class="n">High</th><th>Basis</th></tr></thead><tbody>',cat='';
+    for(const x of d){if(x[0]!==cat){cat=x[0];html+=`<tr class="cat"><td colspan="6">${esc(cat)}</td></tr>`}
+     html+=`<tr><td>${esc(x[1])}${x[10]?` <em>(${esc(x[10])})</em>`:''}${x[11]?`<br><span class="note">${esc(x[11])}</span>`:''}</td><td>${esc(x[2])}</td><td>${esc(x[3])} ${esc(x[4])}</td><td class="n">${$(x[7])}</td><td class="n">${$(x[8])}</td><td>${esc(x[9])}</td></tr>`}
+    for(const t of tot)html+=`<tr class="tot"><td colspan="3">${esc(t[0])}</td><td class="n">${$(t[7])}</td><td class="n">${$(t[8])}</td><td></td></tr>`;
+    html+='</tbody></table>'+(foot?`<p class="note">${esc(foot[0])}</p>`:'');
+    body.innerHTML=html;dl.href=u;loaded=true;return}catch(e){}}
+  body.innerHTML=`<p class="note">Couldn't load the budget here. <a href="${GH}" target="_blank" rel="noopener">Open it on GitHub</a>.</p>`;dl.href=GH;};
+ document.getElementById('budBtn').addEventListener('click',()=>{document.getElementById('bud').showModal();if(!loaded)load()});
+ document.getElementById('budX').addEventListener('click',()=>document.getElementById('bud').close());
+})();
+</script>
 <div id="app">
  <div id="view"><p id="msg">Loading 3D model…</p></div>
  <aside id="pan">
@@ -57,6 +98,7 @@ details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:32px;di
   <div class="btns">
    <button data-v="iso">Iso</button><button data-v="rear">Rear</button><button data-v="top">Plan</button><button data-v="side">Side</button>
   </div>
+  <div class="btns"><button id="budBtn" type="button">Budget breakdown (CSV)</button></div>
   <details><summary>Assumptions</summary>
    <p class="note">International built the 4200 chassis only; the box is aftermarket (Morgan, Supreme, etc.). This uses Morgan Gold Star GVSD97 published dims: 18′ 5⅝″ outside length, 17′ 11½″ inside, 96″ wide (92⅜″ inside), 97⅛″ inside height, 88″ × 91¼″ roll-up opening. Conversion: 2×3 stud walls @16″ with 2½″ polyiso, 2×2 ceiling joists with 1½″ polyiso, 1×3 sleeper floor with ¾″ polyiso + ½″ ply, 5/16″ knotty-pine T&G on walls and ceiling. Same body also came 85″/91″/103″ tall — check the body maker's plate on the front wall or door frame. 3″ crossmembers @ 12″ o.c. on longsills spaced for the 34″ chassis frame. Edit <code>P</code> in the script (and <code>cad/box.scad</code>) to match your actual box once measured.</p>
   </details>
