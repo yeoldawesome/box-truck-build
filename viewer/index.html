@@ -65,7 +65,7 @@ details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:32px;di
 </dialog>
 <script>
 // Budget viewer: loads budget.csv next to this page (GitHub Pages build), else the copy in the GitHub repo.
-(()=>{const SRC=['budget.csv','https://raw.githubusercontent.com/yeoldawesome/box-truck-build/main/docs/Box%20Truck%20Budget.csv'],
+(()=>{const SRC=['budget.csv','../docs/Box%20Truck%20Budget.csv','https://raw.githubusercontent.com/yeoldawesome/box-truck-build/main/docs/Box%20Truck%20Budget.csv'],
  GH='https://github.com/yeoldawesome/box-truck-build/blob/main/docs/Box%20Truck%20Budget.csv';
  const parse=t=>{const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
    if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
