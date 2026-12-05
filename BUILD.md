@@ -91,6 +91,8 @@ Ceiling first (planks lengthwise), then walls (vertical). In the rear track zone
 1. Indoor head on the cab wall, condenser on its bracket on the box front; HVAC tech to vacuum and charge-check.
 2. Solar Z-brackets on the roof (into roof bows/rails, butyl + sealant), 5 used panels; strings: 2-in-series per EPEver 6415AN, the 5th panel alone on the 4210AN. Never 3 in series.
 
+See **Solar wiring** below for the strings, breakers and wire sizes.
+
 ### 12 — Commission
 1. With the main switch off: check every fuse size, torque every lug, check polarity.
 2. Set charge profiles to LiTime's recommended LiFePO4 values on the inverter charger, all three MPPTs and the Orion (no equalise, no temperature compensation).
@@ -185,3 +187,26 @@ Ceiling first (planks lengthwise), then walls (vertical). In the rear track zone
 
 ### Panelling (5/16″ pine T&G)
 Walls ≈ 94⅞″ tall planks (87½″ in the rear track zone), ceiling planks lengthwise; ≈ 510 sq ft incl. 10 % waste.
+
+## Solar wiring
+
+Five used ≈ 400 W panels, wired as **three strings — one per charge controller**. Read the real **Voc** and **Isc** off each panel's label (figures below assume a typical 72-cell 400 W panel: Voc ≈ 49 V, Isc ≈ 10.5 A) and buy matched pairs for the series strings.
+
+| String | Panels (as on the roof) | Wiring | Cold Voc (×1.12) | PV breaker | Controller | Controller → battery |
+|---|---|---|---|---|---|---|
+| A | front-left + front-right | 2 in **series** | ≈ 110 V (limit 150 V) | 20 A DC | EPEver Tracer 6415AN #1 | 6 AWG, 60 A MEGA on the + bus bar |
+| B | rear-left + rear-right | 2 in **series** | ≈ 110 V (limit 150 V) | 20 A DC | EPEver Tracer 6415AN #2 | 6 AWG, 60 A MEGA |
+| C | 5th panel, crosswise at the rear | single | ≈ 55 V (limit 100 V) | 20 A DC | EPEver Tracer 4210AN | 8 AWG, 40 A MEGA |
+
+**Never put 3 panels in series** — ≈ 165 V cold is over the 150 V limit and will kill the controller.
+
+**Route (shown in the model, Electrical toggle):**
+1. On the roof, MC4 jumper between the two panels of each series string (panel 1 − to panel 2 +).
+2. Each string's home run (+ red, − black, 10 AWG PV wire) runs **under the panels along the street-side roof edge**, clipped to the rails/Z-brackets with UV-rated stainless clips — not lying on the roof.
+3. All six conductors enter through **one roof cable-entry gland** over the cab-wall/left-wall corner (bed it in butyl + Sikaflex, screws into a roof bow).
+4. Down **inside the left-wall cavity**, then along the wall (nail plates at the stud) to the **3-pole DC PV breaker box** on the left wall above MPPT 2 — this is your solar disconnect.
+5. Short leads from the breakers to each controller's PV terminals; controller battery terminals → MEGA fuses on the + bus bar, negatives → − bus bar (through the battery-monitor shunt).
+
+**Wire & parts:** ≈ 100 ft red + 100 ft black 10 AWG PV wire; MC4 connectors + crimper; 3 × 20 A DC PV breakers in a small enclosure; 6 AWG (×2) and 8 AWG controller–battery leads with lugs. Bond the panel frames/rails to the box frame with 10 AWG bare copper and grounding lugs.
+
+**Order to connect:** battery side of each controller first (fuse in), then flip the PV breaker on. Disconnect in the reverse order. Set each controller's battery type to **user/LiFePO4** with LiTime's charge values before turning PV on.
