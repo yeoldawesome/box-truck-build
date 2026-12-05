@@ -82,10 +82,8 @@ The MultiPlus passes shore power through to all 120 V outlets and charges the 60
 
 | Heater | Model | Output | Power | Location |
 |---|---|---|---|---|
-| Diesel (cabin air heat only — not plumbed to water) | Webasto Air Top 2000 STC 12 V diesel kit (P/N 5012557; successor model Air Top Pro 25) | 3,100–7,000 BTU/h | 1.25–2.45 A @ 12 V; 0.03–0.06 gal/h diesel | Kitchen base cabinet; exhaust + combustion air through floor; 60 mm duct to a toe-kick grille; fuel via standpipe in the truck's diesel tank (if gas engine: separate small tank) |
-| Heat pump | Pioneer Quantum Ultra 9,000 BTU mini split (heating mode) | ≈ 750 W max via the inverter | Use on shore power or in shoulder seasons; Webasto covers real cold |
+| Heat pump | Pioneer Quantum Ultra 9,000 BTU mini split (heating mode) | ≈ 750 W max via the inverter | Only heat source; the Quantum Ultra is a low-ambient model, but output falls in hard cold — on shore power when below freezing if possible; see note real cold |
 
-Install the Webasto per its manual: exhaust away from the entry door, window and A/C intake; add a CO detector.
 
 ## Fusing / distribution
 
@@ -107,8 +105,7 @@ DC protection lives in one **fuse centre** on the cab wall above the fresh tank;
 |  | Blue Sea 5026 feed | 100 A (block max) |
 | Victron Lynx Distributor B (MEGA) | MPPT 1, MPPT 2, Orion XS | per Victron manuals |
 | Blue Sea 5026 12-circuit ATC block | **Fridge** (own fuse) | 20 A |
-|  | **Webasto diesel heater** (own fuse) | 15 A (Webasto spec) |
-|  | Water pump / Girard / lights bed / lights living / MaxxFan / BMV / RBS control | 15 / 5 / 5 / 5 / 5 / 1 / 2 A |
+|  | Water pump / Girard / lights bed / lights living / BMV / RBS control | 15 / 5 / 5 / 5 / 1 / 2 A |
 | 120 V panel (one panel, all 120 V) | Main 30 A from MultiPlus AC-out; dedicated 20 A each: counter GFCI, cooktop, microwave (12 AWG); **mini split 15 A** (14 AWG); general 15 A bed + garage (14 AWG) | — |
 
 Note: one panel for all 120 V is fine; a single breaker for everything is not — 15/20 A outlets need branch breakers matched to their wire, and the microwave + 1500 W heater together (~21 A) would trip a single 20 A breaker.
@@ -132,19 +129,15 @@ Labels are off by default; **Doors** hides the entry door and rear swing doors.
 - **12 V fridge:** dedicated fused run along the under-bed floor to the right wall.
 - **120 V:** MultiPlus-II AC-out → sub-panel. Kitchen 20 A circuit crosses under the bed floor, then runs horizontally through bored 2×3 studs (centered = 1¼″ from each face) to the counter GFCIs and the microwave outlet. General 15 A circuit runs the left wall, jumping over the entry-door header, to the bed and garage outlets.
 
-## Floor, sealing and sound deadening
+## Floor and sealing
 
-**Order of work:** seal → sound deadening → MLV → sleepers + XPS → subfloor → walls/ceiling framing + insulation → wiring → paneling.
+**Order of work:** seal → sleepers + XPS → subfloor → walls/ceiling framing + insulation → wiring → paneling.
 
 | Step | Product | Where |
 |---|---|---|
 | Seal skin seams | Sikaflex-221 polyurethane sealant | Every interior joint: deck-to-wall, wall-to-roof, cab-wall corners, rear frame, rivet lines that weep. Outside: Eternabond tape over roof seams/rail joints. |
-| Seal penetrations | Sikaflex-221 + Great Stuff Window & Door foam | Window/door frames, vents, mini-split line-set hole, MaxxFan opening, shore inlet, Girard door, drain/fill holes |
+| Seal penetrations | Sikaflex-221 + Great Stuff Window & Door foam | Window/door frames, vents, mini-split line-set hole, shore inlet, Girard door, drain/fill holes |
 | Air-seal foam | Foil tape on XPS/polyiso seams; low-expansion foam at edges | Floor, ceiling |
-| Sound deadening | **Noico 80 mil** butyl CLD (0.08″, ≈ 0.7 lb/ft²) | On the aluminium skin around the bed: both side walls to 82″ back, the whole cab wall, ceiling over the bed — ≈ 50 % coverage (deadening needs coverage on the panel centres, not 100 %) → ≈ 3 boxes of 36 ft² |
-| Floor sound | 1 lb/ft² mass-loaded vinyl, seams taped | On the deck under the bed zone, below the XPS (road + driveline noise) |
-
-Sound deadening goes on the bare skin *under* the insulation, so it must be in before framing. Box skins are usually aluminium or FRP over posts; CLD sticks to both after a degrease.
 
 ## Layout
 
@@ -179,7 +172,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Water | Grey tank, 30 gal | Elkhart Plastics EPI 4692 (RecPro RP-4692) | 47½ × 24½ × 8 | Under the shower, outboard of the right frame rail, ≥ 6″ ahead of the rear duals |
 | Water | Water heater, tankless LP, 12 V controls | Girard GSWH-2 (2GWHAM) + door kit | 12½ × 12½ × 15½ | Kitchen sink base, right wall, 13″ × 13″ wall cut-out |
 | Bath | One-piece shower, 84″ | Laurel Mountain Sawatch LM3632ASH (Lowe's) | 36 × 32 × 84 | Right wall next to bed, 7″ trap platform |
-| Kitchen | 12 V fridge, 8 cu ft | Dometic DMC4081 | 23.62 W × 27.48 D × 53.54 H | Right side, behind shower; microwave cubby above |
+| Kitchen | 12 V DC fridge, 9.8 cu ft, top freezer | GE GPV10FSNSB (≈ $998) | 23⅝ W × 25¼ D × 59½ H | Right side behind the shower on a 3″ plinth; microwave cubby above |
 | Kitchen | Countertop | IKEA KARLBY oak (98⅜″ slab), cut to 72″ | 72 × 25⅝ × 1½ | Sink under the window + induction cooktop + toilet bay (prep on top) |
 | Kitchen | Upper cabinets | IKEA SEKTION 24×15×15 (over microwave cubby) + 36×15×30 + 18×15×30 | 78″ run | Flush to ceiling from over the fridge to the counter end; add RV positive latches |
 | Kitchen | Microwave, 0.7 cu ft, 700 W, 120 V | Danby DDMW007501G1 (under-cabinet kit incl.) | 18 × 12.5 × 10.5 | On a shelf in the cubby over the fridge |
@@ -196,7 +189,6 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | 12 V | Alternator charger 50 A | Victron Orion XS 12/12-50 | 5.4 × 4.85 × 1.6 | Under bed, left wall |
 | Roof | Solar, 4 × ≈400 W **used** (≈ 1,600 W) | Facebook Marketplace / Craigslist 72-cell or 108-half-cell residential panels; check for cracks, browned cells, burnt junction boxes; test Voc/Isc in sun before paying | ≈ 79 × 40 × 1.4 ea (varies) | 2 × 2 on Z-brackets/rails; wire 2 in series per SmartSolar 150/60 (≈ 100 V cold Voc, under its 150 V limit) |
 | A/C | Ductless mini split heat pump, 9,000 BTU, 23 SEER2, 115 V | Pioneer Quantum Ultra 9,000 BTU (WYT009ALSI24RL), ≈ $1,008–1,098 | head 32¼ W × 12 H × 7⅝ D; condenser 31⅞ W × 21⅝ H × 12 D | Head high on the cab wall over the bed; condenser on a steel bracket on the box front above the cab roof; line set through the cab wall. Needs a vacuum + charge check by an HVAC tech. |
-| Vent | 12 V roof fan, 10-speed, reversible, rain-proof lid | MaxxAir MaxxFan Deluxe (thermostat model) | 14¼″ × 14¼″ roof/ceiling opening; ≈ 5 A | Over the cooktop / toilet drawer, between two ceiling joists (no framing cut); exhausts cooking steam and toilet air, and replaces the A/C on mild nights |
 | 12 V | Main battery switch | Blue Sea 7700 ML-RBS 500 A + 2145 remote Contura | — | Cab-wall fuse centre; rocker on the bed frame |
 | 12 V | Battery monitor | Victron BMV-712 Smart (500 A shunt) | head 69 × 69 mm bezel | Bed-frame header; shunt at the cab-wall fuse centre |
 | Bath | Cassette toilet (no plumbing) | Thetford Porta Potti 565E | 17.6 H × 15.2 W × 17.7 D | Pull-out tray in the rear counter bay |
@@ -209,10 +201,9 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Load | Avg draw | Hours | Ah/day |
 |---|---|---|---|
 | 9k 23 SEER2 mini split via inverter (≈ 250–450 W avg — estimate) | ≈ 25–40 A | 10 (night) | 250–400 |
-| …or MaxxFan only on mild nights | ≈ 2–5 A | 10 | 20–50 |
-| DMC4101 fridge (13 A max, cycling) | ≈ 4 A | 24 | ≈ 100 |
+| GE 12 V fridge (cycling — estimate) | ≈ 3–4 A | 24 | ≈ 75–100 |
 | Pump, lights, fans, water heater, phones | — | — | ≈ 50 |
-| **Total** | | | **≈ 400–550 of 600 Ah with A/C all night; ≈ 170–200 with the fan instead** |
+| **Total** | | | **≈ 375–550 of 600 Ah with A/C all night; ≈ 125–150 without it** |
 
 ≈ 1,600 W of used solar ≈ 300–480 Ah/day in good sun (used panels often make ~10–15 % under their label); Orion XS adds up to 50 A while driving.
 
@@ -230,7 +221,7 @@ Propane tank + regulator in a vented exterior locker; Victron Lynx Distributor/S
 - [x] Water, 12 V, solar, A/C placement
 - [ ] Rear wall / door, ramp, propane locker
 
-## Chassis fit (tanks vs. wheels, frame, diesel supply)
+## Chassis fit (tanks vs. wheels, frame)
 
 Rear-axle position depends on the wheelbase; body-builder practice (NTEA) puts 60–70 % of the body ahead of the rear axle, i.e. ≈ 133–155″ back from the box front on this 221½″ box. The model uses 140″ (`axleX`) — **measure yours**.
 
@@ -240,7 +231,6 @@ Rear-axle position depends on the wheelbase; body-builder practice (NTEA) puts 6
 - **Drains:** both reach the tank above the floor (shower platform / toe-kick / fridge plinth) and drop once into it — no runs under the floor, nothing through the frame.
 - **Dump:** grey's 1½″ valve at the tank's rear corner → 3″ bayonet on the curb side, just ahead of the rear wheels.
 - Winter: exposed tanks need 12 V tank-heater pads or skirting.
-- **Diesel heater fuel:** Webasto standpipe in the truck's own tank (left rail behind the cab) → DP42 pump on the rail → 2 mm line to the heater. The standpipe stops short of the tank bottom, so the heater quits before the engine runs dry.
 
 
 ## 120 V circuits
@@ -280,9 +270,7 @@ Off-grid the MultiPlus-II 3000 (≈ 2,400 W continuous) can't run the cooktop, m
 | 120 V panel, outlets, NM cable, LED pods, shore inlet | 700 | 1,200 | estimate |
 | Pioneer Quantum Ultra 9k 23 SEER2 mini split | 1,008 | 1,100 | retail listings |
 | HVAC vacuum/charge visit + condenser bracket | 250 | 450 | estimate |
-| MaxxFan Deluxe 7500K | 305 | 330 | retail listings |
-| Webasto Air Top 2000 STC kit | 1,565 | 1,565 | retail listing |
-| Dometic DMC4081 fridge | 1,386 | 1,386 | retail listing |
+| GE GPV10FSNSB 12 V fridge | 998 | 998 | retail listing |
 | Girard GSWH-2 | 527 | 650 | retail listings |
 | Fresh tank + Aquajet pump | 600 | 800 | estimate |
 | Grey tank EPI 4692 | 325 | 325 | RecPro |
@@ -292,12 +280,12 @@ Off-grid the MultiPlus-II 3000 (≈ 2,400 W continuous) can't run the cooktop, m
 | IKEA counter + base/upper cabinets | 900 | 1,400 | estimate |
 | Induction cooktop + microwave | 250 | 400 | estimate |
 | Framing, R-13, polyiso, XPS floor, ply, pine T&G | 2,800 | 3,800 | estimate |
-| Noico/Kilmat CLD (3 boxes), MLV, sealants, tapes | 450 | 650 | ≈ $86/box + estimate |
+| Sealants (Sikaflex-221, Eternabond, foam, foil tape) | 100 | 200 | estimate |
 | 2 windows + entry door | 1,100 | 1,900 | estimate |
 | Rear swing-door conversion (body shop) | 2,500 | 6,000 | estimate |
 | King mattress | 500 | 1,200 | estimate |
 | Bed platform, drawers, storage door, nightstand hardware | 700 | 1,200 | estimate |
 | Misc. hardware, CO/smoke detector, fire extinguisher | 500 | 1,000 | estimate |
-| **Total** | **≈ 26,900** | **≈ 38,700** | |
+| **Total** | **≈ 24,300** | **≈ 36,000** | |
 
-**Biggest remaining savings:** keep the roll-up door (−$2.5–6k) · generic 100 Ah LiFePO4 instead of Battle Born (≈ −$1,450 for six) · a used fridge / Webasto from Marketplace · swap the shower stall for a DIY tiled or FRP pan.
+**Biggest remaining savings:** keep the roll-up door (−$2.5–6k) · generic 100 Ah LiFePO4 instead of Battle Born (≈ −$1,450 for six) · used appliances from Marketplace · swap the shower stall for a DIY tiled or FRP pan.
