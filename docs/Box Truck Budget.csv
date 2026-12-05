@@ -66,15 +66,17 @@ Plumbing,Fresh water tank 86 gal,Elkhart Plastics EPI 0165W,1,ea,350,450,350,450
 Plumbing,Water pump 5.3 GPM variable speed,Remco Aquajet 55AQUAJET-ARV,1,ea,230,280,230,280,Estimate,,
 Plumbing,Tankless LP water heater,Girard GSWH-2 (2GWHAM),1,ea,526.73,649.95,526.73,649.95,Retail listing (searched Dec 2026),,
 Plumbing,Water heater door kit,Girard,1,ea,55,65,55,65,Estimate,,
+Propane (water heater),20 lb propane cylinder,,1,ea,50,60,50,60,Estimate,,Girard runs on LP
+Propane (water heater),Two-stage regulator + hose + fittings,,1,set,60,110,60,110,Estimate,,
+Propane (water heater),Vented underbody cylinder locker / rack,,1,ea,60,150,60,150,Estimate,,"Behind the right rear duals, outboard of the frame rail"
+Propane (water heater),"3/8 in LP line, floor grommet, leak-test",,1,set,30,60,30,60,Estimate,,
+Propane (water heater),LP / CO detector,,1,ea,40,60,40,60,Estimate,,
 Plumbing,Grey tank 30 gal,Elkhart Plastics EPI 4692,1,ea,324.95,324.95,324.95,324.95,Retail listing (searched Dec 2026),,
 Plumbing,Tank straps / angle hangers,,1,set,40,60,40,60,Estimate,,
 Plumbing,Grey dump valve 1.5 in + 3 in bayonet,,1,set,40,70,40,70,Estimate,,
 Plumbing,Fresh fill inlet + vent,,1,set,25,40,25,40,Estimate,,
 Plumbing,"PEX 3/4 + 1/2, fittings, valves, crimp tool",,1,lot,200,350,200,350,Estimate,,
 Plumbing,"ABS 1-1/2, P-traps, AAV, fittings",,1,lot,80,150,80,150,Estimate,,
-Propane (water heater),20 lb propane cylinder,,1,ea,50,60,50,60,Estimate,,Girard runs on LP
-Propane (water heater),Two-stage regulator + hose + fittings,,1,set,60,110,60,110,Estimate,,
-Propane (water heater),LP / CO detector,,1,ea,40,60,40,60,Estimate,,
 Bath,One-piece shower 36 x 32 x 84,Laurel Mountain Sawatch LM3632ASH,1,ea,1200,2000,1200,2000,Estimate,,
 Bath,Shower valve + head,,1,set,100,200,100,200,Estimate,,
 Bath,Shower platform lumber (7 in),,1,lot,30,50,30,50,Estimate,,
@@ -112,6 +114,6 @@ Safety & misc,Smoke detector,,1,ea,15,25,15,25,Estimate,,
 Safety & misc,Fire extinguisher,,1,ea,25,45,25,45,Estimate,,
 Safety & misc,Contingency / small hardware,~3-5%,1,lot,300,600,300,600,Estimate,,
 
-TOTAL (required),,,,,,,15787,23676,,,
-TOTAL incl. recommended,,,,,,,15927,23936,,,
+TOTAL (required),,,,,,,15877,23886,,,
+TOTAL incl. recommended,,,,,,,16017,24146,,,
 "Excludes: the truck, paid labour (except HVAC visit), tax, shipping, tools you don't own"

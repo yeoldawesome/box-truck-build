@@ -107,8 +107,8 @@ dash([[668,704],[668,740],[560,740],[560,780],[520,780]],'b12');box(380,764,140,
 // 5026 fuse block
 wire([[632,370],[720,370]],'pos');fuse(670,370,'100 A');gauge(670,388,'4 AWG','pos');
 box(720,334,150,72,'Blue Sea 5026','12-circuit fuse block','with − bus');
-const B12=[['Fridge (GE 12 V)','20 A','12 AWG'],['Water pump','15 A','14 AWG'],['Lights – bed','5 A','16 AWG'],['Lights – living','5 A','16 AWG'],['Battery monitor','1 A','18 AWG'],['Spares','—','']];
-B12.forEach(([n,a,g],k)=>{const y=320+k*20;wire([[870,370],[900,370],[900,y],[960,y]],'b12');T(965,y+4,`${a}  ${n}`);if(g)gauge(1130,y+4,g,'b12');});
+const B12=[['Fridge (GE 12 V)','20 A','12 AWG'],['Water pump','15 A','14 AWG'],['Lights – bed','5 A','16 AWG'],['Lights – living','5 A','16 AWG'],['Battery monitor','1 A','18 AWG'],['Girard water heater','5 A','14 AWG'],['Spares','—','']];
+B12.forEach(([n,a,g],k)=>{const y=316+k*18;wire([[870,370],[900,370],[900,y],[960,y]],'b12');T(965,y+4,`${a}  ${n}`);if(g)gauge(1130,y+4,g,'b12');});
 
 // inverter
 wire([[632,450],[700,450],[700,520],[760,520],[760,540]],'pos',1);fuse(668,450,'400 A');gauge(730,512,'2/0','pos');
@@ -117,7 +117,7 @@ wire([[800,610],[800,655],[720,655],[720,690]],'neg');
 // AC out -> panel
 wire([[860,575],[900,575]],'ac');gauge(880,566,'10/3','ac');
 box(900,520,120,250,'120 V panel','30 A main','');
-const AC=[['Counter GFCI','20 A','12/2'],['Cooktop','20 A','12/2'],['Microwave','20 A','12/2'],['Water heater','20 A','12/2'],['Mini split','15 A','14/2'],['General outlets','15 A','14/2']];
+const AC=[['Counter GFCI','20 A','12/2'],['Cooktop','20 A','12/2'],['Microwave','20 A','12/2'],['Mini split','15 A','14/2'],['General outlets','15 A','14/2']];
 AC.forEach(([n,a,g],k)=>{const y=600+k*28;wire([[1020,y],[1060,y]],'ac');brk(1040,y,'');T(1068,y+4,`${a}  ${n}`);gauge(1196,y+4,g,'ac');});
 // shore
 box(30,820,170,40,'30 A shore inlet','');wire([[200,840],[780,840],[780,610]],'ac');gauge(470,832,'10/3 (AC in)','ac');

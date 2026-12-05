@@ -217,7 +217,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 
 ### Still needed (not modeled)
 
-Propane tank + regulator in a vented exterior locker; bus bars + Class-T fuse; water filter; tank heating pads for winter; roof vent fan; motorcycle carrier for the Gold Wing (≈ 900 lb — beyond most hitch carriers; would need a frame-mounted lift rated for it). **Check the truck's GVWR door sticker:** water (≈ 720 lb) + batteries/build add up fast. LP and 120 V work to NFPA 1192 / NEC 551.
+Propane: 20 lb cylinder + two-stage regulator in a vented underbody locker outboard of the right frame rail, just behind the rear duals; ⅜″ LP line forward and up through a sealed floor grommet inside the sink base to the Girard; bus bars + Class-T fuse; water filter; tank heating pads for winter; roof vent fan; motorcycle carrier for the Gold Wing (≈ 900 lb — beyond most hitch carriers; would need a frame-mounted lift rated for it). **Check the truck's GVWR door sticker:** water (≈ 720 lb) + batteries/build add up fast. LP and 120 V work to NFPA 1192 / NEC 551.
 
 ## Roadmap
 
@@ -227,7 +227,7 @@ Propane tank + regulator in a vented exterior locker; bus bars + Class-T fuse; w
 - [x] Bed platform
 - [ ] Interior layout: kitchen, bath, storage
 - [x] Water, 12 V, solar, A/C placement
-- [ ] Rear wall / door, ramp, propane locker
+- [ ] Rear wall / door, ramp
 
 ## Chassis fit (tanks vs. wheels, frame)
 
@@ -300,6 +300,6 @@ Line-by-line breakdown (≈ 100 items, qty × unit price, low/high, source): [`d
 | King mattress (already owned) | 0 | 0 | — |
 | Bed platform, drawers, storage door, nightstand hardware | 700 | 1,200 | estimate |
 | Misc. hardware, CO/smoke detector, fire extinguisher | 500 | 1,000 | estimate |
-| **Total** | **≈ 15,800** | **≈ 23,700** | |
+| **Total** | **≈ 15,900** | **≈ 23,900** | |
 
 **Remaining savings if needed:** pine T&G → painted ply/beadboard · 120 V electric water heater instead of Girard + propane · smaller fresh tank · DIY ply cabinets · hold used panels to ≤ $0.25/W.

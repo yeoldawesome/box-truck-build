@@ -569,6 +569,14 @@ const chas=G.chas=grp('chas');
  const ft=new THREE.Mesh(new THREE.CylinderGeometry(11,11,34,24),mat(0x9aa0a6,{metalness:.7,roughness:.3}));
  ft.rotation.z=Math.PI/2;ft.position.set(15,-20,-31);chas.add(ft);                       // truck diesel tank (left rail, behind cab)
  B(-60,gy,-hw,P.extL+10,gy+.2,hw,mat(0x6b6b5f,{transparent:true,opacity:.25}),chas);       // ground plane
+ // Propane for the Girard: 20 lb DOT cylinder (≈ 12.25 dia x 18 tall, upright) in a vented underbody locker hung from the floor crossmembers,
+ // outboard of the right frame rail, BEHIND the rear duals (≈ 11" clear of the 140" axle estimate — recheck once the axle is measured).
+ // Two-stage regulator in the locker; 3/8" LP line forward, up through a sealed floor grommet inside the sink base, to the Girard.
+ const lx=ax+32,lz=20,pipe=pipeTo(chas);
+ B(lx,-21,lz,lx+16,-1,lz+16,mat(0x6b7078,{metalness:.5,transparent:true,opacity:.45}),chas);   // locker (louvred / open-bottom vent)
+ {const c=new THREE.Mesh(new THREE.CylinderGeometry(6.1,6.1,18,24),mat(0xf2f2f2));c.position.set(lx+8,-11.5,lz+8);chas.add(c);}
+ B(lx+5,-2.8,lz+3,lx+9,-1.2,lz+6,mat(0x8a8f96,{metalness:.7}),chas);                          // two-stage regulator
+ pipe([[lx+5,-2,lz+2],[ax+26,-2,lz+2],[ax+26,yF+1.5,lz+2],[CX+8,yF+1.5,lz+2],[CX+8,yF+1.5,zi-tw-15.5-.6],[CX+8,yF+4,zi-tw-15.5-.6]],0xd4a017,.25);   // 3/8" LP line -> Girard
 }
 
 // ---- Roof: 5 used ≈400 W 72-cell panels (4 lengthwise 2 x 2 + 1 crosswise at the rear) (typ. ≈ 79 x 40 x 1.4 — sizes vary, re-check what you buy), 2 x 2 on rails ----
@@ -622,6 +630,7 @@ L(`${fi(finW)} finished`,P.extL+6,yF+2,0);
 L(`${fi(finH)} finished ceiling`,xRear-P.doorH-10,(yF+yCeil)/2,-zi+tw+2);
 L(`King ${P.bedW}″ × ${P.bedL}″ @ ${P.bedH}″`,xF+tw+P.bedW/2,yF+P.bedH+P.matt+10,0);
 L('86 gal fresh tank',xF+tw+11,yF+20,0);
+L('20 lb propane locker (under, behind rear wheels)',P.axleX+40,-26,30);
 L('Girard tankless',xF+tw+54,yF+16,zi-tw-8);
 L('Window 24×15',xF+tw+P.bedW+P.kOff+24.6+14,yF+60,zi-tw-2);
 L('Entry door 24×72',xF+tw+194,yF+80,-zi+tw+2);

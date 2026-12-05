@@ -64,7 +64,7 @@ Seal every cut with sealant + butyl tape; foam the gaps after the frame/door goe
 
 ### 6 — Rough-in (before insulation)
 1. **Plumbing:** ¾″ PEX trunk in the right-wall cavity from the pump to the kitchen, ½″ branches; sink drain along the kitchen toe-kick, under the fridge plinth, wye into the shower drain in the platform; vent with an AAV in the sink base. Pressure-test to 60–80 psi for an hour.
-2. **Propane** for the Girard: exterior vented locker, two-stage regulator, sealed line to the heater; leak-test with soapy water. Fit the LP/CO detector.
+2. **Propane** for the Girard: 20 lb cylinder upright in a vented underbody locker (≈ 16 × 16 × 20″, hung from the floor crossmembers outboard of the right frame rail, ≈ 32–48″ behind the rear-axle centre — clear of the duals and springs), two-stage regulator, sealed line to the heater; leak-test with soapy water. Fit the LP/CO detector.
 3. **120 V:** NM-B in the left-wall cavity, low (≈ 10–22″), 20 A runs in 12/2, 15 A in 14/2; bored at stud centre + **steel nail plate** at every stud.
 4. **12 V:** high in the walls (lights ≈ 4–6″ below the ceiling) and across the ceiling *between* joists in foam channels; separate holes from 120 V.
 5. Mini-split power (15 A) up the cab-wall cavity to the head location; line-set sleeve through the front wall.
