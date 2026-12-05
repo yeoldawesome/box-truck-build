@@ -136,7 +136,7 @@ const rows=[
  ['Counter','72″ IKEA KARLBY: sink, 2-burner induction, toilet drawer (counter over it is prep)'],
  ['Lighting','10 × 12 V LED pods, 2 dimmed circuits'],
  ['DC fuses','Fridge, A/C, diesel heater each on own fuse'],
- ['120 V outlets','6 (2 GFCI at counter, 1 heater)'],
+ ['120 V outlets','8 (2 GFCI at counter, cooktop, microwave, bed, TV, garage, heater)'],
  ['Heat','Webasto 2 kW diesel + 1.5 kW electric'],
  ['Rear doors','Double swing-out, 88″ × 91¼″ opening'],
  ['Shore power','30 A inlet + 15 A dogbone for house outlets']
@@ -257,6 +257,9 @@ const bed=G.bed=grp('bed');
  const R_=(w,h,d,r,m,x,y,z)=>{const o=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,r),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;bed.add(o)};
  const xc=(x0+x1)/2;
  R_(P.bedW,P.matt,P.bedL,2,soft(0xf2f0ea),xc,yB+P.matt/2,0);             // mattress, centred across box
+ // 32" TV (≈ 28.7 W x 17 H x 3 D) on a low-profile articulating mount at the foot of the bed, right wall, bottom 6" above the mattress
+ {const zr=zi-tw,x0=X0;B(x0+36,yF+64,zr-1.2,x0+40,yF+70,zr,new THREE.MeshStandardMaterial({color:0x2b2b2b,metalness:.6}),G.bed);
+  B(x0+23.65,yF+58,zr-4.2,x0+52.35,yF+75,zr-1.2,new THREE.MeshStandardMaterial({color:0x121417,roughness:.3}),G.bed);}
  for(const dx of[-19,19])R_(30,5,19,2.2,soft(0xffffff),xc+dx,yB+P.matt+2.5,-P.bedL/2+11); // king pillows, head on left wall
  R_(P.bedW-2,1.5,P.bedL*.62,.7,soft(0x5f7f8f),xc,yB+P.matt+.75,P.bedL*.19);              // duvet
 }
@@ -412,7 +415,7 @@ const el=G.elec=grp('elec');
  B(x0,yF+22,1,x0+1.5,yF+25.31,7.5,mat(0x1d1d1d),el);
  B(x0+28,yF+12,-zr,x0+36,yF+24,-zr+3.5,mat(0x7d8288,{metalness:.5}),el);               // 120 V breaker sub-panel (approx.)
  const plate=(x,y,side)=>B(x-1.375,y-2.25,side*(zr-.05)-.15,x+1.375,y+2.25,side*(zr-.05)+.15,mat(0xfbfbfb),el);
- const outs=[[cx+44,yF+20,1],[cx+40,yF+44,1],[cx+50,yF+44,1],[cx-12,yF+70,1],[x0+20,yF+57,-1],[x0+170,yF+18,-1],[x0+144,yF+70,-1]];
+ const outs=[[cx+44,yF+20,1],[cx+40,yF+44,1],[cx+50,yF+44,1],[cx-12,yF+70,1],[x0+20,yF+57,-1],[x0+170,yF+18,-1],[x0+144,yF+70,-1],[x0+38,yF+67,1]];   // last: TV outlet at the foot of the bed (right wall, behind the TV)
  for(const[x,y,s]of outs)plate(x,y,s);                                                  // 20 A GFCI / duplex outlets
  for(const[x,y]of[[x0+20,yF+66],[x0+178,yF+48]])plate(x,y,-1);                         // 12 V dimmers: bed, door
  // 12 V lighting (yellow): bedroom + living circuits, fridge feed (orange)
@@ -441,6 +444,7 @@ const el=G.elec=grp('elec');
  W([[x0+36,yF+20,-cav],[x0+31.5,yF+20,-cav],[x0+31.5,yF+11.5,-cav],[x0+31.5,yF+11.5,cav],[x0+31.5,yF+13.5,cav],[cx+44,yF+13.5,cav],[cx+44,yF+20,cav]],0x7a4a1e); // cooktop: dedicated 20 A, 12 AWG
  W([[x0+36,yF+22,-cav],[x0+30.5,yF+22,-cav],[x0+30.5,yF+13,-cav],[x0+30.5,yF+13,cav],[x0+30.5,yF+15,cav],[cx-12,yF+15,cav],[cx-12,yF+70,cav]],0x5b2a86); // microwave: dedicated 20 A, 12 AWG
  W([[x0+36,yF+17,-cav],[x0+170,yF+17,-cav],[x0+170,yF+18,-cav]],K);                       // general 15 A: bed + garage outlets
+ W([[x0+36,yF+18.5,-cav],[x0+34.5,yF+18.5,-cav],[x0+34.5,yF+10.5,-cav],[x0+34.5,yF+10.5,cav],[x0+38,yF+10.5,cav],[x0+38,yF+67,cav]],K); // general 15 A branch: under the bed floor to the TV outlet
  W([[x0+20,yF+12,-cav],[x0+20,yF+57,-cav]],K);
  W([[x0+36,yF+15.5,-cav],[x0+144,yF+15.5,-cav],[x0+144,yF+70,-cav]],0x8a1c1c); // electric heater: dedicated 20 A
  W([[x0+20,yF+12,-cav],[x0+28,yF+12,-cav]],K);
@@ -534,6 +538,7 @@ L('Diesel heater',CX+45,yF+10,32);
 L('1500 W heater',xF+tw+130,yF+84,-zi+tw+2);
 L('Pull-out nightstand',xF+tw+P.bedW+2,yF+38,-zi+tw+14);
 L('Clothes drawers',xF+tw+P.bedW,yF+38,-20);
+L('TV outlet (foot of bed)',xF+tw+38,yF+80,zi-tw-4);
 L('Porta Potti 565E (drawer)',CX+P.ctrL-10,yF+24,zi-tw-30);
 L('Privacy curtain',CX+52.6,yF+70,0);
 L('Gold Wing lane',X0+150,yF+50,-zi+tw+21);

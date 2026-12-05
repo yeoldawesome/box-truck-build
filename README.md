@@ -160,7 +160,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | 12 V | Ceiling lights (×10) | Acegoo 2.75″ recessed LED, 12 V, 2.5 W, dimmable | 2¼″ cutout, 0.62″ deep | Two rows; bedroom (4) + living (6) circuits, each on a 12 V dimmer |
 | 12 V | DC fuse block | Blue Sea Systems 5026 (12 circuits + neg bus) | 6½ × 3 5/16 × 1½ | Left wall under bed |
 | 120 V | Breaker sub-panel off MultiPlus AC-out | small load center (e.g. Square D QO), 30 A main; 20 A counter GFCI, 20 A cooktop, 20 A microwave, 20 A heater, 15 A general | — | Left wall under bed |
-| 120 V | Outlets (×5) | 20 A GFCI at counter (×2) + duplex (microwave, bed, garage) | shallow boxes (≤ 2¼″) for 2×3 walls | See model |
+| 120 V | Outlets (×7) | 20 A GFCI at counter (×2) + duplex (cooktop, microwave, bed, TV at the foot of the bed, garage) | shallow boxes (≤ 2¼″) for 2×3 walls | See model |
 | 12 V | Batteries, 6 × 100 Ah (600 Ah / 7.7 kWh) | Battle Born BB10012 | 12.76 × 6.86 × 8.95 ea | Under bed, left |
 | 12 V | Inverter/charger 3000 VA | Victron MultiPlus-II 12/3000/120-50 | 22.8 × 10.9 × 5.8 | Under bed, left wall |
 | 12 V | Solar charge controllers (2) | Victron SmartSolar MPPT 150/60-MC4 | ≈ 9.8 × 8.4 × 4.0 | Under bed, left wall |
@@ -219,6 +219,6 @@ Rear-axle position depends on the wheelbase; body-builder practice (NTEA) puts 6
 | 20 A | Induction cooktop (dedicated) | 12 AWG |
 | 20 A | Microwave (dedicated) | 12 AWG |
 | 20 A | Heat Storm heater (dedicated) | 12 AWG |
-| 15 A | General: bed + garage outlets | 14 AWG |
+| 15 A | General: bed, TV (foot of bed, right wall, 67″ up) + garage outlets | 14 AWG |
 
 Off-grid the MultiPlus-II 3000 (≈ 2,400 W continuous) can't run cooktop + heater + microwave together: use one big load at a time on the inverter.
