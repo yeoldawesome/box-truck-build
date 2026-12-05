@@ -102,8 +102,6 @@ const xF=P.frontWall, zi=intW/2, yF=yDeck+tf;
 const X0=xF+tw, CX=X0+P.bedW+P.kOff+24.6;                 // finished cab-wall face; kitchen counter start
 // wall openings [x0,y0,x1,y1]: 30x20 slider over sink; Lippert 24x72 entry door + 30x20 bedroom window on left
 const HOLES={right:[[CX+5,yF+41,CX+35,yF+61]],left:[[X0+182,yF,X0+206,yF+72],[X0+28,yF+58,X0+58,yF+78]]};
-const AC={x0:4,w:25.4};AC.cx=AC.x0+AC.w/2;
-const ACO=[AC.cx-7.65,-9.45,AC.cx+7.65,9.45];   // RTX 2000 roof/ceiling opening 15.3 x 18.9 (Dometic minimum), over the bed
 const cut=(r,hs)=>{let out=[r];for(const h of hs){const n=[];for(const q of out){
   if(h[0]>=q[2]||h[2]<=q[0]||h[1]>=q[3]||h[3]<=q[1]){n.push(q);continue}
   if(q[0]<h[0])n.push([q[0],q[1],h[0],q[3]]);if(h[2]<q[2])n.push([h[2],q[1],q[2],q[3]]);
@@ -132,7 +130,7 @@ const rows=[
  ['Fresh / grey','86 / 30 gal'],
  ['Battery','600 Ah 12 V LiFePO4 (7.7 kWh)'],
  ['Solar','5 × 400 W = 2,000 W'],
- ['A/C','Dometic RTX 2000, 12 V, 6,824 BTU'],
+ ['A/C','Pioneer 9,000 BTU 115 V mini split heat pump (cools + heats)'],
  ['Toilet','Thetford Porta Potti 565E cassette in a pull-out counter drawer (no plumbing)'],
  ['Grey tank','30 gal, directly under the shower (outboard right rail, ahead of the rear wheels)'],
  ['120 V circuits','Main 30 A · counter GFCI 20 · cooktop 20 · microwave 20 · heater 20 · general 15'],
@@ -208,7 +206,7 @@ B(xRear,yDeckBot,-hw,P.extL,yDeck,hw,M.frame,G.rear); // rear sill/threshold
 B(0,yDeckBot,-hw,P.frontWall,yCeil,hw,M.skin,G.front);
 for(const q of cut([P.frontWall,yDeckBot,xRear,yCeil],HOLES.left))B(q[0],q[1],-hw,q[2],q[3],-hw+P.wall,M.skin,G.left);
 for(const q of cut([P.frontWall,yDeckBot,xRear,yCeil],HOLES.right))B(q[0],q[1],hw-P.wall,q[2],q[3],hw,M.skin,G.right);
-for(const q of cut([0,-hw,P.extL,hw],[ACO]))B(q[0],yCeil,q[1],q[2],yTop,q[3],M.roof,G.roof).castShadow=false;   // roof skin, cut for the A/C
+B(0,yCeil,-hw,P.extL,yTop,hw,M.roof,G.roof).castShadow=false;   // roof skin (no A/C hole: mini split)
 // rear frame: corner posts + header
 const pw=(P.extW-P.doorW)/2;
 B(xRear,yDeck,-hw,P.extL,yTop,-hw+pw,M.frame,G.rear);
@@ -259,16 +257,12 @@ for(const s of[-1,1]){const side=s<0?'left':'right',zo=s*zi,zs=s*(zi-P.stud),zp=
    A(null,'seal',xRear-b,yDeck,s*zi-(s>0?b:0),xRear,yCeil,s*zi+(s<0?b:0),M.seal);}
  A(null,'seal',xF,yDeck,-zi,xF+b,yDeck+b,zi,M.seal);A(null,'seal',xF,yCeil-b,-zi,xF+b,yCeil,zi,M.seal);}
 // ceiling: 2x2 joists across @16", foam between, planks run lengthwise
-{const z=zi-tw,y0=yCeil-P.joist,C=r=>cut(r,[ACO]);
+{const z=zi-tw,y0=yCeil-P.joist,C=r=>[r];
  for(const q of C([xF+tw,-z,xRear,z]))A('roof','ins',q[0],y0+.02,q[1],q[2],yCeil-.1,q[3],M.foam);
  for(let x=xF+1,i=0;x<P.sndX-1;x+=14,i++)for(let q=-zi+1,j=0;q<zi-2;q+=14,j++)if((i+j)%2===0)
    for(const t of C([x,q,Math.min(x+12,P.sndX),Math.min(q+12,zi-1)]))A('roof','snd',t[0],yCeil-.09,t[1],t[2],yCeil,t[3],M.cld); // CLD on the roof skin over the bed
  for(let x=xF+tw;x<xRear-P.joistW;x+=P.OC)for(const q of C([x,-z,x+P.joistW,z]))A('roof','ins',q[0],y0,q[1],q[2],yCeil,q[3],M.fur);
  A('roof','ins',xRear-P.joistW,y0,-z,xRear,yCeil,z,M.fur);
- // A/C opening framing: doubled 2x2 headers across the cut joist + trimmers on the opening ends
- {const[a0,b0,a1,b1]=ACO,j0=xF+tw+P.joistW,j1=xF+tw+2*P.OC;
-  for(const zz of[b0-3,b1])A('roof','ins',j0,y0,zz,j1,yCeil,zz+3,M.fur);
-  for(const xx of[a0-1.5,a1])A('roof','ins',xx,y0,b0,xx+1.5,yCeil,b1,M.fur);}
  for(const q of C([xF+tw,-z,xRear,z]))A('roof','fin',q[0],yCeil-tc,q[1],q[2],y0,q[3],plank(true,1,(q[3]-q[1])/4));}
 
 // ---- King bed platform at cab end ----
@@ -384,9 +378,17 @@ const drw=G.drw=grp('drw');
 {const x0=X0,zr=zi-tw,y=yF,xb=x0+P.bedW-23,xf=x0+P.bedW,top=y+35.5,zs=x0+P.bedW+1>0?zr-32:0,pine=mat(0xd9b27a,{roughness:.7}),car=mat(0xe8dcc6),hnd=mat(0x2b2b2b,{metalness:.6});
  const cw=(zs+zr-2.25)/2,z1=-zr+.75+cw+.75;                          // z1: start of the shower-side column
  B(xb,y,-zr,xb+.75,top,z1-.75,car,drw);                               // removable back panel (system access), head-side column only
- // shower-side column is a hinged door into one deep bin: back to the 37" line and across into the corner behind the shower
- B(x0+36.25,y,z1-.75,x0+37,top,zr,car,drw);                           // bin back wall (systems bay behind it)
- B(x0+37,y+3.25,z1-.75,xb,y+4,zr,car,drw);                            // bin floor (rear part)
+ // shower-side column is a hinged door into the SERVICE BIN (23" deep, back to the drawer line, across into the corner behind
+ // the shower). Its back wall is the POWER BOARD: 3/4" ply carrying every fuse, switch and breaker, facing the door.
+ B(xb,y,z1-.75,xb+.75,top,zr,M.ply,drw);                             // power board (removable: systems bay behind it)
+ // drawer boxes: 1/2" ply sides/back/bottom on 22" KV8400 slides
+ for(const[r0,r1]of[[4,14.5],[14.5,25]]){const z0=-zr+.75,bb=xf-.75-22,yy=y+r0+.6;
+   for(const z of[z0+.6,z0+cw-1.1])B(bb,yy,z,xf-.75,y+r1-1.2,z+.5,M.ply,drw);
+   B(bb,yy,z0+.6,bb+.5,y+r1-1.2,z0+cw-.6,M.ply,drw);B(bb,yy,z0+.6,xf-.75,yy+.5,z0+cw-.6,M.ply,drw);
+   for(const z of[z0+.05,z0+cw-.55])B(bb,yy+2,z,xf-1,yy+3.2,z+.5,mat(0x9aa0a6,{metalness:.8}),drw);}
+ // face frame: 3/4 x 1-1/2 stiles at the outer edge, column split and shower edge; rail under the top
+ for(const z of[-zr,z1-1.5,zs-1.5])B(xf-.75,y+4,z,xf,top,z+1.5,pine,drw);
+ B(xf-.75,top-1.5,-zr,xf,top,zs,pine,drw);
  B(xb,top-.75,-zr,xf,top,zr,car,drw);                                 // top
  B(xb,y+3.25,-zr,xf-.75,y+4,zr,car,drw);                              // bottom deck (runs into the shower corner)
  B(xf-3.75,y,-zr,xf-3,y+4,zs,car,drw);                              // recessed toe-kick board
@@ -442,13 +444,29 @@ const el=G.elec=grp('elec');
  const lit=mat(0xfff4d6,{emissive:0xffe3a0,emissiveIntensity:1.4});
  const pods=[[x0+P.bedW+19,-20]];for(const z of[-20,20])for(const x of[40,70,130,165,200])pods.push([x0+x,z]);
  for(const[x,z]of pods){const m=new THREE.Mesh(new THREE.CylinderGeometry(1.375,1.375,.62,20),lit);m.position.set(x,yLt-.31,z);el.add(m);}
- // DC fuse centre on the cab wall above the fresh tank:
- //  Lynx Distributor A (MEGA): MultiPlus 400 A | RTX A/C 80 A | 12 V fuse block 100 A | spare
- //  Lynx Distributor B (MEGA): MPPT 1 | MPPT 2 | Orion XS | spare        (each 11.4 L x 6.7 H x 3.2 D)
- //  Blue Sea 5026 (ATC): fridge 20 | Webasto 15 | pump 15 | Girard 5 | lights bed 5 | lights living 5 | A/C control 2 | spares
- for(const z0 of[-23.5,-12])B(x0,yF+22,z0,x0+3.2,yF+28.7,z0+11.4,mat(0x2f6fb0),el);
- B(x0,yF+22,1,x0+1.5,yF+25.31,7.5,mat(0x1d1d1d),el);
- B(x0+28,yF+12,-zr,x0+36,yF+24,-zr+3.5,mat(0x7d8288,{metalness:.5}),el);               // 120 V breaker sub-panel (approx.)
+ // DC distribution (all on the power board in the service bin):
+ //  Lynx Distributor A (MEGA): MultiPlus 400 A | spare | spare | spare   (fed through the Class-T and the ML-RBS main switch)
+ //  Lynx Distributor B (MEGA): MPPT 1 | MPPT 2 | Orion XS | Blue Sea 5026 100 A        (each 11.4 L x 6.7 H x 3.2 D)
+ //  Blue Sea 5026 (ATC): fridge 20 | Webasto 15 | pump 15 | Girard 5 | lights bed 5 | lights living 5 | BMV 1 | RBS control 2 | spares
+ // POWER BOARD (back wall of the service bin, front face at pb, facing the storage door; everything within a 23" reach):
+ //  top row:    Lynx Distributor A | Lynx Distributor B | Blue Sea 5026 fuse block            (y 23-30)
+ //  bottom row: Class-T 400 A | Blue Sea 7700 ML-RBS 500 A main switch | BMV-712 500 A shunt   (y 12-16)
+ //  right:      120 V breaker panel (main 30 A + branch breakers)                              (y 12-24)
+ const pb=x0+P.bedW-23+.75,blu=mat(0x2f6fb0),dk=mat(0x1d1d1d);
+ for(const z0 of[-14,-1.6])B(pb,yF+23,z0,pb+3.2,yF+29.7,z0+11.4,blu,el);                       // Lynx A, Lynx B (11.4 x 6.7 x 3.2)
+ B(pb,yF+23,11,pb+1.5,yF+26.31,17.5,dk,el);                                                     // Blue Sea 5026 12-circuit block
+ B(pb,yF+12.5,-14,pb+2.5,yF+15,-8.5,mat(0x8a1c1c),el);                                          // Class-T fuse + holder (approx.)
+ B(pb,yF+12,-7,pb+3,yF+15.75,-2.5,mat(0xc33b2b),el);                                            // Blue Sea 7700 ML-RBS (approx. body)
+ B(pb+3,yF+13.3,-5.2,pb+3.6,yF+14.5,-4.2,mat(0xf2c230),el);                                     // its manual knob / lock-out
+ B(pb,yF+12.8,-1,pb+1.6,yF+14.6,3.7,dk,el);                                                     // BMV-712 shunt 500 A/50 mV (approx.)
+ B(pb,yF+12,21,pb+3.5,yF+24,29,mat(0x7d8288,{metalness:.5}),el);                                // 120 V breaker panel (approx.)
+ // bed-frame display: BMV-712 head (69 x 69 mm bezel, 63 mm face) + Blue Sea 2145 remote Contura for the main switch, on the
+ // front face of the doubled 2x6 bed header, beside the nightstand
+ {const xh=x0+P.bedW,ym=yF+P.bedH-.75-2.75;
+  B(xh,ym-1.36,-31.36,xh+.3,ym+1.36,-28.64,mat(0x222428),el);                                   // BMV bezel
+  B(xh+.3,ym-1.1,-31.1,xh+.33,ym+1.1,-28.9,mat(0x7fb3d5,{emissive:0x2a5c7a,emissiveIntensity:.8}),el); // LCD
+  B(xh,ym-1.03,-26.75,xh+.35,ym+1.03,-25.25,mat(0x1b1b1b),el);                                  // Contura switch bezel
+  B(xh+.35,ym-.6,-26.35,xh+.5,ym+.6,-25.65,mat(0xd23b2b,{emissive:0x5a0f0a,emissiveIntensity:.6}),el);}
  const plate=(x,y,side)=>B(x-1.375,y-2.25,side*(zr-.05)-.15,x+1.375,y+2.25,side*(zr-.05)+.15,mat(0xfbfbfb),el);
  const outs=[[cx+44,yF+20,1],[cx+40,yF+44,1],[cx+50,yF+44,1],[cx-12,yF+70,1],[x0+20,yF+57,-1],[x0+170,yF+18,-1],[x0+144,yF+70,-1],[x0+38,yF+67,1]];   // last: TV outlet at the foot of the bed (right wall, 67" up)
  for(const[x,y,s]of outs)plate(x,y,s);                                                  // 20 A GFCI / duplex outlets
@@ -459,36 +477,43 @@ const el=G.elec=grp('elec');
  // top plate -> at each pod x, up through the top plate and ACROSS the ceiling between two joists (parallel to them, in a channel
  // cut in the foam) -> pods. No ceiling run crosses a joist.
  const xc=xF+P.stud/2,yb=yCeil-4,yl=yCeil-6,yc1=yCeil-.55,yc2=yCeil-1;
- W([[x0+1.5,yF+25,3],[xc,yF+25,3],[xc,yF+25,-cav],[xc,yb,-cav],[x0+70,yb,-cav]],Y);                  // bedroom circuit along the left wall
+ W([[pb+1.5,yF+24.5,11.6],[pb-1.5,yF+24.5,11.6],[pb-1.5,yF+36.80,11.6],[x0+1.5,yF+36.80,11.6],[x0+1.5,yF+36.80,3],[x0+1.5,yF+25,3],[xc,yF+25,3],[xc,yF+25,-cav],[xc,yb,-cav],[x0+70,yb,-cav]],Y);                  // bedroom circuit along the left wall
  for(const x of[40,70])W([[x0+x,yb,-cav],[x0+x,yc1,-cav],[x0+x,yc1,20]],Y);                          // bedroom drops: across the ceiling to both pods
  W([[x0+20,yb,-cav],[x0+20,yF+66,-cav]],Y);                                                            // bed dimmer leg
- W([[x0+1.5,yF+25,5],[xc,yF+25,5],[xc,yF+25.8,5],[xc,yF+25.8,-cav],[xc,yl,-cav],[x0+200,yl,-cav]],Y);   // living circuit along the left wall (over the door header)
+ W([[pb+1.5,yF+24.5,12.7],[pb-1.5,yF+24.5,12.7],[pb-1.5,yF+36.35,12.7],[x0+1.5,yF+36.35,12.7],[x0+1.5,yF+36.35,5],[x0+1.5,yF+25,5],[xc,yF+25,5],[xc,yF+25.8,5],[xc,yF+25.8,-cav],[xc,yl,-cav],[x0+200,yl,-cav]],Y);   // living circuit along the left wall (over the door header)
  for(const[x,z]of[[P.bedW+19,-20],[130,20],[165,20],[200,20]])W([[x0+x,yl,-cav],[x0+x,yc2,-cav],[x0+x,yc2,z]],Y); // living drops
  W([[x0+178,yl,-cav],[x0+178,yF+48,-cav]],Y);                                                           // living dimmer by the entry door
- W([[x0+1.5,yF+24,6],[xc,yF+24,6],[xc,yF+26,6],[xc,yF+26,cav],[x0+P.bedW+P.kOff+12,yF+26,cav],[x0+P.bedW+P.kOff+12,yF+10,cav]],O2);   // fridge, own 20 A fuse (cab wall -> right-wall cavity)
- W([[x0+1.5,yF+22,4],[xc,yF+22,4],[xc,yF+28,4],[xc,yF+28,cav-.6],[cx+45,yF+28,cav-.6],[cx+45,yF+5,cav-.6]],O2);                                  // Webasto, own 15 A fuse
- W([[x0+1.5,yF+22,5.5],[xc,yF+22,5.5],[xc,yF+21,5.5],[xc,yF+21,31],[x0+7,yF+21,31],[x0+7,yF+4.6,31]],O2);                              // pump 15 A
- W([[x0+1.5,yF+22,7],[xc,yF+22,7],[xc,yF+27,7],[xc,yF+27,cav-.3],[cx+7,yF+27,cav-.3],[cx+7,yF+12.6,cav-.3]],O2);                              // Girard 5 A
+ W([[pb+1.5,yF+24.5,13.8],[pb-1.5,yF+24.5,13.8],[pb-1.5,yF+35.90,13.8],[x0+1.5,yF+35.90,13.8],[x0+1.5,yF+35.90,6],[x0+1.5,yF+24,6],[xc,yF+24,6],[xc,yF+26,6],[xc,yF+26,cav],[x0+P.bedW+P.kOff+12,yF+26,cav],[x0+P.bedW+P.kOff+12,yF+10,cav]],O2);   // fridge, own 20 A fuse (cab wall -> right-wall cavity)
+ W([[pb+1.5,yF+24.5,14.9],[pb-1.5,yF+24.5,14.9],[pb-1.5,yF+35.45,14.9],[x0+1.5,yF+35.45,14.9],[x0+1.5,yF+35.45,4],[x0+1.5,yF+22,4],[xc,yF+22,4],[xc,yF+28,4],[xc,yF+28,cav-.6],[cx+45,yF+28,cav-.6],[cx+45,yF+5,cav-.6]],O2);                                  // Webasto, own 15 A fuse
+ W([[pb+1.5,yF+24.5,16.0],[pb-1.5,yF+24.5,16.0],[pb-1.5,yF+35.00,16.0],[x0+1.5,yF+35.00,16.0],[x0+1.5,yF+35.00,5.5],[x0+1.5,yF+22,5.5],[xc,yF+22,5.5],[xc,yF+21,5.5],[xc,yF+21,31],[x0+7,yF+21,31],[x0+7,yF+4.6,31]],O2);                              // pump 15 A
+ W([[pb+1.5,yF+24.5,17.1],[pb-1.5,yF+24.5,17.1],[pb-1.5,yF+34.55,17.1],[x0+1.5,yF+34.55,17.1],[x0+1.5,yF+34.55,7],[x0+1.5,yF+22,7],[xc,yF+22,7],[xc,yF+27,7],[xc,yF+27,cav-.3],[cx+7,yF+27,cav-.3],[cx+7,yF+12.6,cav-.3]],O2);                              // Girard 5 A
  const RD=mat(0xb3261e),hv=(pts,r=.55)=>{for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]];
    B(Math.min(a[0],b[0])-r,Math.min(a[1],b[1])-r,Math.min(a[2],b[2])-r,Math.max(a[0],b[0])+r,Math.max(a[1],b[1])+r,Math.max(a[2],b[2])+r,RD,el);}};
- hv([[x0+3.2,yF+25,-18],[x0+25,yF+25,-18],[x0+25,yF+9.5,-18]]);                                 // battery bank -> Lynx (2/0)
- hv([[x0+3.2,yF+28,-20],[x0+6.5,yF+28,-20],[x0+6.5,yF+28,-30],[x0+5.83,yF+28,-30]]);                                                  // Lynx MEGA 400 A -> MultiPlus (2/0)
- hv([[x0+3.2,yF+28,-8],[xc,yF+28,-8],[xc,yF+28,-cav],[xc,yCeil-8,-cav],[AC.cx-4,yCeil-8,-cav],[AC.cx-4,yc1,-cav],[AC.cx-4,yc1,-8],[AC.cx-4,yCeil,-8]],.35); // Lynx 80 A -> RTX 2000 (4 AWG): cab wall -> left-wall corner -> up through the top plate -> across the ceiling into the A/C opening over the bed
- hv([[x0+3.2,yF+23,-1],[x0+3.2,yF+23,1]],.3);                                                                                   // Lynx MEGA 100 A -> Blue Sea 5026
- hv([[x0+2,yF+23.8,-40],[x0+2,yF+26,-40],[x0+2,yF+26,-23.5]],.35);                                                              // MPPTs / Orion -> Lynx B
+ // battery bank (+ and -, 2/0) -> board: Class-T -> ML-RBS main switch -> Lynx A; negatives -> BMV shunt
+ hv([[x0+29.4,yF+8,-12],[pb-1.5,yF+8,-12],[pb-1.5,yF+13.7,-12],[pb+1,yF+13.7,-12]]);
+ hv([[x0+29.4,yF+6,1],[pb-1.5,yF+6,1],[pb-1.5,yF+13.7,1],[pb+.8,yF+13.7,1]]);
+ hv([[pb+2.5,yF+13.7,-8.5],[pb+2.5,yF+13.7,-7]],.3);hv([[pb+3,yF+15,-4.5],[pb+3.6,yF+15,-4.5],[pb+3.6,yF+24,-4.5]],.3); // T-fuse -> RBS -> Lynx A
+ hv([[pb+3.2,yF+26,-12],[pb-1.5,yF+26,-12],[pb-1.5,yF+37.2,-12],[x0+8,yF+37.2,-12],[x0+8,yF+37.2,-33],[x0+8,yF+30,-33],[x0+5.83,yF+30,-33]]); // Lynx A 400 A -> MultiPlus (2/0)
+ hv([[pb+2,yF+26.3,9.8],[pb+2,yF+26.3,11]],.3);                                                  // Lynx B -> Blue Sea 5026 (100 A)
+ hv([[x0+2,yF+23.8,-40],[x0+2,yF+36.3,-40],[pb-1.5,yF+36.3,-40],[pb-1.5,yF+36.3,4],[pb-1.5,yF+26,4],[pb+1,yF+26,4]],.35); // MPPTs / Orion -> Lynx B
+ // BMV-712 RJ12 + Contura control pair: board -> under the platform -> bed header
+ W([[pb+1.6,yF+14.6,2],[pb+1.6,yF+33.8,2],[x0+P.bedW-3.5,yF+33.8,2],[x0+P.bedW-3.5,yF+38.5,2],[x0+P.bedW-3.5,yF+38.5,-27],[x0+P.bedW-.2,yF+38.5,-27]],0x9aa0a6);
+ // 120 V: MultiPlus AC-out -> breaker panel main (10/3); mini split on its own 15 A breaker -> cab-wall cavity -> head
+ W([[x0+5.83,yF+14,-30],[x0+9,yF+14,-30],[x0+9,yF+35.5,-30],[pb-1.5,yF+35.5,-30],[pb-1.5,yF+35.5,25],[pb-1.5,yF+20,25],[pb+1,yF+20,25]],0x444444);
+ W([[pb+1,yF+23.4,28.4],[x0+42,yF+23.4,28.4],[x0+42,yF+35.2,28.4],[xc,yF+35.2,28.4],[xc,yCeil-tc-8,28.4],[xc,yCeil-tc-8,12],[x0+.5,yCeil-tc-8,12]],0x1f6f4a); // mini split 15 A
  // alternator charging: truck starter battery (+ fuse at battery) -> 4 AWG under the box -> up into left wall -> Orion XS 12/12-50 -> Lynx B
  hv([[-40,-3,-22],[x0+24,-3,-22],[x0+24,-3,-41.5],[x0+24,yF+14,-41.5]],.35);
  B(-44,-5,-24,-36,-1,-20,mat(0x1d1d1d),el);                                                   // starter-battery fuse (in chassis, ahead of box)                        // Girard 5 A
  // 120 V (black): kitchen circuit across under-bed floor, then in right-wall cavity; general circuit in left wall, over the door
- W([[x0+36,yF+14,-cav],[x0+33,yF+14,-cav],[x0+33,yF+10,-cav],[x0+33,yF+10,cav],[x0+33,yF+12,cav],[cx+50,yF+12,cav],[cx+50,yF+44,cav]],K);
+ W([[pb+1,yF+14,21.6],[x0+38,yF+14,21.6],[x0+38,yF+14,-cav],[x0+36,yF+14,-cav],[x0+33,yF+14,-cav],[x0+33,yF+10,-cav],[x0+33,yF+10,cav],[x0+33,yF+12,cav],[cx+50,yF+12,cav],[cx+50,yF+44,cav]],K);
  W([[cx+40,yF+12,cav],[cx+40,yF+44,cav]],K);                                                   // kitchen counter GFCI #2 (same 20 A circuit)
- W([[x0+36,yF+20,-cav],[x0+31.5,yF+20,-cav],[x0+31.5,yF+11.5,-cav],[x0+31.5,yF+11.5,cav],[x0+31.5,yF+13.5,cav],[cx+44,yF+13.5,cav],[cx+44,yF+20,cav]],0x7a4a1e); // cooktop: dedicated 20 A, 12 AWG
- W([[x0+36,yF+22,-cav],[x0+30.5,yF+22,-cav],[x0+30.5,yF+13,-cav],[x0+30.5,yF+13,cav],[x0+30.5,yF+15,cav],[cx-12,yF+15,cav],[cx-12,yF+70,cav]],0x5b2a86); // microwave: dedicated 20 A, 12 AWG
- W([[x0+36,yF+17,-cav],[x0+170,yF+17,-cav],[x0+170,yF+18,-cav]],K);                       // general 15 A: bed + garage outlets
- W([[x0+36,yF+18.5,-cav],[x0+34.5,yF+18.5,-cav],[x0+34.5,yF+10.5,-cav],[x0+34.5,yF+10.5,cav],[x0+38,yF+10.5,cav],[x0+38,yF+67,cav]],K); // general 15 A branch: under the bed floor to the TV outlet
+ W([[pb+1,yF+20,22.7],[x0+38,yF+20,22.7],[x0+38,yF+20,-cav],[x0+36,yF+20,-cav],[x0+31.5,yF+20,-cav],[x0+31.5,yF+11.5,-cav],[x0+31.5,yF+11.5,cav],[x0+31.5,yF+13.5,cav],[cx+44,yF+13.5,cav],[cx+44,yF+20,cav]],0x7a4a1e); // cooktop: dedicated 20 A, 12 AWG
+ W([[pb+1,yF+22,23.8],[x0+38,yF+22,23.8],[x0+38,yF+22,-cav],[x0+36,yF+22,-cav],[x0+30.5,yF+22,-cav],[x0+30.5,yF+13,-cav],[x0+30.5,yF+13,cav],[x0+30.5,yF+15,cav],[cx-12,yF+15,cav],[cx-12,yF+70,cav]],0x5b2a86); // microwave: dedicated 20 A, 12 AWG
+ W([[pb+1,yF+17,24.9],[x0+38,yF+17,24.9],[x0+38,yF+17,-cav],[x0+36,yF+17,-cav],[x0+170,yF+17,-cav],[x0+170,yF+18,-cav]],K);                       // general 15 A: bed + garage outlets
+ W([[pb+1,yF+18.5,26.0],[x0+38,yF+18.5,26.0],[x0+38,yF+18.5,-cav],[x0+36,yF+18.5,-cav],[x0+34.5,yF+18.5,-cav],[x0+34.5,yF+10.5,-cav],[x0+34.5,yF+10.5,cav],[x0+38,yF+10.5,cav],[x0+38,yF+67,cav]],K); // general 15 A branch: under the bed floor to the TV outlet
  W([[x0+20,yF+12,-cav],[x0+20,yF+57,-cav]],K);
- W([[x0+36,yF+15.5,-cav],[x0+144,yF+15.5,-cav],[x0+144,yF+70,-cav]],0x8a1c1c); // electric heater: dedicated 20 A
- W([[x0+20,yF+12,-cav],[x0+28,yF+12,-cav]],K);
+ W([[pb+1,yF+15.5,27.1],[x0+38,yF+15.5,27.1],[x0+38,yF+15.5,-cav],[x0+36,yF+15.5,-cav],[x0+144,yF+15.5,-cav],[x0+144,yF+70,-cav]],0x8a1c1c); // electric heater: dedicated 20 A
+ W([[pb+1,yF+12.5,28.4],[x0+38,yF+12.5,28.4],[x0+38,yF+12.5,-cav],[x0+20,yF+12.5,-cav]],K);   // bed outlet feed
  // shore power: Furrion F30INS 30 A inlet (≈ 4 x 4.5 face) on the left wall outside, 10/3 to MultiPlus-II AC-in
  B(x0+2,yF+16,-hw-1.2,x0+6,yF+20.5,-hw,mat(0x1d1d1d),el);
  W([[x0+4,yF+18,-cav],[x0+4,yF+18,-33]],0x444444);
@@ -543,15 +568,27 @@ const chas=G.chas=grp('chas');
  B(-60,gy,-hw,P.extL+10,gy+.2,hw,mat(0x6b6b5f,{transparent:true,opacity:.25}),chas);       // ground plane
 }
 
-// ---- Roof: Dometic RTX 2000 12 V A/C + 5x Renogy 400 W panels (69.9 x 34.7 x 1.4) ----
+// ---- Roof: 5x Renogy 400 W panels (69.9 x 34.7 x 1.4); no A/C on the roof (mini split) ----
 const top=G.top=grp('top');
-{const pv=mat(0x1a2a44,{metalness:.3,roughness:.35}),yr=yTop+3;let x=4;
+{const pv=mat(0x1a2a44,{metalness:.3,roughness:.35}),yr=yTop+3;let x=8;
  const place=w=>{const x1=x+w;x=x1+1.5;return[x1-w,x1]};
- for(let i=0;i<6;i++){if(i===0){const[a,b]=place(AC.w);B(a,yTop,-16.93,b,yTop+12.1,16.93,mat(0xf2f2f2),top);
-   // RTX interior air-distribution panel on the ceiling over the bed (approx. size — check the RTX manual)
-   B(AC.cx-10,yCeil-tc-2,-12,AC.cx+10,yCeil-tc,12,mat(0xf4f4f2),top);continue}
+ for(let i=0;i<5;i++){
   const[a,b]=place(34.7);B(a,yr,-34.95,b,yr+1.4,34.95,pv,top);
   for(const z of[-30,30])B(a,yTop,z-.75,b,yr,z+.75,mat(0x9aa0a6,{metalness:.7}),top);}
+}
+
+// ---- A/C: Pioneer 9,000 BTU 115 V ductless mini split heat pump (e.g. Essenza WYT009ALUI20RL) — sizes approx., check the
+//      unit you buy. Indoor head high on the cab wall over the bed; condenser on a bracket on the box front above the cab roof;
+//      line set + drain + control cable straight through the cab wall behind the head.
+const ms=G.ms=grp('ms');
+{const ih={w:28.5,h:11.4,d:7.4},od={w:30.1,h:21.6,d:11.9},yh=yCeil-tc-1.5;
+ B(X0,yh-ih.h,-ih.w/2,X0+ih.d,yh,ih.w/2,mat(0xf6f6f4,{roughness:.35}),ms);                       // indoor air handler
+ B(X0+ih.d-.1,yh-ih.h+1,-ih.w/2+1,X0+ih.d+.02,yh-ih.h+3,ih.w/2-1,mat(0x9aa0a6),ms);             // louvre
+ const yo=yh-6;                                                                                   // condenser height (above cab roof)
+ B(-od.d-3,yo-od.h/2,-od.w/2,-3,yo+od.h/2,od.w/2,mat(0xe9eaec,{roughness:.45}),ms);             // outdoor condenser
+ B(-od.d-3+1,yo-od.h/2+3,-8,-od.d-3+1.05,yo+od.h/2-3,8,mat(0x5a5f66),ms);                        // fan grille
+ for(const z of[-od.w/2+3,od.w/2-3])B(-od.d-4,yo-od.h/2-1.5,z-.75,0,yo-od.h/2,z+.75,mat(0x2b2f33,{metalness:.6}),ms); // wall bracket
+ B(-3,yo-3,ih.w/2-6,X0+.5,yo-1.5,ih.w/2-3,mat(0xb87333,{metalness:.7,roughness:.3}),ms);          // insulated line set through the cab wall
 }
 
 // 1 ft layout grid on the finished floor
@@ -595,9 +632,9 @@ L(`Swing doors ${fi(P.doorW)} × ${fi(P.doorH)}`,P.extL+8,yDeck+P.doorH+8,0);
 
 // ---- Toggles ----
 const T=[['roof','Roof',false],['left','Left wall',true],['right','Right wall',false],['front','Front wall',true],
- ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Shower',true],['kit','Kitchen',true],['bath','Toilet drawer',true],['tout','Toilet out',false],['ns','Nightstand out',false],['sdo','Storage door open',false],['chas','Chassis (approx.)',true],['bike','Gold Wing',false],['doors','Doors',true],['top','Solar + A/C',true],['elec','Electrical',true],['plb','Plumbing',true],['heat','Heaters',true],['ins','Insulation',true],['snd','Sound deadening',true],['seal','Seals',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
+ ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Shower',true],['kit','Kitchen',true],['bath','Toilet drawer',true],['tout','Toilet out',false],['ns','Nightstand out',false],['sdo','Storage door open',false],['chas','Chassis (approx.)',true],['bike','Gold Wing',false],['doors','Doors',true],['top','Solar',true],['ms','Mini split',true],['elec','Electrical',true],['plb','Plumbing',true],['heat','Heaters',true],['ins','Insulation',true],['snd','Sound deadening',true],['seal','Seals',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
- for(const k of['roof','left','right','front','struct','grid','lbl','bed','drw','sys','shw','kit','bath','bike','chas','top','elec','plb','heat'])if(G[k])G[k].visible=s[k];
+ for(const k of['roof','left','right','front','struct','grid','lbl','bed','drw','sys','shw','kit','bath','bike','chas','ms','top','elec','plb','heat'])if(G[k])G[k].visible=s[k];
  G.ns.position.x=s.ns?20:0;G.sd.rotation.y=s.sdo?-Math.PI/2:0;G.bath.position.z=s.tout?-20:0;
  for(const d of G.rdoor){d.pv.rotation.y=s.open?d.s*Math.PI/2:0;d.pv.visible=s.doors;}
  lr.domElement.style.display=s.lbl?'':'none';   // CSS2D labels ignore parent visibility

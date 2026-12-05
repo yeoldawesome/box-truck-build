@@ -129,11 +129,13 @@ module systems() {
   color("White") blk(cx+ctrL-17.35, zr-24.125, y+1.35, cx+ctrL-2.15, zr-6.425, y+18.95);
   // 2003 Gold Wing envelope 103.7 x 37.2 x 57.2, left lane, rear at swing doors
   color("DarkRed", 0.5) blk(xRear-2-103.7, -zr+2.4, y, xRear-2, -zr+39.6, y+57.2);
-  // roof: Dometic RTX 2000 (33.86 x 25.4 x 12.1) over the bed + 5x Renogy 400 W (69.9 x 34.7)
-  // RTX first, over the bed; roof/ceiling opening 15.3 x 18.9 centred under it
-  color("White") blk(4, -16.93, yTop, 29.4, 16.93, yTop+12.1);
-  for (i = [0:4]) let(px = 30.9 + i*36.2)
+  // roof: 5x Renogy 400 W (69.9 x 34.7)
+  // 5x Renogy 400 W (no roof A/C: mini split)
+  for (i = [0:4]) let(px = 8 + i*36.2)
     color("MidnightBlue") blk(px, -34.95, yTop+3, px+34.7, 34.95, yTop+4.4);
+  // Pioneer 9k mini split (approx.): head on the cab wall over the bed, condenser on the box front above the cab
+  color("WhiteSmoke") blk(xF+2.8125, -14.25, yCeil-1.8125-1.5-11.4, xF+2.8125+7.4, 14.25, yCeil-1.8125-1.5);
+  color("Gainsboro")  blk(-14.9, -15.05, yCeil-20, -3, 15.05, yCeil+1.6);
 }
 
 structure(); deckPlate(); shell(); rearFrameAssy(); door();
