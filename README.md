@@ -215,7 +215,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 
 ### Still needed (not modeled)
 
-Propane: 20 lb cylinder + two-stage regulator in a vented underbody locker outboard of the right frame rail, just behind the rear duals; ⅜″ LP line forward and up through a sealed floor grommet inside the sink base to the Girard; bus bars + Class-T fuse; water filter; tank heating pads for winter; roof vent fan; motorcycle carrier for the Gold Wing (≈ 900 lb — beyond most hitch carriers; would need a frame-mounted lift rated for it). **Check the truck's GVWR door sticker:** water (≈ 720 lb) + batteries/build add up fast. LP and 120 V work to NFPA 1192 / NEC 551.
+Propane: 20 lb cylinder + two-stage regulator in a **sealed locker in the sink base** (right of the sink drain, under the cooktop) — vapour-tight to the cabin, opened only from outside through a gasketed door in the right wall, vented through its floor to outside; ⅜″ LP line through a sealed bulkhead to the Girard, about 1 ft away; LP/CO detector low in the cabin; bus bars + Class-T fuse; water filter; tank heating pads for winter; roof vent fan; motorcycle carrier for the Gold Wing (≈ 900 lb — beyond most hitch carriers; would need a frame-mounted lift rated for it). **Check the truck's GVWR door sticker:** water (≈ 720 lb) + batteries/build add up fast. LP and 120 V work to NFPA 1192 / NEC 551.
 
 ## Roadmap
 
@@ -298,6 +298,6 @@ Line-by-line breakdown (≈ 100 items, qty × unit price, low/high, source): [`d
 | King mattress (already owned) | 0 | 0 | — |
 | Bed platform, drawers, storage door, nightstand hardware | 700 | 1,200 | estimate |
 | Misc. hardware, CO/smoke detector, fire extinguisher | 500 | 1,000 | estimate |
-| **Total** | **≈ 15,500** | **≈ 23,400** | |
+| **Total** | **≈ 15,500** | **≈ 23,500** | |
 
 **Remaining savings if needed:** pine T&G → painted ply/beadboard · 120 V electric water heater instead of Girard + propane · smaller fresh tank · DIY ply cabinets · hold used panels to ≤ $0.25/W.

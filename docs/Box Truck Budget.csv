@@ -65,7 +65,7 @@ Plumbing,Tankless LP water heater,Girard GSWH-2 (2GWHAM),1,ea,526.73,649.95,526.
 Plumbing,Water heater door kit,Girard,1,ea,55,65,55,65,Estimate,,
 Propane (water heater),20 lb propane cylinder,,1,ea,50,60,50,60,Estimate,,Girard runs on LP
 Propane (water heater),Two-stage regulator + hose + fittings,,1,set,60,110,60,110,Estimate,,
-Propane (water heater),Vented underbody cylinder locker / rack,,1,ea,60,150,60,150,Estimate,,"Behind the right rear duals, outboard of the frame rail"
+Propane (water heater),Sealed in-cabinet cylinder locker + gasketed exterior door + floor vent,"aluminium box, sealed seams, RV LP compartment door",1,set,120,250,120,250,Estimate,,"In the sink base; vapour-tight to the cabin, outside access only"
 Propane (water heater),"3/8 in LP line, floor grommet, leak-test",,1,set,30,60,30,60,Estimate,,
 Propane (water heater),LP / CO detector,,1,ea,40,60,40,60,Estimate,,
 Plumbing,Grey tank 30 gal,Elkhart Plastics EPI 4692,1,ea,324.95,324.95,324.95,324.95,Retail listing (searched Dec 2026),,
@@ -111,6 +111,6 @@ Safety & misc,Smoke detector,,1,ea,15,25,15,25,Estimate,,
 Safety & misc,Fire extinguisher,,1,ea,25,45,25,45,Estimate,,
 Safety & misc,Contingency / small hardware,~3-5%,1,lot,300,600,300,600,Estimate,,
 
-TOTAL (required),,,,,,,15454,23362,,,
-TOTAL incl. recommended,,,,,,,15594,23622,,,
+TOTAL (required),,,,,,,15514,23462,,,
+TOTAL incl. recommended,,,,,,,15654,23722,,,
 "Excludes: the truck, paid labour (except HVAC visit), tax, shipping, tools you don't own"
