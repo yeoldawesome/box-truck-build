@@ -129,7 +129,7 @@ const rows=[
  ['Bike lane','42″ wide × ≈ 137″ (bed to rear doors), left side'],
  ['Fresh / grey','86 / 30 gal'],
  ['Battery','3 × LiTime 280 Ah = 840 Ah 12 V LiFePO4 (10.75 kWh)'],
- ['Solar','4 × ≈400 W used panels (Facebook Marketplace) ≈ 1,600 W'],
+ ['Solar','5 × ≈400 W used panels (Facebook Marketplace) ≈ 2,000 W'],
  ['A/C','Pioneer Quantum Ultra 9,000 BTU 23 SEER2 115 V mini split heat pump'],
  ['Toilet','Thetford Porta Potti 565E cassette in a pull-out counter drawer (no plumbing)'],
  ['Grey tank','30 gal, directly under the shower (outboard right rail, ahead of the rear wheels)'],
@@ -286,8 +286,9 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
  // 3x LiTime 12V 280Ah Plus LiFePO4 (840 Ah / 10.75 kWh), 20.55 L x 9.45 W x 8.58 H, long side across the box behind the tank
  for(let i=0;i<3;i++){const bz=-32.3+i*21.55;B(x0+22.5,y,bz,x0+31.95,y+8.58,bz+20.55,mat(0x2c3640),sys);}
  B(x0+22,y+10.25,-40,x0+32.5,y+11,40,M.ply,sys);                                       // 3/4" ply battery lid on cleats: covers the terminals so you can crawl over
- // 2x EPEver Tracer 6415AN 150 V / 60 A MPPT (13.39 x 9.29 x 4.69) + Orion XS 12/12-50 (5.4 x 4.85 x 1.6), left wall above the batteries
+ // 2x EPEver Tracer 6415AN 150 V / 60 A MPPT (13.39 x 9.29 x 4.69) + 1x EPEver Tracer 4210AN 100 V / 40 A for the 5th panel + Orion XS 12/12-50 (5.4 x 4.85 x 1.6), left wall above the batteries
  for(const mx of[2,12.3])B(x0+mx,y+14,-zr,x0+mx+9.29,y+27.39,-zr+4.69,mat(0x2f6fb0),sys);
+ B(x0+2,y+28.5,-zr,x0+9.5,y+36,-zr+3.5,mat(0x2f6fb0),sys);                                // EPEver 4210AN (approx. size) above MPPT 1
  B(x0+22,y+14,-zr,x0+22+4.85,y+19.4,-zr+1.6,mat(0x2f6fb0),sys);
  // LiTime 3000 W 12 V pure-sine inverter charger (16.54 H x 7.28 x 7.09; 5-45 A charger, auto transfer), on the cab wall
  B(x0,y+10,-38.5,x0+7.09,y+26.54,-31.22,mat(0x2b2f33),sys);                 // on cab wall, left of the fuse centre
@@ -546,11 +547,14 @@ const chas=G.chas=grp('chas');
  B(-60,gy,-hw,P.extL+10,gy+.2,hw,mat(0x6b6b5f,{transparent:true,opacity:.25}),chas);       // ground plane
 }
 
-// ---- Roof: 4 used ≈400 W 72-cell panels (typ. ≈ 79 x 40 x 1.4 — sizes vary, re-check what you buy), 2 x 2 on rails ----
+// ---- Roof: 5 used ≈400 W 72-cell panels (4 lengthwise 2 x 2 + 1 crosswise at the rear) (typ. ≈ 79 x 40 x 1.4 — sizes vary, re-check what you buy), 2 x 2 on rails ----
 const top=G.top=grp('top');
 {const pv=mat(0x1a2a44,{metalness:.3,roughness:.35}),yr=yTop+3,L=79,Wd=40;
  for(const x0 of[8,8+L+1.5])for(const z0 of[-Wd-.75,.75]){B(x0,yr,z0,x0+L,yr+1.4,z0+Wd,pv,top);
    for(const x of[x0+12,x0+L-13.5])B(x,yTop,z0,x+1.5,yr,z0+Wd,mat(0x9aa0a6,{metalness:.7}),top);}   // Z-bracket rails across each panel
+ // 5th panel turned crosswise in the space left at the rear (≈ 52" of roof behind the 2 x 2 block)
+ {const x0=8+2*L+3,z0=-L/2;B(x0,yr,z0,x0+Wd,yr+1.4,z0+L,pv,top);
+  for(const z of[z0+12,z0+L-13.5])B(x0,yTop,z,x0+Wd,yr,z+1.5,mat(0x9aa0a6,{metalness:.7}),top);}
 }
 
 // ---- A/C: Pioneer Quantum Ultra 9,000 BTU 23 SEER2 115 V mini split heat pump (WYT009ALSI24RL): head 32-1/4 W x 12 H x 7-5/8 D,

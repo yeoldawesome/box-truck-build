@@ -185,9 +185,9 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | 120 V | Outlets (×7) | 20 A GFCI at counter (×2) + duplex (cooktop, microwave, bed, TV at the foot of the bed, garage) | shallow boxes (≤ 2¼″) for 2×3 walls | See model |
 | 12 V | Batteries, 3 × 280 Ah (840 Ah / 10.75 kWh) | LiTime 12V 280Ah Plus (200 A BMS, low-temp cut-off) | 20.55 × 9.45 × 8.58 ea | Under bed, behind the tank |
 | 12 V | Inverter charger 3000 W | LiTime 3000 W 12 V pure-sine inverter charger (5–45 A charger, auto transfer) | 16.54 × 7.28 × 7.09 | Under bed, cab wall |
-| 12 V | Solar charge controllers (2) | EPEver Tracer 6415AN, 150 V / 60 A (rated 750 W each at 12 V) | 13.39 × 9.29 × 4.69 | Under bed, left wall |
+| 12 V | Solar charge controllers (3) | 2 × EPEver Tracer 6415AN, 150 V / 60 A (rated 750 W each at 12 V) + 1 × EPEver Tracer 4210AN, 100 V / 40 A (5th panel) | 13.39 × 9.29 × 4.69 | Under bed, left wall |
 | 12 V | Alternator charger 50 A | Victron Orion XS 12/12-50 | 5.4 × 4.85 × 1.6 | Under bed, left wall |
-| Roof | Solar, 4 × ≈400 W **used** (≈ 1,600 W) | Facebook Marketplace / Craigslist 72-cell or 108-half-cell residential panels; check for cracks, browned cells, burnt junction boxes; test Voc/Isc in sun before paying | ≈ 79 × 40 × 1.4 ea (varies) | 2 × 2 on Z-brackets/rails; wire 2 in series per EPEver 6415AN (≈ 100 V cold Voc, under its 150 V limit) |
+| Roof | Solar, 5 × ≈400 W **used** (≈ 2,000 W) | Facebook Marketplace / Craigslist 72-cell or 108-half-cell residential panels; check for cracks, browned cells, burnt junction boxes; test Voc/Isc in sun before paying | ≈ 79 × 40 × 1.4 ea (varies) | 2 × 2 on Z-brackets/rails; wire 2 in series per EPEver 6415AN (≈ 100 V cold Voc, under its 150 V limit) |
 | A/C | Ductless mini split heat pump, 9,000 BTU, 23 SEER2, 115 V | Pioneer Quantum Ultra 9,000 BTU (WYT009ALSI24RL), ≈ $1,008–1,098 | head 32¼ W × 12 H × 7⅝ D; condenser 31⅞ W × 21⅝ H × 12 D | Head high on the cab wall over the bed; condenser on a steel bracket on the box front above the cab roof; line set through the cab wall. Needs a vacuum + charge check by an HVAC tech. |
 | 12 V | Main battery switch | Blue Sea 7700 ML-RBS 500 A + 2145 remote Contura | — | Cab-wall fuse centre; rocker on the bed frame |
 | 12 V | Battery monitor | Victron BMV-712 Smart (500 A shunt) | head 69 × 69 mm bezel | Bed-frame header; shunt at the cab-wall fuse centre |
@@ -205,7 +205,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Pump, lights, fans, water heater, phones | — | — | ≈ 50 |
 | **Total** | | | **≈ 515–685 Ah on a hot Arizona night with A/C — fits the 840 Ah bank; ≈ 125–150 without it** |
 
-≈ 1,600 W of used solar ≈ 300–480 Ah/day in good sun (used panels often make ~10–15 % under their label); Orion XS adds up to 50 A while driving.
+≈ 2,000 W of used solar ≈ 380–600 Ah/day in good sun (used panels often make ~10–15 % under their label); Orion XS adds up to 50 A while driving.
 
 ### Still needed (not modeled)
 
@@ -288,6 +288,6 @@ Line-by-line breakdown (≈ 100 items, qty × unit price, low/high, source): [`d
 | King mattress | 500 | 1,200 | estimate |
 | Bed platform, drawers, storage door, nightstand hardware | 700 | 1,200 | estimate |
 | Misc. hardware, CO/smoke detector, fire extinguisher | 500 | 1,000 | estimate |
-| **Total** | **≈ 16,800** | **≈ 25,300** | |
+| **Total** | **≈ 17,000** | **≈ 25,800** | |
 
 **Remaining savings if needed:** cheaper bus bars instead of Victron Lynx · used appliances from Marketplace · skip the BMV/remote switch (free battery apps + a manual switch).
