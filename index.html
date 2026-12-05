@@ -610,7 +610,9 @@ const top=G.top=grp('top');
 const bc=G.bc=grp('bc');
 {const xt=X0+P.bedW+1.5,zr=zi-tw,yt=yF+finH,yb=yF+P.bedH;
  B(xt-.5,yt-1,-zr,xt+.5,yt,zr,mat(0x9aa0a6,{metalness:.7}),bc);                                 // ceiling track
- for(let z=-zr,i=0;z<zr-.1;z+=6,i++)B(xt-.6+(i%2)*.7,yb,z,xt+.1+(i%2)*.7,yt-1,Math.min(z+6.2,zr),mat(0x50606e,{roughness:.95}),bc); // pleated quilted panel
+ const cl=new THREE.Group(),op=new THREE.Group();bc.add(cl,op);G.bcC=cl;G.bcO=op;
+ for(let z=-zr,i=0;z<zr-.1;z+=6,i++)B(xt-.6+(i%2)*.7,yb,z,xt+.1+(i%2)*.7,yt-1,Math.min(z+6.2,zr),mat(0x50606e,{roughness:.95}),cl); // closed: pleated quilted panel
+ for(let i=0;i<5;i++)B(xt-1.6+(i%2)*1.6,yb,-zr+i*1.6,xt+.4+(i%2)*1.6,yt-1,-zr+i*1.6+2,mat(0x50606e,{roughness:.95}),op); // open: stacked against the head (left) wall
 }
 
 const ms=G.ms=grp('ms');
@@ -663,9 +665,10 @@ L(`Swing doors ${fi(P.doorW)} × ${fi(P.doorH)}`,P.extL+8,yDeck+P.doorH+8,0);
 
 // ---- Toggles ----
 const T=[['roof','Roof',false],['left','Left wall',true],['right','Right wall',false],['front','Front wall',true],
- ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Shower',true],['kit','Kitchen',true],['bath','Toilet drawer',true],['tout','Toilet out',false],['ns','Nightstand out',false],['sdo','Storage door open',false],['chas','Chassis (approx.)',true],['bike','Gold Wing',false],['doors','Doors',true],['top','Solar',true],['ms','Mini split',true],['bc','Bed curtain',true],['elec','Electrical',true],['plb','Plumbing',true],['ins','Insulation',true],['seal','Seals',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
+ ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Shower',true],['kit','Kitchen',true],['bath','Toilet drawer',true],['tout','Toilet out',false],['ns','Nightstand out',false],['sdo','Storage door open',false],['chas','Chassis (approx.)',true],['bike','Gold Wing',false],['doors','Doors',true],['top','Solar',true],['ms','Mini split',true],['bc','Bed curtain',true],['bcc','Curtain closed',false],['elec','Electrical',true],['plb','Plumbing',true],['ins','Insulation',true],['seal','Seals',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
  for(const k of['roof','left','right','front','struct','grid','lbl','bed','drw','sys','shw','kit','bath','bike','chas','ms','bc','top','elec','plb'])if(G[k])G[k].visible=s[k];
+ G.bcC.visible=s.bcc;G.bcO.visible=!s.bcc;
  G.ns.position.x=s.ns?20:0;G.sd.rotation.y=s.sdo?-Math.PI/2:0;G.bath.position.z=s.tout?-20:0;
  G.doorO.visible=s.open&&s.doors;G.doorC.visible=!s.open&&s.doors;   // roll-up door + its ceiling tracks
  lr.domElement.style.display=s.lbl?'':'none';   // CSS2D labels ignore parent visibility
