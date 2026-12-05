@@ -8,6 +8,7 @@
 |---|---|
 | `BUILD.md` | Build instructions: order of work, opening positions, full cut list (shown by `details.html?doc=build`). |
 | `bay.html` | Detailed 3D guide to the under-bed systems bay: every battery, fuse, controller and cable, tap for spec — the viewer's **Under-bed systems →** button. |
+| `v2.html` / `V2.md` | **v2 layout**: electric lift king bed over a Gold Wing garage at the rear, systems bench + desk at the cab end, enclosed bath. Budget: `docs/Box Truck Budget v2.csv` (`budget.html?v=2`). |
 | `schematic.html` | 2D one-line electrical schematic: solar, battery bank, fuses, 12 V and 120 V circuits with ratings and wire gauges. |
 | `details.html` | Renders this README as a web page — the viewer's **Project details →** button. |
 | `budget.html` | Budget breakdown page (reads the CSV; filter, category subtotals, download) — linked from the viewer's **Budget breakdown →** button. |
