@@ -96,7 +96,7 @@ DC protection lives in one **fuse centre** on the cab wall above the fresh tank;
 | Top row (y 31–34″) | Class-T 400 A → **Blue Sea 7700 ML-RBS 500 A main battery switch** (manual knob + lock-out on the unit) → BMV-712 500 A shunt |
 | Lower row (y 22–29″) | Victron Lynx Distributor A, Lynx Distributor B, Blue Sea 5026 fuse block |
 
-**Main shut-off:** the ML-RBS is a 500 A magnetic-latching switch, flipped either by its knob on the board or by the included Blue Sea remote Contura rocker, which is mounted on the bed frame. Off = every DC load, the inverter and all 120 V on inverter. Solar and the Orion feed the Lynx B side; switch those off at their breakers too when servicing.
+**Main shut-off:** the ML-RBS is a 500 A magnetic-latching switch, flipped either by its knob at the fuse centre or by the included Blue Sea remote Contura rocker, which is mounted on the bed frame. Off = every DC load, the inverter and all 120 V on inverter. Solar and the Orion feed the Lynx B side; switch those off at their breakers too when servicing.
 
 **Bed-frame display:** Victron **BMV-712 Smart** head unit (69 × 69 mm bezel, flush mount) on the front of the bed header beside the nightstand, next to the main-switch rocker. It shows battery %, volts, amps, watts and time-to-go, and the Bluetooth app shows the same plus history. Its RJ12 cable runs from the shunt at the fuse centre, under the platform, to the header. Upgrade: a Cerbo GX + GX Touch 50 in the same spot shows solar, inverter and tanks too.
 
