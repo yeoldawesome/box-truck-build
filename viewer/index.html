@@ -123,7 +123,7 @@ const rows=[
  ['Headroom over mattress',`${fi(finH-P.bedH-P.matt)}`],
  ['Under-bed storage',`${fi(P.bedH-.75-5.5)} at header, ${fi(P.bedH-.75-3.5)} behind`],
  ['Open floor past bed',`${fi(finL-P.bedW)}`],
- ['Clothes drawers','6 × ≈26″ W × 22″ D × 9″ H'],
+ ['Under-bed front','2 clothes drawers (≈26″ W × 22″ D × 9″ H) + pull-out nightstand + storage door to a ≈59″ × 39″ × 31″ corner bin'],
  ['Bike lane','42″ wide × ≈ 137″ (bed to rear doors), left side'],
  ['Fresh / grey','86 / 30 gal'],
  ['Battery','600 Ah 12 V LiFePO4 (7.7 kWh)'],
@@ -358,20 +358,30 @@ const bike=G.bike=grp('bike');
  B(fwx-15,y,zc-4,fwx+3,y+14,zc+4,mat(0x2a2a2a),bike);                                     // bolt-down wheel chock on E-track
 }
 
-// ---- Clothes drawers under the bed front: 2 cols x 3 rows on 22" Knape & Vogt KV8400 BRV22 RV stay-close slides ----
+// ---- Under-bed front: head-side column = 2 clothes drawers (Knape & Vogt KV8400 BRV22 slides) + pull-out nightstand;
+//      shower-side column = hinged storage door into a deep bin that runs back to the systems bay and into the corner behind the shower ----
 // (the right third sits behind the shower, so it is a removable access panel instead of drawers)
 const drw=G.drw=grp('drw');
 {const x0=X0,zr=zi-tw,y=yF,xb=x0+P.bedW-23,xf=x0+P.bedW,top=y+35.5,zs=x0+P.bedW+1>0?zr-32:0,pine=mat(0xd9b27a,{roughness:.7}),car=mat(0xe8dcc6),hnd=mat(0x2b2b2b,{metalness:.6});
- B(xb,y,-zr,xb+.75,top,zr,car,drw);                                  // removable back panel (system access)
+ const cw=(zs+zr-2.25)/2,z1=-zr+.75+cw+.75;                          // z1: start of the shower-side column
+ B(xb,y,-zr,xb+.75,top,z1-.75,car,drw);                               // removable back panel (system access), head-side column only
+ // shower-side column is a hinged door into one deep bin: back to the 37" line and across into the corner behind the shower
+ B(x0+36.25,y,z1-.75,x0+37,top,zr,car,drw);                           // bin back wall (systems bay behind it)
+ B(x0+37,y+3.25,z1-.75,xb,y+4,zr,car,drw);                            // bin floor (rear part)
  B(xb,top-.75,-zr,xf,top,zr,car,drw);                                 // top
- B(xb,y+3.25,-zr,xf-.75,y+4,zs,car,drw);                              // bottom deck
+ B(xb,y+3.25,-zr,xf-.75,y+4,zr,car,drw);                              // bottom deck (runs into the shower corner)
  B(xf-3.75,y,-zr,xf-3,y+4,zs,car,drw);                              // recessed toe-kick board
- for(const z of[-zr,(zs-zr)/2-.375,zs-.75])B(xb,y+4,z,xf,top-.75,z+.75,car,drw); // side/divider panels
- const cw=(zs+zr-2.25)/2,rows=[[4,14.5],[14.5,25],[25,35.5]];
- for(let c=0;c<2;c++){const z0=-zr+.75+c*(cw+.75);for(const[r0,r1]of rows){if(c===0&&r0===25)continue;
+ for(const z of[-zr,(zs-zr)/2-.375])B(xb,y+4,z,xf,top-.75,z+.75,car,drw); // side + divider (no divider at the shower corner: open bin)
+ const rows=[[4,14.5],[14.5,25],[25,35.5]];
+ for(let c=0;c<1;c++){const z0=-zr+.75+c*(cw+.75);for(const[r0,r1]of rows){if(c===0&&r0===25)continue;
    B(xf-.75,y+r0+.1,z0+.1,xf,y+r1-.1,z0+cw-.1,pine,drw);
    B(xf,y+(r0+r1)/2-.4,z0+cw/2-3,xf+.9,y+(r0+r1)/2+.4,z0+cw/2+3,hnd,drw);}}
- B(xf-.75,y,zs,xf,top,zr,car,drw);                                   // access panel behind shower
+ B(xf-.75,y,zs,xf,top,zr,car,drw);                                   // fixed face behind the shower
+ // storage door (shower-side column, the left one facing the bed): full height, hinged on the shower side; 'Storage door open' swings it 90 deg
+ {const sd=new THREE.Group();sd.position.set(xf,0,z1+cw);drw.add(sd);G.sd=sd;
+  B(-.75,y+4.1,-cw+.1,0,top-.85,-.1,pine,sd);
+  B(0,y+18.5,-cw+2.5,.9,y+24.5,-cw+3.3,hnd,sd);
+  for(const yy of[y+8,y+30])B(-.4,yy,-.6,.4,yy+2.5,.2,mat(0x9aa0a6,{metalness:.8}),sd);}
  // pull-out nightstand / table (top-left slot, beside the head of the bed): 3/4" ply top with 1-1/2" lip on
  // Accuride 9308E 22" lock-in/lock-out slides; 'Nightstand out' slides it 20" into the aisle
  {const z0=-zr+.75,ns=new THREE.Group();drw.add(ns);G.ns=ns;
@@ -537,7 +547,8 @@ L('Rear duals (approx.)',P.axleX,-40,40);
 L('Diesel heater',CX+45,yF+10,32);
 L('1500 W heater',xF+tw+130,yF+84,-zi+tw+2);
 L('Pull-out nightstand',xF+tw+P.bedW+2,yF+38,-zi+tw+14);
-L('Clothes drawers',xF+tw+P.bedW,yF+38,-20);
+L('Clothes drawers',xF+tw+P.bedW,yF+38,-30);
+L('Storage door → corner bin',xF+tw+P.bedW,yF+38,2);
 L('TV outlet (foot of bed)',xF+tw+38,yF+80,zi-tw-4);
 L('Porta Potti 565E (drawer)',CX+P.ctrL-10,yF+24,zi-tw-30);
 L('Privacy curtain',CX+52.6,yF+70,0);
@@ -552,10 +563,10 @@ L(`Swing doors ${fi(P.doorW)} × ${fi(P.doorH)}`,P.extL+8,yDeck+P.doorH+8,0);
 
 // ---- Toggles ----
 const T=[['roof','Roof',false],['left','Left wall',true],['right','Right wall',false],['front','Front wall',true],
- ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Shower',true],['kit','Kitchen',true],['bath','Toilet drawer',true],['tout','Toilet out',false],['curt','Privacy curtain',false],['ns','Nightstand out',false],['chas','Chassis (approx.)',true],['bike','Gold Wing',false],['doors','Doors',true],['top','Solar + A/C',true],['elec','Electrical',true],['plb','Plumbing',true],['heat','Heaters',true],['ins','Insulation',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
+ ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Shower',true],['kit','Kitchen',true],['bath','Toilet drawer',true],['tout','Toilet out',false],['curt','Privacy curtain',false],['ns','Nightstand out',false],['sdo','Storage door open',false],['chas','Chassis (approx.)',true],['bike','Gold Wing',false],['doors','Doors',true],['top','Solar + A/C',true],['elec','Electrical',true],['plb','Plumbing',true],['heat','Heaters',true],['ins','Insulation',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
  for(const k of['roof','left','right','front','struct','grid','lbl','bed','drw','sys','shw','kit','bath','curt','bike','chas','top','elec','plb','heat'])if(G[k])G[k].visible=s[k];
- G.ns.position.x=s.ns?20:0;G.bath.position.z=s.tout?-20:0;
+ G.ns.position.x=s.ns?20:0;G.sd.rotation.y=s.sdo?-Math.PI/2:0;G.bath.position.z=s.tout?-20:0;
  for(const d of G.rdoor){d.pv.rotation.y=s.open?d.s*Math.PI/2:0;d.pv.visible=s.doors;}
  lr.domElement.style.display=s.lbl?'':'none';   // CSS2D labels ignore parent visibility
  for(const p of parts)p.m.visible=(!p.side||s[p.side])&&(!p.kind||s[p.kind]);};

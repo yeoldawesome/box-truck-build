@@ -61,7 +61,7 @@ King mattress (76″ × 80″, 10″ thick) turned sideways at the cab end — 8
 | Platform | ¾″ ply on 2×4 joists @ 16″, 2×4 ledger on cab wall, 2×3 ledgers on side walls, doubled 2×6 header at the open edge (no posts) |
 | Platform top | 42″ above finished floor |
 | Headroom over mattress | ≈ 42″ |
-| Under the bed | Systems bay (0–37″) + open storage (37–53″, reached by lifting the platform hatch) + 5 clothes drawers + pull-out nightstand (53–76″) |
+| Under the bed | Systems bay (0–37″) + 2 clothes drawers, a pull-out nightstand and a hinged storage door into a deep corner bin (37–76″) |
 
 ## Shore power
 
@@ -117,7 +117,7 @@ Labels are off by default; **Doors** hides the entry door and rear swing doors.
 
 ## Layout
 
-Cab end: sideways **king** bed with 5 clothes drawers, a pull-out nightstand and a systems bay underneath. **Right side**, front to back: shower (grey tank below) → 8 cu ft fridge on a 3″ plinth (microwave above) → 72″ counter to the rear doors (sink under the window, induction cooktop, toilet drawer in the last 18″ bay — the counter over it is prep space). **Left side**: 42″ × ≈ 137″ lane for the Gold Wing, loading through the rear swing doors; entry door near the rear, opening into the lane.
+Cab end: sideways **king** bed with 2 clothes drawers, a pull-out nightstand, a storage door into a deep corner bin and a systems bay underneath. **Right side**, front to back: shower (grey tank below) → 8 cu ft fridge on a 3″ plinth (microwave above) → 72″ counter to the rear doors (sink under the window, induction cooktop, toilet drawer in the last 18″ bay — the counter over it is prep space). **Left side**: 42″ × ≈ 137″ lane for the Gold Wing, loading through the rear swing doors; entry door near the rear, opening into the lane.
 
 ## Toilet (no plumbing)
 
@@ -136,8 +136,7 @@ Cab end: sideways **king** bed with 5 clothes drawers, a pull-out nightstand and
 |---|---|
 | 0–22″ | 86 gal fresh tank (center), Aquajet pump + fill (right); cab wall above tank: DC fuse centre + MultiPlus-II |
 | 22–37″ | 6 × Battle Born in one row across; left wall: MPPTs, Orion XS, 120 V panel |
-| 37–53″ | Open storage bay (bulk / seasonal), access through a hinged hatch in the platform |
-| 53–76″ | **Clothes drawers + nightstand**: top-left slot is a pull-out nightstand/table (¾″ ply top with lip, Accuride 9308E 22″ lock-in/lock-out slides, 20″ travel); 5 drawers (2 wide × 3 high, ≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides; 4″ toe-kick carries the Webasto hot-air duct to a floor grille. Right third (behind the shower) is a removable access panel. Back panel is removable for service access. |
+| 37–76″ | **Head-side column** (street side): 2 clothes drawers (≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides + top slot = pull-out nightstand/table (¾″ ply top with lip, Accuride 9308E 22″ lock-in/lock-out slides, 20″ travel). **Shower-side column**: full-height hinged door (≈ 26″ × 31″, piano hinge + RV push-latch) into one open bin ≈ 59″ wide × 39″ deep × 31″ high — back to the systems-bay wall at 37″ and across into the corner behind the shower. |
 
 Wiring and supply lines stay in the side-wall cavities or under the 52″ line, so nothing crosses the drawer box.
 
