@@ -100,7 +100,7 @@ All DC protection lives in one **DC fuse centre** on the cab wall above the fres
 | Victron Lynx Distributor B (MEGA) | MPPT 1, MPPT 2, Orion XS | per Victron manuals |
 | Blue Sea 5026 12-circuit ATC block | **Fridge** (own fuse) | 20 A |
 |  | **Webasto diesel heater** (own fuse) | 15 A (Webasto spec) |
-|  | Water pump / Girard / toilet / lights bed / lights living / A/C control | 15 / 5 / 5 / 5 / 5 / 2 A |
+|  | Water pump / Girard / spare / lights bed / lights living / A/C control | 15 / 5 / 5 / 5 / 5 / 2 A |
 | 120 V panel (one panel, all 120 V) | Main 30 A from MultiPlus AC-out; dedicated 20 A each: counter GFCI, cooktop, microwave, electric heater (12 AWG); general 15 A bed + garage (14 AWG) | — |
 
 Note: one panel for all 120 V is fine; a single breaker for everything is not — 15/20 A outlets need branch breakers matched to their wire, and the microwave + 1500 W heater together (~21 A) would trip a single 20 A breaker.
@@ -117,19 +117,18 @@ Labels are off by default; **Doors** hides the entry door and rear swing doors.
 
 ## Layout
 
-Cab end: sideways **queen** bed with 6 clothes drawers + systems bay underneath. **Right side**, front to back: shower → 8 cu ft fridge (microwave above) → 54″ counter (sink under the window, induction cooktop) → toilet room in the rear corner. **Left side**: entry door right behind the bed, then a 42″ × 106″ lane for the Gold Wing loading through the rear swing doors. With the bike in, the walkway beside it is ≈ 11–19″.
+Cab end: sideways **queen** bed with 6 clothes drawers + systems bay underneath. **Right side**, front to back: shower → 8 cu ft fridge (microwave above) → 88″ counter to the rear doors (sink under the window, induction cooktop, 30″ of open prep, toilet drawer in the last 18″ bay). **Left side**: entry door right behind the bed, then a 42″ × 106″ lane for the Gold Wing loading through the rear swing doors. With the bike in, the walkway beside it is ≈ 11–19″.
 
-## Toilet room
+## Toilet (no plumbing)
 
-Rear-right corner, far from the bed: 33″ × 34″ inside, walls of 2×2 studs + 5/16″ pine both faces (2⅛″), 22″ × 78″ opening with a 24″ vinyl accordion door, full 94″ height.
+**Thetford Porta Potti 565E** cassette toilet — 17.6″ H × 15.2″ W × 17.7″ D, 4 gal flush water, 5.5 gal waste tank, battery (6 × AA) electric flush, ≈ $190. Lives on a pull-out tray in the last 18″ bay of the kitchen base, at the rear end away from the cooktop:
 
 | Item | Spec |
 |---|---|
-| Toilet | **Dometic 320** gravity-flush RV toilet, foot-pedal flush, ceramic elongated bowl — 22″ D × 19¾″ H × 14¾″ W, 11″ minimum rough-in |
-| Water | ½″ PEX cold from the right-wall trunk to the toilet's water valve |
-| Waste | 3″ flange straight down into a 30 gal holding tank (47½ × 24½ × 8, Elkhart Plastics EPI 4692) under the rear-right of the box; dump via a 3″ valve, grey tank tees in with its own 1½″ valve |
-| Vent | 1½″ ABS black-tank vent up the right-wall cavity to a sidewall vent (keeps the roof clear for solar) |
-| Check | Rear axle / spring hangers / bumper vs. the black tank position before buying |
+| Tray | ¾″ ply with 2½″ lips, on **Accuride 9308E** 22″ lock-in/lock-out slides; fold-down leg under the drawer front carries the load when it's out |
+| Front | Full-height cabinet front matching the kitchen; toilet slides 20″ into the aisle and is used in place (seat ≈ 19″) |
+| Privacy | Ceiling curtain track across the box just behind the cooktop closes off the rear (toilet, bike lane, entry door) |
+| Emptying | Waste cassette unclips and carries out to an RV dump / toilet; no black tank, vent, flange or supply line |
 
 ## Under-bed layout## Under-bed layout (front to back)
 
@@ -147,11 +146,11 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 |---|---|---|---|---|
 | Water | Fresh tank, 86 gal | Elkhart Plastics EPI 0165W (RecPro RP-0165W) | 54¾ × 21¾ × 17¾ | Under bed, against cab wall |
 | Water | Pump, 5.3 GPM / 65 psi, variable speed | Remco Aquajet 55AQUAJET-ARV | 10 × 4.84 × 4.55 | Under bed, beside tank |
-| Water | Grey + black tanks, 30 gal each | Elkhart Plastics EPI 4692 (RecPro RP-4692) | 47½ × 24½ × 8 | Behind rear axle: grey between rails, black outboard right |
+| Water | Grey tank, 30 gal | Elkhart Plastics EPI 4692 (RecPro RP-4692) | 47½ × 24½ × 8 | Behind rear axle, between the frame rails |
 | Water | Water heater, tankless LP, 12 V controls | Girard GSWH-2 (2GWHAM) + door kit | 12½ × 12½ × 15½ | Kitchen sink base, right wall, 13″ × 13″ wall cut-out |
 | Bath | One-piece shower, 84″ | Laurel Mountain Sawatch LM3632ASH (Lowe's) | 36 × 32 × 84 | Right wall next to bed, 7″ trap platform |
 | Kitchen | 12 V fridge, 8 cu ft | Dometic DMC4081 | 23.62 W × 27.48 D × 53.54 H | Right side, behind shower; microwave cubby above |
-| Kitchen | Countertop | IKEA KARLBY oak, cut to 54″ | 54 × 25⅝ × 1½ | Sink under the window + induction cooktop |
+| Kitchen | Countertop | IKEA KARLBY oak (98⅜″ slab), cut to 88″ | 88 × 25⅝ × 1½ | Sink under the window + induction cooktop + prep + toilet bay |
 | Kitchen | Upper cabinets | IKEA SEKTION 24×15×15 (over microwave cubby) + 36×15×30 + 18×15×30 | 78″ run | Flush to ceiling from over the fridge to the counter end; add RV positive latches |
 | Kitchen | Microwave, 0.7 cu ft, 700 W, 120 V | Danby DDMW007501G1 (under-cabinet kit incl.) | 18 × 12.5 × 10.5 | On a shelf in the cubby over the fridge |
 | Openings | Windows (×2) | 30″ × 20″ RV horizontal slider, clear glass (Lippert / AP Products) | 30 × 20 rough opening | Right wall over sink; left wall over bed. Order clamp ring for total wall thickness or build a framed return |
@@ -167,7 +166,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | 12 V | Alternator charger 50 A | Victron Orion XS 12/12-50 | 5.4 × 4.85 × 1.6 | Under bed, left wall |
 | Roof | Solar, 5 × 400 W (2,000 W) | Renogy 400 W N-type bifacial (RSP400DCT) | 69.9 × 34.7 × 1.4 ea | Roof, crosswise |
 | Roof | 12 V A/C, 6,824 BTU | Dometic CoolAir RTX 2000 12 V + wiring kit 4450022959 + install kit 9100300152 | 33.86 × 25.4 × 12.1 | Roof, mid-length; 14.5″ × 15.5″ opening |
-| Bath | Gravity-flush RV toilet | Dometic 320 | 22 D × 19¾ H × 14¾ W | Toilet room, rear right, over a 30 gal black tank |
+| Bath | Cassette toilet (no plumbing) | Thetford Porta Potti 565E | 17.6 H × 15.2 W × 17.7 D | Pull-out tray in the rear counter bay |
 | Garage | Motorcycle | 2003 Honda Gold Wing GL1800 | 103.7 × 37.2 × 57.2, ≈ 900 lb wet | 42″ left lane from the rear doors forward; bolt-down chock on floor E-track + D-rings. |
 | Kitchen | Induction cooktop, 2 burners front/back, 120 V 15 A | True Induction TI-2BN | 15 W × 23 D, cutout 14¼ × 22 | Counter between sink and microwave; plugs into a receptacle in the base cabinet |
 | 12 V | Alternator charging | Victron Orion XS 12/12-50 (already listed) + 4 AWG from the truck starter battery, fused at the battery | — | Cable runs under the box, up the left wall to the Orion, Orion → Lynx B |
@@ -201,18 +200,14 @@ Propane tank + regulator in a vented exterior locker; Victron Lynx Distributor/S
 
 Rear-axle position depends on the wheelbase; body-builder practice (NTEA) puts 60–70 % of the body ahead of the rear axle, i.e. ≈ 133–155″ back from the box front on this 221½″ box. The model uses 140″ (`axleX`) — **measure yours**.
 
-- Duals (11R22.5, ≈ 41.6″ dia) then end ≈ 161″ from the box front, leaving ≈ 55″ behind them. 63″ tanks don't fit, so both holding tanks are **Elkhart Plastics EPI 4692, 30 gal, 47½ × 24½ × 8** (RecPro RP-4692), starting ≈ 169″:
-  - **Black:** outboard of the right rail, top tight under the floor crossmembers; the Dometic 320 flange drops straight in (no elbows), centred in a crossmember bay.
+- Duals (11R22.5, ≈ 41.6″ dia) then end ≈ 161″ from the box front, leaving ≈ 55″ behind them. 63″ tanks don't fit, so the grey tank is **Elkhart Plastics EPI 4692, 30 gal, 47½ × 24½ × 8** (RecPro RP-4692), starting ≈ 169″:
   - **Grey:** between the frame rails (no driveshaft behind the axle), top just under the drain run.
 - Tank bottoms stay above the frame-rail bottoms → no loss of ground clearance/departure angle. Hang each on steel straps/angle bolted to the crossmembers (never to the floor), with rubber isolators.
 - **Drains "down with the frame":** shower and sink drop through the floor, cross over the box longsill inside a crossmember bay (just under the floor), then run aft *between* the longsills, above the frame rails and driveshaft, at ¼″/ft to the grey tank. Nothing is drilled through a frame rail.
-- **Dump:** 3″ knife valve on the black tank exits curb side; grey's 1½″ valve tees in under the right rail → one bayonet.
+- **Dump:** grey's 1½″ valve at the tank's rear → under the right rail → 3″ curb-side bayonet.
 - Winter: exposed tanks need 12 V tank-heater pads or skirting.
 - **Diesel heater fuel:** Webasto standpipe in the truck's own tank (left rail behind the cab) → DP42 pump on the rail → 2 mm line to the heater. The standpipe stops short of the tank bottom, so the heater quits before the engine runs dry.
 
-## Toilet room storage
-
-Wall cabinet over the toilet: 12″ deep, full room width (≈ 32″), 50″ above the floor to the ceiling, 2 doors + 1 shelf; open TP/towel shelf at 40″ along the back wall.
 
 ## 120 V circuits
 
