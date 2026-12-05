@@ -258,6 +258,8 @@ Off-grid the 3000 W inverter can't run the cooktop, microwave and mini split all
 
 ## Budget (parts, DIY labour, no truck) — Dec 2026
 
+Line-by-line breakdown (≈ 100 items, qty × unit price, low/high, source): [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv). It adds the propane bits the Girard needs (cylinder, regulator, LP/CO detector), which the summary below rolls into plumbing.
+
 | Item | Low | High | Basis |
 |---|---|---|---|
 | 3 × LiTime 12V 280Ah Plus (840 Ah) | 1,338 | 1,740 | $446–580 ea (LiTime listings) |
@@ -286,6 +288,6 @@ Off-grid the 3000 W inverter can't run the cooktop, microwave and mini split all
 | King mattress | 500 | 1,200 | estimate |
 | Bed platform, drawers, storage door, nightstand hardware | 700 | 1,200 | estimate |
 | Misc. hardware, CO/smoke detector, fire extinguisher | 500 | 1,000 | estimate |
-| **Total** | **≈ 17,600** | **≈ 26,200** | |
+| **Total** | **≈ 16,800** | **≈ 25,300** | |
 
 **Remaining savings if needed:** cheaper bus bars instead of Victron Lynx · used appliances from Marketplace · skip the BMV/remote switch (free battery apps + a manual switch).
