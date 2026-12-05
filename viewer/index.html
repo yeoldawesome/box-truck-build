@@ -102,6 +102,8 @@ const xF=P.frontWall, zi=intW/2, yF=yDeck+tf;
 const X0=xF+tw, CX=X0+P.bedW+P.kOff+24.6;                 // finished cab-wall face; kitchen counter start
 // wall openings [x0,y0,x1,y1]: 30x20 slider over sink; Lippert 24x72 entry door + 30x20 bedroom window on left
 const HOLES={right:[[CX+5,yF+41,CX+35,yF+61]],left:[[X0+182,yF,X0+206,yF+72],[X0+28,yF+58,X0+58,yF+78]]};
+const AC={x0:4,w:25.4};AC.cx=AC.x0+AC.w/2;
+const ACO=[AC.cx-7.65,-9.45,AC.cx+7.65,9.45];   // RTX 2000 roof/ceiling opening 15.3 x 18.9 (Dometic minimum), over the bed
 const cut=(r,hs)=>{let out=[r];for(const h of hs){const n=[];for(const q of out){
   if(h[0]>=q[2]||h[2]<=q[0]||h[1]>=q[3]||h[3]<=q[1]){n.push(q);continue}
   if(q[0]<h[0])n.push([q[0],q[1],h[0],q[3]]);if(h[2]<q[2])n.push([h[2],q[1],q[2],q[3]]);
@@ -206,7 +208,7 @@ B(xRear,yDeckBot,-hw,P.extL,yDeck,hw,M.frame,G.rear); // rear sill/threshold
 B(0,yDeckBot,-hw,P.frontWall,yCeil,hw,M.skin,G.front);
 for(const q of cut([P.frontWall,yDeckBot,xRear,yCeil],HOLES.left))B(q[0],q[1],-hw,q[2],q[3],-hw+P.wall,M.skin,G.left);
 for(const q of cut([P.frontWall,yDeckBot,xRear,yCeil],HOLES.right))B(q[0],q[1],hw-P.wall,q[2],q[3],hw,M.skin,G.right);
-B(0,yCeil,-hw,P.extL,yTop,hw,M.roof,G.roof).castShadow=false;
+for(const q of cut([0,-hw,P.extL,hw],[ACO]))B(q[0],yCeil,q[1],q[2],yTop,q[3],M.roof,G.roof).castShadow=false;   // roof skin, cut for the A/C
 // rear frame: corner posts + header
 const pw=(P.extW-P.doorW)/2;
 B(xRear,yDeck,-hw,P.extL,yTop,-hw+pw,M.frame,G.rear);
@@ -257,12 +259,17 @@ for(const s of[-1,1]){const side=s<0?'left':'right',zo=s*zi,zs=s*(zi-P.stud),zp=
    A(null,'seal',xRear-b,yDeck,s*zi-(s>0?b:0),xRear,yCeil,s*zi+(s<0?b:0),M.seal);}
  A(null,'seal',xF,yDeck,-zi,xF+b,yDeck+b,zi,M.seal);A(null,'seal',xF,yCeil-b,-zi,xF+b,yCeil,zi,M.seal);}
 // ceiling: 2x2 joists across @16", foam between, planks run lengthwise
-{const z=zi-tw,y0=yCeil-P.joist;A('roof','ins',xF+tw,y0+.02,-z,xRear,yCeil-.1,z,M.foam);
+{const z=zi-tw,y0=yCeil-P.joist,C=r=>cut(r,[ACO]);
+ for(const q of C([xF+tw,-z,xRear,z]))A('roof','ins',q[0],y0+.02,q[1],q[2],yCeil-.1,q[3],M.foam);
  for(let x=xF+1,i=0;x<P.sndX-1;x+=14,i++)for(let q=-zi+1,j=0;q<zi-2;q+=14,j++)if((i+j)%2===0)
-   A('roof','snd',x,yCeil-.09,q,Math.min(x+12,P.sndX),yCeil,Math.min(q+12,zi-1),M.cld); // CLD on the roof skin over the bed
- for(let x=xF+tw;x<xRear-P.joistW;x+=P.OC)A('roof','ins',x,y0,-z,x+P.joistW,yCeil,z,M.fur);
+   for(const t of C([x,q,Math.min(x+12,P.sndX),Math.min(q+12,zi-1)]))A('roof','snd',t[0],yCeil-.09,t[1],t[2],yCeil,t[3],M.cld); // CLD on the roof skin over the bed
+ for(let x=xF+tw;x<xRear-P.joistW;x+=P.OC)for(const q of C([x,-z,x+P.joistW,z]))A('roof','ins',q[0],y0,q[1],q[2],yCeil,q[3],M.fur);
  A('roof','ins',xRear-P.joistW,y0,-z,xRear,yCeil,z,M.fur);
- A('roof','fin',xF+tw,yCeil-tc,-z,xRear,y0,z,plank(true,1,2*z/4));}
+ // A/C opening framing: doubled 2x2 headers across the cut joist + trimmers on the opening ends
+ {const[a0,b0,a1,b1]=ACO,j0=xF+tw+P.joistW,j1=xF+tw+2*P.OC;
+  for(const zz of[b0-3,b1])A('roof','ins',j0,y0,zz,j1,yCeil,zz+3,M.fur);
+  for(const xx of[a0-1.5,a1])A('roof','ins',xx,y0,b0,xx+1.5,yCeil,b1,M.fur);}
+ for(const q of C([xF+tw,-z,xRear,z]))A('roof','fin',q[0],yCeil-tc,q[1],q[2],y0,q[3],plank(true,1,(q[3]-q[1])/4));}
 
 // ---- King bed platform at cab end ----
 const bed=G.bed=grp('bed');
@@ -433,7 +440,7 @@ const el=G.elec=grp('elec');
    B(Math.min(a[0],b[0])-.3,Math.min(a[1],b[1])-.3,Math.min(a[2],b[2])-.3,Math.max(a[0],b[0])+.3,Math.max(a[1],b[1])+.3,Math.max(a[2],b[2])+.3,m,el);}};
  // fixtures
  const lit=mat(0xfff4d6,{emissive:0xffe3a0,emissiveIntensity:1.4});
- const pods=[[x0+P.bedW+19,-20]];for(const z of[-20,20])for(const x of[20,56,130,165,200])pods.push([x0+x,z]);
+ const pods=[[x0+P.bedW+19,-20]];for(const z of[-20,20])for(const x of[40,70,130,165,200])pods.push([x0+x,z]);
  for(const[x,z]of pods){const m=new THREE.Mesh(new THREE.CylinderGeometry(1.375,1.375,.62,20),lit);m.position.set(x,yLt-.31,z);el.add(m);}
  // DC fuse centre on the cab wall above the fresh tank:
  //  Lynx Distributor A (MEGA): MultiPlus 400 A | RTX A/C 80 A | 12 V fuse block 100 A | spare
@@ -452,8 +459,8 @@ const el=G.elec=grp('elec');
  // top plate -> at each pod x, up through the top plate and ACROSS the ceiling between two joists (parallel to them, in a channel
  // cut in the foam) -> pods. No ceiling run crosses a joist.
  const xc=xF+P.stud/2,yb=yCeil-4,yl=yCeil-6,yc1=yCeil-.55,yc2=yCeil-1;
- W([[x0+1.5,yF+25,3],[xc,yF+25,3],[xc,yF+25,-cav],[xc,yb,-cav],[x0+56,yb,-cav]],Y);                  // bedroom circuit along the left wall
- for(const x of[20,56])W([[x0+x,yb,-cav],[x0+x,yc1,-cav],[x0+x,yc1,20]],Y);                          // bedroom drops: across the ceiling to both pods
+ W([[x0+1.5,yF+25,3],[xc,yF+25,3],[xc,yF+25,-cav],[xc,yb,-cav],[x0+70,yb,-cav]],Y);                  // bedroom circuit along the left wall
+ for(const x of[40,70])W([[x0+x,yb,-cav],[x0+x,yc1,-cav],[x0+x,yc1,20]],Y);                          // bedroom drops: across the ceiling to both pods
  W([[x0+20,yb,-cav],[x0+20,yF+66,-cav]],Y);                                                            // bed dimmer leg
  W([[x0+1.5,yF+25,5],[xc,yF+25,5],[xc,yF+25.8,5],[xc,yF+25.8,-cav],[xc,yl,-cav],[x0+200,yl,-cav]],Y);   // living circuit along the left wall (over the door header)
  for(const[x,z]of[[P.bedW+19,-20],[130,20],[165,20],[200,20]])W([[x0+x,yl,-cav],[x0+x,yc2,-cav],[x0+x,yc2,z]],Y); // living drops
@@ -466,7 +473,7 @@ const el=G.elec=grp('elec');
    B(Math.min(a[0],b[0])-r,Math.min(a[1],b[1])-r,Math.min(a[2],b[2])-r,Math.max(a[0],b[0])+r,Math.max(a[1],b[1])+r,Math.max(a[2],b[2])+r,RD,el);}};
  hv([[x0+3.2,yF+25,-18],[x0+25,yF+25,-18],[x0+25,yF+9.5,-18]]);                                 // battery bank -> Lynx (2/0)
  hv([[x0+3.2,yF+28,-20],[x0+6.5,yF+28,-20],[x0+6.5,yF+28,-30],[x0+5.83,yF+28,-30]]);                                                  // Lynx MEGA 400 A -> MultiPlus (2/0)
- hv([[x0+3.2,yF+28,-8],[xc,yF+28,-8],[xc,yF+28,-cav],[xc,yCeil-8,-cav],[x0+120,yCeil-8,-cav],[x0+120,yc1,-cav],[x0+120,yc1,-8],[x0+120,yCeil,-8]],.35); // Lynx 80 A -> RTX 2000: cab wall -> left-wall cavity -> up through the top plate -> across one ceiling bay to the A/C
+ hv([[x0+3.2,yF+28,-8],[xc,yF+28,-8],[xc,yF+28,-cav],[xc,yCeil-8,-cav],[AC.cx-4,yCeil-8,-cav],[AC.cx-4,yc1,-cav],[AC.cx-4,yc1,-8],[AC.cx-4,yCeil,-8]],.35); // Lynx 80 A -> RTX 2000 (4 AWG): cab wall -> left-wall corner -> up through the top plate -> across the ceiling into the A/C opening over the bed
  hv([[x0+3.2,yF+23,-1],[x0+3.2,yF+23,1]],.3);                                                                                   // Lynx MEGA 100 A -> Blue Sea 5026
  hv([[x0+2,yF+23.8,-40],[x0+2,yF+26,-40],[x0+2,yF+26,-23.5]],.35);                                                              // MPPTs / Orion -> Lynx B
  // alternator charging: truck starter battery (+ fuse at battery) -> 4 AWG under the box -> up into left wall -> Orion XS 12/12-50 -> Lynx B
@@ -540,7 +547,9 @@ const chas=G.chas=grp('chas');
 const top=G.top=grp('top');
 {const pv=mat(0x1a2a44,{metalness:.3,roughness:.35}),yr=yTop+3;let x=4;
  const place=w=>{const x1=x+w;x=x1+1.5;return[x1-w,x1]};
- for(let i=0;i<6;i++){if(i===3){const[a,b]=place(25.4);B(a,yTop,-16.93,b,yTop+12.1,16.93,mat(0xf2f2f2),top);continue}
+ for(let i=0;i<6;i++){if(i===0){const[a,b]=place(AC.w);B(a,yTop,-16.93,b,yTop+12.1,16.93,mat(0xf2f2f2),top);
+   // RTX interior air-distribution panel on the ceiling over the bed (approx. size — check the RTX manual)
+   B(AC.cx-10,yCeil-tc-2,-12,AC.cx+10,yCeil-tc,12,mat(0xf4f4f2),top);continue}
   const[a,b]=place(34.7);B(a,yr,-34.95,b,yr+1.4,34.95,pv,top);
   for(const z of[-30,30])B(a,yTop,z-.75,b,yr,z+.75,mat(0x9aa0a6,{metalness:.7}),top);}
 }

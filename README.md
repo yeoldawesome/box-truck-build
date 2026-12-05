@@ -120,7 +120,7 @@ Labels are off by default; **Doors** hides the entry door and rear swing doors.
 - Photograph every wall with a tape measure in frame before paneling.
 
 - **12 V lights:** fuse block → cab-wall cavity → left-wall cavity → a run just under the top plate (bedroom circuit 4″ down, living circuit 6″ down) → at each pod, up through the top plate and across the ceiling *between* two joists in a channel cut in the foam → pods. Nothing crosses a joist and nothing is exposed. Bed dimmer at the bed, living dimmer by the entry door. 16 AWG
-- **12 V A/C (RTX 2000):** Lynx 80 A → 4 AWG through the cab-wall cavity → left-wall cavity 8″ below the ceiling → up through the top plate → across one ceiling bay to the A/C. All other 12 V feeds (fridge, Webasto, pump, Girard) leave the fuse block into the cab-wall cavity, then the right-wall cavity.
+- **12 V A/C (RTX 2000):** Lynx 80 A → 4 AWG through the cab-wall cavity → up the cab-wall/left-wall corner → 8″ below the ceiling, a few inches back → up through the top plate → across the ceiling into the A/C opening over the bed (≈ 6 ft of cable). All other 12 V feeds (fridge, Webasto, pump, Girard) leave the fuse block into the cab-wall cavity, then the right-wall cavity.
 - **12 V fridge:** dedicated fused run along the under-bed floor to the right wall.
 - **120 V:** MultiPlus-II AC-out → sub-panel. Kitchen 20 A circuit crosses under the bed floor, then runs horizontally through bored 2×3 studs (centered = 1¼″ from each face) to the counter GFCIs and the microwave outlet. General 15 A circuit runs the left wall, jumping over the entry-door header, to the bed and garage outlets.
 
@@ -187,7 +187,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | 12 V | Solar charge controllers (2) | Victron SmartSolar MPPT 150/60-MC4 | ≈ 9.8 × 8.4 × 4.0 | Under bed, left wall |
 | 12 V | Alternator charger 50 A | Victron Orion XS 12/12-50 | 5.4 × 4.85 × 1.6 | Under bed, left wall |
 | Roof | Solar, 5 × 400 W (2,000 W) | Renogy 400 W N-type bifacial (RSP400DCT) | 69.9 × 34.7 × 1.4 ea | Roof, crosswise |
-| Roof | 12 V A/C, 6,824 BTU | Dometic CoolAir RTX 2000 12 V + wiring kit 4450022959 + install kit 9100300152 | 33.86 × 25.4 × 12.1 | Roof, mid-length; 14.5″ × 15.5″ opening |
+| Roof | 12 V A/C, 6,824 BTU | Dometic CoolAir RTX 2000 12 V + wiring kit 4450022959 + install kit 9100300152 | 33.86 × 25.4 × 12.1 | Roof over the bed (front of the roof, centred over the cab-end bed); **roof + ceiling opening 15.3″ (along the box) × 18.9″ (across)** — Dometic's minimum; one ceiling joist cut and headered off with doubled 2×2s, opening kept between the box's roof bows |
 | Bath | Cassette toilet (no plumbing) | Thetford Porta Potti 565E | 17.6 H × 15.2 W × 17.7 D | Pull-out tray in the rear counter bay |
 | Garage | Motorcycle | 2003 Honda Gold Wing GL1800 | 103.7 × 37.2 × 57.2, ≈ 900 lb wet | 42″ left lane from the rear doors forward; bolt-down chock on floor E-track + D-rings. |
 | Kitchen | Induction cooktop, 2 burners front/back, 120 V 15 A | True Induction TI-2BN | 15 W × 23 D, cutout 14¼ × 22 | Counter between sink and microwave; plugs into a receptacle in the base cabinet |

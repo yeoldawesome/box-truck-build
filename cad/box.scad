@@ -129,10 +129,11 @@ module systems() {
   color("White") blk(cx+ctrL-17.35, zr-24.125, y+1.35, cx+ctrL-2.15, zr-6.425, y+18.95);
   // 2003 Gold Wing envelope 103.7 x 37.2 x 57.2, left lane, rear at swing doors
   color("DarkRed", 0.5) blk(xRear-2-103.7, -zr+2.4, y, xRear-2, -zr+39.6, y+57.2);
-  // roof: 5x Renogy 400 W (69.9 x 34.7) + Dometic RTX 2000 (33.86 x 25.4 x 12.1)
-  for (i = [0:5]) let(px = 4 + i*36.2)
-    if (i == 3) color("White") blk(px, -16.93, yTop, px+25.4, 16.93, yTop+12.1);
-    else color("MidnightBlue") blk(px - (i > 3 ? 9.3 : 0), -34.95, yTop+3, px - (i > 3 ? 9.3 : 0) + 34.7, 34.95, yTop+4.4);
+  // roof: Dometic RTX 2000 (33.86 x 25.4 x 12.1) over the bed + 5x Renogy 400 W (69.9 x 34.7)
+  // RTX first, over the bed; roof/ceiling opening 15.3 x 18.9 centred under it
+  color("White") blk(4, -16.93, yTop, 29.4, 16.93, yTop+12.1);
+  for (i = [0:4]) let(px = 30.9 + i*36.2)
+    color("MidnightBlue") blk(px, -34.95, yTop+3, px+34.7, 34.95, yTop+4.4);
 }
 
 structure(); deckPlate(); shell(); rearFrameAssy(); door();
