@@ -121,7 +121,6 @@ module systems() {
   color("LightBlue", 0.4) blk(x0+28, -extW/2, y+58, x0+58, -zr, y+78);            // 30x20 window over bed (left)
   color("White") blk(x0+182, -extW/2, y, x0+206, -zr, y+72);                        // Lippert 24x72 entry door (rear, opens into bike lane)
   color("DarkSlateGray") blk(cx+39, 30, y, cx+51.25, 34.78, y+4.85);             // Webasto Air Top 2000 STC (under cooktop)
-  color("WhiteSmoke") blk(x0+120, -zr, y+62, x0+139, -zr+4, y+78);                 // Heat Storm HS-1500-PHX
   color("SteelBlue") blk(x0, -23.5, y+22, x0+3.2, -0.7, y+28.7);                   // 2x Victron Lynx Distributor (DC fuse centre)
   color("Gray") blk(cx+1, zr-15.5, y, cx+13.5, zr, y+12.5);                       // Girard GSWH-2 in sink base
   color("Black") blk(cx+37, zr-24, y+36, cx+52, zr-1, y+36.3);                     // True Induction TI-2BN cooktop

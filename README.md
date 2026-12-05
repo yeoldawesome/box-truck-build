@@ -83,23 +83,22 @@ The MultiPlus passes shore power through to all 120 V outlets and charges the 60
 | Heater | Model | Output | Power | Location |
 |---|---|---|---|---|
 | Diesel (cabin air heat only — not plumbed to water) | Webasto Air Top 2000 STC 12 V diesel kit (P/N 5012557; successor model Air Top Pro 25) | 3,100–7,000 BTU/h | 1.25–2.45 A @ 12 V; 0.03–0.06 gal/h diesel | Kitchen base cabinet; exhaust + combustion air through floor; 60 mm duct to a toe-kick grille; fuel via standpipe in the truck's diesel tank (if gas engine: separate small tank) |
-| Electric (shore power) | Heat Storm Phoenix HS-1500-PHX wall heater | 1500 W (≈ 5,200 BTU/h), 750 W low | 12.5 A @ 120 V — ≈ 130 A from the 12 V bank, so use on shore power or briefly | Left wall in the living area, dedicated 20 A outlet |
+| Heat pump | Pioneer 9,000 BTU mini split (heating mode, 10,000 BTU) | ≈ 750 W max via the inverter | Use on shore power or in shoulder seasons; Webasto covers real cold |
 
 Install the Webasto per its manual: exhaust away from the entry door, window and A/C intake; add a CO detector.
 
 ## Fusing / distribution
 
-Everything you'd ever touch lives on one **power board** — ¾″ ply forming the back wall of the service bin under the bed (open the storage door; everything is within a 23″ reach). The board unscrews to reach the batteries, tank and MultiPlus behind it.
+DC protection lives in one **fuse centre** on the cab wall above the fresh tank; 120 V lives in **one breaker panel** on the left wall in the systems bay. To reach them, open the storage door under the bed and crawl through — the bin has no back wall (≈ 28″ clear over the batteries, which have a ¾″ ply lid over the terminals, ≈ 20″ over the tank).
 
-| Board position | Device |
+| Cab-wall fuse centre | Device |
 |---|---|
-| Top row | Victron Lynx Distributor A, Lynx Distributor B, Blue Sea 5026 fuse block |
-| Bottom row | Class-T 400 A → **Blue Sea 7700 ML-RBS 500 A main battery switch** (manual knob + lock-out on the unit) → BMV-712 500 A shunt |
-| Right | 120 V breaker panel (30 A main + branch breakers) |
+| Top row (y 31–34″) | Class-T 400 A → **Blue Sea 7700 ML-RBS 500 A main battery switch** (manual knob + lock-out on the unit) → BMV-712 500 A shunt |
+| Lower row (y 22–29″) | Victron Lynx Distributor A, Lynx Distributor B, Blue Sea 5026 fuse block |
 
 **Main shut-off:** the ML-RBS is a 500 A magnetic-latching switch, flipped either by its knob on the board or by the included Blue Sea remote Contura rocker, which is mounted on the bed frame. Off = every DC load, the inverter and all 120 V on inverter. Solar and the Orion feed the Lynx B side; switch those off at their breakers too when servicing.
 
-**Bed-frame display:** Victron **BMV-712 Smart** head unit (69 × 69 mm bezel, flush mount) on the front of the bed header beside the nightstand, next to the main-switch rocker. It shows battery %, volts, amps, watts and time-to-go, and the Bluetooth app shows the same plus history. Its RJ12 cable runs from the shunt on the board, under the platform, to the header. Upgrade: a Cerbo GX + GX Touch 50 in the same spot shows solar, inverter and tanks too.
+**Bed-frame display:** Victron **BMV-712 Smart** head unit (69 × 69 mm bezel, flush mount) on the front of the bed header beside the nightstand, next to the main-switch rocker. It shows battery %, volts, amps, watts and time-to-go, and the Bluetooth app shows the same plus history. Its RJ12 cable runs from the shunt at the fuse centre, under the platform, to the header. Upgrade: a Cerbo GX + GX Touch 50 in the same spot shows solar, inverter and tanks too.
 
 | Device | Protects | Fuse |
 |---|---|---|
@@ -110,7 +109,7 @@ Everything you'd ever touch lives on one **power board** — ¾″ ply forming t
 | Blue Sea 5026 12-circuit ATC block | **Fridge** (own fuse) | 20 A |
 |  | **Webasto diesel heater** (own fuse) | 15 A (Webasto spec) |
 |  | Water pump / Girard / lights bed / lights living / BMV / RBS control | 15 / 5 / 5 / 5 / 1 / 2 A |
-| 120 V panel (one panel, all 120 V) | Main 30 A from MultiPlus AC-out; dedicated 20 A each: counter GFCI, cooktop, microwave, electric heater (12 AWG); **mini split 15 A** (14 AWG); general 15 A bed + garage (14 AWG) | — |
+| 120 V panel (one panel, all 120 V) | Main 30 A from MultiPlus AC-out; dedicated 20 A each: counter GFCI, cooktop, microwave (12 AWG); **mini split 15 A** (14 AWG); general 15 A bed + garage (14 AWG) | — |
 
 Note: one panel for all 120 V is fine; a single breaker for everything is not — 15/20 A outlets need branch breakers matched to their wire, and the microwave + 1500 W heater together (~21 A) would trip a single 20 A breaker.
 
@@ -166,7 +165,7 @@ Cab end: sideways **king** bed with 2 clothes drawers, a pull-out nightstand, a 
 | Zone (from cab wall) | Contents |
 |---|---|
 | 0–22″ | 86 gal fresh tank (center), Aquajet pump + fill (right); cab wall: MultiPlus-II |
-| 22–52″ | 6 × Battle Born in one row across; left wall: MPPTs, Orion XS; open space behind the power board |
+| 22–37″ | 6 × Battle Born in one row across under a ¾″ ply lid; left wall: MPPTs, Orion XS, 120 V breaker panel |
 | 37–76″ | **Head-side column** (street side): 2 clothes drawers (≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides + top slot = pull-out nightstand/table (¾″ ply top with lip, Accuride 9308E 22″ lock-in/lock-out slides, 20″ travel). **Shower-side column**: full-height hinged door (≈ 26″ × 31″, piano hinge + RV push-latch) into one open bin ≈ 59″ wide × 39″ deep × 31″ high — back to the systems-bay wall at 37″ and across into the corner behind the shower. |
 
 Wiring and supply lines stay in the side-wall cavities or under the 52″ line, so nothing crosses the drawer box.
@@ -188,8 +187,8 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Openings | Rear doors | Double swing-out doors replacing the roll-up — body-shop rear-frame swap (Morgan/Supreme-style swing door frame, Powerbrace lock rods) | 88 × 91¼ opening | Removing the roll-up track frees ≈ 6″ of ceiling at the rear |
 | Openings | Entry door with screen | Lippert 24″ × 72″ radius entry door (V000381467) | 24 × 72 rough opening | Left wall near the rear (182–206″), opens into the bike lane, so it stays usable with the bike loaded. Needs header in box wall + entry steps |
 | 12 V | Ceiling lights (×10) | Acegoo 2.75″ recessed LED, 12 V, 2.5 W, dimmable | 2¼″ cutout, 0.62″ deep | Two rows; bedroom (4) + living (6) circuits, each on a 12 V dimmer |
-| 12 V | DC fuse block | Blue Sea Systems 5026 (12 circuits + neg bus) | 6½ × 3 5/16 × 1½ | Power board (service bin) |
-| 120 V | Breaker panel off MultiPlus AC-out | small load center (e.g. Square D QO), 30 A main; 20 A counter GFCI, 20 A cooktop, 20 A microwave, 20 A heater, 15 A mini split, 15 A general | — | Power board (service bin) |
+| 12 V | DC fuse block | Blue Sea Systems 5026 (12 circuits + neg bus) | 6½ × 3 5/16 × 1½ | Cab wall (fuse centre) |
+| 120 V | Breaker panel off MultiPlus AC-out | small load center (e.g. Square D QO), 30 A main; 20 A counter GFCI, 20 A cooktop, 20 A microwave, 15 A mini split, 15 A general | — | Left wall, systems bay |
 | 120 V | Outlets (×7) | 20 A GFCI at counter (×2) + duplex (cooktop, microwave, bed, TV at the foot of the bed, garage) | shallow boxes (≤ 2¼″) for 2×3 walls | See model |
 | 12 V | Batteries, 6 × 100 Ah (600 Ah / 7.7 kWh) | Battle Born BB10012 | 12.76 × 6.86 × 8.95 ea | Under bed, left |
 | 12 V | Inverter/charger 3000 VA | Victron MultiPlus-II 12/3000/120-50 | 22.8 × 10.9 × 5.8 | Under bed, left wall |
@@ -197,8 +196,8 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | 12 V | Alternator charger 50 A | Victron Orion XS 12/12-50 | 5.4 × 4.85 × 1.6 | Under bed, left wall |
 | Roof | Solar, 5 × 400 W (2,000 W) | Renogy 400 W N-type bifacial (RSP400DCT) | 69.9 × 34.7 × 1.4 ea | Roof, crosswise |
 | A/C | Ductless mini split heat pump, 9,000 BTU cool / 10,000 BTU heat, 115 V | Pioneer Essenza 9,000 BTU Gen 2 (WYT009ALUI20RL), ≈ $838, 16 ft line set incl. | head ≈ 28½ × 11⅜ × 7⅜; condenser ≈ 30 × 21½ × 12 (approx. — check the unit) | Head high on the cab wall over the bed; condenser on a steel bracket on the box front above the cab roof; line set through the cab wall. Needs a vacuum + charge check by an HVAC tech (or buy a pre-charged DIY model). |
-| 12 V | Main battery switch | Blue Sea 7700 ML-RBS 500 A + 2145 remote Contura | — | Power board; rocker on the bed frame |
-| 12 V | Battery monitor | Victron BMV-712 Smart (500 A shunt) | head 69 × 69 mm bezel | Bed-frame header; shunt on the power board |
+| 12 V | Main battery switch | Blue Sea 7700 ML-RBS 500 A + 2145 remote Contura | — | Cab-wall fuse centre; rocker on the bed frame |
+| 12 V | Battery monitor | Victron BMV-712 Smart (500 A shunt) | head 69 × 69 mm bezel | Bed-frame header; shunt at the cab-wall fuse centre |
 | Bath | Cassette toilet (no plumbing) | Thetford Porta Potti 565E | 17.6 H × 15.2 W × 17.7 D | Pull-out tray in the rear counter bay |
 | Garage | Motorcycle | 2003 Honda Gold Wing GL1800 | 103.7 × 37.2 × 57.2, ≈ 900 lb wet | 42″ left lane from the rear doors forward; bolt-down chock on floor E-track + D-rings. |
 | Kitchen | Induction cooktop, 2 burners front/back, 120 V 15 A | True Induction TI-2BN | 15 W × 23 D, cutout 14¼ × 22 | Counter between sink and microwave; plugs into a receptacle in the base cabinet |
@@ -250,7 +249,6 @@ Rear-axle position depends on the wheelbase; body-builder practice (NTEA) puts 6
 | 20 A | Counter GFCI ×2 | 12 AWG |
 | 20 A | Induction cooktop (dedicated) | 12 AWG |
 | 20 A | Microwave (dedicated) | 12 AWG |
-| 20 A | Heat Storm heater (dedicated) | 12 AWG |
 | 15 A | General: bed, TV (foot of bed, right wall, 67″ up) + garage outlets | 14 AWG |
 
 Off-grid the MultiPlus-II 3000 (≈ 2,400 W continuous) can't run cooktop + heater + microwave together: use one big load at a time on the inverter.
@@ -262,6 +260,6 @@ Off-grid the MultiPlus-II 3000 (≈ 2,400 W continuous) can't run cooktop + heat
 | Carcass | ¾″ cabinet ply: top, bottom deck, side, column divider, 4″ recessed toe-kick |
 | Face frame | ¾″ × 1½″ pine stiles at the outer edge, the column split and the shower edge; rail under the top |
 | Head-side column | 2 drawer boxes (½″ ply, ≈ 25″ W × 22″ D × 8½″ H) on Knape & Vogt KV8400 22″ RV stay-close slides; pull-out nightstand on top (Accuride 9308E lock-in/out) |
-| Shower-side column | Full-height door (piano hinge + RV push latch) into the **service bin** — 59″ wide × 23″ deep × 31″ high, its back wall is the power board |
-| Systems bay (behind) | Fresh tank, pump, batteries, MultiPlus, MPPTs/Orion — reached by unscrewing the power board or pulling the drawers off their slides |
+| Shower-side column | Full-height door (≈ 26″ × 31″, piano hinge + RV push latch) into an open bin with **no back wall** — crawl straight through to the systems bay and the fuse centre |
+| Systems bay (behind) | Fresh tank, pump, batteries (ply lid), MultiPlus, fuse centre on the cab wall; MPPTs/Orion and 120 V panel on the left wall |
 | Bed frame front | BMV-712 display + main-switch rocker in the doubled 2×6 header, beside the nightstand |
