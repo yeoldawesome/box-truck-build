@@ -80,7 +80,7 @@ The inverter charger passes shore power through to all 120 V outlets and charges
 
 ## Plumbing
 
-- **Supply:** exterior gravity/city fill (right wall) → 86 gal tank → Remco Aquajet → inline filter → ¾″ PEX cold trunk into the right-wall stud cavity (behind the paneling, room side of the insulation) → stub-outs to the shower valve and into the sink base. ½″ branches: cold to the water-heater inlet and the shower valve; hot from the water heater to the shower valve and sink. Keep supply lines on the interior side of the insulation to avoid freezing.
+- **Supply:** exterior gravity/city fill (right wall) → 86 gal tank → Remco Aquajet → inline filter → ¾″ PEX cold trunk into the right-wall stud cavity (behind the paneling, room side of the insulation) → stub-outs to the shower valve and into the sink base. ½″ branches: cold to the Girard inlet and the shower valve; hot from the Girard to the shower valve and sink. Keep supply lines on the interior side of the insulation to avoid freezing.
 - **Drains:** the 30 gal grey tank sits directly under the shower. Shower → P-trap inside the 7″ platform → straight down into the tank. Sink → P-trap + Oatey Sure-Vent AAV → forward along the base toe-kick, under the fridge (on a 3″ plinth) → wye into the shower drain inside the platform, ¼″/ft fall.
 - **Fittings:** PEX-A (Uponor/SharkBite) or PEX-B with crimp rings; ¾″ trunk keeps the 5.3 GPM pump from being choked.
 
@@ -111,7 +111,7 @@ DC protection lives in one **fuse centre** on the cab wall above the fresh tank;
 |  | Blue Sea 5026 feed | 100 A (block max) |
 | + bus bar, MEGA holders | MPPT 1, MPPT 2, MPPT 3, Orion XS | 60 / 60 / 40 / 60 A |
 | Blue Sea 5026 12-circuit ATC block | **Fridge** (own fuse) | 20 A |
-|  | Water pump / lights bed / lights living / battery monitor | 15 / 5 / 5 / 1 A |
+|  | Water pump / Girard / lights bed / lights living / battery monitor | 15 / 5 / 5 / 5 / 1 A |
 | 120 V panel (one panel, all 120 V) | Main 30 A from inverter charger AC-out; dedicated 20 A each: counter GFCI, cooktop, microwave (12 AWG); **mini split 15 A** (14 AWG); general 15 A bed + garage (14 AWG) | — |
 
 Note: one panel for all 120 V is fine; a single breaker for everything is not — 15/20 A outlets need branch breakers matched to their wire, and the microwave + 1500 W heater together (~21 A) would trip a single 20 A breaker.
@@ -142,7 +142,7 @@ Labels are off by default; **Doors** hides the entry door and the roll-up door; 
 | Step | Product | Where |
 |---|---|---|
 | Seal skin seams | Sikaflex-221 polyurethane sealant | Every interior joint: deck-to-wall, wall-to-roof, cab-wall corners, rear frame, rivet lines that weep. Outside: Eternabond tape over roof seams/rail joints. |
-| Seal penetrations | Sikaflex-221 + Great Stuff Window & Door foam | Window/door frames, vents, mini-split line-set hole, shore inlet, drain/fill holes |
+| Seal penetrations | Sikaflex-221 + Great Stuff Window & Door foam | Window/door frames, vents, mini-split line-set hole, shore inlet, Girard door, drain/fill holes |
 | Air-seal foam | Foil tape on XPS/polyiso seams; low-expansion foam at edges | Floor, ceiling |
 
 ## Layout
@@ -176,7 +176,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Water | Fresh tank, 86 gal | Elkhart Plastics EPI 0165W (RecPro RP-0165W) | 54¾ × 21¾ × 17¾ | Under bed, against cab wall |
 | Water | Pump, 5.3 GPM / 65 psi, variable speed | Remco Aquajet 55AQUAJET-ARV | 10 × 4.84 × 4.55 | Under bed, beside tank |
 | Water | Grey tank, 30 gal | Elkhart Plastics EPI 4692 (RecPro RP-4692) | 47½ × 24½ × 8 | Under the shower, outboard of the right frame rail, ≥ 6″ ahead of the rear duals |
-| Water | Water heater, 6 gal electric mini-tank, 120 V 1440 W / 12 A plug-in, ¾″ NPT top | Rheem Performance MiniTank XE06MT06U0 | 20.83 H × 13.86 W × 14.19 D | Floor of the kitchen sink base, right wall; dedicated 20 A switched outlet; no wall opening, no propane |
+| Water | Water heater, tankless LP, 12 V controls | Girard GSWH-2 (2GWHAM) + door kit | 12½ × 12½ × 15½ | Kitchen sink base, right wall, 13″ × 13″ wall cut-out |
 | Bath | One-piece shower, 84″ | Laurel Mountain Sawatch LM3632ASH (Lowe's) | 36 × 32 × 84 | Right wall next to bed, 7″ trap platform |
 | Kitchen | 12 V DC fridge, 9.8 cu ft, top freezer | GE GPV10FSNSB (≈ $998) | 23⅝ W × 25¼ D × 59½ H | Right side behind the shower on a 3″ plinth; microwave cubby above |
 | Kitchen | Countertop | IKEA KARLBY oak (98⅜″ slab), cut to 72″ | 72 × 25⅝ × 1½ | Sink under the window + induction cooktop + toilet bay (prep on top) |
@@ -210,15 +210,14 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | 9k 23 SEER2 mini split via inverter (≈ 250–450 W avg — estimate) | ≈ 25–40 A | 10 (night) | 250–400 |
 | …same, with the **bed curtain closed** (cooling only the ≈ 195 cu ft bed nook — estimate) | ≈ 15–25 A | 10 | 150–250 |
 | GE 12 V fridge (cycling — estimate) | ≈ 3–4 A | 24 | ≈ 75–100 |
-| Rheem 6 gal electric water heater (one tank/day, ≈ 45 °F rise ≈ 0.75 kWh incl. inverter loss — switch it on in sun hours so solar covers it) | ≈ 125 A while heating | ≈ ½ | ≈ 60 |
-| Pump, lights, fans, phones | — | — | ≈ 50 |
-| **Total** | | | **≈ 575–745 Ah/day cooling the whole box; ≈ 335–460 with the bed curtain closed; ≈ 185–210 without A/C** (the water heater's ≈ 60 comes from solar, not the overnight battery) |
+| Pump, lights, fans, water heater, phones | — | — | ≈ 50 |
+| **Total** | | | **≈ 515–685 Ah on a hot Arizona night cooling the whole box; ≈ 275–400 with the bed curtain closed; ≈ 125–150 without A/C** |
 
 ≈ 2,000 W of used solar ≈ 380–600 Ah/day in good sun (used panels often make ~10–15 % under their label); Orion XS adds up to 50 A while driving.
 
 ### Still needed (not modeled)
 
-Bus bars + Class-T fuse; water filter; tank heating pads for winter; roof vent fan; motorcycle carrier for the Gold Wing (≈ 900 lb — beyond most hitch carriers; would need a frame-mounted lift rated for it). **Check the truck's GVWR door sticker:** water (≈ 720 lb) + batteries/build add up fast. LP and 120 V work to NFPA 1192 / NEC 551.
+Propane tank + regulator in a vented exterior locker; bus bars + Class-T fuse; water filter; tank heating pads for winter; roof vent fan; motorcycle carrier for the Gold Wing (≈ 900 lb — beyond most hitch carriers; would need a frame-mounted lift rated for it). **Check the truck's GVWR door sticker:** water (≈ 720 lb) + batteries/build add up fast. LP and 120 V work to NFPA 1192 / NEC 551.
 
 ## Roadmap
 
@@ -228,7 +227,7 @@ Bus bars + Class-T fuse; water filter; tank heating pads for winter; roof vent f
 - [x] Bed platform
 - [ ] Interior layout: kitchen, bath, storage
 - [x] Water, 12 V, solar, A/C placement
-- [ ] Rear wall / door, ramp
+- [ ] Rear wall / door, ramp, propane locker
 
 ## Chassis fit (tanks vs. wheels, frame)
 
@@ -271,7 +270,7 @@ Insulated thermal curtain on a ceiling track along the bed's front edge, from th
 
 ## Budget (parts, DIY labour, no truck) — Dec 2026
 
-Line-by-line breakdown (≈ 100 items, qty × unit price, low/high, source): [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv). Hot water is electric (no propane on board).
+Line-by-line breakdown (≈ 100 items, qty × unit price, low/high, source): [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv). It adds the propane bits the Girard needs (cylinder, regulator, LP/CO detector), which the summary below rolls into plumbing.
 
 | Item | Low | High | Basis |
 |---|---|---|---|
@@ -287,7 +286,7 @@ Line-by-line breakdown (≈ 100 items, qty × unit price, low/high, source): [`d
 | Pioneer Quantum Ultra 9k 23 SEER2 mini split | 1,008 | 1,100 | retail listings |
 | HVAC vacuum/charge visit + condenser bracket | 250 | 450 | estimate |
 | GE GPV10FSNSB 12 V fridge | 998 | 998 | retail listing |
-| Rheem 6 gal electric water heater + 20 A switched outlet | 250 | 330 | Home Depot listing ($238) + estimate |
+| Girard GSWH-2 | 527 | 650 | retail listings |
 | Fresh tank + Aquajet pump | 600 | 800 | estimate |
 | Grey tank EPI 4692 | 325 | 325 | RecPro |
 | PEX, ABS, fittings, valves | 400 | 700 | estimate |
@@ -301,6 +300,6 @@ Line-by-line breakdown (≈ 100 items, qty × unit price, low/high, source): [`d
 | King mattress (already owned) | 0 | 0 | — |
 | Bed platform, drawers, storage door, nightstand hardware | 700 | 1,200 | estimate |
 | Misc. hardware, CO/smoke detector, fire extinguisher | 500 | 1,000 | estimate |
-| **Total** | **≈ 15,300** | **≈ 23,100** | |
+| **Total** | **≈ 15,800** | **≈ 23,700** | |
 
-**Remaining savings if needed:** pine T&G → painted ply/beadboard · smaller fresh tank · DIY ply cabinets · hold used panels to ≤ $0.25/W.
+**Remaining savings if needed:** pine T&G → painted ply/beadboard · 120 V electric water heater instead of Girard + propane · smaller fresh tank · DIY ply cabinets · hold used panels to ≤ $0.25/W.
