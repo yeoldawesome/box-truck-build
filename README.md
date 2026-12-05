@@ -91,21 +91,21 @@ DC protection lives in one **fuse centre** on the cab wall above the fresh tank;
 
 | Cab-wall fuse centre | Device |
 |---|---|
-| Top row (y 31–34″) | Class-T 400 A → **Blue Sea 7700 ML-RBS 500 A main battery switch** (manual knob + lock-out on the unit) → BMV-712 500 A shunt |
-| Lower row (y 22–29″) | Victron Lynx Distributor A, Lynx Distributor B, Blue Sea 5026 fuse block |
+| Top row (y 31–34″) | Class-T 400 A → **manual main battery switch** (Blue Sea m-Series on/off) → LiTime 500 A battery-monitor shunt |
+| Lower row (y 22–29″) | + bus bar (Blue Sea 600 A PowerBar) with 6 MEGA fuse holders, − bus bar (Blue Sea 600 A PowerBar), Blue Sea 5026 fuse block |
 
-**Main shut-off:** the ML-RBS is a 500 A magnetic-latching switch, flipped either by its knob at the fuse centre or by the included Blue Sea remote Contura rocker, which is mounted on the bed frame. Off = every DC load, the inverter and all 120 V on inverter. Solar and the Orion feed the Lynx B side; switch those off at their breakers too when servicing.
+**Main shut-off:** a plain manual on/off battery switch right after the Class-T fuse at the cab-wall fuse centre. Off = every DC load and the inverter. Solar and the Orion feed the + bus bar through their own MEGA fuses — pull those (or their breakers) too when servicing.
 
-**Bed-frame display:** Victron **BMV-712 Smart** head unit (69 × 69 mm bezel, flush mount) on the front of the bed header beside the nightstand, next to the main-switch rocker. It shows battery %, volts, amps, watts and time-to-go, and the Bluetooth app shows the same plus history. Its RJ12 cable runs from the shunt at the fuse centre, under the platform, to the header. Upgrade: a Cerbo GX + GX Touch 50 in the same spot shows solar, inverter and tanks too.
+**Bed-frame display:** LiTime 500 A battery monitor screen (≈ 2.7″ square, approx.) on the front of the bed header beside the nightstand — battery %, volts, amps, watts, time-to-go. Its cable runs from the shunt at the fuse centre, under the platform, to the header.
 
 | Device | Protects | Fuse |
 |---|---|---|
 | Class-T fuse at battery positive | Whole bank / main cables | 400 A |
-| Victron Lynx Distributor A (MEGA) | inverter charger | 400 A (Victron spec) |
+| + bus bar, MEGA holder | inverter charger | 400 A |
 |  | Blue Sea 5026 feed | 100 A (block max) |
-| Victron Lynx Distributor B (MEGA) | MPPT 1, MPPT 2, Orion XS | per Victron manuals |
+| + bus bar, MEGA holders | MPPT 1, MPPT 2, MPPT 3, Orion XS | 60 / 60 / 40 / 60 A |
 | Blue Sea 5026 12-circuit ATC block | **Fridge** (own fuse) | 20 A |
-|  | Water pump / Girard / lights bed / lights living / BMV / RBS control | 15 / 5 / 5 / 5 / 1 / 2 A |
+|  | Water pump / Girard / lights bed / lights living / battery monitor | 15 / 5 / 5 / 5 / 1 A |
 | 120 V panel (one panel, all 120 V) | Main 30 A from inverter charger AC-out; dedicated 20 A each: counter GFCI, cooktop, microwave (12 AWG); **mini split 15 A** (14 AWG); general 15 A bed + garage (14 AWG) | — |
 
 Note: one panel for all 120 V is fine; a single breaker for everything is not — 15/20 A outlets need branch breakers matched to their wire, and the microwave + 1500 W heater together (~21 A) would trip a single 20 A breaker.
@@ -189,8 +189,9 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | 12 V | Alternator charger 50 A | Victron Orion XS 12/12-50 | 5.4 × 4.85 × 1.6 | Under bed, left wall |
 | Roof | Solar, 5 × ≈400 W **used** (≈ 2,000 W) | Facebook Marketplace / Craigslist 72-cell or 108-half-cell residential panels; check for cracks, browned cells, burnt junction boxes; test Voc/Isc in sun before paying | ≈ 79 × 40 × 1.4 ea (varies) | 2 × 2 on Z-brackets/rails; wire 2 in series per EPEver 6415AN (≈ 100 V cold Voc, under its 150 V limit) |
 | A/C | Ductless mini split heat pump, 9,000 BTU, 23 SEER2, 115 V | Pioneer Quantum Ultra 9,000 BTU (WYT009ALSI24RL), ≈ $1,008–1,098 | head 32¼ W × 12 H × 7⅝ D; condenser 31⅞ W × 21⅝ H × 12 D | Head high on the cab wall over the bed; condenser on a steel bracket on the box front above the cab roof; line set through the cab wall. Needs a vacuum + charge check by an HVAC tech. |
-| 12 V | Main battery switch | Blue Sea 7700 ML-RBS 500 A + 2145 remote Contura | — | Cab-wall fuse centre; rocker on the bed frame |
-| 12 V | Battery monitor | Victron BMV-712 Smart (500 A shunt) | head 69 × 69 mm bezel | Bed-frame header; shunt at the cab-wall fuse centre |
+| 12 V | Main battery switch | Blue Sea m-Series manual on/off (≈ 300 A continuous class) | — | Cab-wall fuse centre |
+| 12 V | Bus bars | 2 × Blue Sea 600 A PowerBar + 6 MEGA fuse holders | — | Cab-wall fuse centre |
+| 12 V | Battery monitor | LiTime 500 A battery monitor with shunt | screen ≈ 2.7″ (approx.) | Bed-frame header; shunt at the cab-wall fuse centre |
 | Bath | Cassette toilet (no plumbing) | Thetford Porta Potti 565E | 17.6 H × 15.2 W × 17.7 D | Pull-out tray in the rear counter bay |
 | Garage | Motorcycle | 2003 Honda Gold Wing GL1800 | 103.7 × 37.2 × 57.2, ≈ 900 lb wet | 42″ left lane from the rear doors forward; bolt-down chock on floor E-track + D-rings. |
 | Kitchen | Induction cooktop, 2 burners front/back, 120 V 15 A | True Induction TI-2BN | 15 W × 23 D, cutout 14¼ × 22 | Counter between sink and microwave; plugs into a receptacle in the base cabinet |
@@ -210,7 +211,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 
 ### Still needed (not modeled)
 
-Propane tank + regulator in a vented exterior locker; Victron Lynx Distributor/SmartShunt + Class-T fuse; water filter; tank heating pads for winter; roof vent fan; motorcycle carrier for the Gold Wing (≈ 900 lb — beyond most hitch carriers; would need a frame-mounted lift rated for it). **Check the truck's GVWR door sticker:** water (≈ 720 lb) + batteries/build add up fast. LP and 120 V work to NFPA 1192 / NEC 551.
+Propane tank + regulator in a vented exterior locker; bus bars + Class-T fuse; water filter; tank heating pads for winter; roof vent fan; motorcycle carrier for the Gold Wing (≈ 900 lb — beyond most hitch carriers; would need a frame-mounted lift rated for it). **Check the truck's GVWR door sticker:** water (≈ 720 lb) + batteries/build add up fast. LP and 120 V work to NFPA 1192 / NEC 551.
 
 ## Roadmap
 
@@ -259,7 +260,7 @@ Insulated thermal curtain on a ceiling track along the bed's front edge, from th
 | Head-side column | 2 drawer boxes (½″ ply, ≈ 25″ W × 22″ D × 8½″ H) on Knape & Vogt KV8400 22″ RV stay-close slides; pull-out nightstand on top (Accuride 9308E lock-in/out) |
 | Shower-side column | Full-height door (≈ 26″ × 31″, piano hinge + RV push latch) into an open bin with **no back wall** — crawl straight through to the systems bay and the fuse centre |
 | Systems bay (behind) | Fresh tank, pump, batteries (ply lid), inverter charger, fuse centre on the cab wall; MPPTs/Orion and 120 V panel on the left wall |
-| Bed frame front | BMV-712 display + main-switch rocker in the doubled 2×6 header, beside the nightstand |
+| Bed frame front | LiTime battery-monitor screen in the doubled 2×6 header, beside the nightstand |
 
 ## Budget (parts, DIY labour, no truck) — Dec 2026
 
@@ -270,9 +271,9 @@ Line-by-line breakdown (≈ 100 items, qty × unit price, low/high, source): [`d
 | 3 × LiTime 12V 280Ah Plus (840 Ah) | 1,338 | 1,740 | $446–580 ea (LiTime listings) |
 | LiTime 3000 W 12 V inverter charger | 550 | 750 | estimate — check current price |
 | 2 × EPEver Tracer 6415AN MPPT | 472 | 500 | $236–250 ea |
-| Orion XS, 2 × Lynx, Class-T, 5026 block, 2/0 + branch cable | 1,200 | 1,700 | estimate |
-| Blue Sea 7700 ML-RBS main switch | 239 | 239 | retail listing |
-| Victron BMV-712 Smart | 160 | 170 | retail listings |
+| Orion XS, 2 bus bars + MEGA holders, Class-T, 5026 block, 2/0 + branch cable | 1,050 | 1,500 | estimate |
+| Manual main battery switch | 30 | 50 | estimate |
+| LiTime 500 A battery monitor | 100 | 130 | LiTime listing ($99.99 sale) |
 | **Used solar, 4 × ≈400 W** | 160 | 960 | $0.10–0.60/W used-market range |
 | Solar rails/Z-brackets, MC4, roof cable gland | 250 | 450 | estimate |
 | 120 V panel, outlets, NM cable, LED pods, shore inlet | 700 | 1,200 | estimate |
@@ -289,10 +290,10 @@ Line-by-line breakdown (≈ 100 items, qty × unit price, low/high, source): [`d
 | Induction cooktop + microwave | 250 | 400 | estimate |
 | Framing, R-13, polyiso, XPS floor, ply, pine T&G | 2,800 | 3,800 | estimate |
 | Sealants (Sikaflex-221, Eternabond, foam, foil tape) | 100 | 200 | estimate |
-| 2 windows + entry door | 1,100 | 1,900 | estimate |
-| King mattress | 500 | 1,200 | estimate |
+| 2 windows + entry door (**used**, salvage / Marketplace) | 520 | 960 | estimate |
+| King mattress (already owned) | 0 | 0 | — |
 | Bed platform, drawers, storage door, nightstand hardware | 700 | 1,200 | estimate |
 | Misc. hardware, CO/smoke detector, fire extinguisher | 500 | 1,000 | estimate |
-| **Total** | **≈ 17,100** | **≈ 26,000** | |
+| **Total** | **≈ 15,600** | **≈ 23,400** | |
 
-**Remaining savings if needed:** cheaper bus bars instead of Victron Lynx · used appliances from Marketplace · skip the BMV/remote switch (free battery apps + a manual switch).
+**Remaining savings if needed:** pine T&G → painted ply/beadboard · 120 V electric water heater instead of Girard + propane · smaller fresh tank · DIY ply cabinets · hold used panels to ≤ $0.25/W.

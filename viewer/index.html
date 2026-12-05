@@ -443,27 +443,27 @@ const el=G.elec=grp('elec');
  for(const x of[136,172])B(x0+x-2.5,yDeck+P.doorH-9,-zr,x0+x+2.5,yDeck+P.doorH-6,-zr+1.5,lit,el);                      // 12 V wall sconces, left wall, under the door track
  for(const[x,z]of pods){const m=new THREE.Mesh(new THREE.CylinderGeometry(1.375,1.375,.62,20),lit);m.position.set(x,yLt-.31,z);el.add(m);}
  // DC distribution (fuse centre on the cab wall):
- //  Lynx Distributor A (MEGA): inverter 400 A | spare | spare | spare   (fed through the Class-T and the ML-RBS main switch)
- //  Lynx Distributor B (MEGA): MPPT 1 | MPPT 2 | Orion XS | Blue Sea 5026 100 A        (each 11.4 L x 6.7 H x 3.2 D)
- //  Blue Sea 5026 (ATC): fridge 20 | pump 15 | Girard 5 | lights bed 5 | lights living 5 |  BMV 1 | RBS control 2 | spares
+ //  + bus bar (Blue Sea 600 A PowerBar) -> MEGA fuse holders: inverter 400 A | MPPT 1 60 A | MPPT 2 60 A | MPPT 3 40 A | Orion XS 60 A | 5026 100 A
+ //  - bus bar (Blue Sea 600 A PowerBar): all negatives, via the LiTime monitor shunt
+ //  Blue Sea 5026 (ATC): fridge 20 | pump 15 | Girard 5 | lights bed 5 | lights living 5 | battery monitor 1 | spares
  // DC fuse centre on the cab wall above the fresh tank (reach it by crawling through the storage door):
- //  row y 31-34: Class-T 400 A -> Blue Sea 7700 ML-RBS 500 A main switch -> BMV-712 500 A shunt
- //  row y 22-29: Lynx Distributor A | Lynx Distributor B | Blue Sea 5026 fuse block
+ //  row y 31-34: Class-T 400 A -> manual main battery switch (Blue Sea m-Series, on/off) -> LiTime 500 A monitor shunt
+ //  row y 22-29: + bus bar with MEGA fuse holders | - bus bar | Blue Sea 5026 fuse block
  const blu=mat(0x2f6fb0),dk=mat(0x1d1d1d);
- for(const z0 of[-23.5,-12])B(x0,yF+22,z0,x0+3.2,yF+28.7,z0+11.4,blu,el);                     // Lynx A, Lynx B (11.4 x 6.7 x 3.2)
+ B(x0,yF+27,-23.5,x0+2,yF+28.6,-12.5,mat(0xb33a2e),el);                                       // + bus bar (approx. 11 x 1.6 x 2)
+ for(let i=0;i<6;i++)B(x0,yF+22.5,-23.5+i*2.3,x0+2.2,yF+26,-21.8+i*2.3,mat(0x2b2b2b),el);      // 6 MEGA fuse holders (approx.)
+ B(x0,yF+22.5,-9.5,x0+2,yF+24.1,-1.5,mat(0x222222),el);                                        // - bus bar (approx.)
  B(x0,yF+22,1,x0+1.5,yF+25.31,7.5,dk,el);                                                       // Blue Sea 5026 12-circuit block
  B(x0,yF+31,-22,x0+2.5,yF+33.5,-16.5,mat(0x8a1c1c),el);                                         // Class-T fuse + holder (approx.)
- B(x0,yF+30.5,-15,x0+3,yF+34.25,-10.5,mat(0xc33b2b),el);                                        // Blue Sea 7700 ML-RBS (approx. body)
+ B(x0,yF+30.5,-15,x0+2.5,yF+34.25,-11,mat(0xc33b2b),el);                                        // manual battery switch (Blue Sea m-Series, approx.)
  B(x0+3,yF+31.8,-13.2,x0+3.6,yF+33,-12.2,mat(0xf2c230),el);                                     // manual knob / lock-out
- B(x0,yF+31.2,-9,x0+1.6,yF+33,-4.3,dk,el);                                                      // BMV-712 shunt (approx.)
+ B(x0,yF+31.2,-9,x0+1.6,yF+33,-4.3,dk,el);                                                      // LiTime 500 A monitor shunt (approx.)
  B(x0+28,yF+12,-zr,x0+36,yF+24,-zr+3.5,mat(0x7d8288,{metalness:.5}),el);                       // 120 V breaker panel, left wall (approx.)
- // bed-frame display: BMV-712 head (69 x 69 mm bezel, 63 mm face) + Blue Sea 2145 remote Contura for the main switch, on the
- // front face of the doubled 2x6 bed header, beside the nightstand
+ // bed-frame display: LiTime 500 A battery monitor screen (approx. 2.7 in square) on the front of the bed header, beside the nightstand
  {const xh=x0+P.bedW,ym=yF+P.bedH-.75-2.75;
-  B(xh,ym-1.36,-31.36,xh+.3,ym+1.36,-28.64,mat(0x222428),el);                                   // BMV bezel
+  B(xh,ym-1.36,-31.36,xh+.3,ym+1.36,-28.64,mat(0x222428),el);                                   // monitor screen bezel
   B(xh+.3,ym-1.1,-31.1,xh+.33,ym+1.1,-28.9,mat(0x7fb3d5,{emissive:0x2a5c7a,emissiveIntensity:.8}),el); // LCD
-  B(xh,ym-1.03,-26.75,xh+.35,ym+1.03,-25.25,mat(0x1b1b1b),el);                                  // Contura switch bezel
-  B(xh+.35,ym-.6,-26.35,xh+.5,ym+.6,-25.65,mat(0xd23b2b,{emissive:0x5a0f0a,emissiveIntensity:.6}),el);}
+}
  const plate=(x,y,side)=>B(x-1.375,y-2.25,side*(zr-.05)-.15,x+1.375,y+2.25,side*(zr-.05)+.15,mat(0xfbfbfb),el);
  const outs=[[cx+44,yF+20,1],[cx+40,yF+44,1],[cx+50,yF+44,1],[cx-12,yF+70,1],[x0+20,yF+57,-1],[x0+170,yF+18,-1],[x0+38,yF+67,1]];   // last: TV outlet at the foot of the bed (right wall, 67" up)
  for(const[x,y,s]of outs)plate(x,y,s);                                                  // 20 A GFCI / duplex outlets
@@ -486,19 +486,19 @@ const el=G.elec=grp('elec');
  W([[x0+1.5,yF+22,7],[xc,yF+22,7],[xc,yF+27,7],[xc,yF+27,cav-.3],[cx+7,yF+27,cav-.3],[cx+7,yF+12.6,cav-.3]],O2);                              // Girard 5 A
  const RD=mat(0xb3261e),hv=(pts,r=.55)=>{for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]];
    B(Math.min(a[0],b[0])-r,Math.min(a[1],b[1])-r,Math.min(a[2],b[2])-r,Math.max(a[0],b[0])+r,Math.max(a[1],b[1])+r,Math.max(a[2],b[2])+r,RD,el);}};
- // battery bank (2/0) -> Class-T -> ML-RBS -> Lynx A; negatives -> shunt. Up over the fresh tank to the cab wall.
+ // battery bank (2/0) -> Class-T -> main switch -> + bus bar; negatives -> shunt -> - bus bar. Up over the fresh tank to the cab wall.
  hv([[x0+25,yF+9.5,-19],[x0+25,yF+32.2,-19],[x0+2.5,yF+32.2,-19]]);
  hv([[x0+25,yF+9.5,-6],[x0+25,yF+32,-6],[x0+1.6,yF+32,-6]]);
- hv([[x0+2.5,yF+32.2,-16.5],[x0+2.5,yF+32.2,-15]],.3);hv([[x0+3,yF+30.5,-12.6],[x0+3,yF+28.7,-12.6]],.3); // T-fuse -> RBS -> Lynx A
- hv([[x0+3.2,yF+28,-20],[x0+8,yF+28,-20],[x0+8,yF+28,-34],[x0+8,yF+24,-34],[x0+7.1,yF+24,-34]]); // Lynx MEGA 400 A -> inverter charger (2/0)
- hv([[x0+3.2,yF+23,-1],[x0+3.2,yF+23,1]],.3);                                                    // Lynx MEGA 100 A -> Blue Sea 5026
- hv([[x0+2,yF+23.8,-40],[x0+2,yF+26,-40],[x0+2,yF+26,-12]],.35);                                 // MPPTs / Orion -> Lynx B
- // BMV-712 RJ12 + Contura control pair: shunt/RBS on the cab wall -> under the platform -> bed header
+ hv([[x0+2.5,yF+32.2,-16.5],[x0+2.5,yF+32.2,-15]],.3);hv([[x0+3,yF+30.5,-12.6],[x0+3,yF+28.7,-12.6]],.3); // T-fuse -> switch -> + bus bar
+ hv([[x0+3.2,yF+28,-20],[x0+8,yF+28,-20],[x0+8,yF+28,-34],[x0+8,yF+24,-34],[x0+7.1,yF+24,-34]]); // MEGA 400 A -> inverter charger (2/0)
+ hv([[x0+3.2,yF+23,-1],[x0+3.2,yF+23,1]],.3);                                                    // MEGA 100 A -> Blue Sea 5026
+ hv([[x0+2,yF+23.8,-40],[x0+2,yF+26,-40],[x0+2,yF+26,-12]],.35);                                 // MPPTs / Orion -> MEGA holders
+ // monitor display cable: shunt on the cab wall -> under the platform -> bed header
  W([[x0+1.6,yF+33,-6.5],[x0+1.6,yF+36.6,-6.5],[x0+P.bedW-3.5,yF+36.6,-6.5],[x0+P.bedW-3.5,yF+38.5,-6.5],[x0+P.bedW-3.5,yF+38.5,-27],[x0+P.bedW-.2,yF+38.5,-27]],0x9aa0a6);
  // 120 V: inverter-charger AC-out -> breaker panel on the left wall (10/3); mini split on its own 15 A breaker -> left wall -> cab-wall cavity -> head
  W([[x0+7.1,yF+12.5,-34],[x0+9,yF+12.5,-34],[x0+9,yF+12.5,-40],[x0+28,yF+12.5,-40]],0x444444);
  W([[x0+32,yF+24,-41],[x0+32,yF+24,-cav],[x0+32,yF+36,-cav],[xc,yF+36,-cav],[xc,yCeil-tc-8,-cav],[xc,yCeil-tc-8,12],[x0+.5,yCeil-tc-8,12]],0x1f6f4a); // mini split 15 A
- // alternator charging: truck starter battery (+ fuse at battery) -> 4 AWG under the box -> up into left wall -> Orion XS 12/12-50 -> Lynx B
+ // alternator charging: truck starter battery (+ fuse at battery) -> 4 AWG under the box -> up into left wall -> Orion XS 12/12-50 -> MEGA holder
  hv([[-40,-3,-22],[x0+24,-3,-22],[x0+24,-3,-41.5],[x0+24,yF+14,-41.5]],.35);
  B(-44,-5,-24,-36,-1,-20,mat(0x1d1d1d),el);                                                   // starter-battery fuse (in chassis, ahead of box)                        // Girard 5 A
  // 120 V (black): kitchen circuit across under-bed floor, then in right-wall cavity; general circuit in left wall, over the door
