@@ -1,0 +1,187 @@
+# Build instructions & cut list
+
+Everything here is derived from the model's dimensions (Morgan 18 ft box on a 2003 International 4200). **Box interiors vary — measure yours first and adjust.** All positions are measured **from the inside face of the front (cab) wall**, and heights **from the finished floor** unless stated. Lumber sizes are actual (2×3 = 1½ × 2½, 2×2 = 1½ × 1½, 2×4 = 1½ × 3½).
+
+## Key dimensions
+
+| | |
+|---|---|
+| Inside of box (bare) | 215½″ long × 92⅜″ wide × 97⅛″ high |
+| Finished floor build-up | 2¼″ (1½″ sleepers/XPS + ¾″ ply) |
+| Side/cab wall build-up | 2-13/16″ (2½″ studs + 5/16″ pine) |
+| Ceiling build-up | 1-13/16″ (1½″ joists + 5/16″ pine) |
+| Finished room | ≈ 212¾″ long × 86¾″ wide × 93″ high |
+| Wall stud length (full height) | **91⅞″** (wall 94⅞″ floor-to-roof minus two 1½″ plates) |
+| Roll-up door track zone | rear 93¼″ of both side walls, above **87½″** — keep framing/insulation/panelling out |
+| Stud layout | 16″ o.c. starting at the cab wall; studs at 0, 16, 32 … 208″ and a last stud at the rear frame |
+
+## Tools
+
+Circular saw + track/straightedge, jigsaw, oscillating multi-tool, drill/driver + impact, ¾–1″ spade/auger bits, hole saws (1½″, 2″, 3½″), metal-cutting blade/nibbler for the box skin, caulk gun, PEX crimp tool, wire strippers, hydraulic or hammer lug crimper (2/0), multimeter, level, square, chalk line, stud-finder-free tape measure (you'll be measuring a lot).
+
+## Order of work
+
+### 0 — Measure and plan (before buying lumber)
+1. Measure the real box: inside length, width, height, wall-post spacing, roof-bow spacing, floor crossmember spacing (look underneath), and the rear-axle centre → box front (the grey tank needs ≥ 6″ clearance ahead of the duals; the model assumes 140″).
+2. Look along the right frame rail for exhaust/battery boxes where the grey tank will hang.
+3. Buy the used windows and entry door now — every opening is framed to what you actually get.
+4. Weigh the empty truck at a CAT scale; keep the conversion inside the GVWR.
+
+### 1 — Strip, clean, seal the shell
+1. Remove any cargo E-track/logistics posts you won't reuse; clean and degrease the walls, roof and floor.
+2. Run **Sikaflex-221** beads along every inside joint: floor-to-wall, wall-to-roof, cab-wall corners, rear frame, and any weeping rivet lines.
+3. On the roof: clean and **Eternabond** every seam and rail joint. Optional for Arizona: white elastomeric roof coating.
+
+### 2 — Cut the openings (skin + any posts in the way)
+| Opening | Position |
+|---|---|
+| Left (street) window, over the bed | 30¾–60¾″ from front wall; 58–78″ above floor (size to your window) |
+| Entry door, left wall | ≈ 184¾–208¾″ from front wall; floor to 72″ (size to your door) |
+| Right (curb) window, over the sink | ≈ 146⅜–176⅜″ from front wall; 41–61″ above floor |
+| Girard water-heater door, right wall | ≈ 142–155″ from front wall, 13 × 13″ at floor level |
+| Fresh-water fill, right wall | ≈ 15″ from front wall, ≈ 24″ up |
+| Shore inlet, left wall | ≈ 7″ from front wall, ≈ 18″ up |
+| Mini-split line set, front wall | right of centre (≈ 8–11″), ≈ 83″ up — behind the indoor head |
+| Shower drain, floor | ≈ 97¾″ from front wall, 16″ from the right finished wall (to the shower's drain spec) |
+
+Seal every cut with sealant + butyl tape; foam the gaps after the frame/door goes in.
+
+### 3 — Under the floor
+1. Hang the **grey tank** under the shower area, outboard of the right frame rail: steel strap/angle bolted to the floor crossmembers (never the floor), rubber isolators, tank top tight under the crossmembers, bottom above the frame-rail bottom.
+2. Fit the 1½″ dump valve + 3″ bayonet at the curb side, just ahead of the rear wheels.
+3. Run the alternator 4 AWG (fused at the truck's starter battery) under the box to the left wall at the cab end.
+
+### 4 — Floor
+1. Lay **2×4 sleepers flat** across the box, 16″ o.c., first one 1″ off the front wall (14 total).
+2. Fill the bays with **1½″ XPS**; foil-tape the seams; low-expansion foam at the edges.
+3. Glue and screw the **¾″ ply subfloor** (5 sheets). Drill the shower drain hole now.
+
+### 5 — Framing
+1. Cab wall, then side walls: bottom plate, studs, top plate (front zone) / cap plate (rear door-track zone), window/door jambs, headers, sills, cripples. Use the cut list below.
+2. **Blocking** before panelling: upper cabinets (right wall, 67–88″), mini-split head mount (cab wall top), bed ledgers, counter cleat (34½″), toilet tray / drawer slides, battery hold-downs, E-track.
+3. Ceiling 2×2 joists across, 16″ o.c., starting at the cab wall.
+4. Build the **shower platform** (7″) and **fridge plinth** (3″) now so the drains can go in.
+
+### 6 — Rough-in (before insulation)
+1. **Plumbing:** ¾″ PEX trunk in the right-wall cavity from the pump to the kitchen, ½″ branches; sink drain along the kitchen toe-kick, under the fridge plinth, wye into the shower drain in the platform; vent with an AAV in the sink base. Pressure-test to 60–80 psi for an hour.
+2. **Propane** for the Girard: exterior vented locker, two-stage regulator, sealed line to the heater; leak-test with soapy water. Fit the LP/CO detector.
+3. **120 V:** NM-B in the left-wall cavity, low (≈ 10–22″), 20 A runs in 12/2, 15 A in 14/2; bored at stud centre + **steel nail plate** at every stud.
+4. **12 V:** high in the walls (lights ≈ 4–6″ below the ceiling) and across the ceiling *between* joists in foam channels; separate holes from 120 V.
+5. Mini-split power (15 A) up the cab-wall cavity to the head location; line-set sleeve through the front wall.
+6. **Photograph every wall** with a tape measure in frame.
+
+### 7 — Insulation
+R-13 kraft-faced batts in the walls (kraft to the inside), 1½″ polyiso between ceiling joists (foil-tape the seams). Nothing in the door-track zone.
+
+### 8 — Panelling
+Ceiling first (planks lengthwise), then walls (vertical). In the rear track zone the wall panelling stops at the cap plate (87½″).
+
+### 9 — Bed + under-bed cabinet + power system
+1. Ledgers, doubled 2×6 header, 2×4 joists, ¾″ ply deck (platform top at **42″**).
+2. In the systems bay: fresh tank, pump, battery row (3 × 280 Ah) under a ¾″ ply lid, inverter charger + fuse centre on the cab wall, MPPTs/Orion/120 V panel on the left wall.
+3. Under-bed cabinet: carcass, face frame, 2 drawers, nightstand pull-out, storage door (crawl-through to the systems bay), battery-monitor screen in the header.
+4. Bed curtain track along the bed's front edge.
+
+### 10 — Bathroom & kitchen
+1. Set the one-piece shower on its platform (per the manufacturer), connect valve + drain.
+2. Fridge on its plinth (strap it to blocking), microwave cubby, IKEA base cabinets, KARLBY counter cut to 72″ with sink and cooktop cut-outs, faucet, uppers (tops 1½″ below the stowed roll-up door), LED strip.
+3. Girard into the sink base + exterior door; toilet tray on lock-in/out slides.
+
+### 11 — Mini split + solar
+1. Indoor head on the cab wall, condenser on its bracket on the box front; HVAC tech to vacuum and charge-check.
+2. Solar Z-brackets on the roof (into roof bows/rails, butyl + sealant), 5 used panels; strings: 2-in-series per EPEver 6415AN, the 5th panel alone on the 4210AN. Never 3 in series.
+
+### 12 — Commission
+1. With the main switch off: check every fuse size, torque every lug, check polarity.
+2. Set charge profiles to LiTime's recommended LiFePO4 values on the inverter charger, all three MPPTs and the Orion (no equalise, no temperature compensation).
+3. Main switch on → 12 V loads one at a time → inverter → 120 V circuits; test both GFCIs.
+4. Water: fill, run every tap, check for leaks under load for a day. LP: leak-test again.
+5. Drive it, then re-check every fastener, strap and lug.
+
+## Cut list
+
+### Floor
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Sleeper (on flat, across) | 2×4 | 92⅛″ | 14 |
+| Insulation strips | 1½″ XPS | 12½″ × 92⅛″ (+ end fillers) | 13 |
+| Subfloor | ¾″ ply | 48″ × 92⅛″ | 4 |
+| Subfloor, last piece | ¾″ ply | 23½″ × 92⅛″ | 1 |
+
+### Cab (front) wall
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Top + bottom plate | 2×3 | 86¾″ | 2 |
+| Stud | 2×3 | 91⅞″ | 7 |
+
+### Left (street) wall
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Bottom plate | 2×3 | 215½″ total (96 + 96 + 23½) | 1 run |
+| Top plate (front zone) | 2×3 | 122¼″ (96 + 26¼) | 1 run |
+| Cap plate (rear track zone, top at 87½″) | 2×3 | 93¼″ (96 cut) | 1 |
+| Full stud | 2×3 | 91⅞″ | 8 (incl. 2 window jambs) |
+| Short stud (track zone) | 2×3 | 84½″ | 7 (incl. 2 door jambs) |
+| Window header + sill | 2×3 | 30″ (to window) | 2 |
+| Cripples below window | 2×3 | 55″ | 2 |
+| Cripples above window | 2×3 | 13⅞″ | 2 |
+| Door header | 2×3 | 24″ (to door) | 1 |
+| Cripples above door | 2×3 | 12½″ | 2 |
+
+### Right (curb) wall
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Bottom plate | 2×3 | 215½″ total | 1 run |
+| Top plate (front zone) | 2×3 | 122¼″ | 1 run |
+| Cap plate (track zone) | 2×3 | 93¼″ | 1 |
+| Full stud | 2×3 | 91⅞″ | 8 |
+| Short stud (track zone) | 2×3 | 84½″ | 7 (incl. 2 window jambs) |
+| Window header + sill | 2×3 | 30″ | 2 |
+| Cripples below window | 2×3 | 38″ | 2 |
+| Cripples above window | 2×3 | 23½″ | 2 |
+
+### Ceiling
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Joist (across) | 2×2 | 86¾″ | 15 |
+| Insulation | 1½″ polyiso | 14½″ × 86¾″ | 14 |
+
+### Bed platform (top at 42″)
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Cab-wall ledger | 2×4 | 86¾″ | 1 |
+| Side ledger | 2×3 | 73″ | 2 |
+| Header (doubled, glued + screwed) | 2×6 | 86¾″ | 2 |
+| Joist | 2×4 | 71½″ | 5 |
+| Deck | ¾″ ply | 48″ × 86¾″ and 28″ × 86¾″ | 1 + 1 |
+
+### Under-bed cabinet (23″ deep, 35½″ high)
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Top | ¾″ ply | 23″ × 86¾″ | 1 |
+| Bottom deck | ¾″ ply | 22¼″ × 86¾″ | 1 |
+| End panel + column divider | ¾″ ply | 23″ × 31¼″ | 2 |
+| Back panel (drawer column) | ¾″ ply | 26¼″ × 35½″ | 1 |
+| Fixed face behind shower | ¾″ ply | 32″ × 35½″ | 1 |
+| Toe-kick | ¾″ ply | 4″ × 54¾″ | 1 |
+| Drawer / nightstand fronts | ¾″ pine/ply | 26″ × 10¼″ | 3 |
+| Storage door | ¾″ pine/ply | 26″ × 31¼″ | 1 |
+| Drawer sides | ½″ ply | 22″ × 8¾″ | 4 |
+| Drawer backs/fronts (box) | ½″ ply | 24″ × 8¾″ | 4 |
+| Drawer bottoms | ½″ ply | 21½″ × 25″ | 2 |
+| Nightstand top | ¾″ ply | 21¼″ × 24⅝″ | 1 |
+| Face-frame stiles / rail | 1×2 pine | 31½″ / 54¾″ | 3 / 1 |
+
+### Bath, kitchen, misc.
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Shower platform top | ¾″ ply | 36″ × 32″ | 1 |
+| Shower platform frame | 2×8 ripped to 6¼″ | 36″ / 30½″ | 2 / 3 |
+| Fridge plinth | 2×4 ripped to 3″ | 25¼″ / 20⅝″ | 2 / 1 |
+| Toilet tray | ¾″ ply | 16¾″ × 23″ + 2 lips 2⅝″ | 1 |
+| Toilet bay front | ¾″ ply/door | 18″ × 33½″ | 1 |
+| Countertop | IKEA KARLBY | cut to 72″ | 1 |
+| Cooktop cut-out | — | 14¼″ × 22″ | 1 |
+
+### Panelling (5/16″ pine T&G)
+Walls ≈ 94⅞″ tall planks (87½″ in the rear track zone), ceiling planks lengthwise; ≈ 510 sq ft incl. 10 % waste.

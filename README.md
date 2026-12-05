@@ -6,6 +6,7 @@
 
 | Path | What |
 |---|---|
+| `BUILD.md` | Build instructions: order of work, opening positions, full cut list (shown by `details.html?doc=build`). |
 | `details.html` | Renders this README as a web page — the viewer's **Project details →** button. |
 | `budget.html` | Budget breakdown page (reads the CSV; filter, category subtotals, download) — linked from the viewer's **Budget breakdown →** button. |
 | `index.html` | GitHub Pages entry (Deploy from branch `main`, root) — a copy of `viewer/index.html`, so the 3D model opens right at https://yeoldawesome.github.io/box-truck-build/ (keep the two in sync). |

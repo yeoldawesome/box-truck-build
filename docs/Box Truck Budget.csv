@@ -87,7 +87,7 @@ Shell - framing,2x4 x 8 ft floor sleepers (on flat),,14,ea,4,5,56,70,Estimate,,
 Shell - insulation,R-13 kraft batts 15 x 93,Owens Corning PINK (~88 sq ft/bag),4,bag,55,70,220,280,Estimate,,
 Shell - insulation,Polyiso 1-1/2 in 4x8,ceiling,4,sheet,40,55,160,220,Estimate,,
 Shell - insulation,XPS 1-1/2 in 4x8,"floor, FOAMULAR 250",4,sheet,50,65,200,260,Estimate,,
-Shell - finish,Plywood 3/4 in 4x8,subfloor,4,sheet,45,60,180,240,Estimate,,
+Shell - finish,Plywood 3/4 in 4x8,subfloor (4 full + 1 ripped to 23-1/2),5,sheet,45,60,225,300,Estimate,,
 Shell - finish,Knotty pine T&G 5/16 in,walls + ceiling ~510 sq ft,510,sq ft,1.5,2.5,765.0,1275.0,Estimate,,
 Shell - finish,"Fasteners, construction adhesive, glue, poly finish",,1,lot,150,300,150,300,Estimate,,
 Shell - openings,RV horizontal slider window 30 x 20 (used),salvage yard / Marketplace,2,ea,100,200,200,400,Estimate,,Measure rough openings after you buy them
@@ -108,6 +108,6 @@ Safety & misc,Smoke detector,,1,ea,15,25,15,25,Estimate,,
 Safety & misc,Fire extinguisher,,1,ea,25,45,25,45,Estimate,,
 Safety & misc,Contingency / small hardware,~3-5%,1,lot,300,600,300,600,Estimate,,
 
-TOTAL (required),,,,,,,15587,23366,,,
-TOTAL incl. recommended,,,,,,,15727,23626,,,
+TOTAL (required),,,,,,,15632,23426,,,
+TOTAL incl. recommended,,,,,,,15772,23686,,,
 "Excludes: the truck, paid labour (except HVAC visit), tax, shipping, tools you don't own"
