@@ -131,7 +131,7 @@ const rows=[
  ['Bike lane','42″ wide × ≈ 137″ (bed to rear doors), left side'],
  ['Fresh / grey','86 / 30 gal'],
  ['Battery','600 Ah 12 V LiFePO4 (7.7 kWh)'],
- ['Solar','5 × 400 W = 2,000 W'],
+ ['Solar','4 × ≈400 W used panels (Facebook Marketplace) ≈ 1,600 W'],
  ['A/C','Pioneer Quantum Ultra 9,000 BTU 23 SEER2 115 V mini split heat pump'],
  ['Roof fan','MaxxAir MaxxFan Deluxe, 14″ × 14″ opening, 12 V ≈ 5 A, over the kitchen/toilet end'],
  ['Toilet','Thetford Porta Potti 565E cassette in a pull-out counter drawer (no plumbing)'],
@@ -569,13 +569,11 @@ const chas=G.chas=grp('chas');
  B(-60,gy,-hw,P.extL+10,gy+.2,hw,mat(0x6b6b5f,{transparent:true,opacity:.25}),chas);       // ground plane
 }
 
-// ---- Roof: 5x Renogy 400 W panels (69.9 x 34.7 x 1.4); no A/C on the roof (mini split) ----
+// ---- Roof: 4 used ≈400 W 72-cell panels (typ. ≈ 79 x 40 x 1.4 — sizes vary, re-check what you buy), 2 x 2 on rails ----
 const top=G.top=grp('top');
-{const pv=mat(0x1a2a44,{metalness:.3,roughness:.35}),yr=yTop+3;let x=8;
- const place=w=>{const x1=x+w;x=x1+1.5;return[x1-w,x1]};
- for(let i=0;i<5;i++){
-  const[a,b]=place(34.7);B(a,yr,-34.95,b,yr+1.4,34.95,pv,top);
-  for(const z of[-30,30])B(a,yTop,z-.75,b,yr,z+.75,mat(0x9aa0a6,{metalness:.7}),top);}
+{const pv=mat(0x1a2a44,{metalness:.3,roughness:.35}),yr=yTop+3,L=79,Wd=40;
+ for(const x0 of[8,8+L+1.5])for(const z0 of[-Wd-.75,.75]){B(x0,yr,z0,x0+L,yr+1.4,z0+Wd,pv,top);
+   for(const x of[x0+12,x0+L-13.5])B(x,yTop,z0,x+1.5,yr,z0+Wd,mat(0x9aa0a6,{metalness:.7}),top);}   // Z-bracket rails across each panel
 }
 
 // ---- A/C: Pioneer Quantum Ultra 9,000 BTU 23 SEER2 115 V mini split heat pump (WYT009ALSI24RL): head 32-1/4 W x 12 H x 7-5/8 D,

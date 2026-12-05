@@ -128,10 +128,9 @@ module systems() {
   color("White") blk(cx+ctrL-17.35, zr-24.125, y+1.35, cx+ctrL-2.15, zr-6.425, y+18.95);
   // 2003 Gold Wing envelope 103.7 x 37.2 x 57.2, left lane, rear at swing doors
   color("DarkRed", 0.5) blk(xRear-2-103.7, -zr+2.4, y, xRear-2, -zr+39.6, y+57.2);
-  // roof: 5x Renogy 400 W (69.9 x 34.7)
-  // 5x Renogy 400 W (no roof A/C: mini split)
-  for (i = [0:4]) let(px = 8 + i*36.2)
-    color("MidnightBlue") blk(px, -34.95, yTop+3, px+34.7, 34.95, yTop+4.4);
+  // roof: 4 used ~400 W panels (~79 x 40), 2 x 2
+  for (px = [8, 88.5], pz = [-40.75, 0.75])
+    color("MidnightBlue") blk(px, pz, yTop+3, px+79, pz+40, yTop+4.4);
   // Pioneer 9k mini split (approx.): head on the cab wall over the bed, condenser on the box front above the cab
   color("WhiteSmoke") blk(xF+2.8125, -16.125, yCeil-1.8125-1.5-12, xF+2.8125+7.625, 16.125, yCeil-1.8125-1.5);   // Quantum Ultra head
   color("Gainsboro")  blk(-15, -15.94, yCeil-20, -3, 15.94, yCeil+1.6);                // condenser

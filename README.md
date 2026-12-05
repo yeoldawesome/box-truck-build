@@ -194,7 +194,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | 12 V | Inverter/charger 3000 VA | Victron MultiPlus-II 12/3000/120-50 | 22.8 × 10.9 × 5.8 | Under bed, left wall |
 | 12 V | Solar charge controllers (2) | Victron SmartSolar MPPT 150/60-MC4 | ≈ 9.8 × 8.4 × 4.0 | Under bed, left wall |
 | 12 V | Alternator charger 50 A | Victron Orion XS 12/12-50 | 5.4 × 4.85 × 1.6 | Under bed, left wall |
-| Roof | Solar, 5 × 400 W (2,000 W) | Renogy 400 W N-type bifacial (RSP400DCT) | 69.9 × 34.7 × 1.4 ea | Roof, crosswise |
+| Roof | Solar, 4 × ≈400 W **used** (≈ 1,600 W) | Facebook Marketplace / Craigslist 72-cell or 108-half-cell residential panels; check for cracks, browned cells, burnt junction boxes; test Voc/Isc in sun before paying | ≈ 79 × 40 × 1.4 ea (varies) | 2 × 2 on Z-brackets/rails; wire 2 in series per SmartSolar 150/60 (≈ 100 V cold Voc, under its 150 V limit) |
 | A/C | Ductless mini split heat pump, 9,000 BTU, 23 SEER2, 115 V | Pioneer Quantum Ultra 9,000 BTU (WYT009ALSI24RL), ≈ $1,008–1,098 | head 32¼ W × 12 H × 7⅝ D; condenser 31⅞ W × 21⅝ H × 12 D | Head high on the cab wall over the bed; condenser on a steel bracket on the box front above the cab roof; line set through the cab wall. Needs a vacuum + charge check by an HVAC tech. |
 | Vent | 12 V roof fan, 10-speed, reversible, rain-proof lid | MaxxAir MaxxFan Deluxe (thermostat model) | 14¼″ × 14¼″ roof/ceiling opening; ≈ 5 A | Over the cooktop / toilet drawer, between two ceiling joists (no framing cut); exhausts cooking steam and toilet air, and replaces the A/C on mild nights |
 | 12 V | Main battery switch | Blue Sea 7700 ML-RBS 500 A + 2145 remote Contura | — | Cab-wall fuse centre; rocker on the bed frame |
@@ -214,7 +214,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Pump, lights, fans, water heater, phones | — | — | ≈ 50 |
 | **Total** | | | **≈ 400–550 of 600 Ah with A/C all night; ≈ 170–200 with the fan instead** |
 
-5 × 400 W of solar (2,000 W) ≈ 400–600 Ah/day in good sun; Orion XS adds up to 50 A while driving.
+≈ 1,600 W of used solar ≈ 300–480 Ah/day in good sun (used panels often make ~10–15 % under their label); Orion XS adds up to 50 A while driving.
 
 ### Still needed (not modeled)
 
@@ -253,7 +253,7 @@ Rear-axle position depends on the wheelbase; body-builder practice (NTEA) puts 6
 | 20 A | Microwave (dedicated) | 12 AWG |
 | 15 A | General: bed, TV (foot of bed, right wall, 67″ up) + garage outlets | 14 AWG |
 
-Off-grid the MultiPlus-II 3000 (≈ 2,400 W continuous) can't run cooktop + heater + microwave together: use one big load at a time on the inverter.
+Off-grid the MultiPlus-II 3000 (≈ 2,400 W continuous) can't run the cooktop, microwave and mini split all at once: use one big load at a time on the inverter.
 
 ## Under-bed cabinet
 
@@ -265,3 +265,39 @@ Off-grid the MultiPlus-II 3000 (≈ 2,400 W continuous) can't run cooktop + heat
 | Shower-side column | Full-height door (≈ 26″ × 31″, piano hinge + RV push latch) into an open bin with **no back wall** — crawl straight through to the systems bay and the fuse centre |
 | Systems bay (behind) | Fresh tank, pump, batteries (ply lid), MultiPlus, fuse centre on the cab wall; MPPTs/Orion and 120 V panel on the left wall |
 | Bed frame front | BMV-712 display + main-switch rocker in the doubled 2×6 header, beside the nightstand |
+
+## Budget (parts, DIY labour, no truck) — Dec 2026
+
+| Item | Low | High | Basis |
+|---|---|---|---|
+| 6 × Battle Born BB10012 | 4,794 | 4,794 | $799 ea (Battle Born sale price) |
+| Victron MultiPlus-II 12/3000 | 1,006 | 1,006 | retail listing |
+| 2 × MPPT 150/60, Orion XS, 2 × Lynx, Class-T, 5026 block, 2/0 + branch cable | 2,000 | 2,700 | estimate |
+| Blue Sea 7700 ML-RBS main switch | 239 | 239 | retail listing |
+| Victron BMV-712 Smart | 160 | 170 | retail listings |
+| **Used solar, 4 × ≈400 W** | 160 | 960 | $0.10–0.60/W used-market range |
+| Solar rails/Z-brackets, MC4, roof cable gland | 250 | 450 | estimate |
+| 120 V panel, outlets, NM cable, LED pods, shore inlet | 700 | 1,200 | estimate |
+| Pioneer Quantum Ultra 9k 23 SEER2 mini split | 1,008 | 1,100 | retail listings |
+| HVAC vacuum/charge visit + condenser bracket | 250 | 450 | estimate |
+| MaxxFan Deluxe 7500K | 305 | 330 | retail listings |
+| Webasto Air Top 2000 STC kit | 1,565 | 1,565 | retail listing |
+| Dometic DMC4081 fridge | 1,386 | 1,386 | retail listing |
+| Girard GSWH-2 | 527 | 650 | retail listings |
+| Fresh tank + Aquajet pump | 600 | 800 | estimate |
+| Grey tank EPI 4692 | 325 | 325 | RecPro |
+| PEX, ABS, fittings, valves | 400 | 700 | estimate |
+| Shower LM3632ASH | 1,200 | 2,000 | estimate |
+| Porta Potti 565E + tray + slides | 290 | 350 | ≈ $190 toilet + estimate |
+| IKEA counter + base/upper cabinets | 900 | 1,400 | estimate |
+| Induction cooktop + microwave | 250 | 400 | estimate |
+| Framing, R-13, polyiso, XPS floor, ply, pine T&G | 2,800 | 3,800 | estimate |
+| Noico/Kilmat CLD (3 boxes), MLV, sealants, tapes | 450 | 650 | ≈ $86/box + estimate |
+| 2 windows + entry door | 1,100 | 1,900 | estimate |
+| Rear swing-door conversion (body shop) | 2,500 | 6,000 | estimate |
+| King mattress | 500 | 1,200 | estimate |
+| Bed platform, drawers, storage door, nightstand hardware | 700 | 1,200 | estimate |
+| Misc. hardware, CO/smoke detector, fire extinguisher | 500 | 1,000 | estimate |
+| **Total** | **≈ 26,900** | **≈ 38,700** | |
+
+**Biggest remaining savings:** keep the roll-up door (−$2.5–6k) · generic 100 Ah LiFePO4 instead of Battle Born (≈ −$1,450 for six) · a used fridge / Webasto from Marketplace · swap the shower stall for a DIY tiled or FRP pan.
