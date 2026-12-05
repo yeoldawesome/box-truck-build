@@ -201,9 +201,10 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Load | Avg draw | Hours | Ah/day |
 |---|---|---|---|
 | 9k 23 SEER2 mini split via inverter (≈ 250–450 W avg — estimate) | ≈ 25–40 A | 10 (night) | 250–400 |
+| …same, with the **bed curtain closed** (cooling only the ≈ 195 cu ft bed nook — estimate) | ≈ 15–25 A | 10 | 150–250 |
 | GE 12 V fridge (cycling — estimate) | ≈ 3–4 A | 24 | ≈ 75–100 |
 | Pump, lights, fans, water heater, phones | — | — | ≈ 50 |
-| **Total** | | | **≈ 515–685 Ah on a hot Arizona night with A/C — fits the 840 Ah bank; ≈ 125–150 without it** |
+| **Total** | | | **≈ 515–685 Ah on a hot Arizona night cooling the whole box; ≈ 275–400 with the bed curtain closed; ≈ 125–150 without A/C** |
 
 ≈ 2,000 W of used solar ≈ 380–600 Ah/day in good sun (used panels often make ~10–15 % under their label); Orion XS adds up to 50 A while driving.
 
@@ -244,6 +245,10 @@ Rear-axle position depends on the wheelbase; body-builder practice (NTEA) puts 6
 | 15 A | General: bed, TV (foot of bed, right wall, 67″ up) + garage outlets | 14 AWG |
 
 Off-grid the 3000 W inverter can't run the cooktop, microwave and mini split all at once: use one big load at a time on the inverter.
+
+## Bed curtain (night cooling)
+
+Insulated thermal curtain on a ceiling track along the bed's front edge, from the platform top to the ceiling, wall to wall (≈ 87″ × 51″). Closed at night it turns the bed into a ≈ 195 cu ft nook — about a fifth of the box, with the uninsulated roll-up door and the kitchen outside it — and the mini split head (already on the cab wall over the bed) only has to cool that. Tips: magnetic strips where it meets each wall, a weighted hem lying on the mattress edge, set the mini split to a moderate temp and low fan so it doesn't short-cycle in the small space.
 
 ## Under-bed cabinet
 
@@ -288,6 +293,6 @@ Line-by-line breakdown (≈ 100 items, qty × unit price, low/high, source): [`d
 | King mattress | 500 | 1,200 | estimate |
 | Bed platform, drawers, storage door, nightstand hardware | 700 | 1,200 | estimate |
 | Misc. hardware, CO/smoke detector, fire extinguisher | 500 | 1,000 | estimate |
-| **Total** | **≈ 17,000** | **≈ 25,800** | |
+| **Total** | **≈ 17,100** | **≈ 26,000** | |
 
 **Remaining savings if needed:** cheaper bus bars instead of Victron Lynx · used appliances from Marketplace · skip the BMV/remote switch (free battery apps + a manual switch).
