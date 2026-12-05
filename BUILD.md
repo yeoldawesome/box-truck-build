@@ -78,7 +78,7 @@ Ceiling first (planks lengthwise), then walls (vertical). In the rear track zone
 
 ### 9 — Bed + under-bed cabinet + power system
 1. Ledgers, doubled 2×6 header, 2×4 joists, ¾″ ply deck (platform top at **42″**).
-2. In the systems bay: fresh tank, pump, battery row (3 × 280 Ah) under a ¾″ ply lid, inverter charger + fuse centre on the cab wall, MPPTs/Orion/120 V panel on the left wall.
+2. In the systems bay: fresh tank, pump, battery row (3 × 280 Ah) under a ¾″ ply lid, inverter charger + fuse centre on the cab wall, MPPTs/Orion/120 V panel on the left wall. Keep the first 9″ of left wall clear (the inverter charger sits there) — layout from the cab wall: MPPT 1 at 9″, MPPT 2 at 19¼″, 4210AN above MPPT 1, PV breaker box above MPPT 2, Orion at 30″ (28″ up), 120 V panel at 30–38″. See `bay.html` for the 3D guide.
 3. Under-bed cabinet: carcass, face frame, 2 drawers, nightstand pull-out, storage door (crawl-through to the systems bay), battery-monitor screen in the header.
 4. Bed curtain track along the bed's front edge.
 
