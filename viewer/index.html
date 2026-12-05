@@ -102,6 +102,8 @@ const xF=P.frontWall, zi=intW/2, yF=yDeck+tf;
 const X0=xF+tw, CX=X0+P.bedW+P.kOff+24.6;                 // finished cab-wall face; kitchen counter start
 // wall openings [x0,y0,x1,y1]: 30x20 slider over sink; Lippert 24x72 entry door + 30x20 bedroom window on left
 const HOLES={right:[[CX+5,yF+41,CX+35,yF+61]],left:[[X0+182,yF,X0+206,yF+72],[X0+28,yF+58,X0+58,yF+78]]};
+// MaxxFan Deluxe 14-1/4 x 14-1/4 roof/ceiling opening, in the ceiling bay over the cooktop / toilet drawer (between joists X0+192 and X0+208)
+const FAN=[X0+193.6,-7.125,X0+193.6+14.25,7.125];
 const cut=(r,hs)=>{let out=[r];for(const h of hs){const n=[];for(const q of out){
   if(h[0]>=q[2]||h[2]<=q[0]||h[1]>=q[3]||h[3]<=q[1]){n.push(q);continue}
   if(q[0]<h[0])n.push([q[0],q[1],h[0],q[3]]);if(h[2]<q[2])n.push([h[2],q[1],q[2],q[3]]);
@@ -130,7 +132,8 @@ const rows=[
  ['Fresh / grey','86 / 30 gal'],
  ['Battery','600 Ah 12 V LiFePO4 (7.7 kWh)'],
  ['Solar','5 × 400 W = 2,000 W'],
- ['A/C','Pioneer 9,000 BTU 115 V mini split heat pump (cools + heats)'],
+ ['A/C','Pioneer Quantum Ultra 9,000 BTU 23 SEER2 115 V mini split heat pump'],
+ ['Roof fan','MaxxAir MaxxFan Deluxe, 14″ × 14″ opening, 12 V ≈ 5 A, over the kitchen/toilet end'],
  ['Toilet','Thetford Porta Potti 565E cassette in a pull-out counter drawer (no plumbing)'],
  ['Grey tank','30 gal, directly under the shower (outboard right rail, ahead of the rear wheels)'],
  ['120 V circuits','Main 30 A · counter GFCI 20 · cooktop 20 · microwave 20 · mini split 15 · general 15'],
@@ -206,7 +209,7 @@ B(xRear,yDeckBot,-hw,P.extL,yDeck,hw,M.frame,G.rear); // rear sill/threshold
 B(0,yDeckBot,-hw,P.frontWall,yCeil,hw,M.skin,G.front);
 for(const q of cut([P.frontWall,yDeckBot,xRear,yCeil],HOLES.left))B(q[0],q[1],-hw,q[2],q[3],-hw+P.wall,M.skin,G.left);
 for(const q of cut([P.frontWall,yDeckBot,xRear,yCeil],HOLES.right))B(q[0],q[1],hw-P.wall,q[2],q[3],hw,M.skin,G.right);
-B(0,yCeil,-hw,P.extL,yTop,hw,M.roof,G.roof).castShadow=false;   // roof skin (no A/C hole: mini split)
+for(const q of cut([0,-hw,P.extL,hw],[FAN]))B(q[0],yCeil,q[1],q[2],yTop,q[3],M.roof,G.roof).castShadow=false;   // roof skin, cut for the MaxxFan
 // rear frame: corner posts + header
 const pw=(P.extW-P.doorW)/2;
 B(xRear,yDeck,-hw,P.extL,yTop,-hw+pw,M.frame,G.rear);
@@ -257,7 +260,7 @@ for(const s of[-1,1]){const side=s<0?'left':'right',zo=s*zi,zs=s*(zi-P.stud),zp=
    A(null,'seal',xRear-b,yDeck,s*zi-(s>0?b:0),xRear,yCeil,s*zi+(s<0?b:0),M.seal);}
  A(null,'seal',xF,yDeck,-zi,xF+b,yDeck+b,zi,M.seal);A(null,'seal',xF,yCeil-b,-zi,xF+b,yCeil,zi,M.seal);}
 // ceiling: 2x2 joists across @16", foam between, planks run lengthwise
-{const z=zi-tw,y0=yCeil-P.joist,C=r=>[r];
+{const z=zi-tw,y0=yCeil-P.joist,C=r=>cut(r,[FAN]);
  for(const q of C([xF+tw,-z,xRear,z]))A('roof','ins',q[0],y0+.02,q[1],q[2],yCeil-.1,q[3],M.foam);
  for(let x=xF+1,i=0;x<P.sndX-1;x+=14,i++)for(let q=-zi+1,j=0;q<zi-2;q+=14,j++)if((i+j)%2===0)
    for(const t of C([x,q,Math.min(x+12,P.sndX),Math.min(q+12,zi-1)]))A('roof','snd',t[0],yCeil-.09,t[1],t[2],yCeil,t[3],M.cld); // CLD on the roof skin over the bed
@@ -442,12 +445,12 @@ const el=G.elec=grp('elec');
    B(Math.min(a[0],b[0])-.3,Math.min(a[1],b[1])-.3,Math.min(a[2],b[2])-.3,Math.max(a[0],b[0])+.3,Math.max(a[1],b[1])+.3,Math.max(a[2],b[2])+.3,m,el);}};
  // fixtures
  const lit=mat(0xfff4d6,{emissive:0xffe3a0,emissiveIntensity:1.4});
- const pods=[[x0+P.bedW+19,-20]];for(const z of[-20,20])for(const x of[40,70,130,165,200])pods.push([x0+x,z]);
+ const pods=[[x0+P.bedW+19,-20]];for(const z of[-20,20])for(const x of[40,70,130,165,186])pods.push([x0+x,z]);
  for(const[x,z]of pods){const m=new THREE.Mesh(new THREE.CylinderGeometry(1.375,1.375,.62,20),lit);m.position.set(x,yLt-.31,z);el.add(m);}
  // DC distribution (fuse centre on the cab wall):
  //  Lynx Distributor A (MEGA): MultiPlus 400 A | spare | spare | spare   (fed through the Class-T and the ML-RBS main switch)
  //  Lynx Distributor B (MEGA): MPPT 1 | MPPT 2 | Orion XS | Blue Sea 5026 100 A        (each 11.4 L x 6.7 H x 3.2 D)
- //  Blue Sea 5026 (ATC): fridge 20 | Webasto 15 | pump 15 | Girard 5 | lights bed 5 | lights living 5 | BMV 1 | RBS control 2 | spares
+ //  Blue Sea 5026 (ATC): fridge 20 | Webasto 15 | pump 15 | Girard 5 | lights bed 5 | lights living 5 | MaxxFan 5 | BMV 1 | RBS control 2 | spares
  // DC fuse centre on the cab wall above the fresh tank (reach it by crawling through the storage door):
  //  row y 31-34: Class-T 400 A -> Blue Sea 7700 ML-RBS 500 A main switch -> BMV-712 500 A shunt
  //  row y 22-29: Lynx Distributor A | Lynx Distributor B | Blue Sea 5026 fuse block
@@ -479,9 +482,10 @@ const el=G.elec=grp('elec');
  W([[x0+1.5,yF+25,3],[xc,yF+25,3],[xc,yF+25,-cav],[xc,yb,-cav],[x0+70,yb,-cav]],Y);                  // bedroom circuit along the left wall
  for(const x of[40,70])W([[x0+x,yb,-cav],[x0+x,yc1,-cav],[x0+x,yc1,20]],Y);                          // bedroom drops: across the ceiling to both pods
  W([[x0+20,yb,-cav],[x0+20,yF+66,-cav]],Y);                                                            // bed dimmer leg
- W([[x0+1.5,yF+25,5],[xc,yF+25,5],[xc,yF+25.8,5],[xc,yF+25.8,-cav],[xc,yl,-cav],[x0+200,yl,-cav]],Y);   // living circuit along the left wall (over the door header)
- for(const[x,z]of[[P.bedW+19,-20],[130,20],[165,20],[200,20]])W([[x0+x,yl,-cav],[x0+x,yc2,-cav],[x0+x,yc2,z]],Y); // living drops
- W([[x0+178,yl,-cav],[x0+178,yF+48,-cav]],Y);                                                           // living dimmer by the entry door
+ W([[x0+1.5,yF+25,5],[xc,yF+25,5],[xc,yF+25.8,5],[xc,yF+25.8,-cav],[xc,yl,-cav],[x0+186,yl,-cav]],Y);   // living circuit along the left wall (over the door header)
+ for(const[x,z]of[[P.bedW+19,-20],[130,20],[165,20],[186,20]])W([[x0+x,yl,-cav],[x0+x,yc2,-cav],[x0+x,yc2,z]],Y); // living drops
+ W([[x0+178,yl,-cav],[x0+178,yF+48,-cav]],Y);
+ W([[x0+1.5,yF+24.5,2],[xc,yF+24.5,2],[xc,yF+24.5,-cav],[xc,yCeil-7,-cav],[x0+205,yCeil-7,-cav],[x0+205,yc1,-cav],[x0+205,yc1,-7.6]],Y); // MaxxFan 5 A: left wall -> across its ceiling bay                                                           // living dimmer by the entry door
  W([[x0+1.5,yF+24,6],[xc,yF+24,6],[xc,yF+26,6],[xc,yF+26,cav],[x0+P.bedW+P.kOff+12,yF+26,cav],[x0+P.bedW+P.kOff+12,yF+10,cav]],O2);   // fridge, own 20 A fuse (cab wall -> right-wall cavity)
  W([[x0+1.5,yF+22,4],[xc,yF+22,4],[xc,yF+28,4],[xc,yF+28,cav-.6],[cx+45,yF+28,cav-.6],[cx+45,yF+5,cav-.6]],O2);                                  // Webasto, own 15 A fuse
  W([[x0+1.5,yF+22,5.5],[xc,yF+22,5.5],[xc,yF+21,5.5],[xc,yF+21,31],[x0+7,yF+21,31],[x0+7,yF+4.6,31]],O2);                              // pump 15 A
@@ -574,11 +578,12 @@ const top=G.top=grp('top');
   for(const z of[-30,30])B(a,yTop,z-.75,b,yr,z+.75,mat(0x9aa0a6,{metalness:.7}),top);}
 }
 
-// ---- A/C: Pioneer 9,000 BTU 115 V ductless mini split heat pump (e.g. Essenza WYT009ALUI20RL) — sizes approx., check the
+// ---- A/C: Pioneer Quantum Ultra 9,000 BTU 23 SEER2 115 V mini split heat pump (WYT009ALSI24RL): head 32-1/4 W x 12 H x 7-5/8 D,
+//      condenser 31-7/8 W x 21-5/8 H x 12 D (Premium Home Source spec) —
 //      unit you buy. Indoor head high on the cab wall over the bed; condenser on a bracket on the box front above the cab roof;
 //      line set + drain + control cable straight through the cab wall behind the head.
 const ms=G.ms=grp('ms');
-{const ih={w:28.5,h:11.4,d:7.4},od={w:30.1,h:21.6,d:11.9},yh=yCeil-tc-1.5;
+{const ih={w:32.25,h:12,d:7.625},od={w:31.875,h:21.625,d:12},yh=yCeil-tc-1.5;
  B(X0,yh-ih.h,-ih.w/2,X0+ih.d,yh,ih.w/2,mat(0xf6f6f4,{roughness:.35}),ms);                       // indoor air handler
  B(X0+ih.d-.1,yh-ih.h+1,-ih.w/2+1,X0+ih.d+.02,yh-ih.h+3,ih.w/2-1,mat(0x9aa0a6),ms);             // louvre
  const yo=yh-6;                                                                                   // condenser height (above cab roof)
@@ -587,6 +592,11 @@ const ms=G.ms=grp('ms');
  for(const z of[-od.w/2+3,od.w/2-3])B(-od.d-4,yo-od.h/2-1.5,z-.75,0,yo-od.h/2,z+.75,mat(0x2b2f33,{metalness:.6}),ms); // wall bracket
  B(-3,yo-3,ih.w/2-6,X0+.5,yo-1.5,ih.w/2-3,mat(0xb87333,{metalness:.7,roughness:.3}),ms);          // insulated line set through the cab wall
 }
+
+// ---- MaxxAir MaxxFan Deluxe (12 V, 10-speed, reversible): lid approx. 23 x 23 x 4.5 closed; ceiling garnish ~17 x 17 ----
+{const cx=(FAN[0]+FAN[2])/2;B(cx-11.5,yTop,-11.5,cx+11.5,yTop+4.5,11.5,mat(0x3a3f45,{transparent:true,opacity:.8}),G.ms);
+ B(FAN[0],yCeil-tc,FAN[1],FAN[2],yTop,FAN[3],mat(0xd9d9d9,{transparent:true,opacity:.35}),G.ms);
+ B(cx-8.5,yCeil-tc-.4,-8.5,cx+8.5,yCeil-tc,8.5,mat(0xf4f4f2),G.ms);}
 
 // 1 ft layout grid on the finished floor
 const pts=[],gy=yF+.05,gz=zi-tw,gx=xF+tw;
@@ -629,7 +639,7 @@ L(`Swing doors ${fi(P.doorW)} × ${fi(P.doorH)}`,P.extL+8,yDeck+P.doorH+8,0);
 
 // ---- Toggles ----
 const T=[['roof','Roof',false],['left','Left wall',true],['right','Right wall',false],['front','Front wall',true],
- ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Shower',true],['kit','Kitchen',true],['bath','Toilet drawer',true],['tout','Toilet out',false],['ns','Nightstand out',false],['sdo','Storage door open',false],['chas','Chassis (approx.)',true],['bike','Gold Wing',false],['doors','Doors',true],['top','Solar',true],['ms','Mini split',true],['elec','Electrical',true],['plb','Plumbing',true],['heat','Heaters',true],['ins','Insulation',true],['snd','Sound deadening',true],['seal','Seals',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
+ ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Shower',true],['kit','Kitchen',true],['bath','Toilet drawer',true],['tout','Toilet out',false],['ns','Nightstand out',false],['sdo','Storage door open',false],['chas','Chassis (approx.)',true],['bike','Gold Wing',false],['doors','Doors',true],['top','Solar',true],['ms','Mini split + fan',true],['elec','Electrical',true],['plb','Plumbing',true],['heat','Heaters',true],['ins','Insulation',true],['snd','Sound deadening',true],['seal','Seals',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
  for(const k of['roof','left','right','front','struct','grid','lbl','bed','drw','sys','shw','kit','bath','bike','chas','ms','top','elec','plb','heat'])if(G[k])G[k].visible=s[k];
  G.ns.position.x=s.ns?20:0;G.sd.rotation.y=s.sdo?-Math.PI/2:0;G.bath.position.z=s.tout?-20:0;

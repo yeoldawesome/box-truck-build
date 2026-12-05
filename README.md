@@ -83,7 +83,7 @@ The MultiPlus passes shore power through to all 120 V outlets and charges the 60
 | Heater | Model | Output | Power | Location |
 |---|---|---|---|---|
 | Diesel (cabin air heat only — not plumbed to water) | Webasto Air Top 2000 STC 12 V diesel kit (P/N 5012557; successor model Air Top Pro 25) | 3,100–7,000 BTU/h | 1.25–2.45 A @ 12 V; 0.03–0.06 gal/h diesel | Kitchen base cabinet; exhaust + combustion air through floor; 60 mm duct to a toe-kick grille; fuel via standpipe in the truck's diesel tank (if gas engine: separate small tank) |
-| Heat pump | Pioneer 9,000 BTU mini split (heating mode, 10,000 BTU) | ≈ 750 W max via the inverter | Use on shore power or in shoulder seasons; Webasto covers real cold |
+| Heat pump | Pioneer Quantum Ultra 9,000 BTU mini split (heating mode) | ≈ 750 W max via the inverter | Use on shore power or in shoulder seasons; Webasto covers real cold |
 
 Install the Webasto per its manual: exhaust away from the entry door, window and A/C intake; add a CO detector.
 
@@ -108,7 +108,7 @@ DC protection lives in one **fuse centre** on the cab wall above the fresh tank;
 | Victron Lynx Distributor B (MEGA) | MPPT 1, MPPT 2, Orion XS | per Victron manuals |
 | Blue Sea 5026 12-circuit ATC block | **Fridge** (own fuse) | 20 A |
 |  | **Webasto diesel heater** (own fuse) | 15 A (Webasto spec) |
-|  | Water pump / Girard / lights bed / lights living / BMV / RBS control | 15 / 5 / 5 / 5 / 1 / 2 A |
+|  | Water pump / Girard / lights bed / lights living / MaxxFan / BMV / RBS control | 15 / 5 / 5 / 5 / 5 / 1 / 2 A |
 | 120 V panel (one panel, all 120 V) | Main 30 A from MultiPlus AC-out; dedicated 20 A each: counter GFCI, cooktop, microwave (12 AWG); **mini split 15 A** (14 AWG); general 15 A bed + garage (14 AWG) | — |
 
 Note: one panel for all 120 V is fine; a single breaker for everything is not — 15/20 A outlets need branch breakers matched to their wire, and the microwave + 1500 W heater together (~21 A) would trip a single 20 A breaker.
@@ -139,7 +139,7 @@ Labels are off by default; **Doors** hides the entry door and rear swing doors.
 | Step | Product | Where |
 |---|---|---|
 | Seal skin seams | Sikaflex-221 polyurethane sealant | Every interior joint: deck-to-wall, wall-to-roof, cab-wall corners, rear frame, rivet lines that weep. Outside: Eternabond tape over roof seams/rail joints. |
-| Seal penetrations | Sikaflex-221 + Great Stuff Window & Door foam | Window/door frames, vents, mini-split line-set hole, shore inlet, Girard door, drain/fill holes |
+| Seal penetrations | Sikaflex-221 + Great Stuff Window & Door foam | Window/door frames, vents, mini-split line-set hole, MaxxFan opening, shore inlet, Girard door, drain/fill holes |
 | Air-seal foam | Foil tape on XPS/polyiso seams; low-expansion foam at edges | Floor, ceiling |
 | Sound deadening | **Noico 80 mil** butyl CLD (0.08″, ≈ 0.7 lb/ft²) | On the aluminium skin around the bed: both side walls to 82″ back, the whole cab wall, ceiling over the bed — ≈ 50 % coverage (deadening needs coverage on the panel centres, not 100 %) → ≈ 3 boxes of 36 ft² |
 | Floor sound | 1 lb/ft² mass-loaded vinyl, seams taped | On the deck under the bed zone, below the XPS (road + driveline noise) |
@@ -195,7 +195,8 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | 12 V | Solar charge controllers (2) | Victron SmartSolar MPPT 150/60-MC4 | ≈ 9.8 × 8.4 × 4.0 | Under bed, left wall |
 | 12 V | Alternator charger 50 A | Victron Orion XS 12/12-50 | 5.4 × 4.85 × 1.6 | Under bed, left wall |
 | Roof | Solar, 5 × 400 W (2,000 W) | Renogy 400 W N-type bifacial (RSP400DCT) | 69.9 × 34.7 × 1.4 ea | Roof, crosswise |
-| A/C | Ductless mini split heat pump, 9,000 BTU cool / 10,000 BTU heat, 115 V | Pioneer Essenza 9,000 BTU Gen 2 (WYT009ALUI20RL), ≈ $838, 16 ft line set incl. | head ≈ 28½ × 11⅜ × 7⅜; condenser ≈ 30 × 21½ × 12 (approx. — check the unit) | Head high on the cab wall over the bed; condenser on a steel bracket on the box front above the cab roof; line set through the cab wall. Needs a vacuum + charge check by an HVAC tech (or buy a pre-charged DIY model). |
+| A/C | Ductless mini split heat pump, 9,000 BTU, 23 SEER2, 115 V | Pioneer Quantum Ultra 9,000 BTU (WYT009ALSI24RL), ≈ $1,008–1,098 | head 32¼ W × 12 H × 7⅝ D; condenser 31⅞ W × 21⅝ H × 12 D | Head high on the cab wall over the bed; condenser on a steel bracket on the box front above the cab roof; line set through the cab wall. Needs a vacuum + charge check by an HVAC tech. |
+| Vent | 12 V roof fan, 10-speed, reversible, rain-proof lid | MaxxAir MaxxFan Deluxe (thermostat model) | 14¼″ × 14¼″ roof/ceiling opening; ≈ 5 A | Over the cooktop / toilet drawer, between two ceiling joists (no framing cut); exhausts cooking steam and toilet air, and replaces the A/C on mild nights |
 | 12 V | Main battery switch | Blue Sea 7700 ML-RBS 500 A + 2145 remote Contura | — | Cab-wall fuse centre; rocker on the bed frame |
 | 12 V | Battery monitor | Victron BMV-712 Smart (500 A shunt) | head 69 × 69 mm bezel | Bed-frame header; shunt at the cab-wall fuse centre |
 | Bath | Cassette toilet (no plumbing) | Thetford Porta Potti 565E | 17.6 H × 15.2 W × 17.7 D | Pull-out tray in the rear counter bay |
@@ -207,10 +208,11 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 
 | Load | Avg draw | Hours | Ah/day |
 |---|---|---|---|
-| 9k mini split via inverter (≈ 300–500 W avg, 750 W max — estimate) | ≈ 30–45 A | 10 (night) | 300–450 |
+| 9k 23 SEER2 mini split via inverter (≈ 250–450 W avg — estimate) | ≈ 25–40 A | 10 (night) | 250–400 |
+| …or MaxxFan only on mild nights | ≈ 2–5 A | 10 | 20–50 |
 | DMC4101 fridge (13 A max, cycling) | ≈ 4 A | 24 | ≈ 100 |
 | Pump, lights, fans, water heater, phones | — | — | ≈ 50 |
-| **Total** | | | **≈ 450–600 of 600 Ah** — run it on shore power when you can |
+| **Total** | | | **≈ 400–550 of 600 Ah with A/C all night; ≈ 170–200 with the fan instead** |
 
 5 × 400 W of solar (2,000 W) ≈ 400–600 Ah/day in good sun; Orion XS adds up to 50 A while driving.
 

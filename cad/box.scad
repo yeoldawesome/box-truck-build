@@ -133,8 +133,9 @@ module systems() {
   for (i = [0:4]) let(px = 8 + i*36.2)
     color("MidnightBlue") blk(px, -34.95, yTop+3, px+34.7, 34.95, yTop+4.4);
   // Pioneer 9k mini split (approx.): head on the cab wall over the bed, condenser on the box front above the cab
-  color("WhiteSmoke") blk(xF+2.8125, -14.25, yCeil-1.8125-1.5-11.4, xF+2.8125+7.4, 14.25, yCeil-1.8125-1.5);
-  color("Gainsboro")  blk(-14.9, -15.05, yCeil-20, -3, 15.05, yCeil+1.6);
+  color("WhiteSmoke") blk(xF+2.8125, -16.125, yCeil-1.8125-1.5-12, xF+2.8125+7.625, 16.125, yCeil-1.8125-1.5);   // Quantum Ultra head
+  color("Gainsboro")  blk(-15, -15.94, yCeil-20, -3, 15.94, yCeil+1.6);                // condenser
+  color("DimGray", 0.8) blk(xF+2.8125+193.6+7.125-11.5, -11.5, yTop, xF+2.8125+193.6+7.125+11.5, 11.5, yTop+4.5); // MaxxFan Deluxe lid (14.25 sq opening below)
 }
 
 structure(); deckPlate(); shell(); rearFrameAssy(); door();
