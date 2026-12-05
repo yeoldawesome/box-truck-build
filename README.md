@@ -54,14 +54,14 @@ Parameters live at the top of both `viewer/index.html` (`P`) and `cad/box.scad` 
 
 ## Bed
 
-Queen mattress (60″ × 80″, 10″ thick) turned sideways at the cab end — 80″ runs across the box, centred; the bed is 60″ deep.
+King mattress (76″ × 80″, 10″ thick) turned sideways at the cab end — 80″ runs across the box, centred; the bed is 76″ deep.
 
 | Item | Value |
 |---|---|
 | Platform | ¾″ ply on 2×4 joists @ 16″, 2×4 ledger on cab wall, 2×3 ledgers on side walls, doubled 2×6 header at the open edge (no posts) |
 | Platform top | 42″ above finished floor |
 | Headroom over mattress | ≈ 42″ |
-| Under the bed | Systems bay (0–37″) + 5 clothes drawers + pull-out nightstand (37–60″) |
+| Under the bed | Systems bay (0–37″) + open storage (37–53″, reached by lifting the platform hatch) + 5 clothes drawers + pull-out nightstand (53–76″) |
 
 ## Shore power
 
@@ -75,7 +75,7 @@ The MultiPlus passes shore power through to all 120 V outlets and charges the 60
 ## Plumbing
 
 - **Supply:** exterior gravity/city fill (right wall) → 86 gal tank → Remco Aquajet → inline filter → ¾″ PEX cold trunk into the right-wall stud cavity (behind the paneling, room side of the insulation) → stub-outs to the shower valve and into the sink base. ½″ branches: cold to the Girard inlet and the shower valve; hot from the Girard to the shower valve and sink. Keep supply lines on the interior side of the insulation to avoid freezing.
-- **Drains:** shower drain → P-trap inside the 7″ platform → down through the floor, then 1½″ ABS at ¼″/ft fall back past the rear axle to the 30 gal grey tank. Sink → P-trap + Oatey Sure-Vent air admittance valve in the sink base → through the floor → grey tank. 1½″ ABS. Grey dump valve at the tank's rear end.
+- **Drains:** the 30 gal grey tank sits directly under the shower. Shower → P-trap inside the 7″ platform → straight down into the tank. Sink → P-trap + Oatey Sure-Vent AAV → forward along the base toe-kick, under the fridge (on a 3″ plinth) → wye into the shower drain inside the platform, ¼″/ft fall.
 - **Fittings:** PEX-A (Uponor/SharkBite) or PEX-B with crimp rings; ¾″ trunk keeps the 5.3 GPM pump from being choked.
 
 ## Heat
@@ -117,7 +117,7 @@ Labels are off by default; **Doors** hides the entry door and rear swing doors.
 
 ## Layout
 
-Cab end: sideways **queen** bed with 6 clothes drawers + systems bay underneath. **Right side**, front to back: shower → 8 cu ft fridge (microwave above) → 88″ counter to the rear doors (sink under the window, induction cooktop, 30″ of open prep, toilet drawer in the last 18″ bay). **Left side**: entry door right behind the bed, then a 42″ × 106″ lane for the Gold Wing loading through the rear swing doors. With the bike in, the walkway beside it is ≈ 11–19″.
+Cab end: sideways **king** bed with 5 clothes drawers, a pull-out nightstand and a systems bay underneath. **Right side**, front to back: shower (grey tank below) → 8 cu ft fridge on a 3″ plinth (microwave above) → 72″ counter to the rear doors (sink under the window, induction cooktop, toilet drawer in the last 18″ bay — the counter over it is prep space). **Left side**: 42″ × ≈ 137″ lane for the Gold Wing, loading through the rear swing doors; entry door near the rear, opening into the lane.
 
 ## Toilet (no plumbing)
 
@@ -136,7 +136,8 @@ Cab end: sideways **queen** bed with 6 clothes drawers + systems bay underneath.
 |---|---|
 | 0–22″ | 86 gal fresh tank (center), Aquajet pump + fill (right); cab wall above tank: DC fuse centre + MultiPlus-II |
 | 22–37″ | 6 × Battle Born in one row across; left wall: MPPTs, Orion XS, 120 V panel |
-| 37–60″ | **Clothes drawers + nightstand**: top-left slot is a pull-out nightstand/table (¾″ ply top with lip, Accuride 9308E 22″ lock-in/lock-out slides, 20″ travel); 5 drawers (2 wide × 3 high, ≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides; 4″ toe-kick carries the Webasto hot-air duct to a floor grille. Right third (behind the shower) is a removable access panel. Back panel is removable for service access. |
+| 37–53″ | Open storage bay (bulk / seasonal), access through a hinged hatch in the platform |
+| 53–76″ | **Clothes drawers + nightstand**: top-left slot is a pull-out nightstand/table (¾″ ply top with lip, Accuride 9308E 22″ lock-in/lock-out slides, 20″ travel); 5 drawers (2 wide × 3 high, ≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides; 4″ toe-kick carries the Webasto hot-air duct to a floor grille. Right third (behind the shower) is a removable access panel. Back panel is removable for service access. |
 
 Wiring and supply lines stay in the side-wall cavities or under the 52″ line, so nothing crosses the drawer box.
 
@@ -146,11 +147,11 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 |---|---|---|---|---|
 | Water | Fresh tank, 86 gal | Elkhart Plastics EPI 0165W (RecPro RP-0165W) | 54¾ × 21¾ × 17¾ | Under bed, against cab wall |
 | Water | Pump, 5.3 GPM / 65 psi, variable speed | Remco Aquajet 55AQUAJET-ARV | 10 × 4.84 × 4.55 | Under bed, beside tank |
-| Water | Grey tank, 30 gal | Elkhart Plastics EPI 4692 (RecPro RP-4692) | 47½ × 24½ × 8 | Behind rear axle, between the frame rails |
+| Water | Grey tank, 30 gal | Elkhart Plastics EPI 4692 (RecPro RP-4692) | 47½ × 24½ × 8 | Under the shower, outboard of the right frame rail, ≥ 6″ ahead of the rear duals |
 | Water | Water heater, tankless LP, 12 V controls | Girard GSWH-2 (2GWHAM) + door kit | 12½ × 12½ × 15½ | Kitchen sink base, right wall, 13″ × 13″ wall cut-out |
 | Bath | One-piece shower, 84″ | Laurel Mountain Sawatch LM3632ASH (Lowe's) | 36 × 32 × 84 | Right wall next to bed, 7″ trap platform |
 | Kitchen | 12 V fridge, 8 cu ft | Dometic DMC4081 | 23.62 W × 27.48 D × 53.54 H | Right side, behind shower; microwave cubby above |
-| Kitchen | Countertop | IKEA KARLBY oak (98⅜″ slab), cut to 88″ | 88 × 25⅝ × 1½ | Sink under the window + induction cooktop + prep + toilet bay |
+| Kitchen | Countertop | IKEA KARLBY oak (98⅜″ slab), cut to 72″ | 72 × 25⅝ × 1½ | Sink under the window + induction cooktop + toilet bay (prep on top) |
 | Kitchen | Upper cabinets | IKEA SEKTION 24×15×15 (over microwave cubby) + 36×15×30 + 18×15×30 | 78″ run | Flush to ceiling from over the fridge to the counter end; add RV positive latches |
 | Kitchen | Microwave, 0.7 cu ft, 700 W, 120 V | Danby DDMW007501G1 (under-cabinet kit incl.) | 18 × 12.5 × 10.5 | On a shelf in the cubby over the fridge |
 | Openings | Windows (×2) | 30″ × 20″ RV horizontal slider, clear glass (Lippert / AP Products) | 30 × 20 rough opening | Right wall over sink; left wall over bed. Order clamp ring for total wall thickness or build a framed return |
@@ -200,11 +201,11 @@ Propane tank + regulator in a vented exterior locker; Victron Lynx Distributor/S
 
 Rear-axle position depends on the wheelbase; body-builder practice (NTEA) puts 60–70 % of the body ahead of the rear axle, i.e. ≈ 133–155″ back from the box front on this 221½″ box. The model uses 140″ (`axleX`) — **measure yours**.
 
-- Duals (11R22.5, ≈ 41.6″ dia) then end ≈ 161″ from the box front, leaving ≈ 55″ behind them. 63″ tanks don't fit, so the grey tank is **Elkhart Plastics EPI 4692, 30 gal, 47½ × 24½ × 8** (RecPro RP-4692), starting ≈ 169″:
-  - **Grey:** between the frame rails (no driveshaft behind the axle), top just under the drain run.
+- Duals (11R22.5, ≈ 41.6″ dia) then end ≈ 161″ from the box front, leaving ≈ 55″ behind them. The grey tank is **Elkhart Plastics EPI 4692, 30 gal, 47½ × 24½ × 8** (RecPro RP-4692), starting ≈ 169″:
+  - **Grey:** directly under the shower, outboard of the right rail, ending ≥ 6″ ahead of the duals' front edge (at the 140″ estimate). If your axle measures further forward than ≈ 133″, shorten the tank or slide it toward the cab under the bed.
 - Tank bottoms stay above the frame-rail bottoms → no loss of ground clearance/departure angle. Hang each on steel straps/angle bolted to the crossmembers (never to the floor), with rubber isolators.
-- **Drains "down with the frame":** shower and sink drop through the floor, cross over the box longsill inside a crossmember bay (just under the floor), then run aft *between* the longsills, above the frame rails and driveshaft, at ¼″/ft to the grey tank. Nothing is drilled through a frame rail.
-- **Dump:** grey's 1½″ valve at the tank's rear → under the right rail → 3″ curb-side bayonet.
+- **Drains:** both reach the tank above the floor (shower platform / toe-kick / fridge plinth) and drop once into it — no runs under the floor, nothing through the frame.
+- **Dump:** grey's 1½″ valve at the tank's rear corner → 3″ bayonet on the curb side, just ahead of the rear wheels.
 - Winter: exposed tanks need 12 V tank-heater pads or skirting.
 - **Diesel heater fuel:** Webasto standpipe in the truck's own tank (left rail behind the cab) → DP42 pump on the rail → 2 mm line to the heater. The standpipe stops short of the tank bottom, so the heater quits before the engine runs dry.
 

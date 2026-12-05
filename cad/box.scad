@@ -15,7 +15,7 @@ doorW = 88;  doorH = 91.25;
 stud = 2.5;  joist = 1.5;  fur = 0.75;  panel = 0.3125;  sub = 0.5;
 showLining = true;
 // Queen bed sideways at cab end, centred: 76" (along box) x 80" (across), 10" mattress, platform top 42"
-bedW = 60;  bedL = 80;  matt = 10;  bedH = 42;
+bedW = 76;  bedL = 80;  matt = 10;  bedH = 42;
 showBed = true;
 showSystems = true;   // tanks, pump, 12 V, water heater, shower, kitchen, Gold Wing envelope, solar + A/C
 doorOpen = true;          // swing doors folded back
@@ -101,7 +101,7 @@ module systems() {
     blk(x0, -38.5, y+10, x0+5.83, -27.6, y+32.76);   // on cab wall                            // MultiPlus-II 12/3000/120-50
   }
   color("Tan") blk(x0+bedW-23, -zr, y, x0+bedW, zr-32, y+35.5);                  // 5 clothes drawers + pull-out nightstand (top-left, Accuride 9308E)
-  color("DimGray") blk(xRear-48.5, -12.25, -4.5, xRear-1, 12.25, 3.5);            // 30 gal grey tank EPI 4692, between frame rails behind axle
+  color("DimGray") blk(65.7, sillGap/2+3, -2, 113.2, sillGap/2+27.5, 6);              // 30 gal grey tank EPI 4692, under the shower, outboard right rail
   sx = x0 + bedW + 1;                                                             // Laurel Mountain LM3632ASH shower
   color("BurlyWood") blk(sx, zr-32, y, sx+36, zr, y+7);
   color("White") difference() {
@@ -110,7 +110,7 @@ module systems() {
   }
   fx = x0 + bedW + 38;                                                            // Dometic DMC4081 8 cu ft fridge
   color("Silver") blk(fx, zr-27.5, y, fx+23.62, zr, y+53.54);
-  cx = fx + 24.6;  ctrL = 88;                                                     // base cabinets + IKEA KARLBY cut to 88"
+  cx = fx + 24.6;  ctrL = 72;                                                     // base cabinets + IKEA KARLBY cut to 72"
   color("Linen") blk(cx, zr-24.625, y, cx+ctrL, zr, y+34.5);
   color("Peru")  blk(cx, zr-25.625, y+34.5, cx+ctrL, zr, y+36);
   yc = yF + intH - tf - tc;                                                     // finished ceiling
@@ -126,7 +126,7 @@ module systems() {
   color("Gray") blk(cx+1, zr-15.5, y, cx+13.5, zr, y+12.5);                       // Girard GSWH-2 in sink base
   color("Black") blk(cx+37, zr-24, y+36, cx+52, zr-1, y+36.3);                     // True Induction TI-2BN cooktop
   // Thetford Porta Potti 565E (17.6 H x 15.2 W x 17.7 D) on a pull-out tray in the last 18" counter bay
-  color("White") blk(cx+70.65, zr-24.125, y+1.35, cx+85.85, zr-6.425, y+18.95);
+  color("White") blk(cx+ctrL-17.35, zr-24.125, y+1.35, cx+ctrL-2.15, zr-6.425, y+18.95);
   // 2003 Gold Wing envelope 103.7 x 37.2 x 57.2, left lane, rear at swing doors
   color("DarkRed", 0.5) blk(xRear-2-103.7, -zr+2.4, y, xRear-2, -zr+39.6, y+57.2);
   // roof: 5x Renogy 400 W (69.9 x 34.7) + Dometic RTX 2000 (33.86 x 25.4 x 12.1)
