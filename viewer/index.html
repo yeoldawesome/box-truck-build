@@ -340,7 +340,7 @@ const kit=G.kit=grp('kit');
 }
 // ---- Toilet: Thetford Porta Potti 565E cassette toilet (17.6 H x 15.2 W x 17.7 D, 5.5 gal waste, no plumbing) on a
 //      pull-out tray in the last 18" bay of the counter base; Accuride 9308E 22" lock-in/lock-out slides + fold-down front leg.
-//      'Toilet out' slides it 20" into the aisle. Privacy: ceiling curtain track closes off the rear (toilet / bike / entry door).
+//      'Toilet out' slides it 20" into the aisle.
 const bath=G.bath=grp('bath');
 {const zr=zi-tw,y=yF,cd=25.625,a=CX+P.ctrL-18.75,b=CX+P.ctrL-.75,z0=zr-cd+1,ln=mat(0xd9b27a,{roughness:.7}),wh=mat(0xf7f7f5,{roughness:.3}),
    tm=(a+b)/2;
@@ -355,10 +355,6 @@ const bath=G.bath=grp('bath');
  B(tm-7.6,y+9.5,tz,tm+7.6,y+17.6,tz+17.7,wh,bath);                                       // fresh tank / bowl upper half
  B(tm-7,y+17.6,tz+.5,tm+7,y+18.4,tz+15,mat(0xeeeeee),bath);                              // seat + lid
 }
-const curt=G.curt=grp('curt');
-{const xc=CX+52.6,zr=zi-tw,cd=25.625;
- B(xc-.5,yF+finH-1.5,-zr,xc+.5,yF+finH-.5,zr-cd,mat(0x9aa0a6,{metalness:.7}),curt);      // ceiling track
- B(xc-.2,yF+1,-zr+1,xc+.2,yF+finH-1.5,zr-cd-1,mat(0x6d7f8f,{transparent:true,opacity:.55,roughness:.9}),curt);} // curtain (drawn)
 // ---- 2003 Honda Gold Wing GL1800: 103.7 L x 37.2 W x 57.2 H, wheelbase 66.5 — left lane, rear wheel at the swing doors ----
 const bike=G.bike=grp('bike');
 {const zr=zi-tw,y=yF,zc=-zr+21,xr=xRear-2,wb=66.5,rwx=xr-17,fwx=rwx-wb,red=mat(0x7a1020,{metalness:.4,roughness:.35}),blk=mat(0x1b1b1b);
@@ -579,7 +575,6 @@ L('Clothes drawers',xF+tw+P.bedW,yF+38,-30);
 L('Storage door → corner bin',xF+tw+P.bedW,yF+38,2);
 L('TV outlet (foot of bed)',xF+tw+38,yF+80,zi-tw-4);
 L('Porta Potti 565E (drawer)',CX+P.ctrL-10,yF+24,zi-tw-30);
-L('Privacy curtain',CX+52.6,yF+70,0);
 L('Gold Wing lane',X0+150,yF+50,-zi+tw+21);
 L('Induction cooktop',xF+tw+P.bedW+P.kOff+24.6+44,yF+42,zi-tw-12);
 L('Fridge',xF+tw+P.bedW+50,yF+64,zi-tw-14);
@@ -591,9 +586,9 @@ L(`Swing doors ${fi(P.doorW)} × ${fi(P.doorH)}`,P.extL+8,yDeck+P.doorH+8,0);
 
 // ---- Toggles ----
 const T=[['roof','Roof',false],['left','Left wall',true],['right','Right wall',false],['front','Front wall',true],
- ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Shower',true],['kit','Kitchen',true],['bath','Toilet drawer',true],['tout','Toilet out',false],['curt','Privacy curtain',false],['ns','Nightstand out',false],['sdo','Storage door open',false],['chas','Chassis (approx.)',true],['bike','Gold Wing',false],['doors','Doors',true],['top','Solar + A/C',true],['elec','Electrical',true],['plb','Plumbing',true],['heat','Heaters',true],['ins','Insulation',true],['snd','Sound deadening',true],['seal','Seals',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
+ ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Shower',true],['kit','Kitchen',true],['bath','Toilet drawer',true],['tout','Toilet out',false],['ns','Nightstand out',false],['sdo','Storage door open',false],['chas','Chassis (approx.)',true],['bike','Gold Wing',false],['doors','Doors',true],['top','Solar + A/C',true],['elec','Electrical',true],['plb','Plumbing',true],['heat','Heaters',true],['ins','Insulation',true],['snd','Sound deadening',true],['seal','Seals',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
- for(const k of['roof','left','right','front','struct','grid','lbl','bed','drw','sys','shw','kit','bath','curt','bike','chas','top','elec','plb','heat'])if(G[k])G[k].visible=s[k];
+ for(const k of['roof','left','right','front','struct','grid','lbl','bed','drw','sys','shw','kit','bath','bike','chas','top','elec','plb','heat'])if(G[k])G[k].visible=s[k];
  G.ns.position.x=s.ns?20:0;G.sd.rotation.y=s.sdo?-Math.PI/2:0;G.bath.position.z=s.tout?-20:0;
  for(const d of G.rdoor){d.pv.rotation.y=s.open?d.s*Math.PI/2:0;d.pv.visible=s.doors;}
  lr.domElement.style.display=s.lbl?'':'none';   // CSS2D labels ignore parent visibility

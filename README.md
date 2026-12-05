@@ -150,7 +150,6 @@ Cab end: sideways **king** bed with 2 clothes drawers, a pull-out nightstand, a 
 |---|---|
 | Tray | ¾″ ply with 2½″ lips, on **Accuride 9308E** 22″ lock-in/lock-out slides; fold-down leg under the drawer front carries the load when it's out |
 | Front | Full-height cabinet front matching the kitchen; toilet slides 20″ into the aisle and is used in place (seat ≈ 19″) |
-| Privacy | Ceiling curtain track across the box just behind the cooktop closes off the rear (toilet, bike lane, entry door) |
 | Emptying | Waste cassette unclips and carries out to an RV dump / toilet; no black tank, vent, flange or supply line |
 
 ## Under-bed layout## Under-bed layout (front to back)
