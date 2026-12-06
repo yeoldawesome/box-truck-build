@@ -311,8 +311,19 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
  B(s0,yb,zr-sd,s1,yb+5,zr,wh,shw);                                        // base / threshold
  B(s0,yb,zr-t,s1,yb+sh,zr,wh,shw);                                        // back wall
  B(s0,yb,zr-sd,s0+t,yb+sh,zr,wh,shw);B(s1-t,yb,zr-sd,s1,yb+sh,zr,wh,shw); // side walls
- for(const x of[sx,s1])B(x,yb,zr-sd,x+2,yb+sh,zr-sd+.75,M.fur,shw);       // 2" filler strips + trim either side
- B(sx,yb+sh,zr-sd,sx+sw,yF+finH,zr,M.fur,shw);                            // header / soffit to ceiling (≈ 14")
+ // Boxed in as a closet: floor-to-ceiling pine end walls (2x2 frame + 5/16" T&G both faces), a pine header to the ceiling,
+ // a pine kick over the platform, 1x3 casing round the opening, chrome curtain rod + curtain. Fridge-side wall closes the 1" gap.
+ const pine=mat(0xd9b27a,{roughness:.7}),cas=mat(0xc89b62,{roughness:.6}),yt=yF+finH,zf=zr-sd-.75;
+ B(sx,y,zf,s0,yt,zr,pine,shw);                                           // bed-side end wall (hides the stall from the bed)
+ B(s1,y,zf,sx+sw+1,yt,zr,pine,shw);                                      // fridge-side end wall
+ B(s0,yb+sh,zf,s1,yt,zr,pine,shw);                                       // header to the ceiling
+ B(s0,y,zf,s1,y+pl,zr-sd,pine,shw);                                      // kick over the platform face
+ for(const[x0,x1]of[[sx-.25,s0+.5],[s1-.5,sx+sw+1.25]])B(x0,y,zf-.75,x1,yb+sh+3,zf,cas,shw);   // side casings
+ B(sx-.25,yb+sh,zf-.75,sx+sw+1.25,yb+sh+3.5,zf,cas,shw);                  // head casing
+ B(sx-.25,yt-2.5,zf-1.5,sx+sw+1.25,yt,zf,cas,shw);                        // crown at the ceiling
+ const rod=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,s1-s0,16),mat(0xc9ced3,{metalness:.9,roughness:.2}));
+ rod.rotation.z=Math.PI/2;rod.position.set((s0+s1)/2,yb+sh-2,zr-sd+2);shw.add(rod);                     // tension rod
+ B(s1-9,yb+6,zr-sd+1.6,s1-1,yb+sh-2,zr-sd+2.4,mat(0xe9e3d6,{roughness:.9}),shw);                        // curtain, drawn to the fridge side
 }
 
 // ---- Kitchen (right side, behind shower): GE GPV10FSNSB 12 V fridge + IKEA KARLBY 72" counter with sink ----
