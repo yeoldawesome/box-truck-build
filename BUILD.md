@@ -58,12 +58,12 @@ Seal every cut with sealant + butyl tape; foam the gaps after the frame/door goe
 
 ### 5 — Framing
 1. Cab wall, then side walls: bottom plate, studs, top plate (front zone) / cap plate (rear door-track zone), window/door jambs, headers, sills, cripples. Use the cut list below.
-2. **Blocking** before panelling: upper cabinets (right wall, 67–88″), mini-split head mount (cab wall top), bed ledgers, counter cleat (34½″), left-wall cabinet cleats (left wall, 102–174″ from the cab wall face: 30–33″ up for the lowers, 84–87″ up for the uppers), mirror backer (82–96″, 35–85″ up), toilet tray / drawer slides, battery hold-downs, E-track.
+2. **Blocking** before panelling: upper cabinets (right wall, 67–88″), mini-split head mount (cab wall top), bed ledgers, counter cleat (34½″), left-wall cabinet cleats (left wall, 102–174″ from the cab wall face: 30–33″ up for the lowers, 84–87″ up for the uppers), mirror backer (82–96″, 35–85″ up), a 2×2 block in the ceiling bay over the shower drain (for the rain-head drop-ear elbow), toilet tray / drawer slides, battery hold-downs, E-track.
 3. Ceiling 2×2 joists across, 16″ o.c., starting at the cab wall.
-4. Build the **shower platform** (7″) and **fridge plinth** (3″) now so the drains can go in.
+4. Build the **shower platform** (7″) and **fridge plinth** (3″) now so the drains can go in. Set the shower stall on the platform now too (it won't fit past the finished end walls later), screw its flanges to the wall studs, and protect it.
 
 ### 6 — Rough-in (before insulation)
-1. **Plumbing:** ¾″ PEX trunk in the right-wall cavity from the pump to the kitchen, ½″ branches; sink drain along the kitchen toe-kick, under the fridge plinth, wye into the shower drain in the platform; vent with an AAV in the sink base. Pressure-test to 60–80 psi for an hour.
+1. **Plumbing:** ¾″ PEX trunk in the right-wall cavity from the pump to the kitchen, ½″ branches; sink drain along the kitchen toe-kick, under the fridge plinth, wye into the shower drain in the platform; vent with an AAV in the sink base. Shower: ½″ hot + cold to the Moen valve in the back wall (≈ 52″ up); valve outlet ½″ PEX up the back-wall cavity, across the ceiling bay to the drop-ear elbow on its block, centred over the drain. Pressure-test to 60–80 psi for an hour.
 2. **Propane** for the Girard: 20 lb cylinder upright in a sealed locker in the sink base (≈ 14½ W × 15½ D × 24″ H inside the cabinet, right of the sink drain). Build it vapour-tight to the cabin (aluminium, every seam sealed); the only door is a gasketed exterior door in the right wall; cut a low vent through the locker floor to outside. Strap the cylinder upright, two-stage regulator, sealed line to the heater; leak-test with soapy water. Fit the LP/CO detector.
 3. **120 V:** NM-B in the left-wall cavity, low (≈ 10–22″), 20 A runs in 12/2, 15 A in 14/2; bored at stud centre + **steel nail plate** at every stud.
 4. **12 V:** high in the walls (lights ≈ 4–6″ below the ceiling) and across the ceiling *between* joists in foam channels; separate holes from 120 V.
@@ -83,7 +83,12 @@ Ceiling first (planks lengthwise), then walls (vertical). In the rear track zone
 4. Bed curtain track along the bed's front edge.
 
 ### 10 — Bathroom & kitchen
-1. Set the Aquatic AX3232SH-WP one-piece shower (32 × 32) on its platform, centred in the 36″ bay (2″ filler + trim each side), screw its flanges to the studs per Aquatic's instructions, connect valve + drain. Box it in, full height: 2×2-framed end walls floor to ceiling on both sides (pine T&G outside; the fridge-side one also closes the 1″ gap to the fridge). Above the stall lip, line the back, both sides and the ceiling over the stall with white FRP (1 sheet, FRP adhesive), lapping 1″ over the lip and siliconing the joint. Run the valve outlet up the back-wall cavity into a ceiling bay to a ½″ drop-ear elbow on blocking, centred over the drain; 2″ nipple + Glacier Bay 12″ rain head (face ≈ 3″ below the ceiling). No header: the opening goes to the ceiling. Pine kick over the platform face, 1×3 casing, crown at the ceiling, tension rod just under the crown, full-height curtain.
+1. **Shower (Aquatic AX3232SH-WP, 32 × 32 × 72, already on its platform)** — boxed in full height so a 6′3″ user stands straight:
+   1. End walls: frame both sides of the 36″ bay floor to ceiling in 2×2 (plates 32¾″, studs 90″), screwed to the floor, ceiling joists and right-wall studs; the fridge-side wall also closes the 1″ gap to the fridge. Pine T&G on the outside faces.
+   2. Above the stall lip (≈ 79″ up): glue white FRP to the back wall, both end walls and the ceiling over the stall with FRP adhesive; lap it 1″ down over the stall lip and run white silicone along every FRP joint and the lip.
+   3. Thread a 2″ brass nipple into the drop-ear elbow through the FRP, then the Glacier Bay 12″ rain head (face ≈ 3″ below the ceiling, ≈ 81″ above the pan). Moen valve trim on the back wall.
+   4. No header — the opening runs to the ceiling. Pine kick over the platform face (32″ × 7″), 1×3 casing up both sides, 1×4 head/crown across the top at the ceiling.
+   5. Stall tension rod just under the crown, full-height curtain cut to clear the threshold.
 2. Fridge on its plinth (strap it to blocking), microwave cubby, IKEA base cabinets, KARLBY counter cut to 72″ with sink and cooktop cut-outs, faucet, uppers (tops 1½″ below the stowed roll-up door), LED strip.
 3. Girard into the sink base + exterior door; toilet tray on lock-in/out slides.
 4. Left-wall cabinets (bike side): 2×4 plinth on edge (3½″, set back 2½″ for a toe-kick) from 102″ to 174″ aft of the cab wall face; screw 2 × Hampton Bay KW3630-UF (36 × 12 × 30) to it and through their back rails into the wall blocking; ¾″ ply top 72″ × 12¾″ (top at 34¼″). Check the bike first: centred, it should clear the counter front and the cabinet doors by ≈ 6″ each side.
@@ -181,7 +186,6 @@ See **Solar wiring** below for the strings, breakers and wire sizes.
 | Part | Material | Size | Qty |
 |---|---|---|---|
 | Shower platform top | ¾″ ply | 36″ × 32″ | 1 |
-| Shower fillers | ¾″ pine | 2″ × 72″ | 2 |
 | Shower platform frame | 2×8 ripped to 6¼″ | 36″ / 30½″ | 2 / 3 |
 | Fridge plinth | 2×4 ripped to 3″ | 25¼″ / 20⅝″ | 2 / 1 |
 | Toilet tray | ¾″ ply | 16¾″ × 23″ + 2 lips 2⅝″ | 1 |
@@ -190,9 +194,25 @@ See **Solar wiring** below for the strings, breakers and wire sizes.
 | Cooktop cut-out | — | 14¼″ × 22″ | 1 |
 | Left cabinet plinth | 2×4 on edge | 72″ / 6″ returns | 2 / 3 |
 | Left cabinet top | ¾″ ply | 72″ × 12¾″ | 1 |
+| Left cabinet blocking (lowers 30–33″, uppers 84–87″) | 2×3 flat between studs | 14½″ | 10 |
+| Mirror blocking | 2×3 flat between studs | 14½″ | 3 |
+| Mirror backer | ¾″ ply/pine | 15½″ × 49½″ | 1 |
+
+### Shower box-in (full height)
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| End-wall plates (top + bottom) | 2×2 | 32¾″ | 4 |
+| End-wall studs | 2×2 | 90″ | 6 |
+| Ceiling block for the drop-ear elbow | 2×2 | 14½″ | 1 |
+| FRP, back wall above the stall | .090 FRP | 32″ × 14″ | 1 |
+| FRP, end walls above the stall | .090 FRP | 32″ × 14″ | 2 |
+| FRP, ceiling over the stall | .090 FRP | 32″ × 32″ | 1 |
+| Kick over the platform | ¾″ pine/ply | 32″ × 7″ | 1 |
+| Side casing | 1×3 | 90½″ | 2 |
+| Head casing / crown | 1×4 | 39¼″ | 1 |
 
 ### Panelling (5/16″ pine T&G)
-Walls ≈ 94⅞″ tall planks (87½″ in the rear track zone), ceiling planks lengthwise; ≈ 510 sq ft incl. 10 % waste.
+Walls ≈ 94⅞″ tall planks (87½″ in the rear track zone), ceiling planks lengthwise, plus the outside faces of both shower end walls (≈ 32¾″ × 93″ each); ≈ 550 sq ft incl. 10 % waste (14 boxes).
 
 ## Solar wiring
 

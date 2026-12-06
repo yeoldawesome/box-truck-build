@@ -268,21 +268,21 @@ Insulated thermal curtain on a ceiling track along the bed's front edge, from th
 
 ## Budget (parts, DIY labour, no truck) — Dec 2026
 
-Line-by-line breakdown (128 items, qty × unit price, store + product link on every line): [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv), or browse it in `budget.html`. **Low = cheapest real listing found (Home Depot, Lowe's, Walmart, Menards, IKEA, eBay, Zoro…), Dec 2026**; high = the next listing, or a range where only an estimate exists (used panels/windows/door, small-parts lots). 72 of 128 lines are priced from a live listing. Excludes tax and shipping.
+Line-by-line breakdown (144 items, qty × unit price, store + product link on every line): [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv), or browse it in `budget.html`. **Low = cheapest real listing found (Home Depot, Lowe's, Walmart, Menards, IKEA, eBay, Zoro…), Dec 2026**; high = the next listing, or a range where only an estimate exists (used panels/windows/door, small-parts lots). 99 of 144 lines are priced from a live listing. Excludes tax and shipping.
 
 | Group | Low | High | Lines priced from a listing |
 |---|---|---|---|
 | Power | 3,790 | 5,021 | 20 of 27 |
-| Electrical | 847 | 977 | 13 of 20 |
-| HVAC | 1,348 | 1,608 | 2 of 7 |
-| Kitchen | 3,164 | 3,637 | 8 of 12 |
-| Plumbing | 1,779 | 2,161 | 7 of 12 |
-| Propane | 333 | 522 | 2 of 6 |
-| Bath | 1,413 | 1,568 | 6 of 12 |
-| Shell | 3,066 | 3,817 | 8 of 16 |
-| Bed & storage | 652 | 827 | 3 of 9 |
+| Electrical | 859 | 920 | 17 of 21 |
+| HVAC | 1,322 | 1,522 | 4 of 7 |
+| Kitchen | 3,291 | 3,534 | 10 of 13 |
+| Plumbing | 1,861 | 2,137 | 13 of 18 |
+| Propane | 407 | 507 | 4 of 7 |
+| Bath | 1,417 | 1,538 | 10 of 15 |
+| Shell | 3,241 | 3,866 | 12 of 19 |
+| Bed & storage | 655 | 805 | 5 of 10 |
 | Garage | 120 | 150 | 1 of 2 |
-| Safety & misc | 343 | 655 | 1 of 3 |
-| **Total** | **≈ 16,900** | **≈ 20,900** | |
+| Safety & misc | 343 | 645 | 2 of 3 |
+| **Total** | **≈ 17,300** | **≈ 20,600** | |
 
 **Remaining savings if needed:** pine T&G → painted ply/beadboard · 120 V electric water heater instead of Girard + propane · smaller fresh tank · DIY ply cabinets · hold used panels to ≤ $0.25/W.
