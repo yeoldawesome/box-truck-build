@@ -111,8 +111,8 @@ box(700,540,160,70,'LiTime 3000 W','inverter charger','5–45 A charger, auto-tr
 wire([[800,610],[800,655],[720,655],[720,690]],'neg');
 // AC out -> panel
 wire([[860,575],[900,575]],'ac');gauge(880,566,'10/3','ac');
-box(900,520,120,250,'120 V panel','30 A main','');
-const AC=[['Counter GFCI','20 A','12/2'],['Cooktop','20 A','12/2'],['Microwave','20 A','12/2'],['Mini split','15 A','14/2'],['General outlets + fridge (Galanz 120 V)','15 A','14/2']];
+box(900,520,120,250,'120 V panel','QO 8-space','30 A main');
+const AC=[['Counter GFCI','20 A','12/2'],['Cooktop','20 A','12/2'],['Microwave','20 A','12/2'],['Left counter GFCI','20 A','12/2'],['Mini split','15 A','14/2'],['General + fridge','15 A','14/2']];
 AC.forEach(([n,a,g],k)=>{const y=600+k*28;wire([[1020,y],[1060,y]],'ac');brk(1040,y,'');T(1068,y+4,`${a}  ${n}`);gauge(1196,y+4,g,'ac');});
 // shore
 box(30,820,170,40,'30 A shore inlet','');wire([[200,840],[780,840],[780,610]],'ac');gauge(470,832,'10/3 (AC in)','ac');

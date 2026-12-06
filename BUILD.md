@@ -54,7 +54,7 @@ Seal every cut with sealant + butyl tape; foam the gaps after the frame/door goe
 ### 4 — Floor
 1. Lay **2×4 sleepers flat** across the box, 16″ o.c., first one 1″ off the front wall (14 total).
 2. Fill the bays with **1½″ XPS**; foil-tape the seams; low-expansion foam at the edges.
-3. Glue (PL Premium) and screw the **23/32″ T&G Douglas-fir Sturd-I-Floor** (5 sheets), long edges across the sleepers, tongues seated with a block and mallet, #9 screws every 8″ into each sleeper; stagger the end joints. Drill the shower drain hole now. Optional: 12 mil click vinyl plank over the living floor at the end of the build (not under the cabinets, shower platform or fridge plinth).
+3. Glue (PL Premium) and screw the **23/32″ T&G Douglas-fir Sturd-I-Floor** (5 sheets), long edges across the sleepers, tongues seated with a block and mallet, #9 screws every 8″ into each sleeper; stagger the end joints. Drill the shower drain hole now. The 12 mil click vinyl plank goes over the living floor later (step 10b), not under the cabinets, shower platform or fridge plinth.
 
 ### 5 — Framing
 1. Cab wall, then side walls: bottom plate, studs, top plate (front zone) / cap plate (rear door-track zone), window/door jambs, headers, sills, cripples. Use the cut list below.
@@ -65,7 +65,7 @@ Seal every cut with sealant + butyl tape; foam the gaps after the frame/door goe
 ### 6 — Rough-in (before insulation)
 1. **Plumbing:** ¾″ PEX trunk in the right-wall cavity from the pump to the kitchen, ½″ branches; sink drain along the kitchen toe-kick, under the fridge plinth, wye into the shower drain in the platform; vent with an AAV in the sink base. Shower: ½″ hot + cold to the Moen valve in the back wall (≈ 52″ up); valve outlet ½″ PEX up the back-wall cavity, across the ceiling bay to the drop-ear elbow on its block, centred over the drain. Pressure-test to 60–80 psi for an hour.
 2. **Propane** for the Girard: 20 lb cylinder upright in a sealed locker in the sink base (≈ 14½ W × 15½ D × 24″ H inside the cabinet, right of the sink drain). Build it vapour-tight to the cabin (aluminium, every seam sealed); the only door is a gasketed exterior door in the right wall; cut a low vent through the locker floor to outside. Strap the cylinder upright, two-stage regulator, sealed line to the heater; leak-test with soapy water. Fit the LP/CO detector.
-3. **120 V:** NM-B in the left-wall cavity, low (≈ 10–22″), 20 A runs in 12/2, 15 A in 14/2; bored at stud centre + **steel nail plate** at every stud. Include a single receptacle behind the fridge (≈ 6″ up, right wall, on the 15 A general circuit) — the fridge is 120 V and has no 12 V feed.
+3. **120 V:** NM-B in the left-wall cavity, low (≈ 10–22″), 20 A runs in 12/2, 15 A in 14/2; bored at stud centre + **steel nail plate** at every stud. Include a single receptacle behind the fridge (≈ 6″ up, right wall, on the 15 A general circuit) — the fridge is 120 V and has no 12 V feed. **Left counter (new 20 A circuit, 12/2):** from the panel aft in the left-wall cavity at ≈ 17″, up on the stud nearest 114″ from the cab-wall face to a box at 45″ (centre) for the 20 A GFCI; from its LOAD terminals through the studs at ≈ 41″ to a second box at 45″ beside the stud nearest 162″. Boxes: Carlon B122A new-work, faces set flush with the finished pine (5/16″ proud of the studs). Keep both clear of the cabinet blocking at 34–36″ and 57–60″.
 4. **12 V:** high in the walls (lights ≈ 4–6″ below the ceiling) and across the ceiling *between* joists in foam channels; separate holes from 120 V.
 5. Mini-split power (15 A) up the cab-wall cavity to the head location; line-set sleeve through the front wall.
 6. **Photograph every wall** with a tape measure in frame.
@@ -74,7 +74,7 @@ Seal every cut with sealant + butyl tape; foam the gaps after the frame/door goe
 R-13 kraft-faced batts in the walls (kraft to the inside), 1½″ polyiso between ceiling joists (foil-tape the seams). Nothing in the door-track zone.
 
 ### 8 — Panelling
-Ceiling first (planks lengthwise), then walls (vertical). In the rear track zone the wall panelling stops at the cap plate (87½″).
+Ceiling first (planks lengthwise), then walls (vertical). In the rear track zone the wall panelling stops at the cap plate (87½″). Cut the planks around all 9 outlet boxes (mark with lipstick on the box rim, press the plank on, cut to the mark).
 
 ### 9 — Bed + under-bed cabinet + power system
 1. Ledgers, doubled 2×6 header, 2×4 joists, ¾″ ply deck (platform top at **42″**).
@@ -92,8 +92,16 @@ Ceiling first (planks lengthwise), then walls (vertical). In the rear track zone
 2. Fridge (Galanz GLR10TS5F, 120 V) on its plinth, strapped to blocking, plugged into its own outlet behind it (15 A general circuit); microwave cubby, IKEA base cabinets, KARLBY counter cut to 72″ with sink and cooktop cut-outs, faucet (Waterdrop 10UA drinking filter on its cold supply, front-left of the sink base), uppers (tops 1½″ below the stowed roll-up door), LED strip.
 3. Girard into the sink base + exterior door; toilet tray on lock-in/out slides.
 4. Left-wall cabinets (bike side): 2×4 plinth on edge (3½″, set back 2½″ for a toe-kick) from 102″ to 174″ aft of the cab wall face; screw 2 × Hampton Bay KW3630-UF (36 × 12 × 30) to it and through their back rails into the wall blocking; ¾″ ply top 72″ × 12¾″ (top at 34¼″). Check the bike first: centred, it should clear the counter front and the cabinet doors by ≈ 6″ each side.
-5. Left uppers: 2 more KW3630-UF hung on the cleat, tops level with the kitchen uppers (1½″ below the stowed roll-up door, bottoms ≈ 57½″); LED strip under them.
-6. Mirror: ¾″ pine backer 15½″ × 49½″ screwed to the blocking, 4 acrylic 12 × 14 tiles stuck to it (36–84″ up); sconce above at ≈ 87″.
+5. Left counter outlets: fit the GFCI (front, ≈ 114″) and the protected duplex (≈ 162″) at 45″ between the ply top and the uppers.
+6. Left uppers: 2 more KW3630-UF hung on the cleat, tops level with the kitchen uppers (1½″ below the stowed roll-up door, bottoms ≈ 57½″); LED strip under them.
+7. Mirror: ¾″ pine backer 15½″ × 49½″ screwed to the blocking, 4 acrylic 12 × 14 tiles stuck to it (36–84″ up); sconce above at ≈ 87″.
+
+### 10b — Vinyl plank floor (after the cabinets, before trim)
+1. Vacuum the Sturd-I-Floor; sink any proud screw heads; fill dips > ⅛″ over 6 ft with floor patch.
+2. Acclimate the 5 cases inside the box for 24 h (Arizona: do it with the A/C running).
+3. Lay Highland Lake 12 mil click plank **lengthwise** (front to back) from the bed front to the rear doors, floating, ¼″ gap at the walls and cabinet toe-kicks; stagger end joints ≥ 8″. It runs under the bike lane, not under the cabinets, shower platform or fridge plinth (those sit on the ply).
+4. Bike lane: put the E-track / chock base on top of the vinyl and screw through it into the sleepers (pre-drill the plank ≥ ⅛″ oversize so the floor can still move).
+5. T-molding / end cap at the rear-door sill; ¼ round along the toe-kicks and the shower platform (nail to the cabinets, not the floor).
 
 ### 11 — Mini split + solar
 1. Indoor head on the cab wall, condenser on its bracket on the box front; HVAC tech to vacuum and charge-check.
@@ -104,7 +112,7 @@ See **Solar wiring** below for the strings, breakers and wire sizes.
 ### 12 — Commission
 1. With the main switch off: check every fuse size, torque every lug, check polarity.
 2. Set charge profiles to LiTime's recommended LiFePO4 values on the inverter charger, all three MPPTs (no equalise, no temperature compensation).
-3. Main switch on → 12 V loads one at a time → inverter → 120 V circuits; test both GFCIs.
+3. Main switch on → 12 V loads one at a time → inverter → 120 V circuits; test all three GFCIs (2 kitchen, 1 left counter) and confirm the left counter's second outlet trips with its GFCI.
 4. Water: fill, run every tap, check for leaks under load for a day. LP: leak-test again.
 5. Drive it, then re-check every fastener, strap and lug.
 
@@ -117,6 +125,8 @@ See **Solar wiring** below for the strings, breakers and wire sizes.
 | Insulation strips | 1½″ XPS | 12½″ × 92⅛″ (+ end fillers) | 13 |
 | Subfloor | 23/32″ T&G Sturd-I-Floor | full sheet (≈ 46½″ net cover) × 92⅛″ | 4 |
 | Subfloor, last piece | 23/32″ T&G Sturd-I-Floor | rip to fit (measure after the 4th sheet) × 92⅛″ | 1 |
+| Vinyl plank (12 mil click, 7 × 48) | Highland Lake, 23.77 sq ft/case | living floor from the bed front to the rear doors, ≈ 100 sq ft + 10 % waste | 5 cases |
+| Vinyl trim | T-molding / end cap at the rear doors; ¼ round along toe-kicks + shower platform | ≈ 7 ft + ≈ 30 ft | 1 lot |
 
 ### Cab (front) wall
 | Part | Material | Size | Qty |

@@ -42,7 +42,7 @@ Built inward from the box's existing liner. All framing 16″ o.c. Rear roll-up 
 |---|---|---|---|
 | Framing | 2×3 studs, vertical, top + bottom plate | 2×2 joists across | 2×4 sleepers on flat (1½″) |
 | Insulation | Owens Corning R-13 PINK kraft-faced, 15″ × 93″ batts (3½″, compressed into 2½″ — ≈ R-10 est.) | 1½″ polyiso (≈ R-8.4) | 1½″ Owens Corning FOAMULAR 250 XPS (R-7.5; moisture-proof, 25 psi — carries the bike) |
-| Finish | 5/16″ knotty pine T&G, vertical | 5/16″ knotty pine T&G, lengthwise | 23/32″ T&G Douglas-fir Sturd-I-Floor (glued + screwed to sleepers); 12 mil click vinyl plank on top (recommended) |
+| Finish | 5/16″ knotty pine T&G, vertical | 5/16″ knotty pine T&G, lengthwise | 23/32″ T&G Douglas-fir Sturd-I-Floor (glued + screwed to sleepers); 12 mil click vinyl plank (Highland Lake) over the living floor |
 | **Total** | **2-13/16″** | **1-13/16″** | **2-1/4″** |
 
 Why 2×3 walls: a hole bored at stud center sits 1¼″ from each face, meeting NEC 300.4 clearance for cable without nail plates. Ceiling stays 2×2 to save headroom; run light wiring in channels cut in the ceiling foam (nail plates where cable crosses a joist face). RV-classed builds fall under NEC Art. 551 / NFPA 1192 — confirm which applies.
@@ -111,7 +111,7 @@ DC protection lives in one **fuse centre** on the cab wall above the fresh tank;
 |  | Blue Sea 5026 feed | 100 A (block max) |
 | + bus bar, MEGA holders | MPPT 1, MPPT 2, MPPT 3 | 60 / 60 / 40 A |
 |  | Water pump / Girard / lights bed / lights living / battery monitor | 15 / 5 / 5 / 5 / 1 A |
-| 120 V panel (one panel, all 120 V) | Main 30 A from inverter charger AC-out; dedicated 20 A each: counter GFCI, cooktop, microwave (12 AWG); **mini split 15 A** (14 AWG); general 15 A bed + garage (14 AWG) | — |
+| 120 V panel (one panel, all 120 V) | Main 30 A from inverter charger AC-out; dedicated 20 A each: kitchen counter GFCI, cooktop, microwave, **left counter GFCI** (12 AWG); **mini split 15 A** (14 AWG); general 15 A bed + TV + fridge (14 AWG); 1 spare space | — |
 
 Note: one panel for all 120 V is fine; a single breaker for everything is not — 15/20 A outlets need branch breakers matched to their wire, and the microwave + 1500 W heater together (~21 A) would trip a single 20 A breaker.
 
@@ -132,7 +132,7 @@ Labels are off by default; **Doors** hides the entry door and the roll-up door; 
 - **12 V lights:** fuse block → cab-wall cavity → left-wall cavity → a run just under the top plate (bedroom circuit 4″ down, living circuit 6″ down) → at each pod, up through the top plate and across the ceiling *between* two joists in a channel cut in the foam → pods. Nothing crosses a joist and nothing is exposed. Bed dimmer at the bed, living dimmer by the entry door. 16 AWG
 - **A/C:** 120 V mini split on its own 15 A breaker → through the cab-wall cavity → up to the indoor head over the bed.
 - **Fridge (120 V):** plugs into a dedicated outlet behind it on the 15 A general circuit, so it runs off the inverter (on 24/7 anyway for the mini split).
-- **120 V:** inverter charger AC-out → sub-panel. Kitchen 20 A circuit crosses under the bed floor, then runs horizontally through bored 2×3 studs (centered = 1¼″ from each face) to the counter GFCIs and the microwave outlet. General 15 A circuit runs the left wall, jumping over the entry-door header, to the bed and garage outlets.
+- **120 V:** inverter charger AC-out → sub-panel. Kitchen 20 A circuit crosses under the bed floor, then runs horizontally through bored 2×3 studs (centered = 1¼″ from each face) to the counter GFCIs and the microwave outlet. General 15 A circuit feeds the bed outlet, then crosses under the bed floor to the TV outlet and runs on along the right-wall cavity (behind the shower) to the fridge outlet. **Left counter 20 A** circuit runs low in the left-wall cavity from the panel aft to the left cabinets, up to a GFCI 45″ up between the lower top (34¼″) and the uppers (57½″), then through the studs at ≈ 41″ to a second receptacle on the GFCI's LOAD side.
 
 ## Floor and sealing
 
@@ -146,7 +146,7 @@ Labels are off by default; **Doors** hides the entry door and the roll-up door; 
 
 ## Layout
 
-Cab end: sideways **king** bed with 2 clothes drawers, a pull-out nightstand, a storage door into a deep corner bin and a systems bay underneath. **Right side**, front to back: shower (grey tank below) → 10 cu ft fridge on a 3″ plinth (microwave above) → 72″ counter to the rear doors (sink under the window, induction cooktop, toilet drawer in the last 18″ bay — the counter over it is prep space). **Centre**: the Gold Wing lane, 49″ between the counter front and two **12″-deep left-wall cabinets** (2 × Hampton Bay 36 × 12 × 30 wall cabinets on a 3½″ plinth, ply top at 34¼″, plus 2 matching uppers above, tops in line with the kitchen uppers, LED strip under them) — ≈ 6″ each side of the 37.2″ bike, lane centre ≈ 7″ left of the box centre. The cabinets start 26″ aft of the bed so the drawers and nightstand still open, and stop 8″ short of the entry door. A 48″ × 14″ shatterproof acrylic **mirror** goes on the left wall in the 26″ gap between the bed and the cabinets, facing the shower, with a 12 V sconce above it. With the bike in, there's no walkway past it, and the toilet drawer can't slide out. Entry door near the rear, opening beside the bike's rear wheel.
+Cab end: sideways **king** bed with 2 clothes drawers, a pull-out nightstand, a storage door into a deep corner bin and a systems bay underneath. **Right side**, front to back: shower (grey tank below) → 10 cu ft fridge on a 3″ plinth (microwave above) → 72″ counter to the rear doors (sink under the window, induction cooktop, toilet drawer in the last 18″ bay — the counter over it is prep space). **Centre**: the Gold Wing lane, 49″ between the counter front and two **12″-deep left-wall cabinets** (2 × Hampton Bay 36 × 12 × 30 wall cabinets on a 3½″ plinth, ply top at 34¼″, plus 2 matching uppers above, tops in line with the kitchen uppers, LED strip under them) — ≈ 6″ each side of the 37.2″ bike, lane centre ≈ 7″ left of the box centre. The cabinets start 26″ aft of the bed so the drawers and nightstand still open, and stop 8″ short of the entry door. Two 20 A GFCI-protected **outlets** sit at 45″ on the left wall between the left lowers and uppers (kettle, toaster, bike charger). A 48″ × 14″ shatterproof acrylic **mirror** goes on the left wall in the 26″ gap between the bed and the cabinets, facing the shower, with a 12 V sconce above it. With the bike in, there's no walkway past it, and the toilet drawer can't slide out. Entry door near the rear, opening beside the bike's rear wheel.
 
 ## Toilet (no plumbing)
 
@@ -189,8 +189,8 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Openings | Entry door with screen | Lippert 24″ × 72″ radius entry door (V000381467) | 24 × 72 rough opening | Left wall near the rear (182–206″), opens into the bike lane, so it stays usable with the bike loaded. Needs header in box wall + entry steps |
 | 12 V | Ceiling lights (×10) | Acegoo 2.75″ recessed LED, 12 V, 2.5 W, dimmable | 2¼″ cutout, 0.62″ deep | Two rows; bedroom (4) + living (6) circuits, each on a 12 V dimmer |
 | 12 V | DC fuse block | Blue Sea Systems 5026 (12 circuits + neg bus) | 6½ × 3 5/16 × 1½ | Cab wall (fuse centre) |
-| 120 V | Breaker panel off inverter charger AC-out | small load center (e.g. Square D QO), 30 A main; 20 A counter GFCI, 20 A cooktop, 20 A microwave, 15 A mini split, 15 A general | — | Left wall, systems bay |
-| 120 V | Outlets (×7) | 20 A GFCI at counter (×2) + duplex (cooktop, microwave, bed, TV at the foot of the bed, garage) | shallow boxes (≤ 2¼″) for 2×3 walls | See model |
+| 120 V | Breaker panel off inverter charger AC-out | Square D QO816L100DS 8-space ($69.98, Home Depot): 30 A main; 20 A kitchen counter GFCI, 20 A cooktop, 20 A microwave, 20 A left counter GFCI, 15 A mini split, 15 A general; 1 spare | ≈ 10 × 12.7 × 3.75 | Left wall, systems bay |
+| 120 V | Outlets (×9) | 20 A GFCI at the kitchen counter (×2) and the left counter (1 GFCI + 1 protected duplex); duplex for cooktop, microwave, bed, TV at the foot of the bed, fridge | Carlon B122A new-work boxes (2¼″ deep fits a 2×3 wall) | See model |
 | 12 V | Batteries, 3 × 280 Ah (840 Ah / 10.75 kWh) | LiTime 12V 280Ah Plus (200 A BMS, low-temp cut-off) | 20.55 × 9.45 × 8.58 ea | Under bed, behind the tank |
 | 12 V | Inverter charger 3000 W | LiTime 3000 W 12 V pure-sine inverter charger (5–45 A charger, auto transfer) | 16.54 × 7.28 × 7.09 | Under bed, cab wall |
 | 12 V | Solar charge controllers (3) | 2 × EPEver Tracer 6415AN, 150 V / 60 A (rated 750 W each at 12 V) + 1 × EPEver Tracer 4210AN, 100 V / 40 A (5th panel) | 13.39 × 9.29 × 4.69 | Under bed, left wall |
@@ -250,7 +250,8 @@ Rear-axle position depends on the wheelbase; body-builder practice (NTEA) puts 6
 | 20 A | Counter GFCI ×2 | 12 AWG |
 | 20 A | Induction cooktop (dedicated) | 12 AWG |
 | 20 A | Microwave (dedicated) | 12 AWG |
-| 15 A | General: bed, TV (foot of bed, right wall, 67″ up) + garage outlets | 14 AWG |
+| 20 A | Left counter GFCI + 1 protected duplex (bike side, 45″ up between lowers and uppers — kettle, toaster, coffee, bike charger) | 12 AWG |
+| 15 A | General: bed, TV (foot of bed, right wall, 67″ up), fridge (behind it, 6″ up) | 14 AWG |
 
 Off-grid the 3000 W inverter can't run the cooktop, microwave and mini split all at once: use one big load at a time on the inverter.
 
@@ -271,21 +272,21 @@ Insulated thermal curtain on a ceiling track along the bed's front edge, from th
 
 ## Budget (parts, DIY labour, no truck) — Dec 2026
 
-Line-by-line breakdown (153 items, qty × unit price, store + product link on every line): [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv), or browse it in `budget.html`. **Low = cheapest real listing found (Home Depot, Lowe's, Walmart, Menards, IKEA, eBay, Zoro…), Dec 2026**; high = the next listing, or a range where only an estimate exists (used panels/windows/door, small-parts lots). 100 of 146 lines are priced from a live listing. Excludes tax and shipping.
+Line-by-line breakdown (156 items, qty × unit price, store + product link on every line): [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv), or browse it in `budget.html`. **Low = cheapest real listing found (Home Depot, Lowe's, Walmart, Menards, IKEA, eBay, Zoro…), Dec 2026**; high = the next listing, or a range where only an estimate exists (used panels/windows/door, small-parts lots). 100 of 146 lines are priced from a live listing. Excludes tax and shipping.
 
 | Group | Low | High | Lines priced from a listing |
 |---|---|---|---|
 | Power | 3,790 | 5,021 | 20 of 27 |
-| Electrical | 859 | 920 | 17 of 21 |
+| Electrical | 910 | 970 | 18 of 22 |
 | HVAC | 1,322 | 1,522 | 4 of 7 |
 | Kitchen | 2,783 | 2,914 | 13 of 14 |
 | Plumbing | 1,913 | 2,147 | 18 of 25 |
 | Propane | 407 | 507 | 4 of 7 |
 | Bath | 1,345 | 1,466 | 10 of 15 |
-| Shell | 3,240 | 3,756 | 14 of 19 |
+| Shell | 3,483 | 4,049 | 15 of 22 |
 | Bed & storage | 607 | 733 | 6 of 10 |
 | Garage | 120 | 150 | 1 of 2 |
 | Safety & misc | 343 | 645 | 2 of 3 |
-| **Total** | **≈ 16,700** | **≈ 19,800** | |
+| **Total** | **≈ 17,000** | **≈ 20,100** | |
 
 **Remaining savings if needed:** pine T&G → painted ply/beadboard · 120 V electric water heater instead of Girard + propane · DIY ply cabinets · hold used panels to ≤ $0.25/W.

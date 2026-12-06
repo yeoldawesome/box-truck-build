@@ -124,6 +124,8 @@ module systems() {
   color("SteelBlue") blk(x0, -25, y+20, x0+2.5, 9, y+36);                           // DC fuse centre on the cab wall: Class-T, battery switch, shunt, Blue Sea bus bars + MEGA fuses, 5026 block
   // left-wall cabinets: 2 x Hampton Bay KW3630-UF as 12" bases (top 34.25) + 2 uppers, 26" aft of the bed front
   la = x0 + bedW + 26;
+  color("Peru") blk(x0+bedW, -zr, y, xRear, zr, y+0.2);                            // 12 mil click vinyl plank over the living floor
+  color("White") for (ox = [12, 60]) blk(la+ox-1.4, -zr, y+42.75, la+ox+1.4, -zr+0.3, y+47.25);   // 2 left-counter outlets at 45" (20 A GFCI + protected duplex)
   color("Linen") { blk(la, -zr, y, la+72, -zr+12.75, y+34.25);
                    blk(la, -zr, yDeck+doorH-1.5-30, la+72, -zr+12, yDeck+doorH-1.5); }
   color("LightCyan", 0.6) blk(x0+bedW+6, -zr, y+36, x0+bedW+20, -zr+0.25, y+84);     // 14 x 48 mirror

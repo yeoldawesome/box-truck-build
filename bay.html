@@ -223,10 +223,10 @@ MP.forEach(([x,y,n,s])=>{const g=new THREE.Group();LW.add(g);box(x,y,zf,x+9.29,y
 {const g=new THREE.Group();LW.add(g);box(19.5,29,zf,27,35,zf+3,mat(0xe9eaec),g,.3);
  for(let k=0;k<3;k++){box(20.3+k*2.3,30.5,zf+3,22.1+k*2.3,33.8,zf+3.4,M.dark,g);box(20.8+k*2.3,32,zf+3.4,21.6+k*2.3,33.2,zf+3.8,M.red,g);}
  tag(g,'PV breaker box','3 × 20 A DC breakers, one per string — your solar disconnect. PV in from the roof (left-wall cavity), out to the three controllers.');label('PV breakers A·B·C',23.2,36.2,zf+2,LW);}
-{const g=new THREE.Group();LW.add(g);box(30,12,zf,38,24,zf+3.5,mat(0x7d8288,{metalness:.5}),g,.3);
- const BR=[['30','Main'],['20','Counter GFCI'],['20','Cooktop'],['20','Microwave'],['15','Mini split'],['15','General']];
- BR.forEach(([a,n],k)=>{box(31,21.8-k*1.55,zf+3.5,37,22.9-k*1.55,zf+3.9,M.blk,g);box(33.3,22-k*1.55,zf+3.9,34.6,22.7-k*1.55,zf+4.2,mat(a==='30'?0xc62828:0xdddddd),g);});
- tag(g,'120 V breaker panel','Small load centre (e.g. Square D QO). 30 A main ← inverter AC out. Breakers: 20 A counter GFCI · 20 A cooktop · 20 A microwave · 15 A mini split · 15 A general (bed, TV, garage outlets).');
+{const g=new THREE.Group();LW.add(g);box(29,11.5,zf,39,24.2,zf+3.75,mat(0x7d8288,{metalness:.5}),g,.3);
+ const BR=[['30','Main'],['20','Counter GFCI'],['20','Cooktop'],['20','Microwave'],['20','Left counter GFCI'],['15','Mini split'],['15','General'],['—','spare']];
+ BR.forEach(([a,n],k)=>{if(a==='—')return;box(31,23-k*1.4,zf+3.75,37,24-k*1.4,zf+4.15,M.blk,g);box(33.3,23.2-k*1.4,zf+4.15,34.6,23.8-k*1.4,zf+4.45,mat(a==='30'?0xc62828:0xdddddd),g);});
+ tag(g,'120 V breaker panel','Square D QO816L100DS, 8-space load centre (≈ 10 W × 12.7 H × 3.75 D). 30 A main ← inverter AC out. Breakers: 20 A kitchen counter GFCI · 20 A cooktop · 20 A microwave · 20 A left counter GFCI · 15 A mini split · 15 A general (bed, TV, fridge) · 1 spare.');
  label('120 V panel',34,25.5,zf+2,LW);}
 {const g=new THREE.Group();LW.add(g);cyl(4,18,-ZW-3.4,1.6,1.2,mat(0xf2f2f2),g,'z');
  tag(g,'Shore inlet','Furrion 30 A inlet on the left wall exterior, ≈ 4″ back from the cab wall, 18″ up. 10/3 to the inverter charger AC-in. Plug into a campsite 30 A pedestal, or a house outlet through a 15 A→30 A dogbone.');label('30 A shore inlet',4,15.3,-ZW-3,LW);}
@@ -264,10 +264,11 @@ tag(box(BED,37.1,-31.4,BED+.35,39.9,-28.6,M.lcd,BR12),'Battery monitor screen','
 // 120 V
 cable([[4,18,-ZW-2.8],[4,18,-38.5]],.25,0x3d3d3d,AC,'Shore → inverter AC-in (10/3)','30 A inlet → inverter charger AC input. 10/3 with ground.',{txt:'10/3 shore in',t:.3});
 cable([[7.1,12.6,-34.6],[8.2,12.6,-34.6],[8.2,12.6,-38.2],[29.5,12.6,-38.2],[29.5,12.6,-41],[30.2,12.6,-41]],.25,0x3d3d3d,AC,'Inverter AC-out → panel (10/3)','Inverter charger AC output → 30 A main breaker. 10/3.',{txt:'10/3 AC out → panel',t:.6});
-const ac=[['Counter GFCI 20 A',.2,0xe6c229,32.5,13.5],['Cooktop 20 A',.2,0xe6c229,33.5,11.6],['Microwave 20 A',.2,0xe6c229,35,15],['General 15 A',.18,0xf2f2f2,36.5,10.4]];
+const ac=[['Counter GFCI 20 A',.2,0xe6c229,32.5,13.5],['Cooktop 20 A',.2,0xe6c229,33.5,11.6],['Microwave 20 A',.2,0xe6c229,35,15],['General 15 A (bed, TV, fridge)',.18,0xf2f2f2,36.5,10.4]];
 ac.forEach(([n,r,c,x,y],k)=>cable([[31.5+k*1.6,24,zf+1.8],[31.5+k*1.6,24.8,zf+1.8],[31.5+k*1.6,24.8,-CAV],[x,24.8,-CAV],[x,y,-CAV],[x,y,CAV],[x,y,CAV+.01]],r,c,AC,n,(r>.19?'12/2':'14/2')+' NM-B: panel → left-wall cavity → across under the bed → right wall / outlets. Nail plates where it crosses studs.'));
 cable([[37,24,zf+1.8],[37,26,zf+1.8],[37,26,-CAV],[35,UND-1,-CAV],[-1.25,UND-1,-CAV],[-1.25,DECK+3,-CAV]],.18,0xf2f2f2,AC,'Mini split 15 A','14/2 NM-B: panel → left-wall cavity → cab-wall cavity → up to the mini-split head over the bed.');
 label('120 V circuits across under the bed',34,16.5,0,AC,'w');
+cable([[38,22,zf+1.8],[39.5,22,zf+1.8],[39.5,17,-CAV],[BED,17,-CAV]],.2,0xc0392b,AC,'Left counter GFCI 20 A','12/2 NM-B: panel → low in the left-wall cavity → aft past the bed to the left-wall cabinets → up to a 20 A GFCI 45″ up, then on to a 2nd receptacle on the GFCI LOAD side. For the kettle / toaster / coffee maker on the bike-side counter.',{txt:'left counter 20 A →',t:.8});
 // PV
 const pvs=[['A',5,0],['B',5.6,1],['C',6.2,2]];
 pvs.forEach(([s,x,k])=>{const xb=20.3+k*2.3+.5;
