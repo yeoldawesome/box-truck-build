@@ -58,8 +58,8 @@ details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:32px;di
   <div class="btns">
    <button data-v="iso">Iso</button><button data-v="rear">Rear</button><button data-v="top">Plan</button><button data-v="side">Side</button>
   </div>
-  <div class="btns"><a class="blink" id="docLink" href="details.html">Project details →</a><a class="blink" id="bldLink" href="details.html?doc=build">Build instructions →</a><a class="blink" id="budLink" href="budget.html">Budget breakdown →</a><a class="blink" id="bayLink" href="bay.html">Under-bed systems →</a><a class="blink" id="schLink" href="schematic.html">Wiring schematic →</a><a class="blink" id="v2Link" href="v2.html">v2: lift-bed layout →</a></div>
-  <script>if(/\/viewer\/(index\.html)?$/.test(location.pathname)){document.getElementById('docLink').href='../details.html';document.getElementById('budLink').href='../budget.html';document.getElementById('bayLink').href='../bay.html';document.getElementById('schLink').href='../schematic.html';document.getElementById('v2Link').href='../v2.html';document.getElementById('bldLink').href='../details.html?doc=build'}</script>
+  <div class="btns"><a class="blink" id="docLink" href="details.html">Project details →</a><a class="blink" id="bldLink" href="details.html?doc=build">Build instructions →</a><a class="blink" id="budLink" href="budget.html">Budget breakdown →</a><a class="blink" id="bayLink" href="bay.html">Under-bed systems →</a><a class="blink" id="schLink" href="schematic.html">Wiring schematic →</a></div>
+  <script>if(/\/viewer\/(index\.html)?$/.test(location.pathname)){document.getElementById('docLink').href='../details.html';document.getElementById('budLink').href='../budget.html';document.getElementById('bayLink').href='../bay.html';document.getElementById('schLink').href='../schematic.html';document.getElementById('bldLink').href='../details.html?doc=build'}</script>
   <details><summary>Assumptions</summary>
    <p class="note">International built the 4200 chassis only; the box is aftermarket (Morgan, Supreme, etc.). This uses Morgan Gold Star GVSD97 published dims: 18′ 5⅝″ outside length, 17′ 11½″ inside, 96″ wide (92⅜″ inside), 97⅛″ inside height, 88″ × 91¼″ roll-up opening. Conversion: 2×3 stud walls @16″ with 2½″ polyiso, 2×2 ceiling joists with 1½″ polyiso, 1×3 sleeper floor with ¾″ polyiso + ½″ ply, 5/16″ knotty-pine T&G on walls and ceiling. Same body also came 85″/91″/103″ tall — check the body maker's plate on the front wall or door frame. 3″ crossmembers @ 12″ o.c. on longsills spaced for the 34″ chassis frame. Edit <code>P</code> in the script (and <code>cad/box.scad</code>) to match your actual box once measured.</p>
   </details>
@@ -130,7 +130,8 @@ const rows=[
  ['Open floor past bed',`${fi(finL-P.bedW)}`],
  ['Under-bed front','2 clothes drawers (≈26″ W × 22″ D × 9″ H) + pull-out nightstand + storage door to a ≈59″ × 39″ × 31″ corner bin'],
  ['Bike lane','Centre, 49″ between 12″ left cabinets and the counter (≈ 6″ each side of the bike)'],
- ['Left cabinets','2 × 36″ W × 12″ D × 30″ H on a plinth, ply top at 34¼″'],
+ ['Left cabinets','2 × 36″ W × 12″ D × 30″ H lowers (ply top 34¼″) + 2 matching uppers (bottoms ≈ 57½″)'],
+ ['Mirror','48″ × 14″ shatterproof acrylic, left wall between bed and cabinets, facing the shower'],
  ['Fresh / grey','86 / 30 gal'],
  ['Battery','3 × LiTime 280 Ah = 840 Ah 12 V LiFePO4 (10.75 kWh)'],
  ['Solar','5 × ≈400 W used panels ≈ 2,000 W — 3 strings (2S / 2S / 1) → 3 MPPTs via a PV breaker box'],
@@ -383,6 +384,19 @@ const bike=G.bike=grp('bike');
   for(const d of[0,w/2])B(x0+d+.1,y+3.6,zl+11.25,x0+d+w/2-.1,y+33.4,zl+12,door,kit);
   for(const d of[w/2-2.5,w/2+1.5])B(x0+d,y+27,zl+12,x0+d+1,y+31,zl+12.8,hnd,kit);}
  B(a,y+33.5,zl,b,y+34.25,zl+12.75,M.ply,kit);                                            // 3/4" ply top, 3/4" overhang
+ // uppers: 2 more KW3630-UF (36 x 12 x 30) hung on the left wall, tops 1-1/2" below the stowed roll-up door (same line as the
+ // kitchen uppers) -> bottoms ≈ 57-1/2", 23" above the lower top. 12 V LED strip under them.
+ const yt=yDeck+P.doorH-1.5;
+ for(const x0 of[a,a+36]){B(x0,yt-30,zl,x0+36,yt,zl+11.25,cab,kit);
+  for(const d of[0,18])B(x0+d+.1,yt-29.9,zl+11.25,x0+d+17.9,yt-.1,zl+12,door,kit);
+  for(const d of[15.5,19.5])B(x0+d,yt-29,zl+12,x0+d+1,yt-25,zl+12.8,hnd,kit);}
+ B(a,yt-30.4,zl+9,b,yt-30.2,zl+10.5,mat(0xfff4d6,{emissive:0xffe3a0,emissiveIntensity:1.2}),kit); // LED strip under the left uppers
+}
+// ---- Mirror: 48 x 14 shatterproof acrylic (4 x 12 x 14 tiles) on the left wall in the 26" gap between the bed front and the
+//      left cabinets, facing the shower; bottom at 36" (above the nightstand top), 12 V sconce above it.
+{const zl=-(zi-tw),x0=X0+P.bedW+6;
+ B(x0-.75,yF+35.25,zl,x0+14.75,yF+84.75,zl+.5,mat(0xd9b27a,{roughness:.7}),kit);           // 3/4" pine frame / backer
+ B(x0,yF+36,zl+.5,x0+14,yF+84,zl+.65,mat(0xdfe8ee,{metalness:1,roughness:.04}),kit);      // acrylic mirror
 }
 // ---- Under-bed front: head-side column = 2 clothes drawers (Knape & Vogt KV8400 BRV22 slides) + pull-out nightstand;
 //      shower-side column = hinged storage door into a deep bin that runs back to the systems bay and into the corner behind the shower ----
@@ -455,7 +469,7 @@ const el=G.elec=grp('elec');
  // fixtures
  const lit=mat(0xfff4d6,{emissive:0xffe3a0,emissiveIntensity:1.4});
  const pods=[[x0+P.bedW+19,-20],[x0+P.bedW+19,20]];for(const z of[-20,20])for(const x of[40,70])pods.push([x0+x,z]);   // no pods in the roll-up door's travel zone
- for(const x of[136,172])B(x0+x-2.5,yDeck+P.doorH-9,-zr,x0+x+2.5,yDeck+P.doorH-6,-zr+1.5,lit,el);                      // 12 V wall sconces, left wall, under the door track
+ for(const x of[89])B(x0+x-2.5,yDeck+P.doorH-4,-zr,x0+x+2.5,yDeck+P.doorH-1,-zr+1.5,lit,el);                      // 12 V wall sconce over the mirror (the old left-wall spots are behind the new uppers)
  for(const[x,z]of pods){const m=new THREE.Mesh(new THREE.CylinderGeometry(1.375,1.375,.62,20),lit);m.position.set(x,yLt-.31,z);el.add(m);}
  // DC distribution (fuse centre on the cab wall):
  //  + bus bar (Blue Sea 600 A PowerBar) -> MEGA fuse holders: inverter 400 A | MPPT 1 60 A | MPPT 2 60 A | MPPT 3 40 A | 5026 100 A
@@ -494,7 +508,8 @@ const el=G.elec=grp('elec');
  W([[x0+20,yb,-cav],[x0+20,yF+66,-cav]],Y);                                                            // bed dimmer leg
  W([[x0+1.5,yF+25,5],[xc,yF+25,5],[xc,yF+25.8,5],[xc,yF+25.8,-cav],[xc,yl,-cav],[x0+186,yl,-cav]],Y);   // living circuit along the left wall (over the door header)
  W([[x0+P.bedW+19,yl,-cav],[x0+P.bedW+19,yc2,-cav],[x0+P.bedW+19,yc2,cav],[x0+P.bedW+19,yl,cav],[cx+60,yl,cav],[cx+60,yl-21,cav]],Y); // living: across one ceiling bay ahead of the door zone to both entry pods, then down the right wall to the under-cabinet strip
- for(const x of[136,172])W([[x0+x,yl,-cav],[x0+x,yl-3.5,-cav]],Y);                              // left-wall sconces
+ for(const x of[89])W([[x0+x,yl,-cav],[x0+x,yDeck+P.doorH-1,-cav]],Y);                              // mirror sconce
+ W([[x0+P.bedW+26,yl,-cav],[x0+P.bedW+26,yDeck+P.doorH-31.6,-cav]],Y);                              // left upper LED strip
  W([[x0+178,yl,-cav],[x0+178,yF+48,-cav]],Y);
  W([[x0+1.5,yF+24,6],[xc,yF+24,6],[xc,yF+26,6],[xc,yF+26,cav],[x0+P.bedW+P.kOff+12,yF+26,cav],[x0+P.bedW+P.kOff+12,yF+10,cav]],O2);   // fridge, own 20 A fuse (cab wall -> right-wall cavity)
  W([[x0+1.5,yF+22,5.5],[xc,yF+22,5.5],[xc,yF+21,5.5],[xc,yF+21,31],[x0+7,yF+21,31],[x0+7,yF+4.6,31]],O2);                              // pump 15 A
@@ -659,6 +674,7 @@ L('Storage door → corner bin',xF+tw+P.bedW,yF+38,2);
 L('TV outlet (foot of bed)',xF+tw+38,yF+80,zi-tw-4);
 L('Porta Potti 565E (drawer)',CX+P.ctrL-10,yF+24,zi-tw-30);
 L('Gold Wing lane (centre)',X0+150,yF+50,-6.8);
+L('Mirror',X0+P.bedW+13,yF+62,-zi+tw+3);
 L('12″ left cabinets',X0+P.bedW+62,yF+38,-zi+tw+6);
 L('Induction cooktop',xF+tw+P.bedW+P.kOff+24.6+44,yF+42,zi-tw-12);
 L('Fridge',xF+tw+P.bedW+50,yF+64,zi-tw-14);

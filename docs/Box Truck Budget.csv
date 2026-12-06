@@ -40,8 +40,8 @@ Electrical - 120 V,Shore inlet 30 A,Furrion 431862,1,ea,55.95,55.95,55.95,55.95,
 Electrical - 120 V,30 A RV shore cord 25 ft,Camco 55191,1,ea,56.71,56.71,56.71,56.71,Listing (Dec 2026),Walmart,https://www.walmart.com/ip/21009152,,
 Electrical - 120 V,Dogbone 15 A male -> 30 A female,Camco 55163,1,ea,14.99,14.99,14.99,14.99,Listing (Dec 2026),Bomgaars,https://www.bomgaars.com/automotive/camco-powergrip-dogbone-12-in-15am-30af125v-1875w-e-f-card-cetl-55163.html,,
 Electrical - 12 V,LED puck lights,Acegoo 12 V dimmable 6-pack,2,pack,32.9,32.9,65.8,65.8,Listing (Dec 2026),Acegoo store,https://reach.dog/shop/acegoo/products/12v-led-puck-light-rv-boat-recessed-mount-ceiling-light-12v-down-light-for-camper-vans-truck-motorhome-sailboat-interior-lighting-6-pack-white,,
-Electrical - 12 V,LED wall sconces 12 V,"Facon reading light w/ USB, 2-pack",1,pack,32.99,32.99,32.99,32.99,Listing (Dec 2026),Walmart,https://www.walmart.com/ip/833076191,,
-Electrical - 12 V,LED strip under uppers + driver,,1,ea,20,30,20,30,Estimate,Amazon,https://www.amazon.com/s?k=12v+led+strip+warm+white+16ft,,
+Electrical - 12 V,LED wall sconce 12 V,"Facon reading light w/ USB (single), over the mirror",1,ea,18.99,18.99,18.99,18.99,Listing (Dec 2026),Walmart,https://www.walmart.com/ip/833076191,,
+Electrical - 12 V,LED strip under uppers + driver,kitchen + left uppers,2,ea,20,30,40,60,Estimate,Amazon,https://www.amazon.com/s?k=12v+led+strip+warm+white+16ft,,
 Electrical - 12 V,12 V dimmers,Facon touch dimmer,2,ea,12.99,12.99,25.98,25.98,Listing (Dec 2026),Walmart,https://www.walmart.com/ip/422309384,,
 Electrical - 12 V,Wire 16/14/10 AWG duplex spools,"lights, pump, fridge, water heater",1,lot,100,150,100,150,Estimate,Amazon,https://www.amazon.com/s?k=14+awg+duplex+marine+wire,,
 Electrical - install,Steel nail plates,"16 ga 1-1/2 x 3, pack",1,pack,15,25,15,25,Estimate,Home Depot,https://www.homedepot.com/s/nail%20plate,,
@@ -64,7 +64,7 @@ Kitchen,Upper cabinets 15 in deep,IKEA SEKTION wall frames + doors,3,ea,80,130,2
 Kitchen,Stainless sink ~23 x 17,Cheshire HCH-SBMP 18 ga,1,ea,115,115,115,115,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/CHESHIRE-23-in-Undermount-Single-Bowl-18-Gauge-Stainless-Steel-Kitchen-Sink-with-Bottom-Grid-HCH-SBMP/332242993,,
 Kitchen,Pull-down faucet,Glacier Bay Halwin HD67726W-2008D2,1,ea,30.51,53.4,30.51,53.4,Listing (Dec 2026),Home Depot,https://homedepot.com/p/Glacier-Bay-Halwin-Single-Handle-Pull-Down-Sprayer-Kitchen-Faucet-in-Stainless-Steel-HD67726W-2008D2/320379957,,
 Kitchen,Fridge plinth + cubby trim lumber,,1,lot,20,40,20,40,Estimate,Home Depot,,,
-Kitchen,Left-wall cabinets 36 x 12 x 30,"Hampton Bay KW3630-UF (12 in bases, bike side)",2,ea,129,139,258,278,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/Hampton-Bay-Recessed-Panel-36-in-W-x-12-in-D-x-30-in-H-Assembled-Wall-Kitchen-Cabinet-in-Unfinished-KW3630-UF/325134705,,On a 3-1/2 in 2x4 plinth; ply top at 34-1/4 in
+Kitchen,Left-wall cabinets 36 x 12 x 30,"Hampton Bay KW3630-UF: 2 as 12 in bases + 2 uppers, bike side",4,ea,129,139,516,556,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/Hampton-Bay-Recessed-Panel-36-in-W-x-12-in-D-x-30-in-H-Assembled-Wall-Kitchen-Cabinet-in-Unfinished-KW3630-UF/325134705,,"Lowers on a 3-1/2 in 2x4 plinth, ply top at 34-1/4 in; uppers tops 1-1/2 in under the stowed roll-up door"
 Kitchen,Left cabinet top + plinth,3/4 ply (1 sheet) + 2x4 x2,1,lot,50,62,50,62,Estimate,Home Depot,https://www.homedepot.com/b/Lumber-Composites-Plywood/3-4/N-5yc1vZbqm7Z1z0mcq7,,
 Plumbing,Fresh water tank 86 gal 54-3/4 x 21-3/4 x 17-3/4,Elkhart Plastics EPI 0165W,1,ea,350,450,350,450,Estimate,RecPro,https://recpro.com/rv-fresh-water-tanks,,0165W discontinued at some dealers; same-footprint fallback EPI 0164W 54 gal $359.95-384.95
 Plumbing,Water pump 5.3 GPM variable speed,Remco 55AQUAJET-ARV,1,ea,225.99,254.99,225.99,254.99,Listing (Dec 2026),FreshWaterSystems (alt: Zoro),https://www.freshwatersystems.com/products/remco-powerrv-aquajet-55aquajet-arv-pump-5-3-gpm-12vdc,,
@@ -117,10 +117,11 @@ Bed & storage,Piano hinge + RV push latches + pulls,,1,set,40,80,40,80,Estimate,
 Bed & storage,Pine face-frame stock,,1,lot,30,50,30,50,Estimate,Home Depot,,,
 Garage,E-track motorcycle tie-down kit,DC Cargo 16 pc,1,kit,69.99,69.99,69.99,69.99,Listing (Dec 2026),Tractor Supply,https://www.tractorsupply.com/tsc/product/dc-cargo-etrck-motorcycle-tie-down-16-pcs-2321811,,
 Garage,Wheel chock (E-track),"CargoSmart, fits 7 in tire",1,ea,50,80,50,80,Estimate,Walmart,https://www.walmart.com/ip/289980541,,
+Bed & storage,"Mirror 48 x 14, shatterproof acrylic","4 x 12 x 14 in tiles, 1/8 in thick, on a 3/4 pine backer",1,set,17.1,17.1,17.1,17.1,Listing (Dec 2026),Walmart,https://www.walmart.com/ip/Shatterproof-Full-Length-Wall-Mirror-Tiles-48-x-14-4-Pack-12-x-14-Extra-Thick-1-8-Unbreakable-Acrylic-Mirror-Full-Body-Bedroom-Gym-Mirror-Home-Gym/10948571144,,"Left wall between bed and cabinets, facing the shower; acrylic won't shatter on the road"
 Safety & misc,Smoke detector,Kidde battery,1,ea,17.97,19.97,17.97,19.97,Listing (Dec 2026),Home Depot,https://www.homedepot.com/b/Electrical-Fire-Safety/Kidde/N-5yc1vZbmgbZuaZ12l3,,
 Safety & misc,Fire extinguisher 2.5 lb ABC,Kidde,1,ea,25,35,25,35,Estimate,Tractor Supply,https://www.tractorsupply.com/tsc/brand/Kidde,,
 Safety & misc,Contingency / small hardware,~3-5%,1,lot,300,600,300,600,Estimate,,,,
 
-TOTAL (required),,,,,,,16373,20367
-TOTAL incl. recommended,,,,,,,16522,20577
+TOTAL (required),,,,,,,16654,20678
+TOTAL incl. recommended,,,,,,,16803,20888
 "Excludes: the truck, paid labour (except HVAC visit), tax, shipping, tools you don't own. Low = cheapest listing found Dec 2026; prices move."

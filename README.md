@@ -8,7 +8,6 @@
 |---|---|
 | `BUILD.md` | Build instructions: order of work, opening positions, full cut list (shown by `details.html?doc=build`). |
 | `bay.html` | Detailed 3D guide to the under-bed systems bay: every battery, fuse, controller and cable, tap for spec — the viewer's **Under-bed systems →** button. |
-| `v2.html` / `V2.md` | **v2 layout**: electric lift king bed over a Gold Wing garage at the rear, systems bench + desk at the cab end, enclosed bath. Budget: `docs/Box Truck Budget v2.csv` (`budget.html?v=2`). |
 | `schematic.html` | 2D one-line electrical schematic: solar, battery bank, fuses, 12 V and 120 V circuits with ratings and wire gauges. |
 | `details.html` | Renders this README as a web page — the viewer's **Project details →** button. |
 | `budget.html` | Budget breakdown page (reads the CSV; filter, category subtotals, download) — linked from the viewer's **Budget breakdown →** button. |
@@ -148,7 +147,7 @@ Labels are off by default; **Doors** hides the entry door and the roll-up door; 
 
 ## Layout
 
-Cab end: sideways **king** bed with 2 clothes drawers, a pull-out nightstand, a storage door into a deep corner bin and a systems bay underneath. **Right side**, front to back: shower (grey tank below) → 8 cu ft fridge on a 3″ plinth (microwave above) → 72″ counter to the rear doors (sink under the window, induction cooktop, toilet drawer in the last 18″ bay — the counter over it is prep space). **Centre**: the Gold Wing lane, 49″ between the counter front and two **12″-deep left-wall cabinets** (2 × Hampton Bay 36 × 12 × 30 wall cabinets on a 3½″ plinth, ply top at 34¼″) — ≈ 6″ each side of the 37.2″ bike, lane centre ≈ 7″ left of the box centre. The cabinets start 26″ aft of the bed so the drawers and nightstand still open, and stop 8″ short of the entry door. With the bike in, there's no walkway past it, and the toilet drawer can't slide out. Entry door near the rear, opening beside the bike's rear wheel.
+Cab end: sideways **king** bed with 2 clothes drawers, a pull-out nightstand, a storage door into a deep corner bin and a systems bay underneath. **Right side**, front to back: shower (grey tank below) → 8 cu ft fridge on a 3″ plinth (microwave above) → 72″ counter to the rear doors (sink under the window, induction cooktop, toilet drawer in the last 18″ bay — the counter over it is prep space). **Centre**: the Gold Wing lane, 49″ between the counter front and two **12″-deep left-wall cabinets** (2 × Hampton Bay 36 × 12 × 30 wall cabinets on a 3½″ plinth, ply top at 34¼″, plus 2 matching uppers above, tops in line with the kitchen uppers, LED strip under them) — ≈ 6″ each side of the 37.2″ bike, lane centre ≈ 7″ left of the box centre. The cabinets start 26″ aft of the bed so the drawers and nightstand still open, and stop 8″ short of the entry door. A 48″ × 14″ shatterproof acrylic **mirror** goes on the left wall in the 26″ gap between the bed and the cabinets, facing the shower, with a 12 V sconce above it. With the bike in, there's no walkway past it, and the toilet drawer can't slide out. Entry door near the rear, opening beside the bike's rear wheel.
 
 ## Toilet (no plumbing)
 
@@ -269,21 +268,21 @@ Insulated thermal curtain on a ceiling track along the bed's front edge, from th
 
 ## Budget (parts, DIY labour, no truck) — Dec 2026
 
-Line-by-line breakdown (121 items, qty × unit price, store + product link on every line): [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv), or browse it in `budget.html`. **Low = cheapest real listing found (Home Depot, Lowe's, Walmart, Menards, IKEA, eBay, Zoro…), Dec 2026**; high = the next listing, or a range where only an estimate exists (used panels/windows/door, small-parts lots). 69 of 121 lines are priced from a live listing. Excludes tax and shipping.
+Line-by-line breakdown (122 items, qty × unit price, store + product link on every line): [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv), or browse it in `budget.html`. **Low = cheapest real listing found (Home Depot, Lowe's, Walmart, Menards, IKEA, eBay, Zoro…), Dec 2026**; high = the next listing, or a range where only an estimate exists (used panels/windows/door, small-parts lots). 70 of 122 lines are priced from a live listing. Excludes tax and shipping.
 
 | Group | Low | High | Lines priced from a listing |
 |---|---|---|---|
 | Power | 3,790 | 5,021 | 20 of 27 |
-| Electrical | 841 | 961 | 13 of 20 |
+| Electrical | 847 | 977 | 13 of 20 |
 | HVAC | 1,348 | 1,608 | 2 of 7 |
-| Kitchen | 2,906 | 3,359 | 8 of 12 |
+| Kitchen | 3,164 | 3,637 | 8 of 12 |
 | Plumbing | 1,779 | 2,161 | 7 of 12 |
 | Propane | 333 | 522 | 2 of 6 |
 | Bath | 1,214 | 1,304 | 4 of 6 |
 | Shell | 3,066 | 3,817 | 8 of 16 |
-| Bed & storage | 634 | 809 | 2 of 8 |
+| Bed & storage | 652 | 827 | 3 of 9 |
 | Garage | 120 | 150 | 1 of 2 |
 | Safety & misc | 343 | 655 | 1 of 3 |
-| **Total** | **≈ 16,400** | **≈ 20,400** | |
+| **Total** | **≈ 16,700** | **≈ 20,700** | |
 
 **Remaining savings if needed:** pine T&G → painted ply/beadboard · 120 V electric water heater instead of Girard + propane · smaller fresh tank · DIY ply cabinets · hold used panels to ≤ $0.25/W.

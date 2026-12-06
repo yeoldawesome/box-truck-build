@@ -58,7 +58,7 @@ Seal every cut with sealant + butyl tape; foam the gaps after the frame/door goe
 
 ### 5 — Framing
 1. Cab wall, then side walls: bottom plate, studs, top plate (front zone) / cap plate (rear door-track zone), window/door jambs, headers, sills, cripples. Use the cut list below.
-2. **Blocking** before panelling: upper cabinets (right wall, 67–88″), mini-split head mount (cab wall top), bed ledgers, counter cleat (34½″), left-wall cabinet cleat (left wall, 102–174″ from the cab wall face, 30–33″ up), toilet tray / drawer slides, battery hold-downs, E-track.
+2. **Blocking** before panelling: upper cabinets (right wall, 67–88″), mini-split head mount (cab wall top), bed ledgers, counter cleat (34½″), left-wall cabinet cleats (left wall, 102–174″ from the cab wall face: 30–33″ up for the lowers, 84–87″ up for the uppers), mirror backer (82–96″, 35–85″ up), toilet tray / drawer slides, battery hold-downs, E-track.
 3. Ceiling 2×2 joists across, 16″ o.c., starting at the cab wall.
 4. Build the **shower platform** (7″) and **fridge plinth** (3″) now so the drains can go in.
 
@@ -87,6 +87,8 @@ Ceiling first (planks lengthwise), then walls (vertical). In the rear track zone
 2. Fridge on its plinth (strap it to blocking), microwave cubby, IKEA base cabinets, KARLBY counter cut to 72″ with sink and cooktop cut-outs, faucet, uppers (tops 1½″ below the stowed roll-up door), LED strip.
 3. Girard into the sink base + exterior door; toilet tray on lock-in/out slides.
 4. Left-wall cabinets (bike side): 2×4 plinth on edge (3½″, set back 2½″ for a toe-kick) from 102″ to 174″ aft of the cab wall face; screw 2 × Hampton Bay KW3630-UF (36 × 12 × 30) to it and through their back rails into the wall blocking; ¾″ ply top 72″ × 12¾″ (top at 34¼″). Check the bike first: centred, it should clear the counter front and the cabinet doors by ≈ 6″ each side.
+5. Left uppers: 2 more KW3630-UF hung on the cleat, tops level with the kitchen uppers (1½″ below the stowed roll-up door, bottoms ≈ 57½″); LED strip under them.
+6. Mirror: ¾″ pine backer 15½″ × 49½″ screwed to the blocking, 4 acrylic 12 × 14 tiles stuck to it (36–84″ up); sconce above at ≈ 87″.
 
 ### 11 — Mini split + solar
 1. Indoor head on the cab wall, condenser on its bracket on the box front; HVAC tech to vacuum and charge-check.
