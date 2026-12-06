@@ -42,8 +42,10 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
  <p class="mut" id="foot"></p>
 </main>
 <script>
-const FN='Box%20Truck%20Budget.csv';
-const SRC=['budget.csv','docs/'+FN,'../docs/'+FN,'https://raw.githubusercontent.com/yeoldawesome/box-truck-build/main/docs/'+FN],
+const V16=new URLSearchParams(location.search).get('v')==='16';
+const FN=V16?'Box%20Truck%20Budget%2016ft.csv':'Box%20Truck%20Budget.csv';
+if(V16){document.title='16 ft Box Truck — Budget';const h=document.querySelector('h1');if(h)h.textContent='16 ft version — budget';const b=document.querySelector('.act a.btn.pri');if(b)b.href='v16.html';}
+const SRC=[V16?'budget16.csv':'budget.csv','docs/'+FN,'../docs/'+FN,'https://raw.githubusercontent.com/yeoldawesome/box-truck-build/main/docs/'+FN],
  GH='https://github.com/yeoldawesome/box-truck-build/blob/main/docs/'+FN;
 const parse=t=>{const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16 ft under-bed systems — detail model</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9edf1,#0e1319);--ink:light-dark(#121820,#e6ecf2);--mut:light-dark(#566270,#94a2b0);--pan:light-dark(#ffffffee,#161d26ee);--line:light-dark(#d3d9e0,#263040);--acc:#d9621f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
+#app{position:relative;height:100dvh}
+#view{position:absolute;inset:0}
+#view canvas{display:block}
+#msg{position:absolute;inset:auto 0 0 0;margin:0;padding:12px;text-align:center;color:var(--mut)}
+#msg.err{color:#c0392b;background:var(--pan)}
+#pan{position:absolute;top:12px;left:12px;width:310px;max-height:calc(100dvh - 24px);overflow:auto;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px 14px;backdrop-filter:blur(8px)}
+h1{font-size:17px;margin:0 0 2px}
+.sub{color:var(--mut);font-size:12px;margin:0 0 8px}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin:8px 0}
+.tg label{display:flex;align-items:center;gap:6px;min-height:32px;font-size:13px;cursor:pointer}
+.tg input{width:17px;height:17px;accent-color:var(--acc)}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+button,a.b{font:inherit;font-size:13px;min-height:34px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+a.b.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+#info{margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;min-height:60px}
+#info b{display:block;margin-bottom:2px}
+#info .k{color:var(--mut)}
+.leg{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;font-size:12px;align-items:center;margin-top:6px}
+.sw{width:26px;height:6px;border-radius:3px}
+details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:30px;display:flex;align-items:center}
+.lbl{font:600 11px/1.15 Inter,system-ui,sans-serif;color:#fff;background:#1d2733e6;padding:3px 6px;border-radius:4px;white-space:nowrap;pointer-events:none}
+.lbl.w{background:#d9621fe6}
+@media(max-width:600px){#app{height:auto}body{overflow:auto}#view{position:relative;height:60dvh}#pan{position:static;width:auto;max-height:none;margin:10px;backdrop-filter:none}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="view"><p id="msg">Loading 3D model…</p></div>
+ <aside id="pan">
+  <h1>Under-bed systems bay — 16 ft</h1>
+  <p class="sub">Detail guide: cab wall → bed front, every part and cable. Tap a part or cable for its spec. x = from the cab wall, y = above the finished floor.</p>
+  <div class="btns"><a class="b pri" id="back" href="v16.html">← 16 ft 3D model</a><a class="b" id="bld" href="details.html?doc=build">Build instructions</a><a class="b" href="schematic.html">2D schematic</a></div>
+  <div class="tg" id="tg"></div>
+  <div class="btns"><button data-v="front">From aisle</button><button data-v="fuse">Fuse centre</button><button data-v="left">Left wall</button><button data-v="top">Plan</button></div>
+  <div id="info"><b>Tap something</b><span class="k">Parts and cables show their model, size, fuse and where they go.</span></div>
+  <details open><summary>Cable key</summary>
+   <div class="leg">
+    <span class="sw" style="background:#c62828"></span><span>DC + (2/0 battery, 6/8 AWG controller)</span>
+    <span class="sw" style="background:#1b1b1b;outline:1px solid #888"></span><span>DC − (same gauges)</span>
+    <span class="sw" style="background:#e0569b"></span><span>12 V branch circuits (16–10 AWG duplex, from the 5026)</span>
+    <span class="sw" style="background:#f39c12"></span><span>Solar PV, 10 AWG (red/black pair)</span>
+    <span class="sw" style="background:#e6c229"></span><span>120 V, 12/2 NM-B (20 A)</span>
+    <span class="sw" style="background:#f2f2f2;outline:1px solid #888"></span><span>120 V, 14/2 NM-B (15 A)</span>
+    <span class="sw" style="background:#3d3d3d"></span><span>120 V, 10/3 (shore + inverter out)</span>
+    <span class="sw" style="background:#2e86de"></span><span>PEX cold</span>
+    <span class="sw" style="background:#9aa0a6"></span><span>Tank fill / vent hose</span>
+   </div>
+  </details>
+ </aside>
+</div>
+<script>
+{const m=()=>document.getElementById('msg');
+ addEventListener('error',e=>{const el=m();if(el){el.className='err';el.textContent='3D view failed to load: '+(e.message||'script error')}},true);
+ setTimeout(()=>{const el=m();if(el&&!window.__ok){el.className='err';el.textContent='3D view still not loaded after 15 s — cdn.jsdelivr.net may be blocked on this network.'}},15000);}
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
+import {RoundedBoxGeometry} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js/+esm';
+import {CSS2DRenderer,CSS2DObject} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS2DRenderer.js/+esm';
+
+// ---------- coordinates (inches) ----------
+// x: from the finished cab-wall face toward the bed front (0 .. 76)
+// y: up from the finished floor (bed platform underside 37.75, deck top 42)
+// z: across the box, + = curb/right side; finished side walls at z = ±43.375, wall cavities at ±44.94
+const ZW=43.375,CAV=44.94,BED=60,UND=37.75,DECK=42;
+const view=document.getElementById('view');
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(40,1,1,2000);
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
+view.appendChild(ren.domElement);
+const lr=new CSS2DRenderer();lr.domElement.style.cssText='position:absolute;inset:0;pointer-events:none';view.appendChild(lr.domElement);
+const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x667788,1.1));
+const sun=new THREE.DirectionalLight(0xffffff,1.4);sun.position.set(120,160,90);scene.add(sun);
+const fill=new THREE.DirectionalLight(0xffffff,.5);fill.position.set(-80,60,-120);scene.add(fill);
+
+const G={};const grp=(k)=>{const g=new THREE.Group();scene.add(g);G[k]=g;return g};
+const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.05,...o});
+const pickable=[];const INFO=new Map();
+const tag=(obj,name,spec)=>{obj.traverse(o=>{if(o.isMesh){pickable.push(o);INFO.set(o,{name,spec})}});return obj};
+const box=(x0,y0,z0,x1,y1,z1,m,g,r=0)=>{const geo=r?new RoundedBoxGeometry(x1-x0,y1-y0,z1-z0,3,Math.min(r,(x1-x0)/2.1,(y1-y0)/2.1,(z1-z0)/2.1)):new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0);
+ const mesh=new THREE.Mesh(geo,m);mesh.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);g.add(mesh);return mesh};
+const cyl=(x,y,z,r,h,m,g,axis='y',seg=20)=>{const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg),m);mesh.position.set(x,y,z);
+ if(axis==='x')mesh.rotation.z=Math.PI/2;if(axis==='z')mesh.rotation.x=Math.PI/2;g.add(mesh);return mesh};
+const LBL=[];const label=(txt,x,y,z,g,cls='')=>{const d=document.createElement('div');d.className='lbl '+cls;d.textContent=txt;const o=new CSS2DObject(d);o.position.set(x,y,z);g.add(o);LBL.push(o);return o};
+// cable: axis-aligned polyline with rounded bends -> tube
+const cable=(pts,r,c,g,name,spec,lab)=>{const P=pts.map(p=>new THREE.Vector3(...p)),path=new THREE.CurvePath(),bend=Math.max(r*3,.6);
+ let cur=P[0].clone();
+ for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],nx=P[i+1];
+  if(nx){const d1=b.clone().sub(a),d2=nx.clone().sub(b),k1=Math.min(bend,d1.length()/2),k2=Math.min(bend,d2.length()/2);
+   const p1=b.clone().sub(d1.normalize().multiplyScalar(k1)),p2=b.clone().add(d2.normalize().multiplyScalar(k2));
+   if(cur.distanceTo(p1)>1e-3)path.add(new THREE.LineCurve3(cur.clone(),p1));path.add(new THREE.QuadraticBezierCurve3(p1,b.clone(),p2));cur=p2;}
+  else path.add(new THREE.LineCurve3(cur.clone(),b.clone()));}
+ const len=path.getLength(),mesh=new THREE.Mesh(new THREE.TubeGeometry(path,Math.max(8,Math.round(len*1.5)),r,10,false),mat(c,{roughness:.45}));
+ g.add(mesh);tag(mesh,name,spec);if(lab){const m=path.getPointAt(lab.t??.5);label(lab.txt,m.x,m.y+(lab.dy??1.2),m.z,g,'w')}return mesh};
+
+// ---------- materials ----------
+const M={ply:mat(0xd8b583,{roughness:.8}),plyE:mat(0xc9a26c,{roughness:.8}),wall:mat(0xe8d7b6,{transparent:true,opacity:.18,depthWrite:false}),
+ floor:mat(0xc7a06a,{roughness:.9}),steel:mat(0xb7bcc2,{metalness:.8,roughness:.3}),copper:mat(0xc8834b,{metalness:.9,roughness:.3}),
+ blk:mat(0x1d1f22),red:mat(0xc62828),blue:mat(0x2f6fb0),dark:mat(0x2b2f33),white:mat(0xf1f1ee),lcd:mat(0x7fb3d5,{emissive:0x24506a,emissiveIntensity:.9}),
+ tank:mat(0xf4f4f0,{transparent:true,opacity:.55,roughness:.3}),water:mat(0x4aa3df,{transparent:true,opacity:.35}),amber:mat(0xf2a33a),yel:mat(0xf2c230),green:mat(0x2e8b57)};
+const F={'400':0x6d4c41,'100':0x1565c0,'60':0xf9a825,'40':0xf57c00,'20':0xf2d230,'15':0x1e88e5,'10':0xe53935,'5':0xd4a76a,'1':0x111111,'2':0x9e9e9e};
+
+// ---------- structure ----------
+const S=grp('struct');
+box(-2.8,-2.25,-ZW-2.8,BED+1,0,ZW+2.8,M.floor,S);                                     // finished floor (cut-away)
+const W=grp('walls');
+box(-2.8,0,-ZW,0,DECK,ZW,M.wall,W);box(0,0,-ZW-2.8,BED,DECK,-ZW,M.wall,W);box(0,0,ZW,BED,DECK,ZW+2.8,M.wall,W);
+label('Cab wall',-1.4,DECK+2,0,W);label('Left (street) wall',38,DECK+2,-ZW-1.4,W);label('Right (curb) wall',38,DECK+2,ZW+1.4,W);
+const PL=grp('platform');
+box(0,UND,-ZW,1.5,DECK-.75,ZW,M.plyE,PL);                                             // cab ledger 2x4
+for(const z of[-25.9,-9.9,6.1,22.1,38.1])box(1.5,UND,z-.75,BED-3,DECK-.75,z+.75,M.plyE,PL);
+box(BED-3,DECK-.75-5.5,-ZW,BED,DECK-.75,ZW,M.ply,PL);                                  // doubled 2x6 header
+box(0,DECK-.75,-ZW,BED,DECK,ZW,mat(0xd8b583,{transparent:true,opacity:.55}),PL);       // deck
+tag(PL,'Bed platform','¾″ ply deck at 42″; 2×4 joists 71½″ (5); doubled 2×6 header 86¾″; 2×4 cab-wall ledger.');
+
+// ---------- front cabinet (x 53-76) ----------
+const CB=grp('cab');
+{const xb=44,xf=BED,top=35.5,zs=ZW-24,cw=26.2,z1=-ZW+.75+cw+.75;
+ box(xb,35.5-.75,-ZW,xf,35.5,ZW,M.ply,CB);box(xb,3.25,-ZW,xf-.75,4,ZW,M.ply,CB);box(xf-4,0,-ZW,xf-3.25,4,zs,M.ply,CB);
+ for(const z of[-ZW,z1-.75])box(xb,4,z,xf,top-.75,z+.75,M.ply,CB);
+ box(xb,0,-ZW,xb+.75,top,z1-.75,M.ply,CB);
+ for(const[r0,r1]of[[4,14.5],[14.5,25]]){box(xf-.75,r0+.1,-ZW+.85,xf,r1-.1,-ZW+.75+cw-.1,mat(0xe0b27a),CB);
+   box(xf-22.75,r0+.6,-ZW+1.35,xf-.75,r1-1.2,-ZW+cw-.35,mat(0xcfa56f,{transparent:true,opacity:.6}),CB);}
+ box(xf-.75,25.1,-ZW+.85,xf,35.4,-ZW+.75+cw-.1,mat(0xe0b27a),CB);
+ label('2 drawers + nightstand',xf+1,30,-ZW+14,CB);label('Storage door → crawl-through',xf+1,20,z1+13,CB);
+ tag(CB,'Under-bed cabinet','16″ deep × 35½″ high (queen bed is only 60″ deep, so the cabinet shrinks to clear the batteries). Head-side column: 2 drawers (KV8400 14″ slides) + nightstand pull-out (Accuride 3608). Shower-side column: 26 × 31″ door into an open bin with no back wall — crawl through to the systems bay.');}
+
+// ---------- water ----------
+const WA=grp('water');
+{const T={l:50,w:26,h:18,zc:0},Z0=-T.l/2+T.zc,Z1=T.l/2+T.zc;     // Class A Customs T-10000: 100 gal, 50 x 26 x 18, across the box against the cab wall, centred
+ tag(box(0,0,Z0,T.w,T.h,Z1,M.tank,WA,1.2),'Fresh water tank','Class A Customs T-10000, 100 gal, 50 × 26 × 18″ (rectangular, ribbed, NSF-61 MDPE, BPA-free, made in Elkhart IN). Six 1½″ FNPT (sealed — drill out the ones you use) + two ½″ FNPT. 50″ side across the box against the cab wall, centred, 26″ deep — battery row starts 1″ behind it. ≈ 860 lb full: cleat all four sides and strap it.');
+ box(.4,.3,Z0+.4,T.w-.4,T.h*.72,Z1-.4,M.water,WA);
+ label('Fresh tank 100 gal (Class A T-10000)',T.w/2,T.h+1.5,-10,WA);
+ for(const z of[Z0-.2,Z1+.2])box(-.1,0,z-.75,T.w+.1,2,z+.75,M.ply,WA);           // hold-down cleats
+ for(const z of[-12,12])box(-.1,T.h,z-.6,T.w+.1,T.h+.15,z+.6,mat(0x333333),WA);     // straps
+ cyl(13,T.h+.6,20,1.1,1.2,M.white,WA);cyl(6,T.h+.4,-20,.5,.8,M.white,WA);              // fill + vent fittings
+ for(const y of[4,8,13])cyl(T.w-.1,y,Z0+3,.25,.5,M.dark,WA,'x');                        // level probes
+ label('Level probes',T.w+1,10,Z0+3,WA);
+ // pump on the floor beside the tank's curb-side end, against the cab wall
+ const pz=32;tag(cyl(6,2.3,pz,2.25,7,M.blk,WA,'x'),'Water pump','Remco Aquajet 55AQUAJET-ARV, variable speed, 5.3 GPM / 65 psi, 10 × 4.84 × 4.55″. On the floor beside the tank, curb side, against the cab wall. 15 A fuse on the 5026. Rubber-mount it.');
+ cyl(10.7,2.3,pz,2.4,2.2,M.dark,WA,'x');label('Remco Aquajet pump',6,5.8,pz,WA);
+ tag(cyl(15,2.3,pz,1.1,3.2,mat(0x9ad0f5,{transparent:true,opacity:.7}),WA,'x'),'Inlet strainer','Clear-bowl ¾″ strainer before the pump inlet — clean it at every fill.');
+ cable([[T.w-3,1.2,Z1],[T.w-3,1.2,pz],[16.6,1.2,pz],[16.6,2.3,pz]],.44,0x2e86de,WA,'Tank outlet → strainer','¾″ PEX from a low 1½″ port on the curb-side end (bushed down) to the strainer and pump inlet.');
+ tag(cyl(4,7.25,38.5,2.3,12.5,mat(0x2f6fb0,{transparent:true,opacity:.85}),WA),'Water filter (after pump)','Culligan HF-150A 10″ housing, ¾″ FNPT, pressure-relief button, with a Culligan P5 5-micron sediment cartridge. Every tap in the box gets filtered water. Swap the cartridge every 3–6 months or when pressure drops. Shut-off valve on each side so you can open it with the tank full.');
+ label('Culligan HF-150A filter',4,15,38.5,WA);
+ cable([[2.5,2.3,pz],[1,2.3,pz],[1,12,pz],[1,12,36.2]],.44,0x2e86de,WA,'Pump → filter','¾″ PEX: pump outlet → up → filter housing inlet.');
+ cable([[4,12,40.8],[4,12,42],[4,6,42],[1.6,6,42],[1.6,6,CAV],[BED,6,CAV]],.44,0x2e86de,WA,'Cold trunk','¾″ PEX: filter outlet → into the right-wall cavity → aft to the shower, kitchen and water heater (½″ branches). Drinking water gets a second filter (Waterdrop 10UA) under the sink.',{txt:'¾″ PEX cold',t:.5});
+ cable([[13.2,24,ZW+3],[13.2,24,20],[13,24,20],[13,T.h-.2,20]],.6,0x9aa0a6,WA,'Fill hose','1½″ fill hose: exterior gravity-fill inlet on the right wall (≈ 15″ back, 24″ up) → tank top fill fitting. Fill through a Camco TastePURE 40043 hose filter on the end of your drinking-water hose.',{txt:'Fill',t:.3});
+ cable([[6,T.h-.1,-20],[6,30,-20],[6,30,-CAV]],.25,0x9aa0a6,WA,'Tank vent','⅝″ vent hose from the tank top to a vent fitting on the left wall, run uphill the whole way.');}
+
+// ---------- batteries ----------
+const BA=grp('batt');
+const BZ=[-32.3,-10.75,10.8],BX=27,BW=9.45,BH=8.58,BL=20.55,TX=BX+2.2;
+for(let i=0;i<3;i++){const z=BZ[i];
+ tag(box(BX,0,z,BX+BW,BH,z+BL,mat(0x30353c),BA,.4),'LiFePO4 battery '+(i+1),'LiTime 12V 280Ah Plus — 20.55 × 9.45 × 8.58″, 200 A BMS, low-temp charge cut-off. 3 in parallel = 840 Ah / 10.75 kWh. M8 terminals, torque per LiTime.');
+ box(BX+.6,BH,z+5,BX+BW-.6,BH+.4,z+BL-5,mat(0x22262b),BA);                              // handle
+ cyl(TX,BH+.45,z+2.2,.45,.9,M.red,BA);cyl(TX,BH+.45,z+BL-2.2,.45,.9,M.blk,BA);           // terminals
+ box(BX-.05,1.2,z+.2,BX+BW+.05,1.9,z+BL-.2,mat(0x5a5a5a),BA);                          // hold-down strap
+ label('LiTime 280 Ah #'+(i+1),BX+BW/2,BH+2.3,z+BL/2,BA);}
+// parallel links: + B1-B2-B3, - B1-B2-B3; main + off B1, main - off B3 (diagonal = balanced)
+for(let i=0;i<2;i++){cable([[TX,BH+.9,BZ[i]+2.2],[TX,BH+1.6,BZ[i]+2.2],[TX,BH+1.6,BZ[i+1]+2.2],[TX,BH+.9,BZ[i+1]+2.2]],.28,0xc62828,BA,'Parallel link +','2/0 AWG, equal-length jumpers between battery + terminals.');
+ cable([[TX,BH+.9,BZ[i]+BL-2.2],[TX,BH+2.3,BZ[i]+BL-2.2],[TX,BH+2.3,BZ[i+1]+BL-2.2],[TX,BH+.9,BZ[i+1]+BL-2.2]],.28,0x1b1b1b,BA,'Parallel link −','2/0 AWG, equal-length jumpers between battery − terminals.');}
+const LID=grp('lid');
+tag(box(BX-.5,10.25,-40,BX+10,11,40,mat(0xd8b583,{transparent:true,opacity:.7}),LID),'Battery lid','¾″ ply on cleats over the battery row so you can crawl over the terminals. Cut slots for the main cables.');
+
+// ---------- DC fuse centre (cab wall) ----------
+const DC=grp('dc');
+{tag(box(-.01,20,-25,.25,36,9,M.ply,DC),'Fuse-centre backboard','¾″ ply backboard screwed to cab-wall studs; everything below mounts to it.');
+ // Class-T
+ tag(box(0,31,-22,2.5,33.5,-16.5,mat(0x8a1c1c),DC,.2),'Class-T fuse 400 A','Blue Sea Class-T holder + 400 A fuse. Within 7″ of cable run from the battery + (as close as practical). Protects the 2/0 main.');
+ label('Class-T 400 A',1.2,34.8,-19.2,DC);
+ // switch
+ tag(box(0,30.5,-15,2.5,34.25,-11,mat(0xc33b2b),DC,.3),'Main battery switch','Blue Sea m-Series manual ON/OFF on the main +. Off = all DC loads and the inverter. Solar still feeds the bus — open the PV breakers too when servicing.');
+ cyl(2.9,32.4,-13,.9,.8,M.yel,DC,'x');label('Main switch',1.2,35.6,-13,DC);
+ // shunt
+ tag(box(0,31.2,-9,1.6,33,-4.3,M.blk,DC,.15),'Battery-monitor shunt','LiTime 500 A shunt in the main negative: battery side ← battery −, load side → − bus bar. Display cable to the screen on the bed header.');
+ for(const z of[-8.5,-4.8])cyl(1.7,32.1,z,.3,.5,M.copper,DC,'x');label('Shunt 500 A',.8,34.8,-6.6,DC);
+ // + bus bar + 6 MEGA holders
+ tag(box(0,27,-23.5,2,28.6,-10.5,M.copper,DC),'+ bus bar','Blue Sea 600 A PowerBar (+). Fed from the main switch; feeds the six MEGA fuse holders.');
+ label('+ bus bar',1,30,-17,DC);
+ const MEGA=[['400','Inverter charger'],['60','MPPT 1 (string A)'],['60','MPPT 2 (string B)'],['40','spare (no 3rd controller in the 16 ft)'],['100','12 V fuse block']];
+ MEGA.forEach(([a,n],i)=>{const z=-23.5+i*2.15;tag(box(0,22.5,z,2.2,26.4,z+1.9,M.dark,DC,.15),`MEGA ${a} A → ${n}`,`MEGA fuse holder, ${a} A fuse, on the + bus bar → ${n}.`);
+  box(2.2,23.2,z+.3,2.45,25.7,z+1.6,mat(F[a]),DC);cyl(1.1,26.9,z+.95,.18,.6,M.copper,DC);});
+ label('MEGA fuses: 400·60·60·40·100',1,21.4,-17.5,DC);
+ // - bus bar
+ tag(box(0,22.5,-9.5,2,24.1,-1.5,M.copper,DC),'− bus bar','Blue Sea 600 A PowerBar (−). Every negative lands here; only the shunt connects it to the battery −.');
+ for(let k=0;k<5;k++)cyl(2.1,23.3,-8.7+k*1.7,.22,.5,M.steel,DC,'x');label('− bus bar',1,25.2,-5.5,DC);
+ // Blue Sea 5026
+ tag(box(0,22,1,1.6,25.31,7.5,M.blk,DC,.15),'12 V fuse block','Blue Sea 5026, 12 circuits with negative bus. Pump 15 · Girard 5 · lights bed 5 · lights living 5 · monitor 1 · spares. Fed 100 A from the + bus, − to the − bus.');
+ const FZ=['20','15','5','5','5','1','2','2','5','5','10','10'];
+ FZ.forEach((a,k)=>box(1.6,23.9,1.25+k*.5,1.95,24.9,1.6+k*.5,mat(F[a]),DC));
+ label('Blue Sea 5026 (12 circuits)',.8,26.6,4.3,DC);}
+
+// ---------- inverter charger (cab wall, left of the tank) ----------
+const INV=grp('inv');
+{tag(box(0,10,-38.5,7.09,26.54,-31.22,mat(0x2b2f33),INV,.5),'Inverter charger','LiTime 3000 W 12 V pure sine inverter charger, 16.54 × 7.28 × 7.09″. 5–45 A adjustable charger, auto transfer. DC: 2/0 to MEGA 400 A and − bus. AC in: shore 10/3. AC out: 10/3 to the 120 V panel. Leave 4″ clear for airflow.');
+ for(let k=0;k<6;k++)box(7.09,13+k*2,-38.2,7.4,14+k*2,-31.5,M.steel,INV);
+ box(7.1,22,-36.8,7.2,25,-33,M.lcd,INV);label('Inverter charger 3000 W',3.5,28,-34.9,INV);
+ cyl(7.5,11.4,-36.5,.45,.8,M.red,INV,'x');cyl(7.5,11.4,-33.3,.45,.8,M.blk,INV,'x');}
+
+// ---------- left wall: MPPTs, PV breakers, 120 V panel, shore inlet ----------
+const LW=grp('lw');
+const zf=-ZW,MP=[[9,14,'EPEver Tracer 6415AN #1','150 V / 60 A MPPT, 13.39 × 9.29 × 4.69″. PV: string A (2 panels in series). Battery: 6 AWG to MEGA 60 A.'],
+ [19.3,14,'EPEver Tracer 6415AN #2','150 V / 60 A MPPT. PV: string B (2 in series). Battery: 6 AWG to MEGA 60 A.']];
+MP.forEach(([x,y,n,s])=>{const g=new THREE.Group();LW.add(g);box(x,y,zf,x+9.29,y+13.39,zf+4.69,M.blue,g,.4);
+ for(let k=0;k<7;k++)box(x+.8+k*1.2,y+1,zf+4.69,x+1.3+k*1.2,y+12.4,zf+5,M.steel,g);
+ box(x+2.5,y+9,zf+5,x+6.8,y+11.5,zf+5.05,M.lcd,g);tag(g,n,s);label(n.replace('EPEver Tracer ',''),x+4.6,y+15,zf+3,LW);});
+// 16 ft: no 5th panel, so no 4210AN controller
+{const g=new THREE.Group();LW.add(g);box(19.5,29,zf,27,35,zf+3,mat(0xe9eaec),g,.3);
+ for(let k=0;k<2;k++){box(20.3+k*2.3,30.5,zf+3,22.1+k*2.3,33.8,zf+3.4,M.dark,g);box(20.8+k*2.3,32,zf+3.4,21.6+k*2.3,33.2,zf+3.8,M.red,g);}
+ tag(g,'PV breaker box','2 × 20 A DC breakers, one per string — your solar disconnect. PV in from the roof (left-wall cavity), out to the two controllers.');label('PV breakers A·B',23.2,36.2,zf+2,LW);}
+{const g=new THREE.Group();LW.add(g);box(29,11.5,zf,39,24.2,zf+3.75,mat(0x7d8288,{metalness:.5}),g,.3);
+ const BR=[['30','Main'],['20','Counter GFCI'],['20','Cooktop'],['20','Microwave'],['20','Left counter GFCI'],['15','Mini split'],['15','General'],['—','spare']];
+ BR.forEach(([a,n],k)=>{if(a==='—')return;box(31,23-k*1.4,zf+3.75,37,24-k*1.4,zf+4.15,M.blk,g);box(33.3,23.2-k*1.4,zf+4.15,34.6,23.8-k*1.4,zf+4.45,mat(a==='30'?0xc62828:0xdddddd),g);});
+ tag(g,'120 V breaker panel','Square D QO816L100DS, 8-space load centre (≈ 10 W × 12.7 H × 3.75 D). 30 A main ← inverter AC out. Breakers: 20 A kitchen counter GFCI · 20 A cooktop · 20 A microwave · 20 A left counter GFCI · 15 A mini split · 15 A general (bed, TV, fridge) · 1 spare.');
+ label('120 V panel',34,25.5,zf+2,LW);}
+{const g=new THREE.Group();LW.add(g);cyl(4,18,-ZW-3.4,1.6,1.2,mat(0xf2f2f2),g,'z');
+ tag(g,'Shore inlet','Furrion 30 A inlet on the left wall exterior, ≈ 4″ back from the cab wall, 18″ up. 10/3 to the inverter charger AC-in. Plug into a campsite 30 A pedestal, or a house outlet through a 15 A→30 A dogbone.');label('30 A shore inlet',4,15.3,-ZW-3,LW);}
+
+// ---------- cables ----------
+const DCW=grp('dcw'),BR12=grp('br12'),AC=grp('ac'),PV=grp('pv');
+const R20=.28,R6=.17,R8=.14,R4=.2,R10=.12;
+// main + : B1+ -> Class-T ; Class-T -> switch -> + bus
+cable([[TX,BH+.9,BZ[0]+2.2],[TX,32.2,BZ[0]+2.2],[TX,32.2,-24],[2.6,32.2,-24],[2.6,32.2,-22]],R20,0xc62828,DCW,'Main + (2/0)','Battery #1 + → Class-T 400 A. 2/0 AWG, ≈ 4 ft.',{txt:'2/0 main +',t:.35});
+cable([[2.6,32.2,-16.5],[2.6,32.2,-15]],R20,0xc62828,DCW,'Class-T → switch','2/0 AWG jumper.');
+cable([[1.5,30.5,-12.4],[1.5,28.6,-12.4]],R20,0xc62828,DCW,'Switch → + bus','2/0 AWG jumper.');
+// main - : B3- -> shunt battery side ; shunt load side -> - bus
+cable([[TX,BH+.9,BZ[2]+BL-2.2],[TX,33.8,BZ[2]+BL-2.2],[TX,33.8,-4.8],[1.7,33.8,-4.8],[1.7,33,-4.8]],R20,0x1b1b1b,DCW,'Main − (2/0)','Battery #3 − → shunt (battery side). 2/0 AWG. Taking + off #1 and − off #3 balances the bank.',{txt:'2/0 main −',t:.3});
+cable([[1.7,31.2,-8.5],[1.7,24.1,-8.5]],R20,0x1b1b1b,DCW,'Shunt → − bus','2/0 AWG jumper.');
+// inverter
+cable([[1.1,22.5,-22.55],[1.1,19.6,-22.55],[8.6,19.6,-22.55],[8.6,19.6,-36.5],[8.6,11.4,-36.5],[7.9,11.4,-36.5]],R20,0xc62828,DCW,'Inverter + (2/0)','MEGA 400 A → inverter charger DC +. 2/0 AWG.',{txt:'2/0 inverter +',t:.45});
+cable([[1,22.5,-7.8],[1,18.8,-7.8],[9.4,18.8,-7.8],[9.4,18.8,-33.3],[9.4,11.4,-33.3],[7.9,11.4,-33.3]],R20,0x1b1b1b,DCW,'Inverter − (2/0)','− bus → inverter charger DC −. 2/0 AWG.');
+// controllers: + from MEGA holders, - to - bus  (route over the inverter at y 29-30 along the cab wall, then along the left wall)
+const CT=[[1,12.5,14,R6,'MPPT 1 + (6 AWG)'],[2,22.8,14,R6,'MPPT 2 + (6 AWG)']];
+CT.forEach(([i,xt,yt,r,n],k)=>{const z=-23.5+i*2.15+.95,yy=yt>20?37:29.2+k*.55,zz=-37.6+k*.5,yb=yt>20?yt-.3:13.4;
+ cable([[1.1,22.5,z],[1.1,21.1-k*.35,z],[3.2+k*.4,21.1-k*.35,z],[3.2+k*.4,yy,z],[3.2+k*.4,yy,zz],[xt,yy,zz],[xt,yb,zz],[xt,yb,zf+1.2]],r,0xc62828,DCW,n,'Controller battery + from its MEGA fuse on the + bus bar.');
+ cable([[1,22.5,-6+k*.9],[1,20.4-k*.35,-6+k*.9],[3.4+k*.4,20.4-k*.35,-6+k*.9],[3.4+k*.4,yy+.3,-6+k*.9],[3.4+k*.4,yy+.3,zz+.25],[xt+.6,yy+.3,zz+.25],[xt+.6,yb,zz+.25],[xt+.6,yb,zf+1.2]],r,0x1b1b1b,DCW,n.replace('+','−'),'Controller battery − to the − bus bar.');});
+label('6 AWG to controllers (fused 60/60 A)',3.5,31.6,-30,DCW,'w');
+// 5026 feed + neg
+cable([[1.1,22.5,-12.35],[1.1,21.6,-12.35],[1.1,21.6,2],[1,22,2]],.2,0xc62828,DCW,'5026 feed (4 AWG)','MEGA 100 A → Blue Sea 5026 +. 4 AWG.');
+cable([[.8,22,7],[.8,21.2,7],[.8,21.2,-2],[.8,22.5,-2]],.2,0x1b1b1b,DCW,'5026 negative (4 AWG)','5026 negative bus → − bus bar. 4 AWG.');
+// 12 V branch circuits out of the 5026: up into the cab-wall cavity (to Girard, lights) + pump down the cab wall
+const pzP=32;const brs=[['Girard 5 A','14 AWG → right-wall cavity → water heater.'],['Lights (bed) 5 A','16 AWG → cab-wall cavity → left wall → ceiling.'],['Lights (living) 5 A','16 AWG → left wall → ceiling.'],['Monitor 1 A','Monitor power + display cable → under the platform → bed header screen.']];
+brs.forEach(([n,s],k)=>cable([[.8,25.3,1.6+k*1.1],[.8,UND-.4-k*.35,1.6+k*1.1],[-1.25,UND-.4-k*.35,1.6+k*1.1],[-1.25,DECK+3,1.6+k*1.1]],.1,0xe0569b,BR12,n,s));
+label('12 V branches → cab-wall cavity',.5,UND+1.3,5,BR12,'w');
+cable([[.8,23,7.8],[.8,23,28],[.8,4.6,28],[6,4.6,28],[6,4.6,pzP-2]],.12,0xe0569b,BR12,'Pump 15 A','14 AWG duplex 5026 → down the cab wall just past the tank end → pump.',{txt:'Pump 15 A',t:.4});
+// monitor screen cable to the bed header
+cable([[.8,33,-5.5],[.8,36.6,-5.5],[BED-3.5,36.6,-5.5],[BED-3.5,38.5,-5.5],[BED-3.5,38.5,-27],[BED-.2,38.5,-27]],.08,0x9aa0a6,BR12,'Monitor display cable','LiTime monitor: shunt → under the platform → screen in the bed header beside the nightstand.',{txt:'monitor cable',t:.5});
+tag(box(BED,37.1,-31.4,BED+.35,39.9,-28.6,M.lcd,BR12),'Battery monitor screen','LiTime 500 A monitor display (≈ 2.7″) flush in the bed header.');
+// 120 V
+cable([[4,18,-ZW-2.8],[4,18,-38.5]],.25,0x3d3d3d,AC,'Shore → inverter AC-in (10/3)','30 A inlet → inverter charger AC input. 10/3 with ground.',{txt:'10/3 shore in',t:.3});
+cable([[7.1,12.6,-34.6],[8.2,12.6,-34.6],[8.2,12.6,-38.2],[29.5,12.6,-38.2],[29.5,12.6,-41],[30.2,12.6,-41]],.25,0x3d3d3d,AC,'Inverter AC-out → panel (10/3)','Inverter charger AC output → 30 A main breaker. 10/3.',{txt:'10/3 AC out → panel',t:.6});
+const ac=[['Counter GFCI 20 A',.2,0xe6c229,32.5,13.5],['Cooktop 20 A',.2,0xe6c229,33.5,11.6],['Microwave 20 A',.2,0xe6c229,35,15],['General 15 A (bed, TV, fridge)',.18,0xf2f2f2,36.5,10.4]];
+ac.forEach(([n,r,c,x,y],k)=>cable([[31.5+k*1.6,24,zf+1.8],[31.5+k*1.6,24.8,zf+1.8],[31.5+k*1.6,24.8,-CAV],[x,24.8,-CAV],[x,y,-CAV],[x,y,CAV],[x,y,CAV+.01]],r,c,AC,n,(r>.19?'12/2':'14/2')+' NM-B: panel → left-wall cavity → across under the bed → right wall / outlets. Nail plates where it crosses studs.'));
+cable([[37,24,zf+1.8],[37,26,zf+1.8],[37,26,-CAV],[35,UND-1,-CAV],[-1.25,UND-1,-CAV],[-1.25,DECK+3,-CAV]],.18,0xf2f2f2,AC,'Mini split 15 A','14/2 NM-B: panel → left-wall cavity → cab-wall cavity → up to the mini-split head over the bed.');
+label('120 V circuits across under the bed',34,16.5,0,AC,'w');
+cable([[38,22,zf+1.8],[39.5,22,zf+1.8],[39.5,17,-CAV],[BED,17,-CAV]],.2,0xc0392b,AC,'Left counter GFCI 20 A','12/2 NM-B: panel → low in the left-wall cavity → aft past the bed to the left-wall cabinets → up to a 20 A GFCI 45″ up, then on to a 2nd receptacle on the GFCI LOAD side. For the kettle / toaster / coffee maker on the bike-side counter.',{txt:'left counter 20 A →',t:.8});
+// PV
+const pvs=[['A',5,0],['B',5.6,1]];
+pvs.forEach(([s,x,k])=>{const xb=20.3+k*2.3+.5;
+ cable([[x,DECK+3,-CAV],[x,34.2-k*.4,-CAV],[xb,34.2-k*.4,-CAV],[xb,34.2-k*.4,zf+3.2]],R10,0xf39c12,PV,'PV string '+s+' (+/−)','10 AWG PV wire pair from the roof gland, down the left-wall cavity → PV breaker '+s+'.');});
+label('PV from roof (10 AWG)',5.6,DECK+4.5,-CAV,PV,'w');
+cable([[20.9,30.5,zf+3.3],[20.9,30.5,zf+5.3],[20.9,28,zf+5.3],[13.6,28,zf+5.3],[13.6,27.4,zf+5.3]],R10,0xf39c12,PV,'Breaker A → MPPT 1','10 AWG PV leads.');
+cable([[23.2,30.5,zf+3.3],[23.2,27.4,zf+3.3]],R10,0xf39c12,PV,'Breaker B → MPPT 2','10 AWG PV leads.');
+
+// ---------- toggles ----------
+const T=[['struct','Floor',true],['walls','Walls',true],['platform','Bed platform',false],['cab','Front cabinet',false],['lid','Battery lid',false],
+ ['water','Water',true],['batt','Batteries',true],['dc','Fuse centre',true],['inv','Inverter',true],['lw','Left-wall gear',true],
+ ['dcw','DC cables',true],['br12','12 V branches',true],['ac','120 V',true],['pv','Solar PV',true],['labels','Labels',true]];
+const tg=document.getElementById('tg'),st={};
+const apply=()=>{for(const[k]of T)if(G[k])G[k].visible=st[k];lr.domElement.style.display=st.labels?'':'none';
+ for(const o of LBL){let p=o.parent,v=true;while(p){if(p.visible===false){v=false;break}p=p.parent}o.element.style.visibility=v?'':'hidden'}};
+for(const[k,n,d]of T){st[k]=d;const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=d;
+ i.addEventListener('change',()=>{st[k]=i.checked;apply()});l.append(i,' '+n);tg.appendChild(l);}
+apply();
+
+// ---------- picking ----------
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),info=document.getElementById('info');let hl=null,hlMat=null;
+const vis=o=>{while(o){if(o.visible===false)return false;o=o.parent}return true};
+ren.domElement.addEventListener('pointerup',e=>{if(e.button!==0)return;const r=ren.domElement.getBoundingClientRect();
+ ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
+ const hit=ray.intersectObjects(pickable,false).find(h=>vis(h.object));
+ if(hl){hl.material=hlMat;hl=null}
+ if(!hit){info.innerHTML='<b>Tap something</b><span class="k">Parts and cables show their model, size, fuse and where they go.</span>';return}
+ const d=INFO.get(hit.object);hl=hit.object;hlMat=hl.material;hl.material=hlMat.clone();hl.material.emissive=new THREE.Color(0xd9621f);hl.material.emissiveIntensity=.55;
+ info.innerHTML=`<b>${d.name}</b><span>${d.spec}</span>`;});
+
+// ---------- views ----------
+const V={front:[[118,52,58],[24,18,-6]],fuse:[[46,32,-6],[0,27,-10]],left:[[30,30,10],[16,22,-ZW]],top:[[38,170,0.1],[38,0,0]]};
+const go=k=>{const[p,t]=V[k];cam.position.set(...p);ctl.target.set(...t);ctl.update()};
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));go('front');
+
+const size=()=>{const w=view.clientWidth,h=view.clientHeight;ren.setSize(w,h);lr.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};
+new ResizeObserver(size).observe(view);size();
+ren.setAnimationLoop(()=>{ctl.update();ren.render(scene,cam);lr.render(scene,cam)});
+window.__ok=true;document.getElementById('msg').remove();
+</script>
+</body>
+</html>

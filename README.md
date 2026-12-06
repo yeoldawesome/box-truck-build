@@ -8,6 +8,7 @@
 |---|---|
 | `BUILD.md` | Build instructions: order of work, opening positions, full cut list (shown by `details.html?doc=build`). |
 | `bay.html` | Detailed 3D guide to the under-bed systems bay: every battery, fuse, controller and cable, tap for spec — the viewer's **Under-bed systems →** button. |
+| `v16.html`, `bay16.html`, `V16.md` | **16 ft box truck version**: queen bed, 32 × 24 RV shower, 66″ counter, 4 panels — 3D model, under-bed bay, and what changes (budget: `budget.html?v=16`, `docs/Box Truck Budget 16ft.csv`) |
 | `schematic.html` | 2D one-line electrical schematic: solar, battery bank, fuses, 12 V and 120 V circuits with ratings and wire gauges. |
 | `details.html` | Renders this README as a web page — the viewer's **Project details →** button. |
 | `budget.html` | Budget breakdown page (reads the CSV; filter, category subtotals, download) — linked from the viewer's **Budget breakdown →** button. |
