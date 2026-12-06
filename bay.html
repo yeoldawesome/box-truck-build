@@ -140,22 +140,22 @@ const CB=grp('cab');
 
 // ---------- water ----------
 const WA=grp('water');
-{const T={l:54.75,w:21.75,h:17.75};
- tag(box(0,0,-T.l/2,T.w,T.h,T.l/2,M.tank,WA,1.2),'Fresh water tank','Elkhart Plastics EPI 0165W, 86 gal, 54¾ × 21¾ × 17¾″. Long side across the box, against the cab wall. ≈ 720 lb full — cleat it down on all four sides.');
- box(.4,.3,-T.l/2+.4,T.w-.4,T.h*.72,T.l/2-.4,M.water,WA);
- label('Fresh tank 86 gal (EPI 0165W)',T.w/2,T.h+1.5,-12,WA);
- for(const z of[-T.l/2-.2,T.l/2+.2])box(-.1,0,z-.75,T.w+.1,2,z+.75,M.ply,WA);           // hold-down cleats
- cyl(12,T.h+.6,24,1.1,1.2,M.white,WA);cyl(6,T.h+.4,-24,.5,.8,M.white,WA);              // fill + vent fittings
- for(const y of[4,9,14])cyl(T.w-.1,y,-T.l/2+3,.25,.5,M.dark,WA,'x');                     // level probes
- label('Level probes',T.w+1,10,-T.l/2+3,WA);
+{const T={l:63,d:20.85,zc:.5},R=T.d/2,T_={w:T.d,h:T.d,l:T.l};      // Class A Customs AG-85: 85 gal, 63" long x 20.85" dia, long axis across the box
+ tag(cyl(R,R,T.zc,R,T.l,M.tank,WA,'z',40),'Fresh water tank','Class A Customs AG-85, 85 gal, 63″ long × 20.85″ diameter (round), made in Elkhart IN from NSF-61 resin. Long axis across the box, against the cab wall, shifted ½″ to the curb side so it clears the inverter. ≈ 710 lb full — sits in two ply saddles and is strapped down.');
+ cyl(R,R*.72,T.zc,R*.92,T.l-1,M.water,WA,'z',40);
+ label('Fresh tank 85 gal (Class A AG-85)',R,T.d+1.5,-12,WA);
+ for(const z of[-T.l/2+8,T.l/2-8]){box(0,0,z-.375,T.d,6,z+.375,M.ply,WA);box(R-.6,6,z-.6,R+.6,T.d+.2,z+.6,mat(0x444444),WA);}   // 2 ply saddles + strap
+ cyl(12,T.d-.6,24,1.1,1.2,M.white,WA);cyl(6,T.d-.3,-24,.5,.8,M.white,WA);              // fill + vent (Uniseal fittings)
+ for(const y of[4,9,14])cyl(T.d-.6,y,-T.l/2+12,.25,.5,M.dark,WA,'x');                    // level probes
+ label('Level probes',T.d+1,10,-T.l/2+12,WA);
  // pump on the floor right of the tank
- const pz=31.8;tag(cyl(7.5,2.3,pz,2.25,7,M.blk,WA,'x'),'Water pump','Remco Aquajet 55AQUAJET-ARV, variable speed, 5.3 GPM / 65 psi, 10 × 4.84 × 4.55″. 15 A fuse on the 5026. Rubber-mount it.');
+ const pz=36;tag(cyl(7.5,2.3,pz,2.25,7,M.blk,WA,'x'),'Water pump','Remco Aquajet 55AQUAJET-ARV, variable speed, 5.3 GPM / 65 psi, 10 × 4.84 × 4.55″. 15 A fuse on the 5026. Rubber-mount it.');
  cyl(3.2,2.3,pz,2.4,2.2,M.dark,WA,'x');label('Remco Aquajet pump',7.5,5.8,pz,WA);
  tag(cyl(14.5,2.3,pz,1.1,3.2,mat(0x9ad0f5,{transparent:true,opacity:.7}),WA,'x'),'Inlet strainer','Clear-bowl ¾″ strainer before the pump inlet — clean it at every fill.');
- cable([[T.w-2,1.2,T.l/2],[T.w-2,1.2,pz],[16.1,1.2,pz],[16.1,2.3,pz]],.44,0x2e86de,WA,'Tank outlet → strainer','¾″ PEX from the tank outlet fitting to the strainer and pump inlet.');
+ cable([[R,1.2,T.l/2+T.zc],[R,1.2,pz],[16.1,1.2,pz],[16.1,2.3,pz]],.44,0x2e86de,WA,'Tank outlet → strainer','¾″ PEX from the tank end outlet (3″ NPT bung with a ¾″ reducer, low on the curb-side end) to the strainer and pump inlet.');
  cable([[1.8,2.3,pz],[1.2,2.3,pz],[1.2,6,pz],[1.2,6,CAV],[BED,6,CAV]],.44,0x2e86de,WA,'Cold trunk','¾″ PEX: pump outlet → up the cab wall → into the right-wall cavity → aft to the shower, kitchen and water heater (½″ branches).',{txt:'¾″ PEX cold trunk → right wall',t:.8});
- cable([[13.2,24,ZW+3],[13.2,24,24],[12,24,24],[12,T.h+1.2,24]],.6,0x9aa0a6,WA,'Fill hose','1½″ fill hose: exterior gravity-fill inlet on the right wall (≈ 15″ back, 24″ up) → tank top fill fitting.',{txt:'Fill',t:.3});
- cable([[6,T.h+.8,-24],[6,30,-24],[6,30,-CAV]],.25,0x9aa0a6,WA,'Tank vent','⅝″ vent hose from the tank top to a vent fitting on the left wall, run uphill the whole way.');}
+ cable([[13.2,24,ZW+3],[13.2,24,24],[12,24,24],[12,T.d-.2,24]],.6,0x9aa0a6,WA,'Fill hose','1½″ fill hose: exterior gravity-fill inlet on the right wall (≈ 15″ back, 24″ up) → tank top fill fitting.',{txt:'Fill',t:.3});
+ cable([[6,T.d-.1,-24],[6,30,-24],[6,30,-CAV]],.25,0x9aa0a6,WA,'Tank vent','⅝″ vent hose from the tank top to a vent fitting on the left wall, run uphill the whole way.');}
 
 // ---------- batteries ----------
 const BA=grp('batt');
