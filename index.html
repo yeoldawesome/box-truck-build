@@ -129,7 +129,8 @@ const rows=[
  ['Under-bed storage',`${fi(P.bedH-.75-5.5)} at header, ${fi(P.bedH-.75-3.5)} behind`],
  ['Open floor past bed',`${fi(finL-P.bedW)}`],
  ['Under-bed front','2 clothes drawers (≈26″ W × 22″ D × 9″ H) + pull-out nightstand + storage door to a ≈59″ × 39″ × 31″ corner bin'],
- ['Bike lane','42″ wide × ≈ 137″ (bed to rear doors), left side'],
+ ['Bike lane','Centre, 49″ between 12″ left cabinets and the counter (≈ 6″ each side of the bike)'],
+ ['Left cabinets','2 × 36″ W × 12″ D × 30″ H on a plinth, ply top at 34¼″'],
  ['Fresh / grey','86 / 30 gal'],
  ['Battery','3 × LiTime 280 Ah = 840 Ah 12 V LiFePO4 (10.75 kWh)'],
  ['Solar','5 × ≈400 W used panels ≈ 2,000 W — 3 strings (2S / 2S / 1) → 3 MPPTs via a PV breaker box'],
@@ -356,9 +357,10 @@ const bath=G.bath=grp('bath');
  B(tm-7.6,y+9.5,tz,tm+7.6,y+17.6,tz+17.7,wh,bath);                                       // fresh tank / bowl upper half
  B(tm-7,y+17.6,tz+.5,tm+7,y+18.4,tz+15,mat(0xeeeeee),bath);                              // seat + lid
 }
-// ---- 2003 Honda Gold Wing GL1800: 103.7 L x 37.2 W x 57.2 H, wheelbase 66.5 — left lane, rear wheel at the swing doors ----
+// ---- 2003 Honda Gold Wing GL1800: 103.7 L x 37.2 W x 57.2 H, wheelbase 66.5 — centre lane (49" between the 12" left cabinets and the
+//      counter front, ≈ 6" each side; lane centre ≈ 7" left of the box centre), rear wheel at the swing doors ----
 const bike=G.bike=grp('bike');
-{const zr=zi-tw,y=yF,zc=-zr+21,xr=xRear-2,wb=66.5,rwx=xr-17,fwx=rwx-wb,red=mat(0x7a1020,{metalness:.4,roughness:.35}),blk=mat(0x1b1b1b);
+{const zr=zi-tw,y=yF,zc=(-zr+12+zr-25.625)/2,xr=xRear-2,wb=66.5,rwx=xr-17,fwx=rwx-wb,red=mat(0x7a1020,{metalness:.4,roughness:.35}),blk=mat(0x1b1b1b);
  const wheel=(x,d,w)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(d/2,d/2,w,28),blk);m.rotation.x=Math.PI/2;m.position.set(x,y+d/2,zc);m.castShadow=true;bike.add(m)};
  wheel(fwx,25,5);wheel(rwx,24.5,7);
  B(fwx+8,y+12,zc-12,rwx-4,y+30,zc+12,mat(0x555a60,{metalness:.6}),bike);
@@ -371,6 +373,15 @@ const bike=G.bike=grp('bike');
  B(fwx-15,y,zc-4,fwx+3,y+14,zc+4,mat(0x2a2a2a),bike);                                     // bolt-down wheel chock on E-track
 }
 
+// ---- Left-wall cabinets: 2 x Hampton Bay KW3630-UF wall cabinets (36 W x 12 D x 30 H) used as 12"-deep bases on a 3-1/2" 2x4 plinth,
+//      3/4" ply top at 34-1/4". Start 26" aft of the bed front so the under-bed drawers + nightstand still open; stop 8" short of the entry door.
+{const zl=-(zi-tw),y=yF,a=X0+P.bedW+26,b=a+72,cab=mat(0xf3f1ec),door=mat(0xe4dfd5),hnd=mat(0x2b2b2b,{metalness:.6});
+ B(a,y,zl,b,y+3.5,zl+9.5,M.ply,kit);                                                     // recessed 2x4 toe-kick plinth
+ for(const[x0,w]of[[a,36],[a+36,36]]){B(x0,y+3.5,zl,x0+w,y+33.5,zl+11.25,cab,kit);
+  for(const d of[0,w/2])B(x0+d+.1,y+3.6,zl+11.25,x0+d+w/2-.1,y+33.4,zl+12,door,kit);
+  for(const d of[w/2-2.5,w/2+1.5])B(x0+d,y+27,zl+12,x0+d+1,y+31,zl+12.8,hnd,kit);}
+ B(a,y+33.5,zl,b,y+34.25,zl+12.75,M.ply,kit);                                            // 3/4" ply top, 3/4" overhang
+}
 // ---- Under-bed front: head-side column = 2 clothes drawers (Knape & Vogt KV8400 BRV22 slides) + pull-out nightstand;
 //      shower-side column = hinged storage door into a deep bin that runs back to the systems bay and into the corner behind the shower ----
 // (the right third sits behind the shower, so it is a removable access panel instead of drawers)
@@ -525,7 +536,7 @@ const el=G.elec=grp('elec');
  W([[cx+42.5,yF+12,cav],[cx+42.5,yF+44,cav]],K);                                                   // kitchen counter GFCI #2 (same 20 A circuit)
  W([[x0+38,yF+20,-cav],[x0+31.5,yF+20,-cav],[x0+31.5,yF+11.5,-cav],[x0+31.5,yF+11.5,cav],[x0+31.5,yF+13.5,cav],[cx+44,yF+13.5,cav],[cx+44,yF+20,cav]],0x7a4a1e); // cooktop: dedicated 20 A, 12 AWG
  W([[x0+38,yF+22,-cav],[x0+30.5,yF+22,-cav],[x0+30.5,yF+13,-cav],[x0+30.5,yF+13,cav],[x0+30.5,yF+15,cav],[cx-12,yF+15,cav],[cx-12,yF+70,cav]],0x5b2a86); // microwave: dedicated 20 A, 12 AWG
- W([[x0+38,yF+17,-cav],[x0+170,yF+17,-cav],[x0+170,yF+18,-cav]],K);                       // general 15 A: bed + garage outlets
+ W([[x0+38,yF+17,-cav],[x0+170,yF+17,-cav],[x0+170,yF+40,-cav]],K);                       // general 15 A: bed + garage outlet (above the left cabinet top)
  W([[x0+38,yF+18.5,-cav],[x0+34.5,yF+18.5,-cav],[x0+34.5,yF+10.5,-cav],[x0+34.5,yF+10.5,cav],[x0+38,yF+10.5,cav],[x0+38,yF+67,cav]],K); // general 15 A branch: under the bed floor to the TV outlet
  W([[x0+20,yF+12,-cav],[x0+20,yF+57,-cav]],K);
  W([[x0+20,yF+12,-cav],[x0+30,yF+12,-cav]],K);   // bed outlet feed
@@ -645,7 +656,8 @@ L('Clothes drawers',xF+tw+P.bedW,yF+38,-30);
 L('Storage door → corner bin',xF+tw+P.bedW,yF+38,2);
 L('TV outlet (foot of bed)',xF+tw+38,yF+80,zi-tw-4);
 L('Porta Potti 565E (drawer)',CX+P.ctrL-10,yF+24,zi-tw-30);
-L('Gold Wing lane',X0+150,yF+50,-zi+tw+21);
+L('Gold Wing lane (centre)',X0+150,yF+50,-6.8);
+L('12″ left cabinets',X0+P.bedW+62,yF+38,-zi+tw+6);
 L('Induction cooktop',xF+tw+P.bedW+P.kOff+24.6+44,yF+42,zi-tw-12);
 L('Fridge',xF+tw+P.bedW+50,yF+64,zi-tw-14);
 L('Kitchen 74″',xF+tw+P.bedW+100,yF+40,zi-tw-12);

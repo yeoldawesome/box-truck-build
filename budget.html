@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Box Truck Budget</title>
 <style>
-   LAYOUT: full-bleed 3D view, spec/toggle panel overlaid (stacks below on phones). */
 :root{color-scheme:light dark;--bg:light-dark(#e9edf1,#0e1319);--ink:light-dark(#121820,#e6ecf2);--mut:light-dark(#566270,#94a2b0);--pan:light-dark(#ffffffee,#161d26ee);--line:light-dark(#d3d9e0,#26303b);--acc:#ff7a1a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
@@ -24,6 +23,7 @@ input[type=search]{width:100%;min-height:40px;padding:0 12px;border-radius:8px;b
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{position:sticky;top:0;background:var(--pan);text-align:left;padding:8px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap}
 td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+a{color:var(--acc)}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 tr.cat td{font-weight:700;background:color-mix(in srgb,var(--acc) 10%,transparent)}
 tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
@@ -53,20 +53,24 @@ const parse=t=>{const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){
  if(f||r.length){r.push(f);rows.push(r)}return rows};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
-let D=[],TOT=[];
+let D=[],TOT=[],I={};const g=(x,k)=>I[k]==null?'':(x[I[k]]||'');
+const safe=u=>/^https:\/\//.test(u)?u:'';
 const draw=()=>{const q=document.getElementById('q').value.trim().toLowerCase(),cats={};
- const rows=D.filter(x=>!q||x.slice(0,3).concat(x[9]).join(' ').toLowerCase().includes(q));
+ const rows=D.filter(x=>!q||[x[0],x[1],x[2],g(x,'Price basis'),g(x,'Store')].join(' ').toLowerCase().includes(q));
  for(const x of rows){(cats[x[0]]=cats[x[0]]||[]).push(x)}
- let h='<thead><tr><th>Item</th><th>Model / spec</th><th class="n">Qty</th><th class="n">Unit low</th><th class="n">Unit high</th><th class="n">Total low</th><th class="n">Total high</th><th>Basis</th></tr></thead><tbody>';
- for(const[c,xs]of Object.entries(cats)){const lo=xs.filter(x=>!x[10]).reduce((a,x)=>a+ +x[7],0),hi=xs.filter(x=>!x[10]).reduce((a,x)=>a+ +x[8],0);
+ const st=I['Store']!=null;
+ let h=`<thead><tr><th>Item</th><th>Model / spec</th><th class="n">Qty</th><th class="n">Unit low</th><th class="n">Unit high</th><th class="n">Total low</th><th class="n">Total high</th><th>${st?'Where to buy':'Basis'}</th></tr></thead><tbody>`;
+ for(const[c,xs]of Object.entries(cats)){const req=xs.filter(x=>!g(x,'Optional?')),lo=req.reduce((a,x)=>a+ +x[7],0),hi=req.reduce((a,x)=>a+ +x[8],0);
   h+=`<tr class="cat"><td colspan="5">${esc(c)}</td><td class="n">${$(lo)}</td><td class="n">${$(hi)}</td><td></td></tr>`;
-  for(const x of xs)h+=`<tr><td>${esc(x[1])}${x[10]?` <em>(${esc(x[10])})</em>`:''}${x[11]?`<div class="mut">${esc(x[11])}</div>`:''}</td><td>${esc(x[2])}</td><td class="n">${esc(x[3])} ${esc(x[4])}</td><td class="n">${$(x[5])}</td><td class="n">${$(x[6])}</td><td class="n">${$(x[7])}</td><td class="n">${$(x[8])}</td><td class="mut">${esc(x[9])}</td></tr>`}
+  for(const x of xs){const o=g(x,'Optional?'),n=g(x,'Notes'),b=g(x,'Price basis'),s=g(x,'Store'),l=safe(g(x,'Link'));
+   const buy=st?`${l?`<a href="${esc(l)}" target="_blank" rel="noopener">${esc(s||'Link')}</a>`:esc(s)}<div class="mut">${esc(b)}</div>`:`<span class="mut">${esc(b)}</span>`;
+   h+=`<tr><td>${esc(x[1])}${o?` <em>(${esc(o)})</em>`:''}${n?`<div class="mut">${esc(n)}</div>`:''}</td><td>${esc(x[2])}</td><td class="n">${esc(x[3])} ${esc(x[4])}</td><td class="n">${$(x[5])}</td><td class="n">${$(x[6])}</td><td class="n">${$(x[7])}</td><td class="n">${$(x[8])}</td><td>${buy}</td></tr>`}}
  if(!q)for(const t of TOT)h+=`<tr class="tot"><td colspan="5">${esc(t[0])}</td><td class="n">${$(t[7])}</td><td class="n">${$(t[8])}</td><td></td></tr>`;
  document.getElementById('t').innerHTML=h+'</tbody>';};
-(async()=>{for(const u of SRC){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const rows=parse(await r.text());
+(async()=>{for(const u of SRC){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const rows=parse(await r.text());I={};rows[0].forEach((k,i)=>I[k]=i);
   D=rows.slice(1).filter(x=>x.length>8&&x[1]&&!/^TOTAL/.test(x[0]));TOT=rows.filter(x=>/^TOTAL/.test(x[0]||''));
   const req=TOT[0],cats=new Set(D.map(x=>x[0].split(' - ')[0].split(' (')[0]));
-  document.getElementById('sum').innerHTML=`<div class="card"><b>${$(req[7])} – ${$(req[8])}</b><span>Total, parts (DIY)</span></div><div class="card"><b>${D.length}</b><span>line items</span></div><div class="card"><b>${cats.size}</b><span>categories</span></div>`;
+  document.getElementById('sum').innerHTML=`<div class="card"><b>${$(req[7])} – ${$(req[8])}</b><span>Total, parts (DIY)</span></div><div class="card"><b>${D.length}</b><span>line items</span></div>${I['Link']!=null?`<div class="card"><b>${D.filter(x=>/^Listing/.test(g(x,'Price basis'))).length}</b><span>priced from a live listing</span></div>`:''}<div class="card"><b>${cats.size}</b><span>categories</span></div>`;
   const f=rows.find(x=>/^Excludes/.test(x[0]||''));document.getElementById('foot').textContent=f?f[0]:'';
   document.getElementById('dl').href=u;draw();return}catch(e){}}
  document.getElementById('t').innerHTML=`<tbody><tr><td>Couldn't load the budget. <a href="${GH}">Open it on GitHub</a>.</td></tr></tbody>`;document.getElementById('dl').href=GH;})();

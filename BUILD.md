@@ -58,7 +58,7 @@ Seal every cut with sealant + butyl tape; foam the gaps after the frame/door goe
 
 ### 5 — Framing
 1. Cab wall, then side walls: bottom plate, studs, top plate (front zone) / cap plate (rear door-track zone), window/door jambs, headers, sills, cripples. Use the cut list below.
-2. **Blocking** before panelling: upper cabinets (right wall, 67–88″), mini-split head mount (cab wall top), bed ledgers, counter cleat (34½″), toilet tray / drawer slides, battery hold-downs, E-track.
+2. **Blocking** before panelling: upper cabinets (right wall, 67–88″), mini-split head mount (cab wall top), bed ledgers, counter cleat (34½″), left-wall cabinet cleat (left wall, 102–174″ from the cab wall face, 30–33″ up), toilet tray / drawer slides, battery hold-downs, E-track.
 3. Ceiling 2×2 joists across, 16″ o.c., starting at the cab wall.
 4. Build the **shower platform** (7″) and **fridge plinth** (3″) now so the drains can go in.
 
@@ -86,6 +86,7 @@ Ceiling first (planks lengthwise), then walls (vertical). In the rear track zone
 1. Set the one-piece shower on its platform (per the manufacturer), connect valve + drain.
 2. Fridge on its plinth (strap it to blocking), microwave cubby, IKEA base cabinets, KARLBY counter cut to 72″ with sink and cooktop cut-outs, faucet, uppers (tops 1½″ below the stowed roll-up door), LED strip.
 3. Girard into the sink base + exterior door; toilet tray on lock-in/out slides.
+4. Left-wall cabinets (bike side): 2×4 plinth on edge (3½″, set back 2½″ for a toe-kick) from 102″ to 174″ aft of the cab wall face; screw 2 × Hampton Bay KW3630-UF (36 × 12 × 30) to it and through their back rails into the wall blocking; ¾″ ply top 72″ × 12¾″ (top at 34¼″). Check the bike first: centred, it should clear the counter front and the cabinet doors by ≈ 6″ each side.
 
 ### 11 — Mini split + solar
 1. Indoor head on the cab wall, condenser on its bracket on the box front; HVAC tech to vacuum and charge-check.
@@ -184,6 +185,8 @@ See **Solar wiring** below for the strings, breakers and wire sizes.
 | Toilet bay front | ¾″ ply/door | 18″ × 33½″ | 1 |
 | Countertop | IKEA KARLBY | cut to 72″ | 1 |
 | Cooktop cut-out | — | 14¼″ × 22″ | 1 |
+| Left cabinet plinth | 2×4 on edge | 72″ / 6″ returns | 2 / 3 |
+| Left cabinet top | ¾″ ply | 72″ × 12¾″ | 1 |
 
 ### Panelling (5/16″ pine T&G)
 Walls ≈ 94⅞″ tall planks (87½″ in the rear track zone), ceiling planks lengthwise; ≈ 510 sq ft incl. 10 % waste.

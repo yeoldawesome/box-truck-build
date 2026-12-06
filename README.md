@@ -148,7 +148,7 @@ Labels are off by default; **Doors** hides the entry door and the roll-up door; 
 
 ## Layout
 
-Cab end: sideways **king** bed with 2 clothes drawers, a pull-out nightstand, a storage door into a deep corner bin and a systems bay underneath. **Right side**, front to back: shower (grey tank below) → 8 cu ft fridge on a 3″ plinth (microwave above) → 72″ counter to the rear doors (sink under the window, induction cooktop, toilet drawer in the last 18″ bay — the counter over it is prep space). **Left side**: 42″ × ≈ 137″ lane for the Gold Wing, loading through the rear roll-up door; entry door near the rear, opening into the lane.
+Cab end: sideways **king** bed with 2 clothes drawers, a pull-out nightstand, a storage door into a deep corner bin and a systems bay underneath. **Right side**, front to back: shower (grey tank below) → 8 cu ft fridge on a 3″ plinth (microwave above) → 72″ counter to the rear doors (sink under the window, induction cooktop, toilet drawer in the last 18″ bay — the counter over it is prep space). **Centre**: the Gold Wing lane, 49″ between the counter front and two **12″-deep left-wall cabinets** (2 × Hampton Bay 36 × 12 × 30 wall cabinets on a 3½″ plinth, ply top at 34¼″) — ≈ 6″ each side of the 37.2″ bike, lane centre ≈ 7″ left of the box centre. The cabinets start 26″ aft of the bed so the drawers and nightstand still open, and stop 8″ short of the entry door. With the bike in, there's no walkway past it, and the toilet drawer can't slide out. Entry door near the rear, opening beside the bike's rear wheel.
 
 ## Toilet (no plumbing)
 
@@ -199,7 +199,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | 12 V | Bus bars | 2 × Blue Sea 600 A PowerBar + 5 MEGA fuse holders | — | Cab-wall fuse centre |
 | 12 V | Battery monitor | LiTime 500 A battery monitor with shunt | screen ≈ 2.7″ (approx.) | Bed-frame header; shunt at the cab-wall fuse centre |
 | Bath | Cassette toilet (no plumbing) | Thetford Porta Potti 565E | 17.6 H × 15.2 W × 17.7 D | Pull-out tray in the rear counter bay |
-| Garage | Motorcycle | 2003 Honda Gold Wing GL1800 | 103.7 × 37.2 × 57.2, ≈ 900 lb wet | 42″ left lane from the rear doors forward; bolt-down chock on floor E-track + D-rings. |
+| Garage | Motorcycle | 2003 Honda Gold Wing GL1800 | 103.7 × 37.2 × 57.2, ≈ 900 lb wet | Centre lane (49″ between counter and 12″ left cabinets) from the rear doors forward; bolt-down chock on floor E-track + D-rings. |
 | Kitchen | Induction cooktop, 2 burners front/back, 120 V 15 A | True Induction TI-2BN | 15 W × 23 D, cutout 14¼ × 22 | Counter between sink and microwave; plugs into a receptacle in the base cabinet |
 
 ### Power budget (rough)
@@ -269,36 +269,21 @@ Insulated thermal curtain on a ceiling track along the bed's front edge, from th
 
 ## Budget (parts, DIY labour, no truck) — Dec 2026
 
-Line-by-line breakdown (≈ 100 items, qty × unit price, low/high, source): [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv). It adds the propane bits the Girard needs (cylinder, regulator, LP/CO detector), which the summary below rolls into plumbing.
+Line-by-line breakdown (121 items, qty × unit price, store + product link on every line): [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv), or browse it in `budget.html`. **Low = cheapest real listing found (Home Depot, Lowe's, Walmart, Menards, IKEA, eBay, Zoro…), Dec 2026**; high = the next listing, or a range where only an estimate exists (custom shower, used panels/windows/door, small-parts lots). 68 of 121 lines are priced from a live listing. Excludes tax and shipping.
 
-| Item | Low | High | Basis |
+| Group | Low | High | Lines priced from a listing |
 |---|---|---|---|
-| 3 × LiTime 12V 280Ah Plus (840 Ah) | 1,338 | 1,740 | $446–580 ea (LiTime listings) |
-| LiTime 3000 W 12 V inverter charger | 550 | 750 | estimate — check current price |
-| 2 × EPEver Tracer 6415AN MPPT | 472 | 500 | $236–250 ea |
-| 2 bus bars + MEGA holders, Class-T, 5026 block, 2/0 + branch cable | 700 | 1,100 | estimate |
-| Manual main battery switch | 30 | 50 | estimate |
-| LiTime 500 A battery monitor | 100 | 130 | LiTime listing ($99.99 sale) |
-| **Used solar, 4 × ≈400 W** | 160 | 960 | $0.10–0.60/W used-market range |
-| Solar rails/Z-brackets, MC4, roof cable gland | 250 | 450 | estimate |
-| 120 V panel, outlets, NM cable, LED pods, shore inlet | 700 | 1,200 | estimate |
-| Pioneer Quantum Ultra 9k 23 SEER2 mini split | 1,008 | 1,100 | retail listings |
-| HVAC vacuum/charge visit + condenser bracket | 250 | 450 | estimate |
-| GE GPV10FSNSB 12 V fridge | 998 | 998 | retail listing |
-| Girard GSWH-2 | 527 | 650 | retail listings |
-| Fresh tank + Aquajet pump | 600 | 800 | estimate |
-| Grey tank EPI 4692 | 325 | 325 | RecPro |
-| PEX, ABS, fittings, valves | 400 | 700 | estimate |
-| Shower LM3632ASH | 1,200 | 2,000 | estimate |
-| Porta Potti 565E + tray + slides | 290 | 350 | ≈ $190 toilet + estimate |
-| IKEA counter + base/upper cabinets | 900 | 1,400 | estimate |
-| Induction cooktop + microwave | 250 | 400 | estimate |
-| Framing, R-13, polyiso, XPS floor, ply, pine T&G | 2,800 | 3,800 | estimate |
-| Sealants (Sikaflex-221, Eternabond, foam, foil tape) | 100 | 200 | estimate |
-| 2 windows + entry door (**used**, salvage / Marketplace) | 520 | 960 | estimate |
-| King mattress (already owned) | 0 | 0 | — |
-| Bed platform, drawers, storage door, nightstand hardware | 700 | 1,200 | estimate |
-| Misc. hardware, CO/smoke detector, fire extinguisher | 500 | 1,000 | estimate |
-| **Total** | **≈ 15,500** | **≈ 23,500** | |
+| Power | 3,790 | 5,021 | 20 of 27 |
+| Electrical | 841 | 961 | 13 of 20 |
+| HVAC | 1,348 | 1,608 | 2 of 7 |
+| Kitchen | 2,906 | 3,359 | 8 of 12 |
+| Plumbing | 1,779 | 2,161 | 7 of 12 |
+| Propane | 333 | 522 | 2 of 6 |
+| Bath | 1,775 | 2,635 | 3 of 6 |
+| Shell | 3,066 | 3,817 | 8 of 16 |
+| Bed & storage | 634 | 809 | 2 of 8 |
+| Garage | 120 | 150 | 1 of 2 |
+| Safety & misc | 343 | 655 | 1 of 3 |
+| **Total** | **≈ 16,900** | **≈ 21,700** | |
 
 **Remaining savings if needed:** pine T&G → painted ply/beadboard · 120 V electric water heater instead of Girard + propane · smaller fresh tank · DIY ply cabinets · hold used panels to ≤ $0.25/W.
