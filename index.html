@@ -584,11 +584,17 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
   B(Math.min(a[0],b[0])-r,Math.min(a[1],b[1])-r,Math.min(a[2],b[2])-r,Math.max(a[0],b[0])+r,Math.max(a[1],b[1])+r,Math.max(a[2],b[2])+r,m,g);}};
 {const x0=X0,zr=zi-tw,y=yF,cx=CX,sx=x0+P.bedW+1,pipe=pipeTo(plb),cw=zi-P.stud+.45,hwz=zi-.5;
  const CW=0x2f7fd8,HW=0xd8402f,DR=0x6b6f73;
- pipe([[x0+12,y+24,hw],[x0+12,y+24,20],[x0+12,y+17.75,20]],0xbfc4c8,.6);           // exterior fill -> tank
- pipe([[x0+10,y+1.5,27.4],[x0+10,y+1.5,29.4]],CW,.45);                              // tank -> pump
- // cold 3/4": pump -> over the diesel duct -> into right-wall cavity -> along to sink base
- pipe([[x0+12,y+3.5,32],[x0+16,y+3.5,32],[x0+16,y+3.5,cw],[cx+18,y+3.5,cw],[cx+18,y+18,cw],[cx+18,y+18,zr-2],[cx+18,y+33,zr-2]],CW,.45);
+ pipe([[x0+13,y+24,hw],[x0+13,y+24,20],[x0+13,y+18,20]],0xbfc4c8,.6);             // exterior fill -> tank top (Camco TastePURE filter on the fill hose, outside)
+ pipe([[x0+23,y+1.2,25],[x0+23,y+1.2,32],[x0+12,y+1.2,32]],CW,.45);                 // tank outlet (curb-side end, low) -> strainer -> pump
+ // Culligan HF-150A 10" filter housing (5 micron sediment cartridge) on the floor beside the pump, after the pump, before the cold trunk
+ B(x0+1.7,y,36.2,x0+6.3,y+13.5,40.8,mat(0x2f6fb0,{transparent:true,opacity:.85}),plb);
+ // cold 3/4": pump -> filter housing -> into right-wall cavity -> along to sink base
+ pipe([[x0+2,y+2.3,32],[x0+1,y+2.3,32],[x0+1,y+12,32],[x0+1,y+12,37]],CW,.45);
+ pipe([[x0+4,y+12,40.8],[x0+4,y+12,42],[x0+4,y+3.5,42],[x0+4,y+3.5,cw],[cx+18,y+3.5,cw],[cx+18,y+18,cw],[cx+18,y+18,zr-2],[cx+18,y+33,zr-2]],CW,.45);
  pipe([[cx+3,y+3.5,cw],[cx+3,y+3.5,zr-1]],CW);
+ // Waterdrop 10UA drinking-water filter (3.6 x 3.85 x 12.3) in the sink base, front-left, on the cold line to the faucet
+ B(cx+3,y+4,zr-23,cx+6.85,y+16.3,zr-19.4,mat(0xf2f2f2),plb);
+ pipe([[cx+18,y+14,zr-2],[cx+18,y+14,zr-21],[cx+6.85,y+14,zr-21]],CW,.25);         // cold -> filter in (filtered out -> faucet cold)
  // Propane: 20 lb DOT cylinder (≈ 12.25 dia x 18 tall, upright) in a SEALED locker in the sink base, right of the sink drain, under the cooktop.
  // Vapour-tight to the cabin (welded/riveted aluminium, all seams sealed), opened only from OUTSIDE through a gasketed door in the right wall,
  // with a low vent through the locker floor to outside (propane is heavier than air). Two-stage regulator in the locker; ⅜" line through a

@@ -174,6 +174,9 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 |---|---|---|---|---|
 | Water | Fresh tank, 100 gal | Class A Customs T-10000 (≈ $229, Amazon) | 50 × 26 × 18 (rectangular) | Under bed against the cab wall, 50″ side across the box, centred; cleats + straps. Battery row moved back to 27″. Replaces the discontinued EPI 0165W |
 | Water | Pump, 5.3 GPM / 65 psi, variable speed | Remco Aquajet 55AQUAJET-ARV | 10 × 4.84 × 4.55 | Under bed, beside tank |
+| Water | Filter **in** (fill) | Camco TastePURE 40043 KDF/carbon hose filter ($23.38, Home Depot) | ≈ 10 long | On the end of the drinking-water hose every fill — keeps grit/chlorine out of the tank |
+| Water | Filter, whole system (after pump) | Culligan HF-150A 10″ housing ($22.89, Home Depot) + P5 5 µm cartridges | ≈ 4.6 dia × 12.5 | Systems bay floor beside the pump, ball valve each side; every tap gets sediment-filtered water |
+| Water | Filter **out** (drinking) | Waterdrop 10UA under-sink, RF10 cartridge ($44.99, Walmart) | 3.6 × 3.85 × 12.3 | Sink base, front-left, on the faucet cold line — chlorine, taste, lead |
 | Water | Grey tank, 30 gal | Elkhart Plastics EPI 4692 (RecPro RP-4692) | 47½ × 24½ × 8 | Under the shower, outboard of the right frame rail, ≥ 6″ ahead of the rear duals |
 | Water | Water heater, tankless LP, 12 V controls | Girard GSWH-2 (2GWHAM) + door kit | 12½ × 12½ × 15½ | Kitchen sink base, right wall, 13″ × 13″ wall cut-out |
 | Bath | One-piece shower, stock | Aquatic Everyday AcrylX AX3232SH-WP (Home Depot, $639) | 32 × 32 × 72 | Right wall next to bed, boxed in like a closet and **full height for a 6′3″ user**: the stall's walls stop ≈ 70½″ above its pan, so the walls and ceiling above it are lined with white FRP, the opening runs to the ceiling (≈ 81″ clear above the pan), and a 12″ Glacier Bay rain head hangs ≈ 3″ below the ceiling on a drop-ear elbow — its face ≈ 81″ above the pan, ≈ 6″ over your head. Outside: floor-to-ceiling pine end walls, pine kick over the 7″ trap platform, 1×3 casing + crown, rod + full-height curtain. Ships as one piece — fits through the 88″ roll-up door |
@@ -268,7 +271,7 @@ Insulated thermal curtain on a ceiling track along the bed's front edge, from th
 
 ## Budget (parts, DIY labour, no truck) — Dec 2026
 
-Line-by-line breakdown (146 items, qty × unit price, store + product link on every line): [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv), or browse it in `budget.html`. **Low = cheapest real listing found (Home Depot, Lowe's, Walmart, Menards, IKEA, eBay, Zoro…), Dec 2026**; high = the next listing, or a range where only an estimate exists (used panels/windows/door, small-parts lots). 100 of 146 lines are priced from a live listing. Excludes tax and shipping.
+Line-by-line breakdown (151 items, qty × unit price, store + product link on every line): [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv), or browse it in `budget.html`. **Low = cheapest real listing found (Home Depot, Lowe's, Walmart, Menards, IKEA, eBay, Zoro…), Dec 2026**; high = the next listing, or a range where only an estimate exists (used panels/windows/door, small-parts lots). 100 of 146 lines are priced from a live listing. Excludes tax and shipping.
 
 | Group | Low | High | Lines priced from a listing |
 |---|---|---|---|
@@ -276,13 +279,13 @@ Line-by-line breakdown (146 items, qty × unit price, store + product link on ev
 | Electrical | 859 | 920 | 17 of 21 |
 | HVAC | 1,322 | 1,522 | 4 of 7 |
 | Kitchen | 2,710 | 2,893 | 10 of 13 |
-| Plumbing | 1,785 | 1,996 | 14 of 20 |
+| Plumbing | 1,913 | 2,147 | 18 of 25 |
 | Propane | 407 | 507 | 4 of 7 |
 | Bath | 1,345 | 1,466 | 10 of 15 |
 | Shell | 3,241 | 3,866 | 12 of 19 |
 | Bed & storage | 584 | 734 | 5 of 10 |
 | Garage | 120 | 150 | 1 of 2 |
 | Safety & misc | 343 | 645 | 2 of 3 |
-| **Total** | **≈ 16,500** | **≈ 19,700** | |
+| **Total** | **≈ 16,600** | **≈ 19,900** | |
 
 **Remaining savings if needed:** pine T&G → painted ply/beadboard · 120 V electric water heater instead of Girard + propane · DIY ply cabinets · hold used panels to ≤ $0.25/W.
