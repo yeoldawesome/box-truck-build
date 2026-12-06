@@ -91,24 +91,26 @@ module bed() {
 
 module systems() {
   x0 = xF + tw;  zr = zi - tw;  y = yF;
-  color("WhiteSmoke") blk(x0, -54.75/2, y, x0+21.75, 54.75/2, y+17.75);          // EPI 0165W 86 gal fresh tank
-  color("Black")      blk(x0+2, 54.75/2+2, y, x0+12, 54.75/2+6.84, y+4.55);       // Remco Aquajet 55AQUAJET-ARV
+  color("WhiteSmoke") blk(x0, -25, y, x0+26, 25, y+18);                           // Class A Customs T-10000 100 gal fresh tank (50 x 26 x 18), centred on the cab wall
+  color("Black")      blk(x0+2, 29.7, y, x0+12, 34.55, y+4.55);                    // Remco Aquajet 55AQUAJET-ARV, floor beside the tank (curb side)
   for (i = [0:2]) let(bz = -32.3+i*21.55) color("DarkSlateGray")
-    blk(x0+22.5, bz, y, x0+31.95, bz+20.55, y+8.58);                              // LiTime 12V 280Ah x3 (row behind tank)
+    blk(x0+27, bz, y, x0+36.45, bz+20.55, y+8.58);                                // LiTime 12V 280Ah x3 (row 1" behind the tank)
+  color("Tan", 0.6) blk(x0+26.5, -40, y+10.25, x0+37, 40, y+11);                   // 3/4" ply battery lid
   color("SteelBlue") {
     for (mx = [9, 19.3]) blk(x0+mx, -zr, y+14, x0+mx+9.29, -zr+4.69, y+27.39);   // EPEver Tracer 6415AN x2
     blk(x0, -38.5, y+10, x0+7.09, -31.22, y+26.54);  // on cab wall                            // LiTime 3000 W inverter charger
   }
-  color("Tan") blk(x0+bedW-23, -zr, y, x0+bedW, zr-32, y+35.5);                  // 5 clothes drawers + pull-out nightstand (top-left, Accuride 9308E)
+  color("Tan") blk(x0+bedW-23, -zr, y, x0+bedW, zr-32, y+35.5);                  // 5 clothes drawers + pull-out nightstand (top-left, Accuride 3608)
   color("DimGray") blk(65.7, sillGap/2+3, -2, 113.2, sillGap/2+27.5, 6);              // 30 gal grey tank EPI 4692, under the shower, outboard right rail
-  sx = x0 + bedW + 1;                                                             // Laurel Mountain LM3632ASH shower
+  sx = x0 + bedW + 1;                                                             // Aquatic AX3232SH-WP 32x32x72 one-piece stall, centred in the 36" bay on a 7" platform
   color("BurlyWood") blk(sx, zr-32, y, sx+36, zr, y+7);
   color("White") difference() {
-    blk(sx, zr-32, y+7, sx+36, zr, y+7+84);
-    blk(sx+1, zr-32-1, y+7+7.75, sx+35, zr-1, y+7+84+1);
+    blk(sx+2, zr-32, y+7, sx+34, zr, y+7+72);
+    blk(sx+3, zr-32-1, y+7+1, sx+33, zr-1, y+7+72+1);
   }
-  fx = x0 + bedW + 38;                                                            // Dometic DMC4081 8 cu ft fridge
-  color("Silver") blk(fx, zr-27.5, y, fx+23.62, zr, y+53.54);
+  color("Gainsboro", 0.5) blk(sx+2, zr-32, y+7+72, sx+34, zr, yCeil - tc);         // FRP above the stall lip to the ceiling (full-height shower)
+  fx = x0 + bedW + 38;                                                            // Galanz GLR10TS5F 10 cu ft 120 V top freezer on a 3" plinth
+  color("Silver") blk(fx, zr-25.7, y+3, fx+23.6, zr, y+62.7);
   cx = fx + 24.6;  ctrL = 72;                                                     // base cabinets + IKEA KARLBY cut to 72"
   color("Linen") blk(cx, zr-24.625, y, cx+ctrL, zr, y+34.5);
   color("Peru")  blk(cx, zr-25.625, y+34.5, cx+ctrL, zr, y+36);
@@ -119,8 +121,12 @@ module systems() {
   color("LightBlue", 0.4) blk(cx+5, zr, y+41, cx+35, extW/2, y+61);                // 30x20 window over sink
   color("LightBlue", 0.4) blk(x0+28, -extW/2, y+58, x0+58, -zr, y+78);            // 30x20 window over bed (left)
   color("White") blk(x0+182, -extW/2, y, x0+206, -zr, y+72);                        // Lippert 24x72 entry door (rear, opens into bike lane)
-  color("DarkSlateGray") blk(cx+39, 30, y, cx+51.25, 34.78, y+4.85);             // Webasto Air Top 2000 STC (under cooktop)
-  color("SteelBlue") blk(x0, -23.5, y+22, x0+3.2, -0.7, y+28.7);                   // 2x Victron Lynx Distributor (DC fuse centre)
+  color("SteelBlue") blk(x0, -25, y+20, x0+2.5, 9, y+36);                           // DC fuse centre on the cab wall: Class-T, battery switch, shunt, Blue Sea bus bars + MEGA fuses, 5026 block
+  // left-wall cabinets: 2 x Hampton Bay KW3630-UF as 12" bases (top 34.25) + 2 uppers, 26" aft of the bed front
+  la = x0 + bedW + 26;
+  color("Linen") { blk(la, -zr, y, la+72, -zr+12.75, y+34.25);
+                   blk(la, -zr, yDeck+doorH-1.5-30, la+72, -zr+12, yDeck+doorH-1.5); }
+  color("LightCyan", 0.6) blk(x0+bedW+6, -zr, y+36, x0+bedW+20, -zr+0.25, y+84);     // 14 x 48 mirror
   color("Gray") blk(cx+1, zr-15.5, y, cx+13.5, zr, y+12.5);                       // Girard GSWH-2 in sink base
   color("Black") blk(cx+37, zr-24, y+36, cx+52, zr-1, y+36.3);                     // True Induction TI-2BN cooktop
   // Thetford Porta Potti 565E (17.6 H x 15.2 W x 17.7 D) on a pull-out tray in the last 18" counter bay

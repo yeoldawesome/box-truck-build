@@ -207,8 +207,9 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | 9k 23 SEER2 mini split via inverter (≈ 250–450 W avg — estimate) | ≈ 25–40 A | 10 (night) | 250–400 |
 | …same, with the **bed curtain closed** (cooling only the ≈ 195 cu ft bed nook — estimate) | ≈ 15–25 A | 10 | 150–250 |
 | Galanz 120 V fridge via inverter (≈ 292 kWh/yr rated, hot box + inverter loss — estimate) | ≈ 3.5–4.5 A | 24 | ≈ 85–110 |
+| Inverter idle (on 24/7 for the fridge + mini split, ≈ 20–30 W — estimate) | ≈ 1.7–2.5 A | 24 | ≈ 40–60 |
 | Pump, lights, fans, water heater, phones | — | — | ≈ 50 |
-| **Total** | | | **≈ 515–685 Ah on a hot Arizona night cooling the whole box; ≈ 275–400 with the bed curtain closed; ≈ 125–150 without A/C** |
+| **Total** | | | **≈ 425–620 Ah on a hot Arizona night cooling the whole box; ≈ 325–470 with the bed curtain closed; ≈ 175–220 without A/C** |
 
 ≈ 2,000 W of used solar ≈ 380–600 Ah/day in good sun (used panels often make ~10–15 % under their label); no alternator charging (removed to save cost) — top up on shore power if you get a run of cloudy days.
 
