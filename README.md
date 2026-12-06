@@ -80,7 +80,7 @@ The inverter charger passes shore power through to all 120 V outlets and charges
 
 ## Plumbing
 
-- **Supply:** exterior gravity/city fill (right wall) → 95 gal tank → Remco Aquajet → inline filter → ¾″ PEX cold trunk into the right-wall stud cavity (behind the paneling, room side of the insulation) → stub-outs to the shower valve and into the sink base. ½″ branches: cold to the Girard inlet and the shower valve; hot from the Girard to the shower valve and sink. Keep supply lines on the interior side of the insulation to avoid freezing.
+- **Supply:** exterior gravity/city fill (right wall) → 100 gal tank → Remco Aquajet → inline filter → ¾″ PEX cold trunk into the right-wall stud cavity (behind the paneling, room side of the insulation) → stub-outs to the shower valve and into the sink base. ½″ branches: cold to the Girard inlet and the shower valve; hot from the Girard to the shower valve and sink. Keep supply lines on the interior side of the insulation to avoid freezing.
 - **Drains:** the 30 gal grey tank sits directly under the shower. Shower → P-trap inside the 7″ platform → straight down into the tank. Sink → P-trap + Oatey Sure-Vent AAV → forward along the base toe-kick, under the fridge (on a 3″ plinth) → wye into the shower drain inside the platform, ¼″/ft fall.
 - **Fittings:** PEX-A (Uponor/SharkBite) or PEX-B with crimp rings; ¾″ trunk keeps the 5.3 GPM pump from being choked.
 
@@ -163,7 +163,7 @@ Cab end: sideways **king** bed with 2 clothes drawers, a pull-out nightstand, a 
 
 | Zone (from cab wall) | Contents |
 |---|---|
-| 0–22″ | 95 gal fresh tank (center, 2¾″ curb-side), fill (right); Aquajet pump behind the tank, curb side; cab wall: inverter charger |
+| 0–26″ | 100 gal fresh tank (centered); Aquajet pump beside it, curb side, fill (right); cab wall: inverter charger |
 | 22–37″ | 3 × LiTime 280 Ah across the box under a ¾″ ply lid; left wall: MPPTs, 120 V breaker panel |
 | 37–76″ | **Head-side column** (street side): 2 clothes drawers (≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides + top slot = pull-out nightstand/table (¾″ ply top with lip, Accuride 9308E 22″ lock-in/lock-out slides, 20″ travel). **Shower-side column**: full-height hinged door (≈ 26″ × 31″, piano hinge + RV push-latch) into one open bin ≈ 59″ wide × 39″ deep × 31″ high — back to the systems-bay wall at 37″ and across into the corner behind the shower. |
 
@@ -173,7 +173,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 
 | System | Item | Model | Size (in) | Where |
 |---|---|---|---|---|
-| Water | Fresh tank, 95 gal | Ronco RV66W ($530 + $25 fittings, NTO Tank) | 67 × 22 × 16 (rectangular) | Under bed against the cab wall, long side across the box, 2¾″ to the curb side to clear the inverter; cleats + straps. Replaces the discontinued EPI 0165W |
+| Water | Fresh tank, 100 gal | Class A Customs T-10000 (≈ $229, Amazon) | 50 × 26 × 18 (rectangular) | Under bed against the cab wall, 50″ side across the box, centred; cleats + straps. Battery row moved back to 27″. Replaces the discontinued EPI 0165W |
 | Water | Pump, 5.3 GPM / 65 psi, variable speed | Remco Aquajet 55AQUAJET-ARV | 10 × 4.84 × 4.55 | Under bed, beside tank |
 | Water | Grey tank, 30 gal | Elkhart Plastics EPI 4692 (RecPro RP-4692) | 47½ × 24½ × 8 | Under the shower, outboard of the right frame rail, ≥ 6″ ahead of the rear duals |
 | Water | Water heater, tankless LP, 12 V controls | Girard GSWH-2 (2GWHAM) + door kit | 12½ × 12½ × 15½ | Kitchen sink base, right wall, 13″ × 13″ wall cut-out |
@@ -276,13 +276,13 @@ Line-by-line breakdown (146 items, qty × unit price, store + product link on ev
 | Electrical | 859 | 920 | 17 of 21 |
 | HVAC | 1,322 | 1,522 | 4 of 7 |
 | Kitchen | 3,291 | 3,534 | 10 of 13 |
-| Plumbing | 2,086 | 2,277 | 15 of 20 |
+| Plumbing | 1,785 | 1,996 | 14 of 20 |
 | Propane | 407 | 507 | 4 of 7 |
 | Bath | 1,417 | 1,538 | 10 of 15 |
 | Shell | 3,241 | 3,866 | 12 of 19 |
 | Bed & storage | 655 | 805 | 5 of 10 |
 | Garage | 120 | 150 | 1 of 2 |
 | Safety & misc | 343 | 645 | 2 of 3 |
-| **Total** | **≈ 17,500** | **≈ 20,800** | |
+| **Total** | **≈ 17,200** | **≈ 20,500** | |
 
 **Remaining savings if needed:** pine T&G → painted ply/beadboard · 120 V electric water heater instead of Girard + propane · DIY ply cabinets · hold used panels to ≤ $0.25/W.
