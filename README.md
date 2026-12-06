@@ -178,7 +178,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Water | Pump, 5.3 GPM / 65 psi, variable speed | Remco Aquajet 55AQUAJET-ARV | 10 × 4.84 × 4.55 | Under bed, beside tank |
 | Water | Grey tank, 30 gal | Elkhart Plastics EPI 4692 (RecPro RP-4692) | 47½ × 24½ × 8 | Under the shower, outboard of the right frame rail, ≥ 6″ ahead of the rear duals |
 | Water | Water heater, tankless LP, 12 V controls | Girard GSWH-2 (2GWHAM) + door kit | 12½ × 12½ × 15½ | Kitchen sink base, right wall, 13″ × 13″ wall cut-out |
-| Bath | One-piece shower, 84″ | Laurel Mountain Sawatch LM3632ASH (Lowe's) | 36 × 32 × 84 | Right wall next to bed, 7″ trap platform |
+| Bath | One-piece shower, stock | Aquatic Everyday AcrylX AX3232SH-WP (Home Depot, $639) | 32 × 32 × 72 | Right wall next to bed, centred in the 36″ bay with 2″ fillers; 7″ trap platform; ≈ 14″ soffit above. Ships as one piece — fits through the 88″ roll-up door |
 | Kitchen | 12 V DC fridge, 9.8 cu ft, top freezer | GE GPV10FSNSB (≈ $998) | 23⅝ W × 25¼ D × 59½ H | Right side behind the shower on a 3″ plinth; microwave cubby above |
 | Kitchen | Countertop | IKEA KARLBY oak (98⅜″ slab), cut to 72″ | 72 × 25⅝ × 1½ | Sink under the window + induction cooktop + toilet bay (prep on top) |
 | Kitchen | Upper cabinets | IKEA SEKTION 24×15×15 (over microwave cubby) + 36×15×30 + 18×15×30 | 78″ run | Flush to ceiling from over the fridge to the counter end; add RV positive latches |
@@ -269,7 +269,7 @@ Insulated thermal curtain on a ceiling track along the bed's front edge, from th
 
 ## Budget (parts, DIY labour, no truck) — Dec 2026
 
-Line-by-line breakdown (121 items, qty × unit price, store + product link on every line): [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv), or browse it in `budget.html`. **Low = cheapest real listing found (Home Depot, Lowe's, Walmart, Menards, IKEA, eBay, Zoro…), Dec 2026**; high = the next listing, or a range where only an estimate exists (custom shower, used panels/windows/door, small-parts lots). 68 of 121 lines are priced from a live listing. Excludes tax and shipping.
+Line-by-line breakdown (121 items, qty × unit price, store + product link on every line): [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv), or browse it in `budget.html`. **Low = cheapest real listing found (Home Depot, Lowe's, Walmart, Menards, IKEA, eBay, Zoro…), Dec 2026**; high = the next listing, or a range where only an estimate exists (used panels/windows/door, small-parts lots). 69 of 121 lines are priced from a live listing. Excludes tax and shipping.
 
 | Group | Low | High | Lines priced from a listing |
 |---|---|---|---|
@@ -279,11 +279,11 @@ Line-by-line breakdown (121 items, qty × unit price, store + product link on ev
 | Kitchen | 2,906 | 3,359 | 8 of 12 |
 | Plumbing | 1,779 | 2,161 | 7 of 12 |
 | Propane | 333 | 522 | 2 of 6 |
-| Bath | 1,775 | 2,635 | 3 of 6 |
+| Bath | 1,214 | 1,304 | 4 of 6 |
 | Shell | 3,066 | 3,817 | 8 of 16 |
 | Bed & storage | 634 | 809 | 2 of 8 |
 | Garage | 120 | 150 | 1 of 2 |
 | Safety & misc | 343 | 655 | 1 of 3 |
-| **Total** | **≈ 16,900** | **≈ 21,700** | |
+| **Total** | **≈ 16,400** | **≈ 20,400** | |
 
 **Remaining savings if needed:** pine T&G → painted ply/beadboard · 120 V electric water heater instead of Girard + propane · smaller fresh tank · DIY ply cabinets · hold used panels to ≤ $0.25/W.

@@ -302,14 +302,16 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
  B(gx,-2,P.sillGap/2+3,gx+47.5,6,P.sillGap/2+27.5,mat(0x8a8f94),sys);
   // dump: 1-1/2" valve at the tank's rear corner -> 3" bayonet at the curb side, just ahead of the rear wheels
   const m=mat(0x6b6f73);B(gx+44,-1.5,P.sillGap/2+27.5,gx+47,1.5,hw-2,m,sys);B(gx+43.5,-2,hw-5,gx+47.5,2,hw-3.5,mat(0x222222),sys);}
- // Laurel Mountain Sawatch LM3632ASH one-piece shower, 36 w x 32 d x 84 h, on a 7" plumbing platform, right wall, opening to aisle
- const sx=x0+P.bedW+1,sh=84,pl=7,sw=36,sd=32,t=1,wh=mat(0xf7f7f5,{roughness:.25});
+ // Aquatic Everyday AcrylX AX3232SH-WP one-piece shower (stock, Home Depot), 32 w x 32 d x 72 h, centred in the 36" bay
+ // (2" filler + trim each side, drain stays at bay centre) on a 7" plumbing platform, right wall, opening to aisle
+ const sx=x0+P.bedW+1,sh=72,pl=7,sw=36,sd=32,t=1,wh=mat(0xf7f7f5,{roughness:.25}),s0=sx+2,s1=sx+sw-2;
  B(sx,y,zr-sd,sx+sw,y+pl,zr,M.ply,shw);                                   // platform (houses P-trap)
  const yb=y+pl;
- B(sx,yb,zr-sd,sx+sw,yb+7.75,zr,wh,shw);                                  // base / threshold
- B(sx,yb,zr-t,sx+sw,yb+sh,zr,wh,shw);                                     // back wall
- B(sx,yb,zr-sd,sx+t,yb+sh,zr,wh,shw);B(sx+sw-t,yb,zr-sd,sx+sw,yb+sh,zr,wh,shw); // side walls
- B(sx,yb+sh,zr-sd,sx+sw,yF+finH,zr,M.fur,shw);                            // trim header to ceiling
+ B(s0,yb,zr-sd,s1,yb+5,zr,wh,shw);                                        // base / threshold
+ B(s0,yb,zr-t,s1,yb+sh,zr,wh,shw);                                        // back wall
+ B(s0,yb,zr-sd,s0+t,yb+sh,zr,wh,shw);B(s1-t,yb,zr-sd,s1,yb+sh,zr,wh,shw); // side walls
+ for(const x of[sx,s1])B(x,yb,zr-sd,x+2,yb+sh,zr-sd+.75,M.fur,shw);       // 2" filler strips + trim either side
+ B(sx,yb+sh,zr-sd,sx+sw,yF+finH,zr,M.fur,shw);                            // header / soffit to ceiling (≈ 14")
 }
 
 // ---- Kitchen (right side, behind shower): GE GPV10FSNSB 12 V fridge + IKEA KARLBY 72" counter with sink ----

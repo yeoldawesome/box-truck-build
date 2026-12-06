@@ -83,7 +83,7 @@ Ceiling first (planks lengthwise), then walls (vertical). In the rear track zone
 4. Bed curtain track along the bed's front edge.
 
 ### 10 — Bathroom & kitchen
-1. Set the one-piece shower on its platform (per the manufacturer), connect valve + drain.
+1. Set the Aquatic AX3232SH-WP one-piece shower (32 × 32) on its platform, centred in the 36″ bay (2″ filler + trim each side), screw its flanges to the studs per Aquatic's instructions, connect valve + drain. Frame a soffit over it to the ceiling.
 2. Fridge on its plinth (strap it to blocking), microwave cubby, IKEA base cabinets, KARLBY counter cut to 72″ with sink and cooktop cut-outs, faucet, uppers (tops 1½″ below the stowed roll-up door), LED strip.
 3. Girard into the sink base + exterior door; toilet tray on lock-in/out slides.
 4. Left-wall cabinets (bike side): 2×4 plinth on edge (3½″, set back 2½″ for a toe-kick) from 102″ to 174″ aft of the cab wall face; screw 2 × Hampton Bay KW3630-UF (36 × 12 × 30) to it and through their back rails into the wall blocking; ¾″ ply top 72″ × 12¾″ (top at 34¼″). Check the bike first: centred, it should clear the counter front and the cabinet doors by ≈ 6″ each side.
@@ -179,6 +179,7 @@ See **Solar wiring** below for the strings, breakers and wire sizes.
 | Part | Material | Size | Qty |
 |---|---|---|---|
 | Shower platform top | ¾″ ply | 36″ × 32″ | 1 |
+| Shower fillers | ¾″ pine | 2″ × 72″ | 2 |
 | Shower platform frame | 2×8 ripped to 6¼″ | 36″ / 30½″ | 2 / 3 |
 | Fridge plinth | 2×4 ripped to 3″ | 25¼″ / 20⅝″ | 2 / 1 |
 | Toilet tray | ¾″ ply | 16¾″ × 23″ + 2 lips 2⅝″ | 1 |
