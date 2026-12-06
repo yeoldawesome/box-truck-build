@@ -129,6 +129,7 @@ const rows=[
  ['Under-bed storage',`${fi(P.bedH-.75-5.5)} at header, ${fi(P.bedH-.75-3.5)} behind`],
  ['Open floor past bed',`${fi(finL-P.bedW)}`],
  ['Under-bed front','2 clothes drawers (≈26″ W × 22″ D × 9″ H) + pull-out nightstand + storage door to a ≈59″ × 39″ × 31″ corner bin'],
+ ['Shower','Aquatic 32 × 32 stall, opening + FRP to the ceiling, rain head ≈ 81″ above the pan'],
  ['Bike lane','Centre, 49″ between 12″ left cabinets and the counter (≈ 6″ each side of the bike)'],
  ['Left cabinets','2 × 36″ W × 12″ D × 30″ H lowers (ply top 34¼″) + 2 matching uppers (bottoms ≈ 57½″)'],
  ['Mirror','48″ × 14″ shatterproof acrylic, left wall between bed and cabinets, facing the shower'],
@@ -311,19 +312,25 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
  B(s0,yb,zr-sd,s1,yb+5,zr,wh,shw);                                        // base / threshold
  B(s0,yb,zr-t,s1,yb+sh,zr,wh,shw);                                        // back wall
  B(s0,yb,zr-sd,s0+t,yb+sh,zr,wh,shw);B(s1-t,yb,zr-sd,s1,yb+sh,zr,wh,shw); // side walls
- // Boxed in as a closet: floor-to-ceiling pine end walls (2x2 frame + 5/16" T&G both faces), a pine header to the ceiling,
- // a pine kick over the platform, 1x3 casing round the opening, chrome curtain rod + curtain. Fridge-side wall closes the 1" gap.
- const pine=mat(0xd9b27a,{roughness:.7}),cas=mat(0xc89b62,{roughness:.6}),yt=yF+finH,zf=zr-sd-.75;
+ // Boxed in as a closet, full height for a 6'3" user: the stall walls stop 70.5" above its pan floor, so the walls from the stall
+ // lip to the ceiling and the ceiling over it are lined with white FRP; the opening runs to the ceiling (≈ 81" clear above the pan),
+ // and a 12" rain head sits ≈ 3" below the ceiling on a drop-ear elbow (face ≈ 81" above the pan floor, ≈ 6" over a 75" head).
+ // Outside: floor-to-ceiling pine end walls (2x2 frame + T&G), pine kick over the platform, 1x3 casing + crown, rod + curtain.
+ const pine=mat(0xd9b27a,{roughness:.7}),cas=mat(0xc89b62,{roughness:.6}),frp=mat(0xf2f2ee,{roughness:.35}),yt=yF+finH,zf=zr-sd-.75;
  B(sx,y,zf,s0,yt,zr,pine,shw);                                           // bed-side end wall (hides the stall from the bed)
  B(s1,y,zf,sx+sw+1,yt,zr,pine,shw);                                      // fridge-side end wall
- B(s0,yb+sh,zf,s1,yt,zr,pine,shw);                                       // header to the ceiling
+ B(s0,yb+sh,zr-t,s1,yt,zr,frp,shw);                                      // FRP above the stall: back
+ for(const x of[s0,s1-t])B(x,yb+sh,zr-sd,x+t,yt,zr,frp,shw);             // FRP above the stall: sides
+ B(s0,yt-.2,zr-sd,s1,yt,zr,frp,shw);                                     // FRP on the ceiling over the stall
  B(s0,y,zf,s1,y+pl,zr-sd,pine,shw);                                      // kick over the platform face
- for(const[x0,x1]of[[sx-.25,s0+.5],[s1-.5,sx+sw+1.25]])B(x0,y,zf-.75,x1,yb+sh+3,zf,cas,shw);   // side casings
- B(sx-.25,yb+sh,zf-.75,sx+sw+1.25,yb+sh+3.5,zf,cas,shw);                  // head casing
- B(sx-.25,yt-2.5,zf-1.5,sx+sw+1.25,yt,zf,cas,shw);                        // crown at the ceiling
+ for(const[x0,x1]of[[sx-.25,s0+.5],[s1-.5,sx+sw+1.25]])B(x0,y,zf-.75,x1,yt-2.5,zf,cas,shw);   // side casings
+ B(sx-.25,yt-3,zf-1.5,sx+sw+1.25,yt,zf,cas,shw);                          // head casing / crown at the ceiling
+ const rh=new THREE.Mesh(new THREE.CylinderGeometry(6,6,.5,32),mat(0xc9ced3,{metalness:.9,roughness:.2}));
+ rh.position.set(sx+18,yt-3,zr-16);shw.add(rh);                                                          // 12" rain head
+ B(sx+17.6,yt-2.75,zr-16.4,sx+18.4,yt,zr-15.6,mat(0xc9ced3,{metalness:.9,roughness:.2}),shw);            // drop + flange
  const rod=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,s1-s0,16),mat(0xc9ced3,{metalness:.9,roughness:.2}));
- rod.rotation.z=Math.PI/2;rod.position.set((s0+s1)/2,yb+sh-2,zr-sd+2);shw.add(rod);                     // tension rod
- B(s1-9,yb+6,zr-sd+1.6,s1-1,yb+sh-2,zr-sd+2.4,mat(0xe9e3d6,{roughness:.9}),shw);                        // curtain, drawn to the fridge side
+ rod.rotation.z=Math.PI/2;rod.position.set((s0+s1)/2,yt-5,zr-sd+2);shw.add(rod);                        // tension rod just under the crown
+ B(s1-9,yb+6,zr-sd+1.6,s1-1,yt-5,zr-sd+2.4,mat(0xe9e3d6,{roughness:.9}),shw);                           // curtain, drawn to the fridge side
 }
 
 // ---- Kitchen (right side, behind shower): GE GPV10FSNSB 12 V fridge + IKEA KARLBY 72" counter with sink ----
@@ -602,6 +609,7 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
  // hot 1/2": Girard outlet -> cavity -> shower valve + sink
  pipe([[cx+11,y+6,zr-1],[cx+11,y+6,hwz],[cx+21.5,y+6,hwz],[cx+21.5,y+18,hwz],[cx+21.5,y+18,zr-2],[cx+21.5,y+33,zr-2]],HW);
  pipe([[cx+11,y+6,hwz],[sx+19,y+6,hwz],[sx+19,y+52,hwz],[sx+19,y+52,zr]],HW);
+ pipe([[sx+18,y+52,zr],[sx+18,y+52,cw],[sx+18,yF+finH+.75,cw],[sx+18,yF+finH+.75,zr-16],[sx+18,yF+finH-2.75,zr-16]],HW,.35); // valve outlet -> up the wall -> ceiling bay -> drop-ear elbow -> rain head
  // drains: shower -> trap in platform -> grey tank directly below; sink -> trap + AAV -> floor -> tank
  pipe([[sx+18,y+7,zr-16],[sx+18,6,zr-16]],DR,.95);                                    // shower: P-trap in the platform, straight down into the grey tank
  pipe([[cx+20,y+30,zr-11.5],[cx+20,y+22,zr-11.5],[cx+20,y+22,zr-20],[cx+20,y+3.6,zr-20],[sx+22,y+2.1,zr-20],[sx+22,y+2.1,zr-16],[sx+18.6,y+2,zr-16]],DR,.95); // sink: forward along the base toe-kick, under the fridge plinth, wye into the shower drain in its platform (1/4"/ft)
