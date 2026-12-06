@@ -333,11 +333,11 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
  B(s1-9,yb+6,zr-sd+1.6,s1-1,yt-5,zr-sd+2.4,mat(0xe9e3d6,{roughness:.9}),shw);                           // curtain, drawn to the fridge side
 }
 
-// ---- Kitchen (right side, behind shower): GE GPV10FSNSB 12 V fridge + IKEA KARLBY 72" counter with sink ----
+// ---- Kitchen (right side, behind shower): Galanz GLR10TS5F 120 V fridge + IKEA KARLBY 72" counter with sink ----
 const kit=G.kit=grp('kit');
 {const x0=xF+tw,zr=zi-tw,y=yF,fx=x0+P.bedW+P.kOff;
- B(fx,y+3,zr-25.25,fx+23.625,y+62.5,zr,mat(0x1e1f22,{roughness:.25}),kit);                // GE GPV10FSNSB 9.8 cu ft 12 V DC top freezer: 23-5/8 W x 25-1/4 D x 59-1/2 H
- B(fx,y+46,zr-25.35,fx+23.625,y+46.2,zr-25.25,mat(0x444444),kit);                         // freezer / fridge door split
+ B(fx,y+3,zr-25.7,fx+23.6,y+62.7,zr,mat(0xb9bcc0,{roughness:.3,metalness:.4}),kit);       // Galanz GLR10TS5F 10 cu ft 120 V top freezer (7.42 + 2.42): 23.6 W x 25.7 D x 59.7 H, stainless look
+ B(fx,y+46,zr-25.8,fx+23.6,y+46.2,zr-25.7,mat(0x444444),kit);                         // freezer / fridge door split
  for(const z of[zr-27.5,zr-1.5])B(fx,y,z,fx+23.625,y+3,z+1.5,M.ply,kit);B(fx,y,zr-27.5,fx+1.5,y+3,zr,M.ply,kit); // 3" plinth: sink drain runs under the fridge
  const cx=fx+24.6,cL=P.ctrL,cd=25.625;                                                 // KARLBY (98-3/8" slab) cut to 72"
  B(cx,y,zr-cd+1,cx+cL,y+34.5,zr,mat(0xe9e5dc),kit);                                   // base cabinets 34.5"
@@ -362,7 +362,7 @@ const kit=G.kit=grp('kit');
  B(cx-21.6,y+63.75,zr-13.5,cx-3.6,y+74.25,zr-1,mat(0x2d3135,{metalness:.5,roughness:.4}),kit);
 }
 // ---- Toilet: Thetford Porta Potti 565E cassette toilet (17.6 H x 15.2 W x 17.7 D, 5.5 gal waste, no plumbing) on a
-//      pull-out tray in the last 18" bay of the counter base; Accuride 9308E 22" lock-in/lock-out slides + fold-down front leg.
+//      pull-out tray in the last 18" bay of the counter base; Accuride 3608 22" lock-in/lock-out slides + fold-down front leg.
 //      'Toilet out' slides it 20" into the aisle.
 const bath=G.bath=grp('bath');
 {const zr=zi-tw,y=yF,cd=25.625,a=CX+P.ctrL-18.75,b=CX+P.ctrL-.75,z0=zr-cd+1,ln=mat(0xd9b27a,{roughness:.7}),wh=mat(0xf7f7f5,{roughness:.3}),
@@ -448,7 +448,7 @@ const drw=G.drw=grp('drw');
   B(0,y+18.5,-cw+2.5,.9,y+24.5,-cw+3.3,hnd,sd);
   for(const yy of[y+8,y+30])B(-.4,yy,-.6,.4,yy+2.5,.2,mat(0x9aa0a6,{metalness:.8}),sd);}
  // pull-out nightstand / table (top-left slot, beside the head of the bed): 3/4" ply top with 1-1/2" lip on
- // Accuride 9308E 22" lock-in/lock-out slides; 'Nightstand out' slides it 20" into the aisle
+ // Accuride 3608 22" lock-in/lock-out slides; 'Nightstand out' slides it 20" into the aisle
  {const z0=-zr+.75,ns=new THREE.Group();drw.add(ns);G.ns=ns;
   B(xf-22,y+33.5,z0+.8,xf-.8,y+34.25,z0+cw-.8,M.ply,ns);
   for(const z of[z0+.8,z0+cw-1.55])B(xf-22,y+34.25,z,xf-.8,y+35.4,z+.75,M.ply,ns);
@@ -492,7 +492,7 @@ const el=G.elec=grp('elec');
  // DC distribution (fuse centre on the cab wall):
  //  + bus bar (Blue Sea 600 A PowerBar) -> MEGA fuse holders: inverter 400 A | MPPT 1 60 A | MPPT 2 60 A | MPPT 3 40 A | 5026 100 A
  //  - bus bar (Blue Sea 600 A PowerBar): all negatives, via the LiTime monitor shunt
- //  Blue Sea 5026 (ATC): fridge 20 | pump 15 | Girard 5 | lights bed 5 | lights living 5 | battery monitor 1 | spares
+ //  Blue Sea 5026 (ATC): pump 15 | Girard 5 | lights bed 5 | lights living 5 | battery monitor 1 | spares
  // DC fuse centre on the cab wall above the fresh tank (reach it by crawling through the storage door):
  //  row y 31-34: Class-T 400 A -> manual main battery switch (Blue Sea m-Series, on/off) -> LiTime 500 A monitor shunt
  //  row y 22-29: + bus bar with MEGA fuse holders | - bus bar | Blue Sea 5026 fuse block
@@ -529,7 +529,6 @@ const el=G.elec=grp('elec');
  for(const x of[89])W([[x0+x,yl,-cav],[x0+x,yDeck+P.doorH-1,-cav]],Y);                              // mirror sconce
  W([[x0+P.bedW+26,yl,-cav],[x0+P.bedW+26,yDeck+P.doorH-31.6,-cav]],Y);                              // left upper LED strip
  W([[x0+178,yl,-cav],[x0+178,yF+48,-cav]],Y);
- W([[x0+1.5,yF+24,6],[xc,yF+24,6],[xc,yF+26,6],[xc,yF+26,cav],[x0+P.bedW+P.kOff+12,yF+26,cav],[x0+P.bedW+P.kOff+12,yF+10,cav]],O2);   // fridge, own 20 A fuse (cab wall -> right-wall cavity)
  W([[x0+1.5,yF+22,5.5],[xc,yF+22,5.5],[xc,yF+21,5.5],[xc,yF+21,31],[x0+7,yF+21,31],[x0+7,yF+4.6,31]],O2);                              // pump 15 A
  W([[x0+1.5,yF+22,7],[xc,yF+22,7],[xc,yF+27,7],[xc,yF+27,cav-.3],[cx+7,yF+27,cav-.3],[cx+7,yF+12.6,cav-.3]],O2);                              // Girard 5 A
  const RD=mat(0xb3261e),hv=(pts,r=.55)=>{for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]];

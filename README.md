@@ -110,7 +110,6 @@ DC protection lives in one **fuse centre** on the cab wall above the fresh tank;
 | + bus bar, MEGA holder | inverter charger | 400 A |
 |  | Blue Sea 5026 feed | 100 A (block max) |
 | + bus bar, MEGA holders | MPPT 1, MPPT 2, MPPT 3 | 60 / 60 / 40 A |
-| Blue Sea 5026 12-circuit ATC block | **Fridge** (own fuse) | 20 A |
 |  | Water pump / Girard / lights bed / lights living / battery monitor | 15 / 5 / 5 / 5 / 1 A |
 | 120 V panel (one panel, all 120 V) | Main 30 A from inverter charger AC-out; dedicated 20 A each: counter GFCI, cooktop, microwave (12 AWG); **mini split 15 A** (14 AWG); general 15 A bed + garage (14 AWG) | — |
 
@@ -132,7 +131,7 @@ Labels are off by default; **Doors** hides the entry door and the roll-up door; 
 
 - **12 V lights:** fuse block → cab-wall cavity → left-wall cavity → a run just under the top plate (bedroom circuit 4″ down, living circuit 6″ down) → at each pod, up through the top plate and across the ceiling *between* two joists in a channel cut in the foam → pods. Nothing crosses a joist and nothing is exposed. Bed dimmer at the bed, living dimmer by the entry door. 16 AWG
 - **A/C:** 120 V mini split on its own 15 A breaker → through the cab-wall cavity → up to the indoor head over the bed.
-- **12 V fridge:** dedicated fused run along the under-bed floor to the right wall.
+- **Fridge (120 V):** plugs into a dedicated outlet behind it on the 15 A general circuit, so it runs off the inverter (on 24/7 anyway for the mini split).
 - **120 V:** inverter charger AC-out → sub-panel. Kitchen 20 A circuit crosses under the bed floor, then runs horizontally through bored 2×3 studs (centered = 1¼″ from each face) to the counter GFCIs and the microwave outlet. General 15 A circuit runs the left wall, jumping over the entry-door header, to the bed and garage outlets.
 
 ## Floor and sealing
@@ -147,7 +146,7 @@ Labels are off by default; **Doors** hides the entry door and the roll-up door; 
 
 ## Layout
 
-Cab end: sideways **king** bed with 2 clothes drawers, a pull-out nightstand, a storage door into a deep corner bin and a systems bay underneath. **Right side**, front to back: shower (grey tank below) → 8 cu ft fridge on a 3″ plinth (microwave above) → 72″ counter to the rear doors (sink under the window, induction cooktop, toilet drawer in the last 18″ bay — the counter over it is prep space). **Centre**: the Gold Wing lane, 49″ between the counter front and two **12″-deep left-wall cabinets** (2 × Hampton Bay 36 × 12 × 30 wall cabinets on a 3½″ plinth, ply top at 34¼″, plus 2 matching uppers above, tops in line with the kitchen uppers, LED strip under them) — ≈ 6″ each side of the 37.2″ bike, lane centre ≈ 7″ left of the box centre. The cabinets start 26″ aft of the bed so the drawers and nightstand still open, and stop 8″ short of the entry door. A 48″ × 14″ shatterproof acrylic **mirror** goes on the left wall in the 26″ gap between the bed and the cabinets, facing the shower, with a 12 V sconce above it. With the bike in, there's no walkway past it, and the toilet drawer can't slide out. Entry door near the rear, opening beside the bike's rear wheel.
+Cab end: sideways **king** bed with 2 clothes drawers, a pull-out nightstand, a storage door into a deep corner bin and a systems bay underneath. **Right side**, front to back: shower (grey tank below) → 10 cu ft fridge on a 3″ plinth (microwave above) → 72″ counter to the rear doors (sink under the window, induction cooktop, toilet drawer in the last 18″ bay — the counter over it is prep space). **Centre**: the Gold Wing lane, 49″ between the counter front and two **12″-deep left-wall cabinets** (2 × Hampton Bay 36 × 12 × 30 wall cabinets on a 3½″ plinth, ply top at 34¼″, plus 2 matching uppers above, tops in line with the kitchen uppers, LED strip under them) — ≈ 6″ each side of the 37.2″ bike, lane centre ≈ 7″ left of the box centre. The cabinets start 26″ aft of the bed so the drawers and nightstand still open, and stop 8″ short of the entry door. A 48″ × 14″ shatterproof acrylic **mirror** goes on the left wall in the 26″ gap between the bed and the cabinets, facing the shower, with a 12 V sconce above it. With the bike in, there's no walkway past it, and the toilet drawer can't slide out. Entry door near the rear, opening beside the bike's rear wheel.
 
 ## Toilet (no plumbing)
 
@@ -155,7 +154,7 @@ Cab end: sideways **king** bed with 2 clothes drawers, a pull-out nightstand, a 
 
 | Item | Spec |
 |---|---|
-| Tray | ¾″ ply with 2½″ lips, on **Accuride 9308E** 22″ lock-in/lock-out slides; fold-down leg under the drawer front carries the load when it's out |
+| Tray | ¾″ ply with 2½″ lips, on **Accuride 3608** 22″ lock-in/lock-out slides; fold-down leg under the drawer front carries the load when it's out |
 | Front | Full-height cabinet front matching the kitchen; toilet slides 20″ into the aisle and is used in place (seat ≈ 19″) |
 | Emptying | Waste cassette unclips and carries out to an RV dump / toilet; no black tank, vent, flange or supply line |
 
@@ -165,7 +164,7 @@ Cab end: sideways **king** bed with 2 clothes drawers, a pull-out nightstand, a 
 |---|---|
 | 0–26″ | 100 gal fresh tank (centered); Aquajet pump beside it, curb side, fill (right); cab wall: inverter charger |
 | 22–37″ | 3 × LiTime 280 Ah across the box under a ¾″ ply lid; left wall: MPPTs, 120 V breaker panel |
-| 37–76″ | **Head-side column** (street side): 2 clothes drawers (≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides + top slot = pull-out nightstand/table (¾″ ply top with lip, Accuride 9308E 22″ lock-in/lock-out slides, 20″ travel). **Shower-side column**: full-height hinged door (≈ 26″ × 31″, piano hinge + RV push-latch) into one open bin ≈ 59″ wide × 39″ deep × 31″ high — back to the systems-bay wall at 37″ and across into the corner behind the shower. |
+| 37–76″ | **Head-side column** (street side): 2 clothes drawers (≈ 26″ W × 22″ D × 9″ H) on Knape & Vogt KV8400 BRV22 22″ RV stay-close slides + top slot = pull-out nightstand/table (¾″ ply top with lip, Accuride 3608 22″ lock-in/lock-out slides, 20″ travel). **Shower-side column**: full-height hinged door (≈ 26″ × 31″, piano hinge + RV push-latch) into one open bin ≈ 59″ wide × 39″ deep × 31″ high — back to the systems-bay wall at 37″ and across into the corner behind the shower. |
 
 Wiring and supply lines stay in the side-wall cavities or under the 52″ line, so nothing crosses the drawer box.
 
@@ -178,7 +177,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Water | Grey tank, 30 gal | Elkhart Plastics EPI 4692 (RecPro RP-4692) | 47½ × 24½ × 8 | Under the shower, outboard of the right frame rail, ≥ 6″ ahead of the rear duals |
 | Water | Water heater, tankless LP, 12 V controls | Girard GSWH-2 (2GWHAM) + door kit | 12½ × 12½ × 15½ | Kitchen sink base, right wall, 13″ × 13″ wall cut-out |
 | Bath | One-piece shower, stock | Aquatic Everyday AcrylX AX3232SH-WP (Home Depot, $639) | 32 × 32 × 72 | Right wall next to bed, boxed in like a closet and **full height for a 6′3″ user**: the stall's walls stop ≈ 70½″ above its pan, so the walls and ceiling above it are lined with white FRP, the opening runs to the ceiling (≈ 81″ clear above the pan), and a 12″ Glacier Bay rain head hangs ≈ 3″ below the ceiling on a drop-ear elbow — its face ≈ 81″ above the pan, ≈ 6″ over your head. Outside: floor-to-ceiling pine end walls, pine kick over the 7″ trap platform, 1×3 casing + crown, rod + full-height curtain. Ships as one piece — fits through the 88″ roll-up door |
-| Kitchen | 12 V DC fridge, 9.8 cu ft, top freezer | GE GPV10FSNSB (≈ $998) | 23⅝ W × 25¼ D × 59½ H | Right side behind the shower on a 3″ plinth; microwave cubby above |
+| Kitchen | 120 V fridge, 10 cu ft top freezer (7.42 + 2.42) | Galanz GLR10TS5F (≈ $480–528, Home Depot) | 23.6 W × 25.7 D × 59.7 H | Right side behind the shower on a 3″ plinth; microwave cubby above |
 | Kitchen | Countertop | IKEA KARLBY oak (98⅜″ slab), cut to 72″ | 72 × 25⅝ × 1½ | Sink under the window + induction cooktop + toilet bay (prep on top) |
 | Kitchen | Upper cabinets | IKEA SEKTION 24×15×15 (over microwave cubby) + 36×15×30 + 18×15×30 | 78″ run | Flush to ceiling from over the fridge to the counter end; add RV positive latches |
 | Kitchen | Microwave, 0.7 cu ft, 700 W, 120 V | Danby DDMW007501G1 (under-cabinet kit incl.) | 18 × 12.5 × 10.5 | On a shelf in the cubby over the fridge |
@@ -207,7 +206,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 |---|---|---|---|
 | 9k 23 SEER2 mini split via inverter (≈ 250–450 W avg — estimate) | ≈ 25–40 A | 10 (night) | 250–400 |
 | …same, with the **bed curtain closed** (cooling only the ≈ 195 cu ft bed nook — estimate) | ≈ 15–25 A | 10 | 150–250 |
-| GE 12 V fridge (cycling — estimate) | ≈ 3–4 A | 24 | ≈ 75–100 |
+| Galanz 120 V fridge via inverter (≈ 292 kWh/yr rated, hot box + inverter loss — estimate) | ≈ 3.5–4.5 A | 24 | ≈ 85–110 |
 | Pump, lights, fans, water heater, phones | — | — | ≈ 50 |
 | **Total** | | | **≈ 515–685 Ah on a hot Arizona night cooling the whole box; ≈ 275–400 with the bed curtain closed; ≈ 125–150 without A/C** |
 
@@ -261,7 +260,7 @@ Insulated thermal curtain on a ceiling track along the bed's front edge, from th
 |---|---|
 | Carcass | ¾″ cabinet ply: top, bottom deck, side, column divider, 4″ recessed toe-kick |
 | Face frame | ¾″ × 1½″ pine stiles at the outer edge, the column split and the shower edge; rail under the top |
-| Head-side column | 2 drawer boxes (½″ ply, ≈ 25″ W × 22″ D × 8½″ H) on Knape & Vogt KV8400 22″ RV stay-close slides; pull-out nightstand on top (Accuride 9308E lock-in/out) |
+| Head-side column | 2 drawer boxes (½″ ply, ≈ 25″ W × 22″ D × 8½″ H) on Knape & Vogt KV8400 22″ RV stay-close slides; pull-out nightstand on top (Accuride 3608 lock-in/out) |
 | Shower-side column | Full-height door (≈ 26″ × 31″, piano hinge + RV push latch) into an open bin with **no back wall** — crawl straight through to the systems bay and the fuse centre |
 | Systems bay (behind) | Fresh tank, pump, batteries (ply lid), inverter charger, fuse centre on the cab wall; MPPTs and 120 V panel on the left wall |
 | Bed frame front | LiTime battery-monitor screen in the doubled 2×6 header, beside the nightstand |
@@ -275,14 +274,14 @@ Line-by-line breakdown (146 items, qty × unit price, store + product link on ev
 | Power | 3,790 | 5,021 | 20 of 27 |
 | Electrical | 859 | 920 | 17 of 21 |
 | HVAC | 1,322 | 1,522 | 4 of 7 |
-| Kitchen | 3,291 | 3,534 | 10 of 13 |
+| Kitchen | 2,710 | 2,893 | 10 of 13 |
 | Plumbing | 1,785 | 1,996 | 14 of 20 |
 | Propane | 407 | 507 | 4 of 7 |
-| Bath | 1,417 | 1,538 | 10 of 15 |
+| Bath | 1,345 | 1,466 | 10 of 15 |
 | Shell | 3,241 | 3,866 | 12 of 19 |
-| Bed & storage | 655 | 805 | 5 of 10 |
+| Bed & storage | 584 | 734 | 5 of 10 |
 | Garage | 120 | 150 | 1 of 2 |
 | Safety & misc | 343 | 645 | 2 of 3 |
-| **Total** | **≈ 17,200** | **≈ 20,500** | |
+| **Total** | **≈ 16,500** | **≈ 19,700** | |
 
 **Remaining savings if needed:** pine T&G → painted ply/beadboard · 120 V electric water heater instead of Girard + propane · DIY ply cabinets · hold used panels to ≤ $0.25/W.

@@ -89,7 +89,7 @@ Ceiling first (planks lengthwise), then walls (vertical). In the rear track zone
    3. Thread a 2″ brass nipple into the drop-ear elbow through the FRP, then the Glacier Bay 12″ rain head (face ≈ 3″ below the ceiling, ≈ 81″ above the pan). Moen valve trim on the back wall.
    4. No header — the opening runs to the ceiling. Pine kick over the platform face (32″ × 7″), 1×3 casing up both sides, 1×4 head/crown across the top at the ceiling.
    5. Stall tension rod just under the crown, full-height curtain cut to clear the threshold.
-2. Fridge on its plinth (strap it to blocking), microwave cubby, IKEA base cabinets, KARLBY counter cut to 72″ with sink and cooktop cut-outs, faucet, uppers (tops 1½″ below the stowed roll-up door), LED strip.
+2. Fridge (Galanz GLR10TS5F, 120 V) on its plinth, strapped to blocking, plugged into its own outlet behind it (15 A general circuit); microwave cubby, IKEA base cabinets, KARLBY counter cut to 72″ with sink and cooktop cut-outs, faucet, uppers (tops 1½″ below the stowed roll-up door), LED strip.
 3. Girard into the sink base + exterior door; toilet tray on lock-in/out slides.
 4. Left-wall cabinets (bike side): 2×4 plinth on edge (3½″, set back 2½″ for a toe-kick) from 102″ to 174″ aft of the cab wall face; screw 2 × Hampton Bay KW3630-UF (36 × 12 × 30) to it and through their back rails into the wall blocking; ¾″ ply top 72″ × 12¾″ (top at 34¼″). Check the bike first: centred, it should clear the counter front and the cabinet doors by ≈ 6″ each side.
 5. Left uppers: 2 more KW3630-UF hung on the cleat, tops level with the kitchen uppers (1½″ below the stowed roll-up door, bottoms ≈ 57½″); LED strip under them.
@@ -187,7 +187,7 @@ See **Solar wiring** below for the strings, breakers and wire sizes.
 |---|---|---|---|
 | Shower platform top | ¾″ ply | 36″ × 32″ | 1 |
 | Shower platform frame | 2×8 ripped to 6¼″ | 36″ / 30½″ | 2 / 3 |
-| Fridge plinth | 2×4 ripped to 3″ | 25¼″ / 20⅝″ | 2 / 1 |
+| Fridge plinth | 2×4 ripped to 3″ | 25¾″ / 20⅝″ | 2 / 1 |
 | Toilet tray | ¾″ ply | 16¾″ × 23″ + 2 lips 2⅝″ | 1 |
 | Toilet bay front | ¾″ ply/door | 18″ × 33½″ | 1 |
 | Countertop | IKEA KARLBY | cut to 72″ | 1 |
