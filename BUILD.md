@@ -78,7 +78,7 @@ Ceiling first (planks lengthwise), then walls (vertical). In the rear track zone
 
 ### 9 — Bed + under-bed cabinet + power system
 1. Ledgers, doubled 2×6 header, 2×4 joists, ¾″ ply deck (platform top at **42″**).
-2. In the systems bay: fresh tank (Class A AG-85, 63″ × 20.85″ round) lying across the box against the cab wall, ½″ right of centre, in two ¾″ ply saddles 8″ in from each end (concave cut to the 10⅜″ radius, screwed to the floor) with a ratchet strap over each; drill + Uniseal the outlet low on the curb-side end, fill and vent on top. Pump on the floor right of the tank (≈ 34–38″ right of centre), battery row (3 × 280 Ah) under a ¾″ ply lid, inverter charger + fuse centre on the cab wall, MPPTs/120 V panel on the left wall. Keep the first 9″ of left wall clear (the inverter charger sits there) — layout from the cab wall: MPPT 1 at 9″, MPPT 2 at 19¼″, 4210AN above MPPT 1, PV breaker box above MPPT 2, 120 V panel at 30–38″. See `bay.html` for the 3D guide.
+2. In the systems bay: fresh tank (Ronco RV66W, 67 × 22 × 16) against the cab wall, long side across the box, its centre 2¾″ right of the box centreline so the left end clears the inverter charger; ply cleats on all four sides + 2 straps. Pump on the floor behind the tank's right end, beside the battery row (≈ 27–37″ back, 35–40″ right of centre). Battery row (3 × 280 Ah) under a ¾″ ply lid, inverter charger + fuse centre on the cab wall, MPPTs/120 V panel on the left wall. Keep the first 9″ of left wall clear (the inverter charger sits there) — layout from the cab wall: MPPT 1 at 9″, MPPT 2 at 19¼″, 4210AN above MPPT 1, PV breaker box above MPPT 2, 120 V panel at 30–38″. See `bay.html` for the 3D guide.
 3. Under-bed cabinet: carcass, face frame, 2 drawers, nightstand pull-out, storage door (crawl-through to the systems bay), battery-monitor screen in the header.
 4. Bed curtain track along the bed's front edge.
 
@@ -197,7 +197,7 @@ See **Solar wiring** below for the strings, breakers and wire sizes.
 | Left cabinet blocking (lowers 30–33″, uppers 84–87″) | 2×3 flat between studs | 14½″ | 10 |
 | Mirror blocking | 2×3 flat between studs | 14½″ | 3 |
 | Mirror backer | ¾″ ply/pine | 15½″ × 49½″ | 1 |
-| Fresh-tank saddles (10⅜″ radius cut-out) | ¾″ ply | 20¾″ × 6″ | 4 (glued in pairs) |
+| Fresh-tank cleats | ¾″ ply strip | 2″ × 22″ / 2″ × 67″ | 2 / 1 |
 
 ### Shower box-in (full height)
 | Part | Material | Size | Qty |
