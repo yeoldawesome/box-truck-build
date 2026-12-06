@@ -7,7 +7,7 @@ Everything here is derived from the model's dimensions (Morgan 18 ft box on a 20
 | | |
 |---|---|
 | Inside of box (bare) | 215½″ long × 92⅜″ wide × 97⅛″ high |
-| Finished floor build-up | 2¼″ (1½″ sleepers/XPS + ¾″ ply) |
+| Finished floor build-up | 2¼″ (1½″ sleepers/XPS + 23/32″ T&G ply), + ≈ ¼″ where vinyl plank is laid |
 | Side/cab wall build-up | 2-13/16″ (2½″ studs + 5/16″ pine) |
 | Ceiling build-up | 1-13/16″ (1½″ joists + 5/16″ pine) |
 | Finished room | ≈ 212¾″ long × 86¾″ wide × 93″ high |
@@ -54,7 +54,7 @@ Seal every cut with sealant + butyl tape; foam the gaps after the frame/door goe
 ### 4 — Floor
 1. Lay **2×4 sleepers flat** across the box, 16″ o.c., first one 1″ off the front wall (14 total).
 2. Fill the bays with **1½″ XPS**; foil-tape the seams; low-expansion foam at the edges.
-3. Glue and screw the **¾″ ply subfloor** (5 sheets). Drill the shower drain hole now.
+3. Glue (PL Premium) and screw the **23/32″ T&G Douglas-fir Sturd-I-Floor** (5 sheets), long edges across the sleepers, tongues seated with a block and mallet, #9 screws every 8″ into each sleeper; stagger the end joints. Drill the shower drain hole now. Optional: 12 mil click vinyl plank over the living floor at the end of the build (not under the cabinets, shower platform or fridge plinth).
 
 ### 5 — Framing
 1. Cab wall, then side walls: bottom plate, studs, top plate (front zone) / cap plate (rear door-track zone), window/door jambs, headers, sills, cripples. Use the cut list below.
@@ -115,8 +115,8 @@ See **Solar wiring** below for the strings, breakers and wire sizes.
 |---|---|---|---|
 | Sleeper (on flat, across) | 2×4 | 92⅛″ | 14 |
 | Insulation strips | 1½″ XPS | 12½″ × 92⅛″ (+ end fillers) | 13 |
-| Subfloor | ¾″ ply | 48″ × 92⅛″ | 4 |
-| Subfloor, last piece | ¾″ ply | 23½″ × 92⅛″ | 1 |
+| Subfloor | 23/32″ T&G Sturd-I-Floor | full sheet (≈ 46½″ net cover) × 92⅛″ | 4 |
+| Subfloor, last piece | 23/32″ T&G Sturd-I-Floor | rip to fit (measure after the 4th sheet) × 92⅛″ | 1 |
 
 ### Cab (front) wall
 | Part | Material | Size | Qty |

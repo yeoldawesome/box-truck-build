@@ -42,7 +42,7 @@ Built inward from the box's existing liner. All framing 16″ o.c. Rear roll-up 
 |---|---|---|---|
 | Framing | 2×3 studs, vertical, top + bottom plate | 2×2 joists across | 2×4 sleepers on flat (1½″) |
 | Insulation | Owens Corning R-13 PINK kraft-faced, 15″ × 93″ batts (3½″, compressed into 2½″ — ≈ R-10 est.) | 1½″ polyiso (≈ R-8.4) | 1½″ Owens Corning FOAMULAR 250 XPS (R-7.5; moisture-proof, 25 psi — carries the bike) |
-| Finish | 5/16″ knotty pine T&G, vertical | 5/16″ knotty pine T&G, lengthwise | ¾″ ply subfloor (glued + screwed to sleepers) |
+| Finish | 5/16″ knotty pine T&G, vertical | 5/16″ knotty pine T&G, lengthwise | 23/32″ T&G Douglas-fir Sturd-I-Floor (glued + screwed to sleepers); 12 mil click vinyl plank on top (recommended) |
 | **Total** | **2-13/16″** | **1-13/16″** | **2-1/4″** |
 
 Why 2×3 walls: a hole bored at stud center sits 1¼″ from each face, meeting NEC 300.4 clearance for cable without nail plates. Ceiling stays 2×2 to save headroom; run light wiring in channels cut in the ceiling foam (nail plates where cable crosses a joist face). RV-classed builds fall under NEC Art. 551 / NFPA 1192 — confirm which applies.
@@ -182,7 +182,7 @@ Wiring and supply lines stay in the side-wall cavities or under the 52″ line, 
 | Bath | One-piece shower, stock | Aquatic Everyday AcrylX AX3232SH-WP (Home Depot, $639) | 32 × 32 × 72 | Right wall next to bed, boxed in like a closet and **full height for a 6′3″ user**: the stall's walls stop ≈ 70½″ above its pan, so the walls and ceiling above it are lined with white FRP, the opening runs to the ceiling (≈ 81″ clear above the pan), and a 12″ Glacier Bay rain head hangs ≈ 3″ below the ceiling on a drop-ear elbow — its face ≈ 81″ above the pan, ≈ 6″ over your head. Outside: floor-to-ceiling pine end walls, pine kick over the 7″ trap platform, 1×3 casing + crown, rod + full-height curtain. Ships as one piece — fits through the 88″ roll-up door |
 | Kitchen | 120 V fridge, 10 cu ft top freezer (7.42 + 2.42) | Galanz GLR10TS5F (≈ $480–528, Home Depot) | 23.6 W × 25.7 D × 59.7 H | Right side behind the shower on a 3″ plinth; microwave cubby above |
 | Kitchen | Countertop | IKEA KARLBY oak (98⅜″ slab), cut to 72″ | 72 × 25⅝ × 1½ | Sink under the window + induction cooktop + toilet bay (prep on top) |
-| Kitchen | Upper cabinets | IKEA SEKTION 24×15×15 (over microwave cubby) + 36×15×30 + 18×15×30 | 78″ run | Flush to ceiling from over the fridge to the counter end; add RV positive latches |
+| Kitchen | Upper cabinets | IKEA SEKTION Veddinge white: 36×15×20 ($156) + 2 × 18×15×20 ($87) on an 84″ suspension rail ($20) | 72″ run, 20″ tall | Over the counter, tops 1½″ below the stowed roll-up door; ply microwave cubby over the fridge; screw each cabinet back into blocking too + RV positive latches |
 | Kitchen | Microwave, 0.7 cu ft, 700 W, 120 V | Danby DDMW007501G1 (under-cabinet kit incl.) | 18 × 12.5 × 10.5 | On a shelf in the cubby over the fridge |
 | Openings | Windows (×2) | 30″ × 20″ RV horizontal slider, clear glass (Lippert / AP Products) | 30 × 20 rough opening | Right wall over sink; left wall over bed. Order clamp ring for total wall thickness or build a framed return |
 | Openings | Rear door | **Stock roll-up kept.** Open, it stows on side tracks ≈ 1–5″ under the ceiling for ≈ 93″ forward — so no wall framing/insulation in that strip, no ceiling lights there, and the kitchen uppers are 20″ boxes with tops 1½″ below the stowed door. Add a removable foam-board panel inside it for Arizona heat. | 88 × 91¼ opening | Rear |
@@ -271,21 +271,21 @@ Insulated thermal curtain on a ceiling track along the bed's front edge, from th
 
 ## Budget (parts, DIY labour, no truck) — Dec 2026
 
-Line-by-line breakdown (151 items, qty × unit price, store + product link on every line): [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv), or browse it in `budget.html`. **Low = cheapest real listing found (Home Depot, Lowe's, Walmart, Menards, IKEA, eBay, Zoro…), Dec 2026**; high = the next listing, or a range where only an estimate exists (used panels/windows/door, small-parts lots). 100 of 146 lines are priced from a live listing. Excludes tax and shipping.
+Line-by-line breakdown (153 items, qty × unit price, store + product link on every line): [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv), or browse it in `budget.html`. **Low = cheapest real listing found (Home Depot, Lowe's, Walmart, Menards, IKEA, eBay, Zoro…), Dec 2026**; high = the next listing, or a range where only an estimate exists (used panels/windows/door, small-parts lots). 100 of 146 lines are priced from a live listing. Excludes tax and shipping.
 
 | Group | Low | High | Lines priced from a listing |
 |---|---|---|---|
 | Power | 3,790 | 5,021 | 20 of 27 |
 | Electrical | 859 | 920 | 17 of 21 |
 | HVAC | 1,322 | 1,522 | 4 of 7 |
-| Kitchen | 2,710 | 2,893 | 10 of 13 |
+| Kitchen | 2,783 | 2,914 | 13 of 14 |
 | Plumbing | 1,913 | 2,147 | 18 of 25 |
 | Propane | 407 | 507 | 4 of 7 |
 | Bath | 1,345 | 1,466 | 10 of 15 |
-| Shell | 3,241 | 3,866 | 12 of 19 |
-| Bed & storage | 584 | 734 | 5 of 10 |
+| Shell | 3,240 | 3,756 | 14 of 19 |
+| Bed & storage | 607 | 733 | 6 of 10 |
 | Garage | 120 | 150 | 1 of 2 |
 | Safety & misc | 343 | 645 | 2 of 3 |
-| **Total** | **≈ 16,600** | **≈ 19,900** | |
+| **Total** | **≈ 16,700** | **≈ 19,800** | |
 
 **Remaining savings if needed:** pine T&G → painted ply/beadboard · 120 V electric water heater instead of Girard + propane · DIY ply cabinets · hold used panels to ≤ $0.25/W.
