@@ -8,6 +8,7 @@
 |---|---|
 | `BUILD.md` | Build instructions: order of work, opening positions, full cut list (shown by `details.html?doc=build`). |
 | `bay.html` | Detailed 3D guide to the under-bed systems bay: every battery, fuse, controller and cable, tap for spec — the viewer's **Under-bed systems →** button. |
+| `v2.html`, `V2.md` | **18 ft v2**: same parts re-organised — wet bath with a plumbed Dometic 310 + 40 gal black tank, floor-to-ceiling pantry, no bike (budget: `budget.html?v=2`, `docs/Box Truck Budget v2.csv`) |
 | `v16.html`, `bay16.html`, `V16.md` | **16 ft box truck version**: queen bed, 32 × 24 RV shower, 66″ counter, 4 panels — 3D model, under-bed bay, and what changes (budget: `budget.html?v=16`, `docs/Box Truck Budget 16ft.csv`) |
 | `schematic.html` | 2D one-line electrical schematic: solar, battery bank, fuses, 12 V and 120 V circuits with ratings and wire gauges. |
 | `details.html` | Renders this README as a web page — the viewer's **Project details →** button. |
