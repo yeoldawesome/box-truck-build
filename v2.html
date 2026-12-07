@@ -68,8 +68,8 @@ body.nopan #show{display:inline-flex;align-items:center}
   <div class="btns">
    <button data-v="iso">Iso</button><button data-v="rear">Rear</button><button data-v="top">Plan</button><button data-v="side">Side</button>
   </div>
-  <div class="btns"><a class="blink" id="docLink" href="details.html?doc=v2">v2 notes →</a><a class="blink" id="bldLink" href="details.html?doc=build">Build instructions →</a><a class="blink" id="budLink" href="budget.html?v=2">v2 budget →</a><a class="blink" id="bayLink" href="bay.html">Under-bed systems →</a><a class="blink" id="schLink" href="schematic.html">Wiring schematic →</a><a class="blink" id="v16Link" href="index.html">← v1 layout</a></div>
-  <script>if(/\/viewer\/(index\.html)?$/.test(location.pathname)){document.getElementById('docLink').href='../details.html';document.getElementById('budLink').href='../budget.html';document.getElementById('bayLink').href='../bay.html';document.getElementById('schLink').href='../schematic.html';document.getElementById('bldLink').href='../details.html?doc=build';document.getElementById('v16Link').href='../v16.html'}</script>
+  <div class="btns"><a class="blink" id="docLink" href="details.html?doc=v2">v2 notes →</a><a class="blink" id="bldLink" href="details.html?doc=build">Build instructions →</a><a class="blink" id="budLink" href="budget.html?v=2">v2 budget →</a><a class="blink" id="bayLink" href="bay.html">Under-bed systems →</a><a class="blink" id="schLink" href="schematic.html">Wiring schematic →</a><a class="blink" id="v16Link" href="index.html">← v1 layout</a><a class="blink" id="v2Link" href="v2.html">v2 layout (wet bath) →</a></div>
+  <script>if(/\/viewer\/(index\.html)?$/.test(location.pathname)){document.getElementById('docLink').href='../details.html';document.getElementById('budLink').href='../budget.html';document.getElementById('bayLink').href='../bay.html';document.getElementById('schLink').href='../schematic.html';document.getElementById('bldLink').href='../details.html?doc=build';document.getElementById('v16Link').href='../v16.html';document.getElementById('v2Link').href='../v2.html'}</script>
   <details><summary>Assumptions</summary>
    <p class="note">International built the 4200 chassis only; the box is aftermarket (Morgan, Supreme, etc.). This uses Morgan Gold Star GVSD97 published dims: 18′ 5⅝″ outside length, 17′ 11½″ inside, 96″ wide (92⅜″ inside), 97⅛″ inside height, 88″ × 91¼″ roll-up opening. Conversion: 2×3 stud walls @16″ with 2½″ polyiso, 2×2 ceiling joists with 1½″ polyiso, 1×3 sleeper floor with ¾″ polyiso + ½″ ply, 5/16″ knotty-pine T&G on walls and ceiling. Same body also came 85″/91″/103″ tall — check the body maker's plate on the front wall or door frame. 3″ crossmembers @ 12″ o.c. on longsills spaced for the 34″ chassis frame. Edit <code>P</code> in the script (and <code>cad/box.scad</code>) to match your actual box once measured.</p>
   </details>
@@ -139,10 +139,10 @@ const rows=[
  ['Under-bed storage',`${fi(P.bedH-.75-5.5)} at header, ${fi(P.bedH-.75-3.5)} behind`],
  ['Open floor past bed',`${fi(finL-P.bedW)}`],
  ['Under-bed front','Middle ≈ 29″ faces the aisle: 1 wide drawer over a 27 × 20 crawl door into the open bin + systems bay'],
- ['Wet bath','60 × 32 acrylic pan (Zeafive Siba), FRP floor-to-ceiling, toilet + 10 × 13 sink + rain-head shower, folding door, 12 V exhaust fan'],
- ['Rear lounge','Open floor ≈ 49″ × 60″ between the counter and the left cabinet — roll-up door opens it to the outside'],
+ ['Wet bath','48 × 32 acrylic pan (Getpro G-SB4832R), FRP floor-to-ceiling, toilet + rain-head shower (no sink — use the kitchen sink), folding door, 12 V exhaust fan'],
+ ['Rear lounge','Open floor ≈ 49″ wide between the counter and the left cabinet, plus a 15″ gap before the entry door — roll-up door opens it to the outside'],
  ['Storage','36 × 24 floor-to-ceiling pantry (right, where v1 had the shower), 36″ left lower + upper, kitchen bases + uppers + drawer stack, under-bed drawers + bin'],
- ['Mirror','48″ × 14″ shatterproof acrylic over the wet-bath sink'],
+ ['Mirror','48″ × 14″ shatterproof acrylic in the wet bath, beside the toilet'],
  ['Fresh / grey / black','100 / 30 / 40 gal'],
  ['Battery','3 × LiTime 280 Ah = 840 Ah 12 V LiFePO4 (10.75 kWh)'],
  ['Solar','5 × ≈400 W used panels ≈ 2,000 W — 3 strings (2S / 2S / 1) → 3 MPPTs via a PV breaker box'],
@@ -325,33 +325,32 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
   for(const d of[0,pw/2])B(px+d+.15,y+3.6,zr-pd-.75,px+d+pw/2-.15,yt-1,zr-pd,door,shw);
   for(const d of[pw/2-2.5,pw/2+1.5])B(px+d,y+38,zr-pd-1.5,px+d+1,y+46,zr-pd-.75,hnd,shw);
   B(px,y,zr-pd-.75,px+pw,y+3.5,zr-pd-.1,mat(0x30353a),shw);}                                   // toe kick
- // ---- v2 left side: WET BATH 64 x 34 outside (60 x 32 Zeafive Siba ZSB6032 acrylic pan), bed-side wall at the bed front,
+ // ---- v2 left side: WET BATH 52 x 34 outside (48 x 32 Getpro G-SB4832R acrylic pan, right/rear drain), bed-side wall at the bed front,
  //      2x2 + pine walls outside, white FRP floor-to-ceiling inside + on the ceiling; 24" folding door centred on the aisle wall.
- //      Dometic 310 at the FRONT end (over the black tank), 10 x 13 sink + 14 x 48 mirror on the outside wall, shower at the REAR end
+ //      Dometic 310 at the FRONT end (over the black tank), 14 x 48 mirror on the outside wall (no sink: use the kitchen's), shower at the REAR end
  //      (pan drain end), rain head on a ceiling drop, valve on the outside wall, MaxxFan Dome Plus exhaust in the ceiling.
- {const zl=-zr,wa=x0+P.bedW+1,wl=64,wd=34,yt=Math.min(yF+finH,TRK[1]-.5),   // dropped ceiling: the rear of the room is under the stowed roll-up door
+ {const zl=-zr,wa=x0+P.bedW+1,wl=52,wd=34,yt=Math.min(yF+finH,TRK[1]-.5),   // dropped ceiling: the rear of the room is under the stowed roll-up door
   pine=mat(0xd9b27a,{roughness:.7}),frp=mat(0xf2f2ee,{roughness:.35}),
-   wh=mat(0xf7f7f5,{roughness:.25}),chr=mat(0xc9ced3,{metalness:.9,roughness:.2}),p0=wa+2,p1=wa+62,dz=zl+wd-2;
+   wh=mat(0xf7f7f5,{roughness:.25}),chr=mat(0xc9ced3,{metalness:.9,roughness:.2}),p0=wa+2,p1=wa+50,dz=zl+wd-2;
   B(wa,y,zl,wa+2,yt,zl+wd,pine,shw);                                          // bed-side wall
-  B(wa+62,y,zl,wa+64,yt,zl+wd,pine,shw);                                      // rear wall (left cabinet side)
-  B(wa+2,y,dz,wa+20,yt,dz+2,pine,shw);B(wa+44,y,dz,wa+62,yt,dz+2,pine,shw);    // aisle wall either side of the door
-  B(wa+20,y+75,dz,wa+44,yt,dz+2,pine,shw);                                    // header over the 24 x 75 door
-  B(wa+20.5,y+.5,dz+.4,wa+24,y+75,dz+1.6,mat(0xe9e3d6),shw);                  // folding door, stacked open at the toilet side
-  B(p0,y,zl,p1,y+4,dz,wh,shw);                                                 // 60 x 32 pan (4" tall)
-  for(const[a,b,c,d]of[[p0,zl,p1,zl+.15],[p0,zl,p0+.15,dz],[p1-.15,zl,p1,dz],[p0,dz-.15,wa+20,dz],[wa+44,dz-.15,p1,dz]])B(a,y+4,b,c,yt,d,frp,shw); // FRP walls
+  B(wa+50,y,zl,wa+52,yt,zl+wd,pine,shw);                                      // rear wall (left cabinet side)
+  B(wa+2,y,dz,wa+14,yt,dz+2,pine,shw);B(wa+38,y,dz,wa+50,yt,dz+2,pine,shw);    // aisle wall either side of the door
+  B(wa+14,y+75,dz,wa+38,yt,dz+2,pine,shw);                                    // header over the 24 x 75 door
+  B(wa+14.5,y+.5,dz+.4,wa+18,y+75,dz+1.6,mat(0xe9e3d6),shw);                  // folding door, stacked open at the toilet side
+  B(p0,y,zl,p1,y+4,dz,wh,shw);                                                 // 48 x 32 pan (4" tall)
+  for(const[a,b,c,d]of[[p0,zl,p1,zl+.15],[p0,zl,p0+.15,dz],[p1-.15,zl,p1,dz],[p0,dz-.15,wa+14,dz],[wa+38,dz-.15,p1,dz]])B(a,y+4,b,c,yt,d,frp,shw); // FRP walls
   B(p0,yt-.2,zl,p1,yt,dz,frp,shw);                                             // FRP ceiling
   // Dometic 310 (≈ 18.5 D x 15 W x 18 H seat), facing the rear, over the black tank
   B(p0+1,y+4,zl+8.5,p0+8,y+19,zl+23.5,wh,shw);B(p0+8,y+4,zl+10,p0+19,y+17,zl+22,wh,shw);B(p0+7,y+17,zl+9.5,p0+19.5,y+18.2,zl+22.5,mat(0xeeeeee),shw);
-  // sink (RecPro 10 x 13 oval + faucet) on a small pine shelf, and the mirror above it
-  B(wa+27,y+31,zl,wa+41,y+32.5,zl+12,pine,shw);B(wa+28.5,y+28,zl+1,wa+39.5,y+32.6,zl+11,wh,shw);B(wa+33.5,y+32.5,zl+.5,wa+34.5,y+38,zl+2,chr,shw);
-  B(wa+27,y+40,zl+.15,wa+41,y+88,zl+.3,mat(0xdfe8ee,{metalness:1,roughness:.04}),shw);
+  // mirror on the outside wall beside the toilet (no sink in v2's bath — the kitchen sink is 6 ft away)
+  B(wa+21,y+34,zl+.15,wa+35,y+82,zl+.3,mat(0xdfe8ee,{metalness:1,roughness:.04}),shw);
   // shower end: valve on the outside wall, rain head on a ceiling drop, curtain on a rod across the room
-  B(wa+50,y+46,zl+.15,wa+54,y+52,zl+1,chr,shw);
-  const rh=new THREE.Mesh(new THREE.CylinderGeometry(6,6,.5,32),chr);rh.position.set(wa+51,yt-3,zl+16);shw.add(rh);
-  B(wa+50.6,yt-2.75,zl+15.6,wa+51.4,yt,zl+16.4,chr,shw);
-  const rod=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,32,16),chr);rod.rotation.x=Math.PI/2;rod.position.set(wa+42,yt-6,zl+16);shw.add(rod);
-  B(wa+41.6,y+10,zl+1,wa+42.4,yt-6,zl+8,mat(0xe9e3d6,{roughness:.9}),shw);       // curtain, pulled to the wall
-  const fan=new THREE.Mesh(new THREE.CylinderGeometry(4.5,4.5,.6,24),mat(0xe8e8e8));fan.position.set(wa+30,yt-.4,zl+8);shw.add(fan);  // MaxxFan Dome Plus
+  B(wa+40,y+46,zl+.15,wa+44,y+52,zl+1,chr,shw);
+  const rh=new THREE.Mesh(new THREE.CylinderGeometry(6,6,.5,32),chr);rh.position.set(wa+37,yt-3,zl+16);shw.add(rh);
+  B(wa+36.6,yt-2.75,zl+15.6,wa+37.4,yt,zl+16.4,chr,shw);
+  const rod=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,32,16),chr);rod.rotation.x=Math.PI/2;rod.position.set(wa+22.5,yt-6,zl+16);shw.add(rod);
+  B(wa+22.1,y+10,zl+1,wa+22.9,yt-6,zl+8,mat(0xe9e3d6,{roughness:.9}),shw);       // curtain, pulled to the wall
+  const fan=new THREE.Mesh(new THREE.CylinderGeometry(4.5,4.5,.6,24),mat(0xe8e8e8));fan.position.set(wa+24,yt-.4,zl+24);shw.add(fan);  // MaxxFan Dome Plus
  }
 }
 
@@ -393,7 +392,7 @@ const bike=G.bike=grp('bike');
 
 // ---- Left-wall cabinets: 2 x Hampton Bay KW3630-UF wall cabinets (36 W x 12 D x 30 H) used as 12"-deep bases on a 3-1/2" 2x4 plinth,
 //      3/4" ply top at 34-1/4". Start 26" aft of the bed front so the under-bed drawers + nightstand still open; stop 8" short of the entry door.
-{const zl=-(zi-tw),y=yF,a=X0+P.bedW+67,b=a+36,cab=mat(0xf3f1ec),door=mat(0xe4dfd5),hnd=mat(0x2b2b2b,{metalness:.6});
+{const zl=-(zi-tw),y=yF,a=X0+P.bedW+55,b=a+36,cab=mat(0xf3f1ec),door=mat(0xe4dfd5),hnd=mat(0x2b2b2b,{metalness:.6});
  B(a,y,zl,b,y+3.5,zl+9.5,M.ply,kit);                                                     // recessed 2x4 toe-kick plinth
  for(const[x0,w]of[[a,36]]){B(x0,y+3.5,zl,x0+w,y+33.5,zl+11.25,cab,kit);
   for(const d of[0,w/2])B(x0+d+.1,y+3.6,zl+11.25,x0+d+w/2-.1,y+33.4,zl+12,door,kit);
@@ -479,7 +478,7 @@ const el=G.elec=grp('elec');
   B(xh+.3,ym-1.1,-31.1,xh+.33,ym+1.1,-28.9,mat(0x7fb3d5,{emissive:0x2a5c7a,emissiveIntensity:.8}),el); // LCD
 }
  const plate=(x,y,side)=>B(x-1.375,y-2.25,side*(zr-.05)-.15,x+1.375,y+2.25,side*(zr-.05)+.15,mat(0xfbfbfb),el);
- const la=x0+P.bedW+67;                                                                // left-wall cabinets start (bike side)
+ const la=x0+P.bedW+55;                                                                // left-wall cabinets start (bike side)
  const outs=[[cx+44,yF+20,1],[cx+42.5,yF+44,1],[cx+50,yF+44,1],[cx-12,yF+70,1],[x0+20,yF+57,-1],[x0+38,yF+67,1],[x0+P.bedW+P.kOff+12,yF+6,1],[la+8,yF+45,-1],[la+28,yF+45,-1]];
  // TV outlet at the foot of the bed (right wall, 67" up); fridge outlet behind the fridge (6" up); 2 left-counter outlets between the left lowers and uppers (45" up)
  for(const[x,y,s]of outs)plate(x,y,s);                                                  // 20 A GFCI / duplex outlets
@@ -496,7 +495,7 @@ const el=G.elec=grp('elec');
  W([[x0+1.5,yF+25,5],[xc,yF+25,5],[xc,yF+25.8,5],[xc,yF+25.8,-cav],[xc,yl,-cav],[x0+186,yl,-cav]],Y);   // living circuit along the left wall (over the door header)
  W([[x0+P.bedW+19,yl,-cav],[x0+P.bedW+19,yc2,-cav],[x0+P.bedW+19,yc2,cav],[x0+P.bedW+19,yl,cav],[cx+60,yl,cav],[cx+60,yl-21,cav]],Y); // living: across one ceiling bay ahead of the door zone to both entry pods, then down the right wall to the under-cabinet strip
  for(const x of[89])W([[x0+x,yl,-cav],[x0+x,yDeck+P.doorH-1,-cav]],Y);                              // mirror sconce
- W([[x0+P.bedW+67,yl,-cav],[x0+P.bedW+26,yDeck+P.doorH-31.6,-cav]],Y);                              // left upper LED strip
+ W([[x0+P.bedW+55,yl,-cav],[x0+P.bedW+26,yDeck+P.doorH-31.6,-cav]],Y);                              // left upper LED strip
  W([[x0+178,yl,-cav],[x0+178,yF+48,-cav]],Y);
  W([[x0+1.5,yF+22,5.5],[xc,yF+22,5.5],[xc,yF+21,5.5],[xc,yF+21,31],[x0+7,yF+21,31],[x0+7,yF+4.6,31]],O2);                              // pump 15 A
  W([[x0+1.5,yF+22,7],[xc,yF+22,7],[xc,yF+27,7],[xc,yF+27,cav-.3],[cx+7,yF+27,cav-.3],[cx+7,yF+12.6,cav-.3]],O2);                              // Girard 5 A
@@ -583,13 +582,11 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
  //   up the left-wall cavity to the shower valve, sink and toilet; drains + toilet go straight down.
 
  {const zl=-zr,wa=x0+P.bedW+1,lc=-cw;
-  pipe([[cx+3,y+3.5,cw],[cx+3,y+1.2,cw],[cx+3,y+1.2,lc],[wa+52,y+1.2,lc],[wa+52,y+49,lc],[wa+52,y+49,zl+.5]],CW);                   // cold -> shower valve
-  pipe([[wa+52,y+20,lc],[wa+35,y+20,lc],[wa+35,y+30,lc],[wa+35,y+30,zl+1]],CW,.25);pipe([[wa+35,y+12,lc],[wa+8,y+12,lc],[wa+8,y+12,zl+1]],CW,.25);   // sink + toilet cold
-  pipe([[cx+11,y+6,hwz],[cx+1,y+6,hwz],[cx+1,y+.8,hwz],[cx+1,y+.8,lc+.6],[wa+53,y+.8,lc+.6],[wa+53,y+50,lc+.6],[wa+53,y+50,zl+.5]],HW);      // hot -> shower valve
-  pipe([[wa+53,y+22,lc+.6],[wa+33,y+22,lc+.6],[wa+33,y+30,lc+.6],[wa+33,y+30,zl+1]],HW,.25);                                             // hot -> sink
-  pipe([[wa+52,y+49,zl+.5],[wa+52,TRK[1]+.5,zl+.5],[wa+51,TRK[1]+.5,zl+16],[wa+51,TRK[1]-3.25,zl+16]],HW,.35);                        // valve -> ceiling -> rain head
-  pipe([[wa+56,y+4,zl+16],[wa+56,-1,zl+16],[wa+56,-1,0],[x0+P.bedW+30,-1,0],[x0+P.bedW+30,-1,P.sillGap/2+15],[x0+P.bedW+30,4,P.sillGap/2+15]],DR,.95);  // shower: under the floor -> grey (right)
-  pipe([[wa+34,y+28,zl+5],[wa+34,y+24,zl+1],[wa+34,-1,zl+1],[wa+56,-1,zl+1],[wa+56,-1,zl+16]],DR,.8);                                    // sink -> trap -> joins the shower drain
+  pipe([[cx+3,y+3.5,cw],[cx+3,y+1.2,cw],[cx+3,y+1.2,lc],[wa+42,y+1.2,lc],[wa+42,y+49,lc],[wa+42,y+49,zl+.5]],CW);                   // cold -> shower valve
+  pipe([[wa+42,y+12,lc],[wa+8,y+12,lc],[wa+8,y+12,zl+1]],CW,.25);   // toilet cold
+  pipe([[cx+11,y+6,hwz],[cx+1,y+6,hwz],[cx+1,y+.8,hwz],[cx+1,y+.8,lc+.6],[wa+43,y+.8,lc+.6],[wa+43,y+50,lc+.6],[wa+43,y+50,zl+.5]],HW);      // hot -> shower valve
+  pipe([[wa+42,y+49,zl+.5],[wa+42,TRK[1]+.5,zl+.5],[wa+37,TRK[1]+.5,zl+16],[wa+37,TRK[1]-3.25,zl+16]],HW,.35);                        // valve -> ceiling -> rain head
+  pipe([[wa+46,y+4,zl+16],[wa+46,-1,zl+16],[wa+46,-1,0],[x0+P.bedW+30,-1,0],[x0+P.bedW+30,-1,P.sillGap/2+15],[x0+P.bedW+30,4,P.sillGap/2+15]],DR,.95);  // shower: under the floor -> grey (right)
   pipe([[wa+12,y+4,zl+16],[wa+12,4,zl+16]],0x3a3d40,1.6);                                                                                // toilet: 3" straight down into the black tank
   pipe([[wa+4,4,zl+4],[wa+4,yF+finH+5,zl+4]],DR,.95);                                                                                      // black-tank vent, 1-1/2" ABS up the bed-side wall to a roof cap
  }
@@ -676,11 +673,11 @@ L('Crawl door → bin + systems',xF+tw+P.bedW,yF+16,2);
 L('TV outlet (foot of bed)',xF+tw+38,yF+80,zi-tw-4);
 L('3-drawer stack',CX+P.ctrL-10,yF+24,zi-tw-30);
 L('Rear lounge (open floor)',X0+180,yF+40,-6.8);
-L('Wet bath 60×32',X0+P.bedW+33,yF+70,-zi+tw+18);
+L('Wet bath 48×32',X0+P.bedW+27,yF+70,-zi+tw+18);
 L('Dometic 310',X0+P.bedW+12,yF+24,-zi+tw+16);
 L('40 gal black (under toilet)',xF+tw+P.bedW+10,-10,-(P.sillGap/2+15));
-L('Sink + mirror',X0+P.bedW+35,yF+50,-zi+tw+4);
-L('36″ left cabinet',X0+P.bedW+85,yF+38,-zi+tw+6);
+L('Mirror',X0+P.bedW+29,yF+60,-zi+tw+4);
+L('36″ left cabinet',X0+P.bedW+73,yF+38,-zi+tw+6);
 L('Induction cooktop',xF+tw+P.bedW+P.kOff+24.6+44,yF+42,zi-tw-12);
 L('Fridge',xF+tw+P.bedW+50,yF+64,zi-tw-14);
 L('Kitchen 74″',xF+tw+P.bedW+100,yF+40,zi-tw-12);

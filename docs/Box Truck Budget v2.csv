@@ -105,14 +105,14 @@ Plumbing,1/2 PEX brass tees (10),SharkBite UC362LFA10,1,pack,21.93,21.93,21.93,2
 Plumbing,"1/2 PEX crimp ball valves (tank, heater, winterize)",SharkBite UC24615,4,ea,13.91,13.91,55.64,55.64,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/SharkBite-1-2-in-PEX-Crimp-Brass-Ball-Valve-with-Mounting-Tabs-and-Drain-UC24615/318455254,,
 Plumbing,"Elbows, adapters, stub-outs, clamps",,1,lot,30,50,30,50,Estimate,Home Depot,https://www.homedepot.com/s/pex%20elbow%201%2F2,,
 Plumbing,Air admittance valve 1-1/2,Oatey Sure-Vent 39230,1,ea,22.47,22.47,22.47,22.47,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/Oatey-Sure-Vent-1-1-2-in-PVC-Air-Admittance-Valve-with-20-DFU-Branch-and-8-DFU-Stack-39230/205395535,,
-Plumbing,"ABS P-trap 1-1/2 hub (kitchen sink, bath sink, shower)",NIBCO C5885HD112,3,ea,7.82,7.82,23.46,23.46,Listing (Dec 2026),Home Depot,https://homedepot.com/p/NIBCO-1-1-2-in-ABS-DWV-Hub-x-Hub-P-Trap-C5885HD112/100344303,,
+Plumbing,ABS P-trap 1-1/2 hub (sink + shower),NIBCO C5885HD112,2,ea,7.82,7.82,15.64,15.64,Listing (Dec 2026),Home Depot,https://homedepot.com/p/NIBCO-1-1-2-in-ABS-DWV-Hub-x-Hub-P-Trap-C5885HD112/100344303,,
 Plumbing,"ABS pipe, wye, elbows, cement",,1,lot,35,60,35,60,Estimate,Home Depot,https://www.homedepot.com/s/abs%201-1%2F2,,
-Bath,"Wet-bath pan 60 x 32 acrylic, end drain (order the right-drain version so the drain is at the rear/shower end)",Zeafive Siba ZSB6032 (price from the -L listing),1,ea,366.59,366.59,366.59,366.59,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/Zeafive-Siba-60-in-L-x-32-in-W-Alcove-Shower-Pan-Base-with-Left-Drain-in-White-Acrylic-Non-Slip-Single-Threshold-RV-Bathroom-ZSB6032-L/333066166,,
+Bath,"Wet-bath pan 48 x 32 acrylic, right drain (drain at the rear/shower end)",Getpro G-SB4832R,1,ea,325.69,325.69,325.69,325.69,Listing (Dec 2026),Home Depot,https://homedepot.com/p/Getpro-48-in-L-x-32-in-W-Rectangular-Alcove-Shower-Pan-Base-Single-Threshold-Pan-with-Right-Drain-in-White-for-RV-Bathroom-G-SB4832R/333269256,,
 Bath,Shower valve + trim,"Moen Adler 1-handle, valve included",1,set,109.99,129.99,109.99,129.99,Listing (Dec 2026),Ace Hardware,https://www.acehardware.com/p/4785945,,Use the valve + handle; its wall head is replaced by the ceiling rain head
 Bath,Wet-bath dropped ceiling + door header (2x2 + ply),rear of the room sits under the stowed roll-up door,1,lot,20,35,20,35,Estimate,Home Depot,https://www.homedepot.com/s/2x2x8,,
 Bath,Shower casing 1x3 x 8 ft,"furring strip, sanded",4,ea,2.53,2.53,10.12,10.12,Listing (Dec 2026),Home Depot,https://homedepot.com/b/Lumber-Composites/exterior-use/Aluminum/Wood/N-5yc1vZbqpgZbwo5nZ1z0usgqZ1z0vir2Z1z1k5bj,,
 Bath,Shower crown 1x4 x 8 ft,"furring strip, sanded",1,ea,3.34,3.34,3.34,3.34,Listing (Dec 2026),Home Depot,https://homedepot.com/b/Lumber-Composites/exterior-use/Aluminum/Wood/N-5yc1vZbqpgZbwo5nZ1z0usgqZ1z0vir2Z1z1k5bj,,
-Bath,FRP panel 4 x 8 white .090,Glasliner: lines all 4 wet-bath walls floor to ceiling + the ceiling,4,sheet,42.98,42.98,171.92,171.92,Listing (Dec 2026),Home Depot,https://homedepot.com/p/Glasliner-4-ft-x-8-ft-White-090-FRP-Wall-Board-MFTF12IXA480009600/100389836,,
+Bath,FRP panel 4 x 8 white .090,Glasliner: lines all 4 wet-bath walls floor to ceiling + the ceiling,3,sheet,42.98,42.98,128.94,128.94,Listing (Dec 2026),Home Depot,https://homedepot.com/p/Glasliner-4-ft-x-8-ft-White-090-FRP-Wall-Board-MFTF12IXA480009600/100389836,,
 Bath,FRP adhesive 1 gal,Henry 444,2,gal,28.99,34.04,57.98,68.08,Listing (Dec 2026),Walmart,https://www.walmart.com/ip/Liquid-Nails-Fiberglass-RPP-Adhesive-Low-VOC-1-Gallon/38091059,,
 Bath,White kitchen & bath silicone,,2,tube,6,9,12,18,Estimate,Home Depot,https://www.homedepot.com/s/white%20silicone%20kitchen%20bath,,
 Bath,12 in ceiling rain shower head,Glacier Bay HD54112-3201,1,ea,66.6,66.6,66.6,66.6,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/Glacier-Bay-Modern-1-Spray-12-in-Single-Ceiling-Mount-Fixed-Shower-Head-in-Chrome-HD54112-3201/304353793,,~3 in below the ceiling: face ~81 in above the pan floor
@@ -120,10 +120,9 @@ Bath,"Ceiling drop: 1/2 PEX drop-ear elbow, 2 in brass nipple, flange",,1,set,15
 Bath,Stall shower tension rod 27-40 in,502W,1,ea,13.85,13.85,13.85,13.85,Listing (Dec 2026),Home Depot,https://homedepot.com/p/202061613,,
 Bath,"Shower curtain (stall size, cut to length) + hooks",,1,set,10,20,10,20,Estimate,Walmart,https://www.walmart.com/search?q=stall+shower+curtain,,
 Bath,"RV toilet, gravity flush, ceramic","Dometic 310 (302310081), white, foot-pedal flush",1,ea,283.6,283.6,283.6,283.6,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/Dometic-310-Series-Gravity-Flush-Toilet-White-Standard-302310081/311903422,,
-Bath,Wet-bath sink 10 x 13 + faucet,"RecPro RP-42438-30739 (sink, stopper, 4 in lavatory faucet)",1,set,73.95,73.95,73.95,73.95,Listing (Dec 2026),RecPro,https://recpro.com/rv-oval-white-sink-10-x-13-with-stopper-and-lavatory-faucet/,,
 Bath,Wet-bath folding door 32 x 80 (trim to 24 x 75),"Home Style Fiji PVC folding door, white",1,ea,44,44,44,44,Listing (Dec 2026),Walmart,https://www.walmart.com/ip/44725854,,Or RecPro pleated 24 x 75 $72.95
 Bath,Wet-bath exhaust fan 12 V,"MaxxAir MaxxFan Dome Plus 00-03810W (6 in, LED light)",1,ea,86.62,86.62,86.62,86.62,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/MaxxAir-MaxxFan-Dome-Plus-with-12-Volt-Fan-and-LED-Light-6-in-Diameter-White-00-03810W/318437789,,
-Bath,Sink shelf + toilet-paper / towel hooks,"pine offcut, stainless hooks",1,lot,15,30,15,30,Estimate,Home Depot,https://www.homedepot.com/s/stainless%2520towel%2520hook,,
+Bath,Toilet-paper holder + towel hooks,stainless,1,lot,10,20,10,20,Estimate,Home Depot,https://www.homedepot.com/s/stainless%2520towel%2520hook,,
 Kitchen,Drawer slides 22 in for the 3-drawer stack (old toilet bay),"Knape & Vogt KV8400P22, pair",3,pair,17.34,17.34,52.02,52.02,Listing (Dec 2026),Build.com,https://build.com/knape-and-vogt-kv8400p22/s1086298,,
 Kitchen,3-drawer stack boxes + fronts,15/32 ply offcuts + pine fronts,1,lot,15,30,15,30,Estimate,Home Depot,https://homedepot.com/b/Lumber-Composites/1-5/15-32/N-5yc1vZbqpgZ1z0mckaZ1z0mcqq,,
 Shell - sealing,Polyurethane sealant 10 oz,Sikaflex-221,6,tube,20.75,20.75,124.5,124.5,Listing (Dec 2026),Zoro,https://www.zoro.com/ap-products-sikaflex-221-10-oz-black-017-90893/i/G516560644/,,
@@ -163,6 +162,6 @@ Safety & misc,Smoke detector,Kidde battery,1,ea,17.97,19.97,17.97,19.97,Listing 
 Safety & misc,Fire extinguisher 2.5 lb 1-A:10-B:C,Kidde basic,1,ea,24.84,24.84,24.84,24.84,Listing (Dec 2026),Walmart,https://www.walmart.com/ip/Kidde-1A-10B-C-Recreational-Fire-Extinguisher-with-Wall-hanger-Red-3-25-x-3-25-x-13-75-2-Count/937163360,,
 Safety & misc,Contingency / small hardware,~3-5%,1,lot,300,600,300,600,Estimate,Home Depot,https://www.homedepot.com/s/hardware%2520assortment,,
 
-TOTAL (required),,,,,,,17375,20523
-TOTAL incl. recommended,,,,,,,17524,20732
+TOTAL (required),,,,,,,17204,20347
+TOTAL incl. recommended,,,,,,,17353,20557
 "Excludes: the truck, paid labour (except HVAC visit), tax, shipping, tools you don't own. Low = cheapest listing found Dec 2026; prices move."
