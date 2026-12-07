@@ -194,7 +194,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 
 ### 8 — Panelling
 - Ceiling first (lengthwise), then walls (vertical). In the track zone the walls stop at the cap plate.
-- Cut around the 9 outlet boxes and the **3 dimmer boxes**.
+- Cut around the 9 outlet boxes and the **2 dimmer boxes** (bed, entry door).
 - **(v2) Inside the wet bath, no pine:** the left wall, bed-side wall, rear wall, aisle wall and dropped ceiling all get FRP in step 10.
 - Pine goes on the **outside** faces of the wet bath (aisle side and rear).
 - After the ceiling is up, cut the 2¼″ pod holes and pull the wires through.
@@ -213,7 +213,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
    - fixed ¾″ faces behind the wet bath (34″, FRP on the bath side) and behind the pantry (24″).
 4. Bed curtain track.
 
-### 10 — Wet bath, pantry, kitchen, side bench
+### 10 — Wet bath, pantry, kitchen, side bench, wardrobe
 1. **(v2) Wet bath** (52 × 34 outside):
    1. Set the **Getpro G-SB4832R pan** on a mortar or foam bed per its instructions, drain at the rear end. Connect the drain to the trap below. Screw the flanges to the studs.
    2. **FRP (4 sheets):** walls from the pan flange to the ceiling, then the ceiling. Use Henry 444 with a ⅛″ notched trowel, then rivet or screw every 16″ along the seams. Fit inside-corner and division mouldings, and run white silicone along the pan flange and every inside corner.
@@ -255,7 +255,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 2. Acclimate **2 cases** for 24 h with the A/C on.
 3. Lay Highland Lake 12 mil click plank lengthwise, floating, with a ¼″ gap at every wall and toe-kick.
    - **(v2)** It covers only the **aisle and the rear floor** (≈ 38 sq ft): from the bed front, between the wet bath and the pantry, past the fridge, through the kitchen, and to the rear.
-   - The wet-bath pan, pantry, counter bases, fridge plinth and side bench all sit on the ply. The vinyl now also covers the open rear floor.
+   - The wet-bath pan, pantry, counter bases, fridge plinth, side bench and wardrobe all sit on the ply. The vinyl now also covers the open rear floor.
 4. T-molding at the rear-door sill; ¼ round along the toe-kicks, the pantry, the wet-bath outside walls and the side bench.
 
 ### 11 — Mini-split + solar + roof
