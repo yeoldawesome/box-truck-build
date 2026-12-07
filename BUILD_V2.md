@@ -1,4 +1,4 @@
-# v2 build plan & cut list — 18 ft, wet bath, rear bench
+# v2 build plan & cut list — 18 ft, wet bath, side bench
 
 This is the complete plan for **v2**, written to be used on its own. It follows the same order as v1's [`BUILD.md`](BUILD.md); every step that's different for v2 is marked **(v2)**. The parts and prices are in [`docs/Box Truck Budget v2.csv`](docs/Box%20Truck%20Budget%20v2.csv) (view it at [`budget.html?v=2`](budget.html?v=2)), and the layout is in [`v2.html`](v2.html) and [`V2.md`](V2.md).
 
@@ -21,8 +21,8 @@ This is the complete plan for **v2**, written to be used on its own. It follows 
 |---|---|---|
 | 0–76 | King bed (top at 42″), systems bay under it | ← same |
 | 77–129 | **(v2) Wet bath**, 52 × 34 outside: Getpro 48 × 32 pan, Dometic 310 at the front end, shower at the rear end, 24″ folding door | **(v2) Pantry** 36 W × 24 D, floor to ceiling, 77–113 · fridge 114–138 |
-| 129–213 | Cabinet 131–167 (one 12″ base + one upper, 2 GFCI outlets) · **entry door 167–191** · bench from 195 | 72″ counter 138–210: sink, induction, **3-drawer stack** in the last 18″ bay |
-| Rear | **(v2) Storage bench** 62 × 18 across the rear wall, 20 × 36 table on a folding leg, **3 pod lights over it** | — |
+| 129–213 | **(v2) Side bench 129–167** (38 × 20, table, short upper over it, 2 GFCI outlets) · **entry door 167–191** · open floor to the rear | 72″ counter 138–210: sink, induction, **3-drawer stack** in the last 18″ bay |
+| Rear | Open floor inside the roll-up door | — |
 
 ## Tools
 
@@ -117,14 +117,14 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
      - Counter cleat at 34½″.
      - **(v2)** Pantry: 2 rows at 30″ and 80″ across 77–113″, plus 2×2 blocks between the ceiling joists over the pantry top.
    - **Left wall (v2):**
-     - Cabinet at 131–167″: 30–33″ up for the lower, 84–87″ up for the upper.
+     - Side bench 129–167″: a row at 12″ (bench back cleat) and a row at 71–74″ for the short upper.
      - Wet bath:
        - shower valve at 117–121″, 44–54″ up;
        - toilet supply stop at 82–86″, 6–10″ up;
        - mirror backer at 98–112″, 34–82″ up;
        - paper holder at ≈ 96″, 26″ up;
        - towel hooks at ≈ 120″, 70″ up.
-     - Pod-light dimmer at **201½″, 42″ up** (over the bench).
+     - Bench pod-light dimmer at **133″, 42″ up** (above the seat).
    - **Cab wall:** mini-split head; bed ledgers.
 3. **Ceiling:** 2×2 joists across, 16″ o.c., from the cab wall.
    - **(v2)** Pod-light blocks: no block is needed, since the pods screw into the pine. Cut 2¼″ holes after panelling, between joists.
@@ -177,12 +177,12 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
      - Mirror sconce **inside the wet bath** at 105″, 83½″ up, under the dropped ceiling.
      - Under-cabinet strips.
      - Dimmer at the door, 163″, 48″ up.
-   - **Rear-bench circuit (new):**
-     1. Wire: a branch off the living run, over the door header on the left wall at ≈ 85″, back to 201½″.
-     2. Dimmer: down to a new Facon dimmer at 201½″, 42″ up (above the bench seat).
-     3. Up to the ceiling: back up and through the cap plate. Then up the 8″ of open wall in the track zone in a short piece of split loom, tucked behind the track brackets.
-     4. Across the ceiling: one ceiling bay at 201½″ to **3 pods**, at **13⅜″, 35⅜″ and 57⅜″ from the left wall**.
-     - **Door clearance:** the pods sit on the ceiling above the stowed roll-up door. They are covered when it's open and light the seating when it's closed. **Before you drill, roll the door up and check there's ≥ 1″ between the slats and the ceiling there.** The pods stand ⅝″ proud. If it's tighter, move them to the side walls just below the cap plate (87″).
+   - **Side-bench circuit (new):**
+     1. Wire: a branch off the living run, which runs along the left wall at ≈ 85″ up.
+     2. Dimmer: down to a new Facon dimmer at **133″, 42″ up** (above the seat).
+     3. Up to the ceiling: at **148″**, up through the cap plate (this part of the wall is in the roll-up door's track zone). Run the 8″ of open wall above it in split loom, tucked behind the track brackets.
+     4. Across the ceiling: one ceiling bay to **2 pods** over the bench and table, at **9⅜″ and 27⅜″ from the left wall**.
+     - **Door clearance:** the pods sit on the ceiling above the stowed roll-up door. They're covered when it's open and light the seat when it's closed. **Before you drill, roll the door up and check there's ≥ 1″ between the slats and the ceiling.** The pods stand ⅝″ proud. If it's tighter, mount them on the wall just under the cap plate (87″) instead.
    - **Fan:** the MaxxFan Dome Plus has its own switch on 14/2, fed from a spare 5 A on the Blue Sea 5026.
    - High in the walls and across the ceiling between joists, in foam channels. Separate holes from 120 V.
 5. Mini-split power (15 A) up the cab-wall cavity.
@@ -214,7 +214,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
    - fixed ¾″ faces behind the wet bath (34″, FRP on the bath side) and behind the pantry (24″).
 4. Bed curtain track.
 
-### 10 — Wet bath, pantry, kitchen, bench
+### 10 — Wet bath, pantry, kitchen, side bench
 1. **(v2) Wet bath** (52 × 34 outside):
    1. Set the **Getpro G-SB4832R pan** on a mortar or foam bed per its instructions, drain at the rear end. Connect the drain to the trap below. Screw the flanges to the studs.
    2. **FRP (4 sheets):** walls from the pan flange to the ceiling, then the ceiling. Use Henry 444 with a ⅛″ notched trowel, then rivet or screw every 16″ along the seams. Fit inside-corner and division mouldings, and run white silicone along the pan flange and every inside corner.
@@ -235,29 +235,23 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
    - Uppers, 1½″ below the stowed door; LED strip under them.
    - Girard in the sink base.
    - **(v2) 3-drawer stack** in the last 18″ bay on 3 pairs of KV8400 22″ slides. Fronts are 9½″, 9¾″ and 10¼″.
-4. **(v2) Left cabinet (131–167″):**
-   - 2×4 plinth on edge, 36″ long.
-   - Hampton Bay KW3630-UF lower screwed through its back rail to the blocking.
-   - ¾″ ply top 36 × 12¾ (top at 34¼″).
-   - GFCI at 139″ and duplex at 159″, 45″ up.
-   - Matching upper on the blocking (bottom ≈ 57½″); LED strip under it.
-5. **(v2) Rear bench + table** (after the vinyl, step 10b):
-   1. Box: ¾″ ply front and two ends, glued and screwed to 2×2 corner cleats. 62 L × 18 D × 14 H. No bottom: the ply subfloor is the floor of the box. Seal the ply inside with poly.
-   2. Screw it down through 2×2 floor cleats inside the front and ends into the sleepers.
-   3. Lid 61½ × 17¼ on a 48″ piano hinge along the back edge. Fit a lid stay.
-   4. **Backrest:** 2×2 floor cleat 61½″ against the rear frame + 3 posts 33″ screwed to the bench back. ¾″ ply back 61½ × 16 on the upper part of the posts (17–33″ up; the back cushion covers it).
-      - It stands free of the roll-up door: leave ≥ ½″ between it and the closed door slats.
-   5. Cushions: 4″ foam, seat 17 × 62, back 13 × 62.
-   6. **Table:** 20 × 36 pine top, with a 1×2 cleat (12″) under the back edge that hooks onto a matching cleat on the bench front at 28½″. One Class A Customs folding leg near the front edge. It stows behind the back cushion for travel.
-   7. Wire the **3 rear pods** and the rear dimmer (left wall at 201½″, 42″ up), then test.
+4. **(v2) Side bench + table (129–167″, left wall)** — after the vinyl, step 10b:
+   1. **Box:** 38 L × 20 D × 14 H. ¾″ ply front and two ends, glued and screwed to 2×2 corner cleats. No back (the wall) and no bottom (the ply subfloor). Seal the inside with poly.
+   2. Screw it down through 2×2 floor cleats into the sleepers, and through a 2×2 back cleat into the wall blocking at 12″.
+   3. **Lid:** 37½ × 19¼, on a 36″ piano hinge along the wall edge, with a lid stay. About 5 cu ft of storage inside.
+   4. **Cushions:** 4″ foam: seat 16 × 37 at the front, back 17 × 37 standing against the wall, held by 2 strips of hook-and-loop. No backrest frame is needed; the wall is the back.
+   5. **Table:** 16 × 30 pine top, with a 1×2 cleat (12″) under its back edge. It hooks onto a matching cleat on the bench front at 28½″ and stands on one Class A Customs folding leg. It leaves about 25″ to walk past the counter. It stows behind the seat cushion for travel.
+   6. **Upper:** Hampton Bay **KW3615-UF** (36 × 12 × **15**), top 1½″ below the stowed roll-up door, so the bottom is at ≈ 72½″. That gives a 6′3″ person ≈ 15″ of headroom over a seated head. LED strip under it.
+   7. **Outlets:** GFCI at 139″ and duplex at 159″, 45″ up (just above the back cushion).
+   8. Wire the 2 bench pods and the bench dimmer, then test.
 
 ### 10b — Vinyl plank floor (after the cabinets, before trim)
 1. Vacuum the ply, sink any proud screws, and fill dips over ⅛″ in 6 ft.
 2. Acclimate **2 cases** for 24 h with the A/C on.
 3. Lay Highland Lake 12 mil click plank lengthwise, floating, with a ¼″ gap at every wall and toe-kick.
    - **(v2)** It covers only the **aisle and the rear floor** (≈ 38 sq ft): from the bed front, between the wet bath and the pantry, past the fridge, through the kitchen, and to the rear.
-   - The wet-bath pan, pantry, counter bases, left cabinet, fridge plinth and bench all sit on the ply.
-4. T-molding at the rear-door sill; ¼ round along the toe-kicks, the pantry, the wet-bath outside walls and the bench.
+   - The wet-bath pan, pantry, counter bases, fridge plinth and side bench all sit on the ply. The vinyl now also covers the open rear floor.
+4. T-molding at the rear-door sill; ¼ round along the toe-kicks, the pantry, the wet-bath outside walls and the side bench.
 
 ### 11 — Mini-split + solar + roof
 1. Mini-split head on the cab wall, condenser on its bracket; HVAC tech to vacuum and charge.
@@ -267,7 +261,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 ### 12 — Commission
 1. Main switch off: check fuses, torque the lugs, check polarity.
 2. Set the LiFePO4 profiles on the inverter charger and all 3 MPPTs.
-3. 12 V loads one at a time: **bed pods, living pods, rear-bench pods (each dimmer)**, fan, pump. Then the inverter, then the 120 V circuits. Test all 3 GFCIs.
+3. 12 V loads one at a time: **bed pods, living pods, side-bench pods (each dimmer)**, fan, pump. Then the inverter, then the 120 V circuits. Test all 3 GFCIs.
 4. Roll the door up and down with the rear pods on. Nothing should touch.
 5. **Water:** fill, run every tap and the shower, flush the toilet 10×, then check the black tank, the drain trap and the grey tank for leaks for a day. Dump both tanks once.
 6. LP: leak-test again.
@@ -392,7 +386,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | Ceiling / wall cleats | 1×2 | 34½″ | 2 |
 | → **3 sheets**: (1) sides; (2) doors + toe-kick + cleats; (3) bottom + 3 shelves | | | |
 
-### Kitchen + left cabinet
+### Kitchen
 | Part | Material | Size | Qty |
 |---|---|---|---|
 | Fridge plinth | 2×4 ripped to 3″ | 25¾″ / 20⅝″ | 2 / 1 |
@@ -402,27 +396,22 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | **(v2)** Drawer-stack sides | ½″ ply | 22 × 6 / 22 × 7 / 22 × 8 | 2 / 2 / 2 |
 | **(v2)** Drawer-stack front/back | ½″ ply | 14½ × 6 / × 7 / × 8 | 2 / 2 / 2 |
 | **(v2)** Drawer-stack bottoms | ½″ ply | 15½ × 21½ | 3 |
-| **(v2)** Left cabinet plinth | 2×4 on edge | 36″ / 6″ returns | 2 / 2 |
-| **(v2)** Left cabinet top | ¾″ ply | 36 × 12¾ | 1 |
 | Fresh-tank cleats | ¾″ ply strip | 2 × 26 / 2 × 50 | 2 / 1 |
 
-### (v2) Rear bench + table
+### (v2) Side bench + table
 | Part | Material | Size | Qty |
 |---|---|---|---|
-| Lid | ¾″ ply | 61½ × 17¼ | 1 |
-| Front | ¾″ ply | 61½ × 13¼ | 1 |
-| Ends | ¾″ ply | 17¼ × 13¼ | 2 |
-| Backrest panel | ¾″ ply | 61½ × 16 | 1 |
-| → 1 sheet ¾″ ply: rip the 3 long pieces across the 48″ width (17¼ + 13¼ + 16 + kerfs ≈ 47″), ends from the 34″ offcut | | | |
-| Corner cleats | 2×2 | 12½″ | 4 |
-| Floor cleats (front / ends) | 2×2 | 58½″ / 15″ | 1 / 2 |
-| Backrest floor cleat | 2×2 | 61½″ | 1 |
-| Backrest posts | 2×2 | 33″ | 3 |
-| Lid support cleat (along the back) | 2×2 | 58½″ | 1 |
-| Table top | edge-glued pine | 20 × 36 | 1 |
+| Lid | ¾″ ply | 37½ × 19¼ | 1 |
+| Front | ¾″ ply | 38 × 13¼ | 1 |
+| Ends | ¾″ ply | 19¼ × 13¼ | 2 |
+| → ½ sheet ¾″ ply. Keep the other half for pantry shelves or spares. | | | |
+| Corner cleats | 2×2 | 12½″ | 2 |
+| Floor cleats (front / ends) | 2×2 | 35″ / 17″ | 1 / 2 |
+| Back cleat (wall) | 2×2 | 36½″ | 1 |
+| Table top | edge-glued pine | 16 × 30 | 1 |
 | Table cleats (top + bench front) | 1×2 pine | 12″ | 2 |
-| Seat foam | 4″ HD foam | 17 × 62 | 1 |
-| Back foam | 4″ HD foam | 13 × 62 | 1 |
+| Seat foam | 4″ HD foam | 16 × 37 | 1 |
+| Back foam | 4″ HD foam | 17 × 37 | 1 |
 
 ### Panelling (5/16″ pine T&G)
 Walls ≈ 94⅞″ planks (87½″ in the track zone), ceiling lengthwise. **(v2)** Skip the walls inside the wet bath (FRP there). Add the wet bath's two outside faces (≈ 52 × 87 + 34 × 87) and the pantry's exposed side (24 × 93). About 630 sq ft with waste: **16 boxes**.
@@ -431,8 +420,8 @@ Walls ≈ 94⅞″ planks (87½″ in the track zone), ceiling lengthwise. **(v2
 | Stock (8 ft) | Uses | Qty |
 |---|---|---|
 | 2×3 | walls, cab wall, all blocking | **62** |
-| 2×2 | 15 ceiling joists, wet-bath framing ≈ 13, pantry blocks, bench cleats/posts | **36** |
-| ¾″ BC ply | bed deck + under-bed (5), pantry (3), bench (1), left top (1) | **10** |
+| 2×2 | 15 ceiling joists, wet-bath framing ≈ 13, pantry blocks, bench cleats | **36** |
+| ¾″ BC ply | bed deck + under-bed (5), pantry (3), side bench (1) | **9** |
 | ½″ ply | under-bed drawer + 3-drawer stack | **1** |
 
 ## Lighting summary (v2)
@@ -441,10 +430,10 @@ Walls ≈ 94⅞″ planks (87½″ in the track zone), ceiling lengthwise. **(v2
 |---|---|---|
 | Lights – bed | 4 pods over the bed | Dimmer by the bed, 16″ / 66″ up |
 | Lights – living | 1 aisle pod (95″), wet-bath mirror sconce, kitchen + left under-cabinet strips | Dimmer at the entry door, 163″ / 48″ up |
-| Lights – living → rear bench | **3 pods on the ceiling over the bench at 201½″**, above the stowed roll-up door | **Own dimmer on the left wall above the bench, 201½″ / 42″ up** |
+| Lights – living → side bench | **2 pods on the ceiling over the bench at 148″**, above the stowed roll-up door | **Own dimmer above the seat, 133″ / 42″ up** |
 | Fan (spare 5 A) | MaxxFan Dome Plus (built-in light) | Its own switch |
 
-8 Acegoo pods are used out of the 12 bought (2 six-packs), leaving 4 spare. The rear lights add **one Facon dimmer ($12.99)** and about 30 ft of the 14/2 already on the list.
+7 Acegoo pods are used out of the 12 bought (2 six-packs), leaving 5 spare. The bench lights add **one Facon dimmer ($12.99)** and about 30 ft of the 14/2 already on the list.
 
 ## Budget (v2)
 
@@ -453,14 +442,14 @@ Walls ≈ 94⅞″ planks (87½″ in the track zone), ceiling lengthwise. **(v2
 | Power | 3,790 | 5,021 |
 | Electrical | 923 | 983 |
 | HVAC | 1,322 | 1,522 |
-| Kitchen | 2,592 | 2,718 |
+| Kitchen | 2,377 | 2,483 |
 | Plumbing | 2,391 | 2,719 |
 | Propane | 407 | 507 |
 | Bath | 1,241 | 1,322 |
 | Shell | 3,603 | 4,184 |
 | Bed & storage | 611 | 782 |
-| Seating | 215 | 308 |
+| Seating | 180 | 253 |
 | Safety & misc | 343 | 645 |
-| **Total (required)** | **≈ 17,450** | **≈ 20,700** |
+| **Total (required)** | **≈ 17,200** | **≈ 20,400** |
 
 Every line has a link in [`docs/Box Truck Budget v2.csv`](docs/Box%20Truck%20Budget%20v2.csv).
