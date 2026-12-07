@@ -68,7 +68,7 @@ body.nopan #show{display:inline-flex;align-items:center}
   <div class="btns">
    <button data-v="iso">Iso</button><button data-v="rear">Rear</button><button data-v="top">Plan</button><button data-v="side">Side</button>
   </div>
-  <div class="btns"><a class="blink" id="docLink" href="details.html?doc=v2">v2 notes →</a><a class="blink" id="bldLink" href="details.html?doc=build2">v2 build plan →</a><a class="blink" id="budLink" href="budget.html?v=2">v2 budget →</a><a class="blink" id="bayLink" href="bay.html">Under-bed systems →</a><a class="blink" id="schLink" href="schematic.html">Wiring schematic →</a><a class="blink" id="v16Link" href="index.html">← v1 layout</a><a class="blink" id="v2Link" href="v2.html">v2 layout (wet bath) →</a></div>
+  <div class="btns"><a class="blink" id="docLink" href="details.html?doc=v2">v2 notes →</a><a class="blink" id="bldLink" href="details.html?doc=build2">v2 build plan →</a><a class="blink" id="budLink" href="budget.html?v=2">v2 budget →</a><a class="blink" id="bayLink" href="bay2.html">Under-bed systems →</a><a class="blink" id="schLink" href="schematic.html">Wiring schematic →</a><a class="blink" id="v16Link" href="index.html">← v1 layout</a><a class="blink" id="v2Link" href="v2.html">v2 layout (wet bath) →</a></div>
   <script>if(/\/viewer\/(index\.html)?$/.test(location.pathname)){document.getElementById('docLink').href='../details.html';document.getElementById('budLink').href='../budget.html';document.getElementById('bayLink').href='../bay.html';document.getElementById('schLink').href='../schematic.html';document.getElementById('bldLink').href='../details.html?doc=build';document.getElementById('v16Link').href='../v16.html';document.getElementById('v2Link').href='../v2.html'}</script>
   <details><summary>Assumptions</summary>
    <p class="note">International built the 4200 chassis only; the box is aftermarket (Morgan, Supreme, etc.). This uses Morgan Gold Star GVSD97 published dims: 18′ 5⅝″ outside length, 17′ 11½″ inside, 96″ wide (92⅜″ inside), 97⅛″ inside height, 88″ × 91¼″ roll-up opening. Conversion: 2×3 stud walls @16″ with 2½″ polyiso, 2×2 ceiling joists with 1½″ polyiso, 1×3 sleeper floor with ¾″ polyiso + ½″ ply, 5/16″ knotty-pine T&G on walls and ceiling. Same body also came 85″/91″/103″ tall — check the body maker's plate on the front wall or door frame. 3″ crossmembers @ 12″ o.c. on longsills spaced for the 34″ chassis frame. Edit <code>P</code> in the script (and <code>cad/box.scad</code>) to match your actual box once measured.</p>
@@ -569,10 +569,11 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
  pipe([[x0+13,y+24,hw],[x0+13,y+24,20],[x0+13,y+18,20]],0xbfc4c8,.6);             // exterior fill -> tank top (Camco TastePURE filter on the fill hose, outside)
  pipe([[x0+23,y+1.2,25],[x0+23,y+1.2,32],[x0+12,y+1.2,32]],CW,.45);                 // tank outlet (curb-side end, low) -> strainer -> pump
  // Culligan HF-150A 10" filter housing (5 micron sediment cartridge) on the floor beside the pump, after the pump, before the cold trunk
- B(x0+1.7,y,36.2,x0+6.3,y+13.5,40.8,mat(0x2f6fb0,{transparent:true,opacity:.85}),plb);
+ B(x0+1.7,y+3.5,36.2,x0+6.3,y+16,40.8,mat(0x2f6fb0,{transparent:true,opacity:.85}),plb);B(x0,y+14.5,35.5,x0+.6,y+17,41.5,mat(0x8a8f96,{metalness:.6}),plb); // bowl hangs 3.5" off the floor on a cab-wall bracket so it can be unscrewed
+ for(const[a,b,c]of[[x0+1,y+14.5,34.3],[x0+4,y+10,42]])B(a-.7,b-.7,c-.7,a+.7,b+.7,c+.7,mat(0xc33b2b),plb);   // ball valves either side of the housing
  // cold 3/4": pump -> filter housing -> into right-wall cavity -> along to sink base
- pipe([[x0+2,y+2.3,32],[x0+1,y+2.3,32],[x0+1,y+12,32],[x0+1,y+12,37]],CW,.45);
- pipe([[x0+4,y+12,40.8],[x0+4,y+12,42],[x0+4,y+3.5,42],[x0+4,y+3.5,cw],[cx+18,y+3.5,cw],[cx+18,y+18,cw],[cx+18,y+18,zr-2],[cx+18,y+33,zr-2]],CW,.45);
+ pipe([[x0+2,y+2.3,32],[x0+1,y+2.3,32],[x0+1,y+14.5,32],[x0+1,y+14.5,37]],CW,.45);
+ pipe([[x0+4,y+14.5,40.8],[x0+4,y+14.5,42],[x0+4,y+3.5,42],[x0+4,y+3.5,cw],[cx+18,y+3.5,cw],[cx+18,y+18,cw],[cx+18,y+18,zr-2],[cx+18,y+33,zr-2]],CW,.45);
  pipe([[cx+3,y+3.5,cw],[cx+3,y+3.5,zr-1]],CW);
  // Waterdrop 10UA drinking-water filter (3.6 x 3.85 x 12.3) in the sink base, front-left, on the cold line to the faucet
  B(cx+3,y+4,zr-23,cx+6.85,y+16.3,zr-19.4,mat(0xf2f2f2),plb);
@@ -590,22 +591,34 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
   B(lx+3,y-2.25,zr-6,lx+8,y,zr-3,mat(0x30353a),plb);                                                          // floor vent to outside
   pipe([[lx+3.5,y+20.5,zr-2.5],[lx-.5,y+20.5,zr-2.5],[lx-.5,y+1.5,zr-2.5],[cx+15,y+1.5,zr-2.5],[cx+15,y+6,zr-2.5],[cx+13.5,y+6,zr-2.5]],0xd4a017,.25);   // ⅜" LP line -> Girard
  }                                      // cold -> Girard inlet (sink base)
- // v2 wet bath (left): cold + hot branch across the floor (PEX in the XPS between two sleepers) behind the counter's first bay,
- //   up the left-wall cavity to the shower valve, sink and toilet; drains + toilet go straight down.
-
- {const zl=-zr,wa=x0+P.bedW+1,lc=-cw;
-  pipe([[cx+3,y+3.5,cw],[cx+3,y+1.2,cw],[cx+3,y+1.2,lc],[wa+42,y+1.2,lc],[wa+42,y+49,lc],[wa+42,y+49,zl+.5]],CW);                   // cold -> shower valve
-  pipe([[wa+42,y+12,lc],[wa+8,y+12,lc],[wa+8,y+12,zl+1]],CW,.25);   // toilet cold
-  pipe([[cx+11,y+6,hwz],[cx+1,y+6,hwz],[cx+1,y+.8,hwz],[cx+1,y+.8,lc+.6],[wa+43,y+.8,lc+.6],[wa+43,y+50,lc+.6],[wa+43,y+50,zl+.5]],HW);      // hot -> shower valve
-  pipe([[wa+42,y+49,zl+.5],[wa+42,TRK[1]+.5,zl+.5],[wa+37,TRK[1]+.5,zl+16],[wa+37,TRK[1]-3.25,zl+16]],HW,.35);                        // valve -> ceiling -> rain head
-  pipe([[wa+46,y+4,zl+16],[wa+46,-1,zl+16],[wa+46,-1,0],[x0+P.bedW+30,-1,0],[x0+P.bedW+30,-1,P.sillGap/2+15],[x0+P.bedW+30,4,P.sillGap/2+15]],DR,.95);  // shower: under the floor -> grey (right)
-  pipe([[wa+12,y+4,zl+16],[wa+12,4,zl+16]],0x3a3d40,1.6);                                                                                // toilet: 3" straight down into the black tank
-  pipe([[wa+4,4,zl+4],[wa+4,yF+finH+5,zl+4]],DR,.95);                                                                                      // black-tank vent, 1-1/2" ABS up the bed-side wall to a roof cap
+ // v2 wet bath (left) supplies: ½" cold + hot drop out of the right-wall cavity behind the fridge, cross the box INSIDE the floor (in the 1½"
+ //   XPS between two sleepers, ≈ 138–140" from the box front), come up into the left-wall cavity and run forward LOW (5–6½" up, under the
+ //   120 V zone, bored through stud centres + nail plates) to the shower valve and the toilet stop.
+ // Drains / vents (under the box): pipes only cross the box BETWEEN two floor crossmembers (3" deep) and over the long-sills; anything that
+ //   runs lengthwise does it below the crossmembers, outboard of the rails.
+ {const zl=-zr,wa=x0+P.bedW+1,lc=-cw,yx=y-1.5,xc=cx-5,xh=cx-3,G2=P.sillGap/2,gE=Math.min(x0+P.bedW-4,P.axleX-74.3)+47.5,DK=0x3a3d40;
+  pipe([[xc,y+3.5,cw],[xc,yx,cw],[xc,yx,lc],[xc,y+5,lc],[wa+8,y+5,lc],[wa+8,y+8,lc],[wa+8,y+8,zl+1]],CW,.3);                  // cold: floor crossing -> left wall -> toilet stop (8" up)
+  pipe([[wa+42,y+5,lc],[wa+42,y+49,lc],[wa+42,y+49,zl+.5]],CW,.3);                                                            // cold riser -> shower valve
+  pipe([[cx+11,y+6,hwz],[xh,y+6,hwz],[xh,yx,hwz],[xh,yx,lc+.6],[xh,y+6.5,lc+.6],[wa+43,y+6.5,lc+.6],[wa+43,y+50,lc+.6],[wa+43,y+50,zl+.5]],HW,.3); // hot: Girard -> floor crossing -> shower valve
+  pipe([[wa+42,y+49,zl+.5],[wa+42,TRK[1]+.5,zl+.5],[wa+37,TRK[1]+.5,zl+16],[wa+37,TRK[1]-3.25,zl+16]],HW,.35);                 // valve -> above the dropped ceiling -> rain head
+  // shower: pan drain -> tailpiece through the floor -> 1½" P-trap hung below the deck (outboard of the left sill, behind the black tank)
+  //   -> across the box between two crossmembers, over both long-sills -> down outboard of the right sill -> forward under the crossmembers
+  //   -> into the grey tank's rear end wall. ≈ 3" of fall over ≈ 6 ft (≥ ¼"/ft).
+  {const dx=wa+47,tx=dx+2.6,yA=7.6,zt=zl+16;
+   pipe([[dx,y+4,zt],[dx,3,zt],[tx,3,zt],[tx,yA,zt],[tx,yA,G2+4],[tx,4.6,G2+4],[gE,4.6,G2+4]],DR,.95);
+   B(dx-1.3,1.6,zt-1.3,tx+1.3,3.9,zt+1.3,mat(0x2a2a2a),plb);}                                                                  // trap
+  pipe([[wa+12,y+4,zl+16],[wa+12,4,zl+16]],DK,1.6);                                                                           // toilet: 3" straight down into the black tank
+  // black-tank vent (1½" ABS, no AAV): tank top -> between crossmembers into the left-wall cavity -> up the cavity -> above the wet bath's
+  //   dropped ceiling, jog 4" in from the wall (clear of the roof's side rail) -> through the ceiling + roof to a cap
+  pipe([[wa+4,6,-(G2+24)],[wa+4,7.5,-(G2+24)],[wa+4,7.5,lc],[wa+4,y+89.5,lc],[wa+4,y+89.5,zl+4],[wa+4,yF+finH+5,zl+4]],DR,.95);
+  // grey-tank vent (1½" ABS): straight up from the tank top through the floor into a boxed chase in the pantry's back corner -> roof cap
+  pipe([[x0+P.bedW+31,6,zr-2],[x0+P.bedW+31,yF+finH+5,zr-2]],DR,.95);
+  B(x0+P.bedW+29,y+3.5,zr-4,x0+P.bedW+33,yF+finH,zr,mat(0xf3f1ec),plb);                                                       // chase box in the pantry corner
  }
  // hot 1/2": Girard outlet -> cavity -> shower valve + sink
  pipe([[cx+11,y+6,zr-1],[cx+11,y+6,hwz],[cx+21.5,y+6,hwz],[cx+21.5,y+18,hwz],[cx+21.5,y+18,zr-2],[cx+21.5,y+33,zr-2]],HW);
  // kitchen sink -> trap + AAV -> floor -> grey tank (right, under the pantry)
- pipe([[cx+20,y+30,zr-11.5],[cx+20,y+22,zr-11.5],[cx+20,y+22,zr-20],[cx+20,y+3.6,zr-20],[sx+22,y+2.1,zr-20],[sx+22,y+2.1,zr-16],[sx+22,4,zr-16]],DR,.95); // sink: forward along the base toe-kick, under the fridge plinth, wye into the shower drain in its platform (1/4"/ft)
+ pipe([[cx+20,y+30,zr-11.5],[cx+20,y+22,zr-11.5],[cx+20,y+22,zr-20],[cx+20,y+3.6,zr-20],[sx+23.5,y+2.1,zr-20],[sx+23.5,y+2.1,zr-16],[sx+23.5,4,zr-16]],DR,.95); // sink: forward along the base toe-kick, under the fridge plinth + pantry toe-kick, down between two crossmembers into the grey tank top (≥ ¼"/ft)
  B(cx+22.5,y+24,zr-6.5,cx+25.5,y+29,zr-3.5,mat(0x2a2a2a),plb);                      // Oatey Sure-Vent AAV
 }
 // ---- Chassis (APPROXIMATE — measure yours): rear axle ~140" behind box front (60-70% of an 18 ft body ahead of the axle); 11R22.5 duals (~41.6" dia); deck ~48" above ground.

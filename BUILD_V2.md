@@ -66,9 +66,11 @@ This is the complete plan for **v2**, written to be used on its own. It follows 
 | Shore inlet, left | 7″ back, 18″ up |
 | Mini-split line set, front wall | 8–11″ right of centre, 83″ up |
 | **(v2) Toilet drop, floor** | 3½″ hole at **91¾″**, 16″ from the finished left wall (check it against your toilet's template) |
-| **(v2) Shower drain, floor** | 2½″ hole at **125¾″**, 16″ from the finished left wall (to the pan's drain) |
+| **(v2) Shower drain, floor** | 2½″ hole at **126¾″**, 16″ from the finished left wall (to the pan's drain; keep it ≥ 1″ clear of the floor crossmember underneath) |
 | **(v2) Roof: wet-bath fan** | MaxxFan Dome Plus cut-out (to its template), **103¾″** back, **24″** from the finished left wall |
 | **(v2) Roof: black-tank vent** | 2″ hole for the 1½″ ABS, **83¾″** back, 4″ from the finished left wall |
+| **(v2) Roof: grey-tank vent** | 2″ hole, **109¾″** back, 2″ from the finished right wall (over the pantry's back corner) |
+| **(v2) Floor: grey vent + kitchen drain** | 2″ holes into the pantry footprint: vent at 107″ / 2″ off the right wall; sink drain at 104½″ / 16″ off the right wall |
 
 Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plus Dicor self-leveling lap sealant.
 
@@ -78,15 +80,22 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
    - Mount it on angle brackets plus 2 straps, tank top tight under the crossmembers.
    - Put the 3″ valve (Valterra T1003PBC) at the rear-outboard corner.
    - Keep the bottom above the rail bottoms.
-3. **(v2) Shower drain line:** 1½″ ABS from the pan drain (125¾″, left) **across under the box** to the grey tank inlet.
-   - Slope it ¼″/ft and keep it above the rail bottoms.
-   - Clip it every 32″ and fit a P-trap below the pan.
+3. **(v2) Shower drain line** (1½″ ABS). Under the box there are two layers to work around: the **floor crossmembers** (3″ deep, every 12″, running across) and below them the **long-sills / frame rails** (running lengthwise at ±17″ from centre). Pipes cross the box only *between* two crossmembers, and run lengthwise only *below* them.
+   1. Tailpiece from the pan drain straight down through the floor.
+   2. **P-trap** hung just below the crossmembers, outboard of the left sill and behind the black tank (it ends at ≈ 109″). Strap it to the next crossmember.
+   3. From the trap outlet, run **across the box in the gap between two crossmembers** (≈ 125–135″ from the finished cab wall), over both long-sills.
+   4. Outboard of the right sill, drop below the crossmembers and run **forward** to the grey tank.
+   5. Enter the grey tank through a 1½″ bulkhead fitting high in its **rear end wall**.
+   - That's ≈ 3″ of fall over ≈ 6 ft (more than ¼″/ft). Clip it every 32″.
+   - In winter, wrap the exposed trap and run in foam pipe insulation.
+4. **Kitchen sink drain:** under the counter toe-kick and fridge plinth, forward under the pantry's toe-kick, then straight down through the floor into the grey tank's top (between two crossmembers).
+5. **(v2) Grey-tank vent:** 1½″ ABS straight up from the tank top, through the floor into a 4 × 4 boxed chase in the pantry's back corner, then up through the ceiling and roof to a cap. The sink keeps its AAV for the trap; the tank still needs a real roof vent.
    - Insulate it in winter.
 
 ### 4 — Floor
 1. 2×4 sleepers flat across the box, 16″ o.c., the first 1″ off the front wall (14 total).
 2. 1½″ XPS between the sleepers; tape the seams; foam the edges.
-   - **(v2)** Leave one bay open for now at ≈ 141″ from the finished cab wall. The ½″ hot and cold PEX cross the floor there to the left wall.
+   - **(v2)** Leave one bay open for now: the one between the sleepers at ≈ 129¾″ and 142″ from the finished cab wall. The ½″ hot and cold PEX cross the floor there to the left wall.
 3. Glue and screw the 23/32″ T&G Sturd-I-Floor (5 sheets), #9 screws every 8″.
 4. **(v2)** Cut the toilet hole (3½″) and the shower drain hole (2½″) now.
 5. Vinyl goes down later (step 10b), and only in the aisle and the rear floor.
@@ -131,11 +140,20 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 1. **Plumbing:**
    - ¾″ PEX trunk in the right-wall cavity from the pump to the kitchen; ½″ branches.
    - Sink drain under the counter toe-kick to the grey tank, with an AAV in the sink base.
-   - **(v2)** ½″ hot + cold cross the floor at ≈ 141″, between two sleepers, in the bay left open in step 4. They run forward in the left-wall cavity to:
-     - the **Moen valve** at ≈ 119″, 48″ up;
-     - the **toilet supply** at 84″, 8″ up (cold only).
+   - **(v2) Wet-bath supplies:**
+     1. **Drop:** tee ½″ cold off the trunk, and ½″ hot off the Girard outlet. Both drop down the right-wall cavity behind the fridge, through the bottom plate, into the open floor bay (cold at ≈ 133½″, hot at ≈ 135½″).
+     2. **Cross:** lay them across the box in the XPS between the sleepers. Use a continuous piece, no fittings in the floor.
+     3. **Up:** up through the left wall's bottom plate into the cavity.
+     4. **Forward:** run them forward **low, at 5″ (cold) and 6½″ (hot)**, under the 120 V zone. Bore through stud centres and fit a nail plate on each.
+     5. **To the fixtures:** they end at the **Moen valve** at ≈ 119″, 48″ up, and the **toilet stop** at ≈ 85″, 8″ up (cold only).
+     - Fit a ball valve on each branch at the tee, so the wet bath can be shut off alone.
    - **(v2)** Valve outlet: ½″ PEX up the left-wall cavity into the dropped-ceiling space, then across to a drop-ear elbow on a 2×2 block at ≈ 114″, 16″ off the left wall (rain head).
-   - **(v2) Black-tank vent:** 1½″ ABS from the tank's top fitting up beside the toilet drop. It runs boxed in the corner of the bed-side wall (4″ off the left wall) to the roof cap. No AAV on a black tank.
+   - **(v2) Black-tank vent** (no AAV on a black tank):
+     1. 1½″ ABS from the tank's top fitting (outboard end), between two crossmembers, up into the **left-wall cavity** at ≈ 81″.
+     2. Up the cavity behind the FRP.
+     3. Above the wet bath's dropped ceiling (87″), elbow 4″ in from the wall so the roof hole clears the box's roof side rail.
+     4. Straight up through the ceiling and roof to the cap.
+     - Pressure-test the drains too: plug the tank outlets, fill to the pan drain, and check for 15 min.
    - **(v2) Toilet drop:** closet flange in the 3½″ hole → 3″ ABS straight down → tank adapter.
    - Pressure-test all supply lines at 60–80 psi for an hour.
 2. **Propane:** same as v1. 20 lb cylinder in the sealed aluminium locker in the sink base, an exterior door only, a floor vent. Leak-test. Fit the LP/CO detector.
@@ -179,10 +197,10 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 1. Ledgers, doubled 2×6 header, 2×4 joists, ¾″ ply deck (top at 42″).
 2. **Systems bay:**
    - Fresh tank: T-10000 50 × 26 × 18, centred against the cab wall on cleats + 2 straps.
-   - Pump and HF-150A filter at the curb end.
+   - Pump and HF-150A filter at the curb end. Hang the filter on its bracket on the cab wall (head ≈ 16″ up, bowl 3½″ off the floor so it can be unscrewed), with a ¾″ ball valve on each side.
    - 3 × 280 Ah batteries from 27″ back under a ply lid.
    - Inverter charger and fuse centre on the cab wall; MPPTs and the 120 V panel on the left wall.
-   - See [`bay.html`](bay.html).
+   - See [`bay2.html`](bay2.html) (v2's under-bed front, plus the filter, valves and every cable).
 3. **(v2) Under-bed front:** the wet bath and pantry close off both ends. Only the middle **28¾″** faces the aisle:
    - **one 22″ drawer** (KV8400 slides) on top;
    - below it, a **hinged 25½ × 21 crawl door** into the open bin and systems bay;
@@ -237,7 +255,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 ### 11 — Mini-split + solar + roof
 1. Mini-split head on the cab wall, condenser on its bracket; HVAC tech to vacuum and charge.
 2. Solar Z-brackets into the roof bows with butyl and sealant; 5 used panels. Strings: 2 in series per EPEver 6415AN, the 5th alone on the 4210AN. Never 3 in series. See BUILD.md → *Solar wiring*.
-3. **(v2)** Dome Plus fan cap and the vent cap: butyl gasket + Dicor lap sealant. Keep both ≥ 6″ from the panel rails.
+3. **(v2)** Dome Plus fan cap and the two vent caps (black + grey): butyl gasket + Dicor lap sealant. Keep them ≥ 6″ from the panel rails.
 
 ### 12 — Commission
 1. Main switch off: check fuses, torque the lugs, check polarity.
@@ -365,6 +383,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | Doors | ¾″ ply | 17⅝ × 88⅜ | 2 |
 | Toe-kick | ¾″ ply | 34½ × 3½ | 1 |
 | Ceiling / wall cleats | 1×2 | 34½″ | 2 |
+| Grey-vent chase (back corner) | ¼″ ply | 4 × 89½ | 2 |
 | → **3 sheets**: (1) sides; (2) doors + toe-kick + cleats; (3) bottom + 3 shelves | | | |
 
 ### Kitchen + left cabinet
@@ -429,13 +448,13 @@ Walls ≈ 94⅞″ planks (87½″ in the track zone), ceiling lengthwise. **(v2
 | Electrical | 923 | 983 |
 | HVAC | 1,322 | 1,522 |
 | Kitchen | 2,592 | 2,718 |
-| Plumbing | 2,356 | 2,654 |
+| Plumbing | 2,406 | 2,744 |
 | Propane | 407 | 507 |
 | Bath | 1,241 | 1,322 |
 | Shell | 3,603 | 4,184 |
 | Bed & storage | 611 | 782 |
 | Seating | 215 | 308 |
 | Safety & misc | 343 | 645 |
-| **Total (required)** | **≈ 17,400** | **≈ 20,650** |
+| **Total (required)** | **≈ 17,450** | **≈ 20,750** |
 
 Every line has a link in [`docs/Box Truck Budget v2.csv`](docs/Box%20Truck%20Budget%20v2.csv).
