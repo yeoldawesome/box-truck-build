@@ -69,8 +69,7 @@ This is the complete plan for **v2**, written to be used on its own. It follows 
 | **(v2) Shower drain, floor** | 2½″ hole at **126¾″**, 16″ from the finished left wall (to the pan's drain; keep it ≥ 1″ clear of the floor crossmember underneath) |
 | **(v2) Roof: wet-bath fan** | MaxxFan Dome Plus cut-out (to its template), **103¾″** back, **24″** from the finished left wall |
 | **(v2) Roof: black-tank vent** | 2″ hole for the 1½″ ABS, **83¾″** back, 4″ from the finished left wall |
-| **(v2) Roof: grey-tank vent** | 2″ hole, **109¾″** back, 2″ from the finished right wall (over the pantry's back corner) |
-| **(v2) Floor: grey vent + kitchen drain** | 2″ holes into the pantry footprint: vent at 107″ / 2″ off the right wall; sink drain at 104½″ / 16″ off the right wall |
+| **(v2) Floor: kitchen drain** | 2″ hole into the pantry footprint at 104½″, 16″ off the right wall |
 
 Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plus Dicor self-leveling lap sealant.
 
@@ -89,7 +88,15 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
    - That's ≈ 3″ of fall over ≈ 6 ft (more than ¼″/ft). Clip it every 32″.
    - In winter, wrap the exposed trap and run in foam pipe insulation.
 4. **Kitchen sink drain:** under the counter toe-kick and fridge plinth, forward under the pantry's toe-kick, then straight down through the floor into the grey tank's top (between two crossmembers).
-5. **(v2) Grey-tank vent:** 1½″ ABS straight up from the tank top, through the floor into a 4 × 4 boxed chase in the pantry's back corner, then up through the ceiling and roof to a cap. The sink keeps its AAV for the trap; the tank still needs a real roof vent.
+5. **(v2) Grey-tank vent — under the truck, nothing through the box:**
+   1. 1½″ ABS from a fitting on the tank top at its **front** end, about 6″ from the front.
+   2. Up to just under the floor deck, between two crossmembers (the highest point you can reach under there).
+   3. Across to the outside edge of the box.
+   4. Down to a **screened, down-facing vent cap** (or a 90° elbow + bug screen) about 1″ below the box side.
+   - Keep it away from the dump valve (rear corner) and from the Girard and LP locker doors.
+   - The whole run must rise from the tank to the high point, so no water can sit in it.
+   - If the tank is ever overfilled, grey water comes out the vent onto the ground. Watch the level and dump in time.
+   - The sink keeps its AAV for its trap. The shower trap is vented back through the tank.
    - Insulate it in winter.
 
 ### 4 — Floor
@@ -255,7 +262,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 ### 11 — Mini-split + solar + roof
 1. Mini-split head on the cab wall, condenser on its bracket; HVAC tech to vacuum and charge.
 2. Solar Z-brackets into the roof bows with butyl and sealant; 5 used panels. Strings: 2 in series per EPEver 6415AN, the 5th alone on the 4210AN. Never 3 in series. See BUILD.md → *Solar wiring*.
-3. **(v2)** Dome Plus fan cap and the two vent caps (black + grey): butyl gasket + Dicor lap sealant. Keep them ≥ 6″ from the panel rails.
+3. **(v2)** Dome Plus fan cap and the black-tank vent cap: butyl gasket + Dicor lap sealant. Keep them ≥ 6″ from the panel rails.
 
 ### 12 — Commission
 1. Main switch off: check fuses, torque the lugs, check polarity.
@@ -383,7 +390,6 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | Doors | ¾″ ply | 17⅝ × 88⅜ | 2 |
 | Toe-kick | ¾″ ply | 34½ × 3½ | 1 |
 | Ceiling / wall cleats | 1×2 | 34½″ | 2 |
-| Grey-vent chase (back corner) | ¼″ ply | 4 × 89½ | 2 |
 | → **3 sheets**: (1) sides; (2) doors + toe-kick + cleats; (3) bottom + 3 shelves | | | |
 
 ### Kitchen + left cabinet
@@ -448,13 +454,13 @@ Walls ≈ 94⅞″ planks (87½″ in the track zone), ceiling lengthwise. **(v2
 | Electrical | 923 | 983 |
 | HVAC | 1,322 | 1,522 |
 | Kitchen | 2,592 | 2,718 |
-| Plumbing | 2,406 | 2,744 |
+| Plumbing | 2,391 | 2,719 |
 | Propane | 407 | 507 |
 | Bath | 1,241 | 1,322 |
 | Shell | 3,603 | 4,184 |
 | Bed & storage | 611 | 782 |
 | Seating | 215 | 308 |
 | Safety & misc | 343 | 645 |
-| **Total (required)** | **≈ 17,450** | **≈ 20,750** |
+| **Total (required)** | **≈ 17,450** | **≈ 20,700** |
 
 Every line has a link in [`docs/Box Truck Budget v2.csv`](docs/Box%20Truck%20Budget%20v2.csv).

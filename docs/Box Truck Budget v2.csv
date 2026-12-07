@@ -95,7 +95,7 @@ Plumbing,"Black tank 40 gal 63 x 24 x 8, left drain","RecPro H1064003 (outboard 
 Plumbing,Black dump valve 3 in,"Valterra T1003PBC (valve body, coupler, seals)",1,ea,27.94,27.94,27.94,27.94,Listing (Dec 2026),etrailer,https://www.etrailer.com/p-T1003PBC%20.html,,
 Plumbing,Toilet drop: 3 in ABS + closet flange + tank adapter,"straight down through pan, floor and tank top",1,set,30,50,30,50,Estimate,Home Depot,https://www.homedepot.com/s/3%2520in%2520abs%2520closet%2520flange,,
 Plumbing,Black-tank vent: 1-1/2 ABS to a roof cap + sealant,no AAV on a black tank,1,set,30,55,30,55,Estimate,Home Depot,https://www.homedepot.com/s/rv%2520plumbing%2520vent%2520cap,,
-Plumbing,Grey-tank vent: 1-1/2 ABS up a chase in the pantry corner to a roof cap + sealant,tank top straight up; the sink keeps its AAV,1,set,30,55,30,55,Estimate,Home Depot,https://www.homedepot.com/s/rv%20plumbing%20vent%20cap,,
+Plumbing,Grey-tank vent under the truck: 1-1/2 ABS + screened down-facing vent cap + hangers,tank top -> up to the deck underside -> out to the box edge -> down; nothing through the box,1,set,15,30,15,30,Estimate,Home Depot,https://www.homedepot.com/s/abs%201-1%2F2%20in%20vent%20cap,,
 Plumbing,Holding-tank brackets + straps (black),,1,set,30,50,30,50,Estimate,Home Depot,https://www.homedepot.com/s/galvanized%2520angle%2520iron,,
 Plumbing,Fresh fill inlet + vent,,1,set,25,40,25,40,Estimate,Amazon,https://www.amazon.com/s?k=rv+gravity+water+fill+inlet,,
 Plumbing,PEX-B 3/4 x 100 ft,SharkBite U870R100,1,coil,43.99,55.52,43.99,55.52,Listing (Dec 2026),Walmart,https://www.walmart.com/ip/Cash-Acme-U870W100-Pex-Coil-3-4-Inch-X-100-Foot-White/21802426,,
@@ -169,6 +169,6 @@ Safety & misc,Smoke detector,Kidde battery,1,ea,17.97,19.97,17.97,19.97,Listing 
 Safety & misc,Fire extinguisher 2.5 lb 1-A:10-B:C,Kidde basic,1,ea,24.84,24.84,24.84,24.84,Listing (Dec 2026),Walmart,https://www.walmart.com/ip/Kidde-1A-10B-C-Recreational-Fire-Extinguisher-with-Wall-hanger-Red-3-25-x-3-25-x-13-75-2-Count/937163360,,
 Safety & misc,Contingency / small hardware,~3-5%,1,lot,300,600,300,600,Estimate,Home Depot,https://www.homedepot.com/s/hardware%2520assortment,,
 
-TOTAL (required),,,,,,,17452,20737
-TOTAL incl. recommended,,,,,,,17601,20947
+TOTAL (required),,,,,,,17437,20712
+TOTAL incl. recommended,,,,,,,17586,20922
 "Excludes: the truck, paid labour (except HVAC visit), tax, shipping, tools you don't own. Low = cheapest listing found Dec 2026; prices move."
