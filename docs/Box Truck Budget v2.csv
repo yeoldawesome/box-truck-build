@@ -130,7 +130,7 @@ Shell - sealing,Roof seam tape 4 in x 50 ft,Eternabond RSW-4-50,1,roll,56.99,59.
 Shell - sealing,Low-expansion foam,Great Stuff Window & Door,4,can,5.98,5.98,23.92,23.92,Listing (Dec 2026),Home Depot,https://homedepot.com/p/GREAT-STUFF-12-oz-Spray-Foam-Insulation-Window-and-Door-230612/202893747,,
 Shell - sealing,Foil tape 2.5 in x 60 yd,Nashua 324A,2,roll,23.97,23.97,47.94,47.94,Listing (Dec 2026),Home Depot,https://homedepot.com/p/Nashua-Tape-2-5-in-x-60-yd-324A-Premium-Foil-UL-Listed-HVAC-Tape-1207794/100048600,,
 Shell - framing,2x3 x 8 ft studs/plates,walls + cab wall + cabinet/mirror blocking,62,ea,3.31,3.64,205.22,225.68,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/2-in-x-3-in-x-8-ft-2-Select-Grade-Dimensional-Lumber-845000/100038668,,
-Shell - framing,2x2 x 8 ft,15 ceiling joists + wet-bath + pantry walls + blocking,32,ea,2.5,3.5,80.0,112.0,Estimate,Home Depot,https://homedepot.com/p/2-in-x-2-in-x-8-ft-Premium-Whitewood-Furring-Strip-Board-7161/100002863,,
+Shell - framing,2x2 x 8 ft,15 ceiling joists + wet-bath + pantry walls + blocking,36,ea,2.5,3.5,90.0,126.0,Estimate,Home Depot,https://homedepot.com/p/2-in-x-2-in-x-8-ft-Premium-Whitewood-Furring-Strip-Board-7161/100002863,,
 Shell - framing,2x4 x 8 ft floor sleepers,,14,ea,3.26,3.64,45.64,50.96,Listing (Dec 2026),Home Depot (Menards $3.64),https://www.homedepot.com/s/2x4x8,,
 Shell - insulation,R-13 kraft batts 15 x 93,"Owens Corning, 106.56 sq ft bag",3,bag,84.97,84.97,254.91,254.91,Listing (Dec 2026),Lowe's,https://www.lowes.com/collections/Owens-Corning-2x4-Insulation/GR_1831,,
 Shell - insulation,Polyiso 1-1/2 in 4x8 R-9.3,"ceiling, foil-faced, Johns Manville AP Foil W-N5150",4,sheet,32.92,36.99,131.68,147.96,Listing (Dec 2026),Menards (low = after 11% rebate),https://www.menards.com/main/building-materials/insulation/foam-board-insulation/johns-manville-foil-faced-polyiso-foam-insulation-4-x-8/w-n5150/p-1444438916099.htm,,
@@ -155,6 +155,11 @@ Bed & storage,Plywood 15/32 in 4x8 BC sanded,"drawer boxes, toilet tray",1,sheet
 Bed & storage,Drawer slides 22 in RV stay-close,"Knape & Vogt KV8400P22, pair",1,pair,17.34,17.34,17.34,17.34,Listing (Dec 2026),Build.com,https://build.com/knape-and-vogt-kv8400p22/s1086298,,
 Bed & storage,"Pantry: 23/32 ply carcass + shelves (36 x 24, floor to ceiling)","2 sheets Plytanium 201428 + shelf pins, 2 doors, hinges, latches",1,lot,120,160,120,160,Estimate,Home Depot,https://www.homedepot.com/b/Lumber-Composites-Plywood-Sanded-Plywood/23-32/N-5yc1vZc7qkZ1z0mcq1,,
 Bed & storage,Piano hinge 1-1/2 x 48,Everbilt 15372 (storage door),1,ea,13.25,13.25,13.25,13.25,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/202034038,,
+Seating,Rear bench box + backrest: 23/32 BC ply,Plytanium 201428 (1 sheet); 2x2 frame from the framing count,1,sheet,46.65,54.89,46.65,54.89,Listing (Dec 2026),Home Depot (Menards $54.89),https://www.homedepot.com/b/Lumber-Composites-Plywood-Sanded-Plywood/23-32/N-5yc1vZc7qkZ1z0mcq1,,
+Seating,Bench lid piano hinge 1-1/2 x 48,Everbilt 15372,1,ea,13.25,13.25,13.25,13.25,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/202034038,,
+Seating,"Seat + back cushions (4 in foam, 62 in long, covered)","high-density foam cut to 17 x 62 + 13 x 62, outdoor fabric covers",1,set,80,150,80,150,Estimate,Walmart,https://www.walmart.com/search?q=4+inch+high+density+foam+cushion,,
+Seating,"Table leg, folding 27.5 in (2-pack, 1 used + spare)","Class A Customs FLT-BLK-2PK, black",1,pack,49.85,49.85,49.85,49.85,Listing (Dec 2026),eBay (Class A Customs store),https://www.ebay.com/str/classacustoms,,
+Seating,Table top 20 x 36 pine panel + edge cleat,"edge-glued pine, poly finish",1,ea,25,40,25,40,Estimate,Home Depot,https://www.homedepot.com/s/edge%2520glued%2520pine%2520panel,,
 Bed & storage,RV push latches + pulls,"drawers, nightstand, door",1,set,25,50,25,50,Estimate,Amazon,https://www.amazon.com/s?k=rv+push+button+cabinet+latch,,
 Bed & storage,Pine face-frame stock,,1,lot,30,50,30,50,Estimate,Home Depot,https://www.homedepot.com/s/1x2%2520select%2520pine%2520board,,
 Bed & storage,"Mirror 48 x 14, shatterproof acrylic","4 x 12 x 14 in tiles, 1/8 in thick, on a 3/4 pine backer",1,set,17.1,17.1,17.1,17.1,Listing (Dec 2026),Walmart,https://www.walmart.com/ip/Shatterproof-Full-Length-Wall-Mirror-Tiles-48-x-14-4-Pack-12-x-14-Extra-Thick-1-8-Unbreakable-Acrylic-Mirror-Full-Body-Bedroom-Gym-Mirror-Home-Gym/10948571144,,"Left wall between bed and cabinets, facing the shower; acrylic won't shatter on the road"
@@ -162,6 +167,6 @@ Safety & misc,Smoke detector,Kidde battery,1,ea,17.97,19.97,17.97,19.97,Listing 
 Safety & misc,Fire extinguisher 2.5 lb 1-A:10-B:C,Kidde basic,1,ea,24.84,24.84,24.84,24.84,Listing (Dec 2026),Walmart,https://www.walmart.com/ip/Kidde-1A-10B-C-Recreational-Fire-Extinguisher-with-Wall-hanger-Red-3-25-x-3-25-x-13-75-2-Count/937163360,,
 Safety & misc,Contingency / small hardware,~3-5%,1,lot,300,600,300,600,Estimate,Home Depot,https://www.homedepot.com/s/hardware%2520assortment,,
 
-TOTAL (required),,,,,,,17204,20347
-TOTAL incl. recommended,,,,,,,17353,20557
+TOTAL (required),,,,,,,17429,20669
+TOTAL incl. recommended,,,,,,,17578,20879
 "Excludes: the truck, paid labour (except HVAC visit), tax, shipping, tools you don't own. Low = cheapest listing found Dec 2026; prices move."

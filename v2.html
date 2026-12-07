@@ -113,7 +113,7 @@ const finL=intL-tw, finW=intW-2*tw, finH=P.intH-tf-tc;
 const xF=P.frontWall, zi=intW/2, yF=yDeck+tf;
 const X0=xF+tw, CX=X0+P.bedW+P.kOff+24.6;                 // finished cab-wall face; kitchen counter start
 // wall openings [x0,y0,x1,y1]: 30x20 slider over sink; Lippert 24x72 entry door + 30x20 bedroom window on left
-const HOLES={right:[[CX+5,yF+41,CX+35,yF+61]],left:[[X0+182,yF,X0+206,yF+72],[X0+28,yF+58,X0+58,yF+78]]};
+const HOLES={right:[[CX+5,yF+41,CX+35,yF+61]],left:[[X0+167,yF,X0+191,yF+72],[X0+28,yF+58,X0+58,yF+78]]};
 // roll-up door track zone: top of both side walls from the rear frame forward ~93" (no framing/paneling there)
 const TRK=[xRear-P.doorH-2,yDeck+P.doorH-1.5,xRear,yCeil+.1];
 const cut=(r,hs)=>{let out=[r];for(const h of hs){const n=[];for(const q of out){
@@ -140,7 +140,7 @@ const rows=[
  ['Open floor past bed',`${fi(finL-P.bedW)}`],
  ['Under-bed front','Middle ≈ 29″ faces the aisle: 1 wide drawer over a 27 × 20 crawl door into the open bin + systems bay'],
  ['Wet bath','48 × 32 acrylic pan (Getpro G-SB4832R), FRP floor-to-ceiling, toilet + rain-head shower (no sink — use the kitchen sink), folding door, 12 V exhaust fan'],
- ['Rear lounge','Open floor ≈ 49″ wide between the counter and the left cabinet, plus a 15″ gap before the entry door — roll-up door opens it to the outside'],
+ ['Rear seating','Storage bench across the rear (62 × 18, seat 18″ high, ≈ 10 cu ft under the lid) facing the kitchen + 20 × 36 table on a removable leg — seats 2–3; entry door moved forward to 167–191″'],
  ['Storage','36 × 24 floor-to-ceiling pantry (right, where v1 had the shower), 36″ left lower + upper, kitchen bases + uppers + drawer stack, under-bed drawers + bin'],
  ['Mirror','48″ × 14″ shatterproof acrylic in the wet bath, beside the toilet'],
  ['Fresh / grey / black','100 / 30 / 40 gal'],
@@ -387,8 +387,19 @@ const bath=G.bath=grp('bath');
 {const zr=zi-tw,y=yF,cd=25.625,a=CX+P.ctrL-18.75,b=CX+P.ctrL-.75,z0=zr-cd+1,fr=mat(0xe4dfd5),hnd=mat(0x2b2b2b,{metalness:.6});
  for(const[y0,y1]of[[4,13.5],[13.7,23.5],[23.7,34]]){B(a,y+y0,z0-.75,b,y+y1,z0,fr,bath);B((a+b)/2-3,y+y1-3,z0-1.6,(a+b)/2+3,y+y1-2.2,z0-.75,hnd,bath);}
 }
-// ---- v2: no motorcycle — the rear is an open lounge floor
+// ---- v2 REAR SEATING: storage bench across the rear (18 D x 18 seat height, 3/4 ply box, piano-hinged lift-up lid, 4" foam seat
+//      + back cushions), facing forward beside the kitchen, with a 20 x 36 table on a removable folding leg. Entry door moved 15" forward.
 const bike=G.bike=grp('bike');
+{const zr=zi-tw,y=yF,xr=xRear,bd=18,z0=-zr,z1=zr-26.6,pine=mat(0xd9b27a,{roughness:.7}),cush=mat(0x5b6b7a,{roughness:.9});
+ B(xr-bd,y,z0,xr,y+14,z1,pine,kit);                                   // bench box, lift-up lid (≈ 10 cu ft inside)
+ B(xr-bd+.5,y+14,z0+.5,xr-3.5,y+18,z1-.5,cush,kit);                  // 4" seat cushion
+ B(xr-3.5,y+14,z0,xr,y+33,z1,pine,kit);                               // backrest (2x2 + ply), fixed to the bench, not the door
+ B(xr-6.5,y+18,z0+.5,xr-3.5,y+31,z1-.5,cush,kit);                    // back cushion
+ const tx=xr-bd-20,tz=-1;
+ B(tx,y+28.5,tz-18,tx+20,y+29.25,tz+18,mat(0xb8875a,{roughness:.6}),kit);   // 20 x 36 table top
+ B(tx+9,y,tz-1,tx+11,y+28.5,tz+1,mat(0x2b2b2b,{metalness:.6}),kit);          // folding leg (removable for travel)
+ B(xr-bd-1,y+27,tz-6,xr-bd,y+29.25,tz+6,mat(0x2b2b2b,{metalness:.6}),kit);   // cleat the table hooks onto at the bench front
+}
 
 // ---- Left-wall cabinets: 2 x Hampton Bay KW3630-UF wall cabinets (36 W x 12 D x 30 H) used as 12"-deep bases on a 3-1/2" 2x4 plinth,
 //      3/4" ply top at 34-1/4". Start 26" aft of the bed front so the under-bed drawers + nightstand still open; stop 8" short of the entry door.
@@ -482,7 +493,7 @@ const el=G.elec=grp('elec');
  const outs=[[cx+44,yF+20,1],[cx+42.5,yF+44,1],[cx+50,yF+44,1],[cx-12,yF+70,1],[x0+20,yF+57,-1],[x0+38,yF+67,1],[x0+P.bedW+P.kOff+12,yF+6,1],[la+8,yF+45,-1],[la+28,yF+45,-1]];
  // TV outlet at the foot of the bed (right wall, 67" up); fridge outlet behind the fridge (6" up); 2 left-counter outlets between the left lowers and uppers (45" up)
  for(const[x,y,s]of outs)plate(x,y,s);                                                  // 20 A GFCI / duplex outlets
- for(const[x,y]of[[x0+20,yF+66],[x0+178,yF+48]])plate(x,y,-1);                         // 12 V dimmers: bed, door
+ for(const[x,y]of[[x0+20,yF+66],[x0+163,yF+48]])plate(x,y,-1);                         // 12 V dimmers: bed, door
  // 12 V lighting (yellow): bedroom + living circuits, fridge feed (orange)
  const Y=0xf2c230,O2=0xe07a1f,K=0x222222;
  // 12 V lighting, all concealed: fuse block -> into the cab-wall cavity (xc) -> left-wall cavity -> up to a run just under the
@@ -492,11 +503,11 @@ const el=G.elec=grp('elec');
  W([[x0+1.5,yF+25,3],[xc,yF+25,3],[xc,yF+25,-cav],[xc,yb,-cav],[x0+70,yb,-cav]],Y);                  // bedroom circuit along the left wall
  for(const x of[40,70])W([[x0+x,yb,-cav],[x0+x,yc1,-cav],[x0+x,yc1,20]],Y);                          // bedroom drops: across the ceiling to both pods
  W([[x0+20,yb,-cav],[x0+20,yF+66,-cav]],Y);                                                            // bed dimmer leg
- W([[x0+1.5,yF+25,5],[xc,yF+25,5],[xc,yF+25.8,5],[xc,yF+25.8,-cav],[xc,yl,-cav],[x0+186,yl,-cav]],Y);   // living circuit along the left wall (over the door header)
+ W([[x0+1.5,yF+25,5],[xc,yF+25,5],[xc,yF+25.8,5],[xc,yF+25.8,-cav],[xc,yl,-cav],[x0+171,yl,-cav]],Y);   // living circuit along the left wall (over the door header)
  W([[x0+P.bedW+19,yl,-cav],[x0+P.bedW+19,yc2,-cav],[x0+P.bedW+19,yc2,cav],[x0+P.bedW+19,yl,cav],[cx+60,yl,cav],[cx+60,yl-21,cav]],Y); // living: across one ceiling bay ahead of the door zone to both entry pods, then down the right wall to the under-cabinet strip
  for(const x of[89])W([[x0+x,yl,-cav],[x0+x,yDeck+P.doorH-1,-cav]],Y);                              // mirror sconce
  W([[x0+P.bedW+55,yl,-cav],[x0+P.bedW+26,yDeck+P.doorH-31.6,-cav]],Y);                              // left upper LED strip
- W([[x0+178,yl,-cav],[x0+178,yF+48,-cav]],Y);
+ W([[x0+163,yl,-cav],[x0+163,yF+48,-cav]],Y);
  W([[x0+1.5,yF+22,5.5],[xc,yF+22,5.5],[xc,yF+21,5.5],[xc,yF+21,31],[x0+7,yF+21,31],[x0+7,yF+4.6,31]],O2);                              // pump 15 A
  W([[x0+1.5,yF+22,7],[xc,yF+22,7],[xc,yF+27,7],[xc,yF+27,cav-.3],[cx+7,yF+27,cav-.3],[cx+7,yF+12.6,cav-.3]],O2);                              // Girard 5 A
  const RD=mat(0xb3261e),hv=(pts,r=.55)=>{for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]];
@@ -662,7 +673,7 @@ L('100 gal fresh tank',xF+tw+11,yF+20,0);
 L('Sealed propane locker (outside access)',CX+33,yF+28,zi-tw-8);
 L('Girard tankless',xF+tw+54,yF+16,zi-tw-8);
 L('Window 24×15',xF+tw+P.bedW+P.kOff+24.6+14,yF+60,zi-tw-2);
-L('Entry door 24×72',xF+tw+194,yF+80,-zi+tw+2);
+L('Entry door 24×72 (moved fwd)',xF+tw+179,yF+80,-zi+tw+2);
 L('Microwave',xF+tw+P.bedW+P.kOff+12,yF+76,zi-tw-14);
 L('DC fuse centre',xF+tw+4,yF+32,-4);
 L('120 V panel',xF+tw+46,yF+27,-zi+tw+4);
@@ -672,7 +683,7 @@ L('Drawer',xF+tw+P.bedW,yF+38,2);
 L('Crawl door → bin + systems',xF+tw+P.bedW,yF+16,2);
 L('TV outlet (foot of bed)',xF+tw+38,yF+80,zi-tw-4);
 L('3-drawer stack',CX+P.ctrL-10,yF+24,zi-tw-30);
-L('Rear lounge (open floor)',X0+180,yF+40,-6.8);
+L('Rear bench + table',X0+P.bedW+P.kOff+24.6+P.ctrL-30,yF+36,-12);
 L('Wet bath 48×32',X0+P.bedW+27,yF+70,-zi+tw+18);
 L('Dometic 310',X0+P.bedW+12,yF+24,-zi+tw+16);
 L('40 gal black (under toilet)',xF+tw+P.bedW+10,-10,-(P.sillGap/2+15));
