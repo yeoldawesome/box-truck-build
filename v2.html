@@ -141,7 +141,7 @@ const rows=[
  ['Under-bed front','Middle ≈ 29″ faces the aisle: 1 wide drawer over a 27 × 20 crawl door into the open bin + systems bay'],
  ['Wet bath','48 × 32 acrylic pan (Getpro G-SB4832R), FRP floor-to-ceiling, toilet + rain-head shower (no sink — use the kitchen sink), folding door, 12 V exhaust fan'],
  ['Seating','Side bench on the left wall, 129–167″ (38 × 20, seat 18″, ≈ 5 cu ft under the lid) facing the kitchen + 16 × 30 table on a folding leg — seats 2; 2 pods over it on the door switch; rear floor left open'],
- ['Storage','36 × 24 floor-to-ceiling pantry (right, where v1 had the shower), left bench box + 36 × 15 upper over it, kitchen bases + uppers + drawer stack, under-bed drawers + bin'],
+ ['Storage','36 × 24 floor-to-ceiling pantry (right), 15½ × 24 × 87½ wardrobe by the entry door (rod + shelf), bench box + 15″ upper, kitchen bases + uppers + drawer stack, under-bed drawer + bin'],
  ['Mirror','48″ × 14″ shatterproof acrylic in the wet bath, beside the toilet'],
  ['Fresh / grey / black','100 / 30 / 40 gal'],
  ['Battery','3 × LiTime 280 Ah = 840 Ah 12 V LiFePO4 (10.75 kWh)'],
@@ -409,6 +409,18 @@ const bike=G.bike=grp('bike');
  for(const d of[0,18])B(a+1+d+.1,yt-14.9,zl+11.25,a+1+d+17.9,yt-.1,zl+12,door,kit);
  for(const d of[15.5,19.5])B(a+1+d,yt-14,zl+12,a+2+d,yt-10,zl+12.8,hnd,kit);
  B(a+1,yt-15.4,zl+9,a+37,yt-15.2,zl+10.5,mat(0xfff4d6,{emissive:0xffe3a0,emissiveIntensity:1.2}),kit); // LED strip under the upper
+}
+// ---- v2 WARDROBE: left wall, rear of the entry door (193½–209"), 15½ W x 24 D, 87½" tall (top 1½" under the stowed roll-up door,
+//      clear of its ceiling tracks), back 3½" short of the rear frame so the roll-up door's vertical track and rollers clear it.
+//      3/4 ply carcass, one hinged door on the aisle face with an RV push latch, top shelf + hanging rod (jackets), 3 hooks.
+{const zl=-(zi-tw),y=yF,a=X0+P.bedW+117.5,b=xRear-3.5,d=24,yt=yDeck+P.doorH-1.5,cab=mat(0xf3f1ec),door=mat(0xe4dfd5),hnd=mat(0x2b2b2b,{metalness:.6}),chr=mat(0xc9ced3,{metalness:.9,roughness:.2});
+ B(a,y,zl,a+.75,yt,zl+d,cab,kit);B(b-.75,y,zl,b,yt,zl+d,cab,kit);              // sides
+ B(a,yt-.75,zl,b,yt,zl+d,cab,kit);B(a,y+3.5,zl,b,y+4.25,zl+d,cab,kit);          // top + bottom
+ B(a+.75,y,zl+d-3.5,b-.75,y+3.5,zl+d-2.75,mat(0x30353a),kit);                   // toe-kick
+ B(a+.75,yt-12.75,zl,b-.75,yt-12,zl+d-.75,cab,kit);                              // top shelf
+ const rod=new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,b-a-1.5,16),chr);rod.rotation.z=Math.PI/2;rod.position.set((a+b)/2,yt-15,zl+12);kit.add(rod); // hanging rod
+ B(a+.1,y+4.3,zl+d,b-.1,yt-.1,zl+d+.75,door,kit);                                // door (hinged on the front edge, swings toward the door opening)
+ B(b-3,y+44,zl+d+.75,b-2,y+50,zl+d+1.5,hnd,kit);                                 // pull + push latch
 }
 // (v2: the mirror is in the wet bath, over its sink)
 // ---- v2 under-bed front: the wet bath (left) and pantry (right) sit right against the bed front, so only the middle ≈ 29"
@@ -693,6 +705,7 @@ L('Drawer',xF+tw+P.bedW,yF+38,2);
 L('Crawl door → bin + systems',xF+tw+P.bedW,yF+16,2);
 L('TV outlet (foot of bed)',xF+tw+38,yF+80,zi-tw-4);
 L('3-drawer stack',CX+P.ctrL-10,yF+24,zi-tw-30);
+L('Wardrobe (jackets)',X0+P.bedW+125,yF+70,-zi+tw+12);
 L('Side bench + table',X0+P.bedW+72,yF+36,-22);
 L('Wet bath 48×32',X0+P.bedW+27,yF+70,-zi+tw+18);
 L('Dometic 310',X0+P.bedW+12,yF+24,-zi+tw+16);

@@ -21,8 +21,8 @@ This is the complete plan for **v2**, written to be used on its own. It follows 
 |---|---|---|
 | 0–76 | King bed (top at 42″), systems bay under it | ← same |
 | 77–129 | **(v2) Wet bath**, 52 × 34 outside: Getpro 48 × 32 pan, Dometic 310 at the front end, shower at the rear end, 24″ folding door | **(v2) Pantry** 36 W × 24 D, floor to ceiling, 77–113 · fridge 114–138 |
-| 129–213 | **(v2) Side bench 129–167** (38 × 20, table, short upper over it, 2 GFCI outlets) · **entry door 167–191** · open floor to the rear | 72″ counter 138–210: sink, induction, **3-drawer stack** in the last 18″ bay |
-| Rear | Open floor inside the roll-up door | — |
+| 129–213 | **(v2) Side bench 129–167** (38 × 20, table, short upper over it, 2 GFCI outlets) · **entry door 167–191** · **wardrobe 193½–209″** (15½ × 24, floor to 87½″, rod + shelf for jackets) | 72″ counter 138–210: sink, induction, **3-drawer stack** in the last 18″ bay |
+| Rear | Open floor inside the roll-up door (the wardrobe stops 3½″ short of it) | — |
 
 ## Tools
 
@@ -118,6 +118,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
      - **(v2)** Pantry: 2 rows at 30″ and 80″ across 77–113″, plus 2×2 blocks between the ceiling joists over the pantry top.
    - **Left wall (v2):**
      - Side bench 129–167″: a row at 12″ (bench back cleat) and a row at 71–74″ for the short upper.
+     - Wardrobe 193½–209″: rows at 12″ and 80″ to screw its side to.
      - Wet bath:
        - shower valve at 117–121″, 44–54″ up;
        - toilet supply stop at 82–86″, 6–10″ up;
@@ -242,6 +243,12 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
    6. **Upper:** Hampton Bay **KW3615-UF** (36 × 12 × **15**), top 1½″ below the stowed roll-up door, so the bottom is at ≈ 72½″. That gives a 6′3″ person ≈ 15″ of headroom over a seated head. LED strip under it.
    7. **Over the bench there are only 3 plates:** the GFCI at 139″ and the duplex at 159″ (45″ up, just above the back cushion), and the overhead-light switch (Facon dimmer) at 163″, 48″ up, right inside the entry door. That one switch runs the aisle pod, the 2 bench pods and the under-cabinet strips.
    8. Wire the 2 bench pods, then test.
+5. **(v2) Wardrobe by the entry door (left wall, 193½–209″):**
+   1. **Box:** ¾″ ply, 15½ W × 24 D × 87½ H. 2 sides 24 × 87½, top and bottom 14 × 24. The bottom sits on a 3½″ toe-kick, and the left wall is the back.
+   2. **Clearance:** the top is 1½″ below the stowed roll-up door, the same line as the kitchen uppers, so the door's ceiling tracks clear it. The back edge stops **3½″ short of the rear frame**, so the roll-up door's vertical track and rollers in that corner clear it. Measure your door's track before you cut, and slide the box forward if it needs more room.
+   3. **Mounting:** screw it through the side into the wall blocking at 12″ and 80″, and into the floor through the bottom. It's 24″ deep, so the aisle to the counter stays ≈ 37″ wide.
+   4. **Inside:** a top shelf 12″ below the top, a closet rod just under it (about 14″ long, front to back), and 3 coat hooks on the side wall.
+   5. **Door:** one ¾″ ply door 15½ × 83 on the aisle face. Hinge it on the front edge, so it swings open toward the entry door and doesn't block the aisle. Fit an RV push latch so it stays shut on the road.
 
 ### 10b — Vinyl plank floor (after the cabinets, before trim)
 1. Vacuum the ply, sink any proud screws, and fill dips over ⅛″ in 6 ft.
@@ -396,6 +403,17 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | **(v2)** Drawer-stack bottoms | ½″ ply | 15½ × 21½ | 3 |
 | Fresh-tank cleats | ¾″ ply strip | 2 × 26 / 2 × 50 | 2 / 1 |
 
+### (v2) Wardrobe (15½ × 24 × 87½)
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Sides | ¾″ ply | 24 × 87½ | 2 |
+| Top / bottom | ¾″ ply | 14 × 24 | 2 |
+| Shelf | ¾″ ply | 14 × 23¼ | 1 |
+| Door | ¾″ ply | 15½ × 83 | 1 |
+| Toe-kick | ¾″ ply | 14 × 3½ | 1 |
+| Closet rod | 1¼″ rod | 14″ | 1 |
+| → 2 sheets ¾″ ply: (1) both sides; (2) door, top, bottom, shelf, toe-kick | | | |
+
 ### (v2) Side bench + table
 | Part | Material | Size | Qty |
 |---|---|---|---|
@@ -419,7 +437,7 @@ Walls ≈ 94⅞″ planks (87½″ in the track zone), ceiling lengthwise. **(v2
 |---|---|---|
 | 2×3 | walls, cab wall, all blocking | **62** |
 | 2×2 | 15 ceiling joists, wet-bath framing ≈ 13, pantry blocks, bench cleats | **36** |
-| ¾″ BC ply | bed deck + under-bed (5), pantry (3), side bench (1) | **9** |
+| ¾″ BC ply | bed deck + under-bed (5), pantry (3), side bench (1), wardrobe (2) | **11** |
 | ½″ ply | under-bed drawer + 3-drawer stack | **1** |
 
 ## Lighting summary (v2)
@@ -445,9 +463,9 @@ Walls ≈ 94⅞″ planks (87½″ in the track zone), ceiling lengthwise. **(v2
 | Propane | 407 | 507 |
 | Bath | 1,241 | 1,322 |
 | Shell | 3,603 | 4,184 |
-| Bed & storage | 611 | 782 |
+| Bed & storage | 730 | 932 |
 | Seating | 180 | 253 |
 | Safety & misc | 343 | 645 |
-| **Total (required)** | **≈ 17,200** | **≈ 20,400** |
+| **Total (required)** | **≈ 17,300** | **≈ 20,550** |
 
 Every line has a link in [`docs/Box Truck Budget v2.csv`](docs/Box%20Truck%20Budget%20v2.csv).
