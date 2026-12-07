@@ -205,14 +205,14 @@ const DC=grp('dc');
  tag(box(0,31.2,-9,1.6,33,-4.3,M.blk,DC,.15),'Battery-monitor shunt','LiTime 500 A shunt in the main negative: battery side ← battery −, load side → − bus bar. Display cable to the screen on the bed header.');
  for(const z of[-8.5,-4.8])cyl(1.7,32.1,z,.3,.5,M.copper,DC,'x');label('Shunt 500 A',.8,34.8,-6.6,DC);
  // + bus bar + 6 MEGA holders
- tag(box(0,27,-23.5,2,28.6,-10.5,M.copper,DC),'+ bus bar','Blue Sea 600 A PowerBar (+). Fed from the main switch; feeds the six MEGA fuse holders.');
+ tag(box(0,27,-23.5,2,28.6,-10.5,M.copper,DC),'+ bus bar','600 A 4-stud copper bus bar (+), generic with cover — swapped in for the Blue Sea PowerBar to save ≈ $120. Fed from the main switch; feeds the six MEGA fuse holders.');
  label('+ bus bar',1,30,-17,DC);
  const MEGA=[['400','Inverter charger'],['60','MPPT 1 (string A)'],['60','MPPT 2 (string B)'],['40','MPPT 3 (5th panel)'],['100','12 V fuse block']];
  MEGA.forEach(([a,n],i)=>{const z=-23.5+i*2.15;tag(box(0,22.5,z,2.2,26.4,z+1.9,M.dark,DC,.15),`MEGA ${a} A → ${n}`,`MEGA fuse holder, ${a} A fuse, on the + bus bar → ${n}.`);
   box(2.2,23.2,z+.3,2.45,25.7,z+1.6,mat(F[a]),DC);cyl(1.1,26.9,z+.95,.18,.6,M.copper,DC);});
  label('MEGA fuses: 400·60·60·40·100',1,21.4,-17.5,DC);
  // - bus bar
- tag(box(0,22.5,-9.5,2,24.1,-1.5,M.copper,DC),'− bus bar','Blue Sea 600 A PowerBar (−). Every negative lands here; only the shunt connects it to the battery −.');
+ tag(box(0,22.5,-9.5,2,24.1,-1.5,M.copper,DC),'− bus bar','600 A 4-stud copper bus bar (−), generic with cover. Every negative lands here; only the shunt connects it to the battery −.');
  for(let k=0;k<5;k++)cyl(2.1,23.3,-8.7+k*1.7,.22,.5,M.steel,DC,'x');label('− bus bar',1,25.2,-5.5,DC);
  // Blue Sea 5026
  tag(box(0,22,1,1.6,25.31,7.5,M.blk,DC,.15),'12 V fuse block','Blue Sea 5026, 12 circuits with negative bus. Pump 15 · Girard 5 · lights bed 5 · lights living 5 · monitor 1 · spares. Fed 100 A from the + bus, − to the − bus.');

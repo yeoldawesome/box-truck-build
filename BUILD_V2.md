@@ -455,7 +455,7 @@ Walls ≈ 94⅞″ planks (87½″ in the track zone), ceiling lengthwise. **(v2
 
 | Group | Low | High |
 |---|---|---|
-| Power | 3,790 | 5,021 |
+| Power | 3,671 | 4,902 |
 | Electrical | 910 | 970 |
 | HVAC | 1,322 | 1,522 |
 | Kitchen | 2,377 | 2,483 |
@@ -466,6 +466,6 @@ Walls ≈ 94⅞″ planks (87½″ in the track zone), ceiling lengthwise. **(v2
 | Bed & storage | 730 | 932 |
 | Seating | 180 | 253 |
 | Safety & misc | 343 | 645 |
-| **Total (required)** | **≈ 17,300** | **≈ 20,550** |
+| **Total (required)** | **≈ 17,200** | **≈ 20,450** |
 
 Every line has a link in [`docs/Box Truck Budget v2.csv`](docs/Box%20Truck%20Budget%20v2.csv).

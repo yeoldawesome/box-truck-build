@@ -8,7 +8,7 @@
 |---|---|
 | `BUILD.md` | Build instructions: order of work, opening positions, full cut list (shown by `details.html?doc=build`). |
 | `bay.html` | Detailed 3D guide to the under-bed systems bay: every battery, fuse, controller and cable, tap for spec — the viewer's **Under-bed systems →** button. |
-| `v2.html`, `V2.md` | **18 ft v2**: same parts re-organised — 48 × 32 wet bath with a plumbed Dometic 310 + 40 gal black tank (no bath sink), floor-to-ceiling pantry, side bench + table, wardrobe by the entry door, no bike (≈ $17,300–20,550) (budget: `budget.html?v=2`, `docs/Box Truck Budget v2.csv`) |
+| `v2.html`, `V2.md` | **18 ft v2**: same parts re-organised — 48 × 32 wet bath with a plumbed Dometic 310 + 40 gal black tank (no bath sink), floor-to-ceiling pantry, side bench + table, wardrobe by the entry door, no bike (≈ $17,200–20,450) (budget: `budget.html?v=2`, `docs/Box Truck Budget v2.csv`) |
 | `bay2.html` | v2 under-bed systems bay: same gear as `bay.html` with v2's front (one drawer + crawl door, fixed faces behind the wet bath and pantry) |
 | `BUILD_V2.md` | **v2 full build plan + cut list** (wet bath, pantry, side bench + table, bench lights), standalone — `details.html?doc=build2` |
 | `v16.html`, `bay16.html`, `V16.md` | **16 ft box truck version**: queen bed, 32 × 24 RV shower, 66″ counter, 4 panels — 3D model, under-bed bay, and what changes (budget: `budget.html?v=16`, `docs/Box Truck Budget 16ft.csv`) |
