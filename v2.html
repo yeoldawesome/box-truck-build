@@ -140,7 +140,7 @@ const rows=[
  ['Open floor past bed',`${fi(finL-P.bedW)}`],
  ['Under-bed front','Middle ≈ 29″ faces the aisle: 1 wide drawer over a 27 × 20 crawl door into the open bin + systems bay'],
  ['Wet bath','48 × 32 acrylic pan (Getpro G-SB4832R), FRP floor-to-ceiling, toilet + rain-head shower (no sink — use the kitchen sink), folding door, 12 V exhaust fan'],
- ['Seating','Side bench on the left wall, 129–167″ (38 × 20, seat 18″, ≈ 5 cu ft under the lid) facing the kitchen + 16 × 30 table on a folding leg — seats 2; 2 pods + own dimmer over it; rear floor left open'],
+ ['Seating','Side bench on the left wall, 129–167″ (38 × 20, seat 18″, ≈ 5 cu ft under the lid) facing the kitchen + 16 × 30 table on a folding leg — seats 2; 2 pods over it on the door switch; rear floor left open'],
  ['Storage','36 × 24 floor-to-ceiling pantry (right, where v1 had the shower), left bench box + 36 × 15 upper over it, kitchen bases + uppers + drawer stack, under-bed drawers + bin'],
  ['Mirror','48″ × 14″ shatterproof acrylic in the wet bath, beside the toilet'],
  ['Fresh / grey / black','100 / 30 / 40 gal'],
@@ -152,7 +152,7 @@ const rows=[
  ['120 V circuits','Main 30 A · counter GFCI 20 · cooktop 20 · microwave 20 · left counter GFCI 20 · mini split 15 · general 15 (bed, TV, fridge)'],
  ['Cooktop','True Induction TI-2BN, 2-burner 120 V'],
  ['Counter','72″ IKEA KARLBY: sink, 2-burner induction, 3-drawer stack in the last bay'],
- ['Lighting','8 × 12 V LED pods: 4 bed, 1 aisle, 2 over the side bench (ceiling, above the stowed door); mirror sconce, fan light, 2 LED strips; 3 dimmers'],
+ ['Lighting','8 × 12 V LED pods: 4 bed, 1 aisle, 2 over the side bench (ceiling, above the stowed door); mirror sconce, fan light, 2 LED strips; 2 dimmers (bed, door)'],
  ['DC fuses','Fridge, pump, water heater, lights each on own fuse'],
  ['120 V outlets','9 (2 at kitchen counter, cooktop, microwave, bed, TV, fridge, 2 at left counter — GFCI on both counters)'],
  ['Heat','Mini split heat pump only (low-ambient model)'],
@@ -486,7 +486,7 @@ const el=G.elec=grp('elec');
  const outs=[[cx+44,yF+20,1],[cx+42.5,yF+44,1],[cx+50,yF+44,1],[cx-12,yF+70,1],[x0+20,yF+57,-1],[x0+38,yF+67,1],[x0+P.bedW+P.kOff+12,yF+6,1],[la+8,yF+45,-1],[la+28,yF+45,-1]];
  // TV outlet at the foot of the bed (right wall, 67" up); fridge outlet behind the fridge (6" up); 2 left-counter outlets between the left lowers and uppers (45" up)
  for(const[x,y,s]of outs)plate(x,y,s);                                                  // 20 A GFCI / duplex outlets
- for(const[x,y]of[[x0+20,yF+66],[x0+163,yF+48],[x0+P.bedW+57,yF+42]])plate(x,y,-1);       // 12 V dimmers: bed, door, side bench
+ for(const[x,y]of[[x0+20,yF+66],[x0+163,yF+48],])plate(x,y,-1);       // 12 V dimmers: bed, door (door dimmer also runs the bench pods)
  // 12 V lighting (yellow): bedroom + living circuits, fridge feed (orange)
  const Y=0xf2c230,O2=0xe07a1f,K=0x222222;
  // 12 V lighting, all concealed: fuse block -> into the cab-wall cavity (xc) -> left-wall cavity -> up to a run just under the
@@ -498,7 +498,7 @@ const el=G.elec=grp('elec');
  W([[x0+20,yb,-cav],[x0+20,yF+66,-cav]],Y);                                                            // bed dimmer leg
  W([[x0+1.5,yF+25,5],[xc,yF+25,5],[xc,yF+25.8,5],[xc,yF+25.8,-cav],[xc,yl,-cav],[x0+171,yl,-cav]],Y);   // living circuit along the left wall (over the door header)
  W([[x0+P.bedW+19,yl,-cav],[x0+P.bedW+19,yc2,-cav],[x0+P.bedW+19,yc2,cav],[x0+P.bedW+19,yl,cav],[cx+60,yl,cav],[cx+60,yl-21,cav]],Y); // living: across one ceiling bay ahead of the door zone to both entry pods, then down the right wall to the under-cabinet strip
- W([[x0+P.bedW+57,yl,-cav],[x0+P.bedW+57,yF+42,-cav]],Y);W([[x0+P.bedW+72,yl,-cav],[x0+P.bedW+72,yc2,-cav],[x0+P.bedW+72,yc2,-16]],Y);   // side bench: own dimmer above the seat, 2 pods over it                                    // rear pods: on from the living run along the right wall, up past the door track in split loom, across one ceiling bay
+ W([[x0+P.bedW+72,yl,-cav],[x0+P.bedW+72,yc2,-cav],[x0+P.bedW+72,yc2,-16]],Y);   // side bench: 2 pods over it, on the living circuit (door dimmer)                                    // rear pods: on from the living run along the right wall, up past the door track in split loom, across one ceiling bay
  W([[x0+P.bedW+29,yl,-cav],[x0+P.bedW+29,yF+83.5,-cav]],Y);                              // mirror sconce
  W([[x0+P.bedW+55,yl,-cav],[x0+P.bedW+55,yDeck+P.doorH-16.6,-cav]],Y);                              // left upper LED strip
  W([[x0+163,yl,-cav],[x0+163,yF+48,-cav]],Y);

@@ -124,7 +124,6 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
        - mirror backer at 98–112″, 34–82″ up;
        - paper holder at ≈ 96″, 26″ up;
        - towel hooks at ≈ 120″, 70″ up.
-     - Bench pod-light dimmer at **133″, 42″ up** (above the seat).
    - **Cab wall:** mini-split head; bed ledgers.
 3. **Ceiling:** 2×2 joists across, 16″ o.c., from the cab wall.
    - **(v2)** Pod-light blocks: no block is needed, since the pods screw into the pine. Cut 2¼″ holes after panelling, between joists.
@@ -177,11 +176,10 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
      - Mirror sconce **inside the wet bath** at 105″, 83½″ up, under the dropped ceiling.
      - Under-cabinet strips.
      - Dimmer at the door, 163″, 48″ up.
-   - **Side-bench circuit (new):**
+   - **Side-bench lights (on the living circuit — the door switch runs them):**
      1. Wire: a branch off the living run, which runs along the left wall at ≈ 85″ up.
-     2. Dimmer: down to a new Facon dimmer at **133″, 42″ up** (above the seat).
-     3. Up to the ceiling: at **148″**, up through the cap plate (this part of the wall is in the roll-up door's track zone). Run the 8″ of open wall above it in split loom, tucked behind the track brackets.
-     4. Across the ceiling: one ceiling bay to **2 pods** over the bench and table, at **9⅜″ and 27⅜″ from the left wall**.
+     2. Up to the ceiling: at **148″**, up through the cap plate (this part of the wall is in the roll-up door's track zone). Run the 8″ of open wall above it in split loom, tucked behind the track brackets.
+     3. Across the ceiling: one ceiling bay to **2 pods** over the bench and table, at **9⅜″ and 27⅜″ from the left wall**.
      - **Door clearance:** the pods sit on the ceiling above the stowed roll-up door. They're covered when it's open and light the seat when it's closed. **Before you drill, roll the door up and check there's ≥ 1″ between the slats and the ceiling.** The pods stand ⅝″ proud. If it's tighter, mount them on the wall just under the cap plate (87″) instead.
    - **Fan:** the MaxxFan Dome Plus has its own switch on 14/2, fed from a spare 5 A on the Blue Sea 5026.
    - High in the walls and across the ceiling between joists, in foam channels. Separate holes from 120 V.
@@ -242,8 +240,8 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
    4. **Cushions:** 4″ foam: seat 16 × 37 at the front, back 17 × 37 standing against the wall, held by 2 strips of hook-and-loop. No backrest frame is needed; the wall is the back.
    5. **Table:** 16 × 30 pine top, with a 1×2 cleat (12″) under its back edge. It hooks onto a matching cleat on the bench front at 28½″ and stands on one Class A Customs folding leg. It leaves about 25″ to walk past the counter. It stows behind the seat cushion for travel.
    6. **Upper:** Hampton Bay **KW3615-UF** (36 × 12 × **15**), top 1½″ below the stowed roll-up door, so the bottom is at ≈ 72½″. That gives a 6′3″ person ≈ 15″ of headroom over a seated head. LED strip under it.
-   7. **Outlets:** GFCI at 139″ and duplex at 159″, 45″ up (just above the back cushion).
-   8. Wire the 2 bench pods and the bench dimmer, then test.
+   7. **Over the bench there are only 3 plates:** the GFCI at 139″ and the duplex at 159″ (45″ up, just above the back cushion), and the overhead-light switch (Facon dimmer) at 163″, 48″ up, right inside the entry door. That one switch runs the aisle pod, the 2 bench pods and the under-cabinet strips.
+   8. Wire the 2 bench pods, then test.
 
 ### 10b — Vinyl plank floor (after the cabinets, before trim)
 1. Vacuum the ply, sink any proud screws, and fill dips over ⅛″ in 6 ft.
@@ -261,7 +259,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 ### 12 — Commission
 1. Main switch off: check fuses, torque the lugs, check polarity.
 2. Set the LiFePO4 profiles on the inverter charger and all 3 MPPTs.
-3. 12 V loads one at a time: **bed pods, living pods, side-bench pods (each dimmer)**, fan, pump. Then the inverter, then the 120 V circuits. Test all 3 GFCIs.
+3. 12 V loads one at a time: **bed pods (bed dimmer), living + bench pods (door dimmer)**, fan, pump. Then the inverter, then the 120 V circuits. Test all 3 GFCIs.
 4. Roll the door up and down with the rear pods on. Nothing should touch.
 5. **Water:** fill, run every tap and the shower, flush the toilet 10×, then check the black tank, the drain trap and the grey tank for leaks for a day. Dump both tanks once.
 6. LP: leak-test again.
@@ -430,17 +428,17 @@ Walls ≈ 94⅞″ planks (87½″ in the track zone), ceiling lengthwise. **(v2
 |---|---|---|
 | Lights – bed | 4 pods over the bed | Dimmer by the bed, 16″ / 66″ up |
 | Lights – living | 1 aisle pod (95″), wet-bath mirror sconce, kitchen + left under-cabinet strips | Dimmer at the entry door, 163″ / 48″ up |
-| Lights – living → side bench | **2 pods on the ceiling over the bench at 148″**, above the stowed roll-up door | **Own dimmer above the seat, 133″ / 42″ up** |
+| Lights – living (cont.) | **2 pods on the ceiling over the bench at 148″**, above the stowed roll-up door | Same door dimmer (163″ / 48″ up) |
 | Fan (spare 5 A) | MaxxFan Dome Plus (built-in light) | Its own switch |
 
-7 Acegoo pods are used out of the 12 bought (2 six-packs), leaving 5 spare. The bench lights add **one Facon dimmer ($12.99)** and about 30 ft of the 14/2 already on the list.
+7 Acegoo pods are used out of the 12 bought (2 six-packs), leaving 5 spare. The bench lights need no extra switch, just about 30 ft of the 14/2 already on the list.
 
 ## Budget (v2)
 
 | Group | Low | High |
 |---|---|---|
 | Power | 3,790 | 5,021 |
-| Electrical | 923 | 983 |
+| Electrical | 910 | 970 |
 | HVAC | 1,322 | 1,522 |
 | Kitchen | 2,377 | 2,483 |
 | Plumbing | 2,391 | 2,719 |
