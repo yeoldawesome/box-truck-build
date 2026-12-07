@@ -67,6 +67,7 @@ Seal every cut with sealant + butyl tape; foam the gaps after the frame/door goe
 2. **Propane** for the Girard: 20 lb cylinder upright in a sealed locker in the sink base (≈ 14½ W × 15½ D × 24″ H inside the cabinet, right of the sink drain). Build it vapour-tight to the cabin (aluminium, every seam sealed); the only door is a gasketed exterior door in the right wall; cut a low vent through the locker floor to outside. Strap the cylinder upright, two-stage regulator, sealed line to the heater; leak-test with soapy water. Fit the LP/CO detector.
 3. **120 V:** NM-B in the left-wall cavity, low (≈ 10–22″), 20 A runs in 12/2, 15 A in 14/2; bored at stud centre + **steel nail plate** at every stud. Include a single receptacle behind the fridge (≈ 6″ up, right wall, on the 15 A general circuit) — the fridge is 120 V and has no 12 V feed. **Left counter (new 20 A circuit, 12/2):** from the panel aft in the left-wall cavity at ≈ 17″, up on the stud nearest 114″ from the cab-wall face to a box at 45″ (centre) for the 20 A GFCI; from its LOAD terminals through the studs at ≈ 41″ to a second box at 45″ beside the stud nearest 162″. Boxes: Carlon B122A new-work, faces set flush with the finished pine (5/16″ proud of the studs). Keep both clear of the cabinet blocking at 34–36″ and 57–60″.
 4. **12 V:** high in the walls (lights ≈ 4–6″ below the ceiling) and across the ceiling *between* joists in foam channels; separate holes from 120 V.
+   - **Rear lights:** 2 pods on the ceiling at 201½″ from the cab-wall face, 25⅜″ and 61⅜″ from the left finished wall, on the living circuit (entry dimmer). From the living run's end on the right wall at ≈ 85″, continue back to 201½″, then up through the cap plate. The 8″ of open wall in the track zone gets split loom, behind the track brackets. Then across one ceiling bay to both pods. They sit above the stowed roll-up door: lit when it's closed, covered when it's open. **Roll the door up first and check for ≥ 1″ between the slats and the ceiling** (pods stand ⅝″ proud; the model shows ≈ 1⅜″ clear). If it's tighter, mount them on the side walls just below the cap plate.
 5. Mini-split power (15 A) up the cab-wall cavity to the head location; line-set sleeve through the front wall.
 6. **Photograph every wall** with a tape measure in frame.
 
@@ -113,8 +114,9 @@ See **Solar wiring** below for the strings, breakers and wire sizes.
 1. With the main switch off: check every fuse size, torque every lug, check polarity.
 2. Set charge profiles to LiTime's recommended LiFePO4 values on the inverter charger, all three MPPTs (no equalise, no temperature compensation).
 3. Main switch on → 12 V loads one at a time → inverter → 120 V circuits; test all three GFCIs (2 kitchen, 1 left counter) and confirm the left counter's second outlet trips with its GFCI.
-4. Water: fill, run every tap, check for leaks under load for a day. LP: leak-test again.
-5. Drive it, then re-check every fastener, strap and lug.
+4. Roll the rear door up and down with the rear pods on: nothing should touch.
+5. Water: fill, run every tap, check for leaks under load for a day. LP: leak-test again.
+6. Drive it, then re-check every fastener, strap and lug.
 
 ## Cut list
 

@@ -33,8 +33,10 @@ pre{overflow:auto;background:var(--pan);border:1px solid var(--line);border-radi
 <main id="doc"><p class="mut">Loading…</p></main>
 <script type="module">
 import {marked} from 'https://cdn.jsdelivr.net/npm/marked@12.0.2/+esm';
-const DOC=new URLSearchParams(location.search).get('doc'),build=DOC==='build',v16=DOC==='v16',v2=DOC==='v2',F=build?'BUILD.md':v16?'V16.md':v2?'V2.md':'README.md';
+const DOC=new URLSearchParams(location.search).get('doc'),build=DOC==='build',v16=DOC==='v16',v2=DOC==='v2',b2=DOC==='build2',F=build?'BUILD.md':v16?'V16.md':v2?'V2.md':b2?'BUILD_V2.md':'README.md';
 if(v16||v2){document.title=(v16?'16 ft':'18 ft v2')+' Box Truck — notes';const t=document.getElementById('ttl');if(t)t.textContent=v16?'16 ft version — what changes':'18 ft v2 — wet bath layout';const b=document.querySelector('.act a.btn.pri');if(b)b.href=v16?'v16.html':'v2.html';}
+if(b2){document.title='18 ft v2 — Build plan & cut list';document.getElementById('ttl').textContent='v2 build plan & cut list';const b=document.querySelector('.act a.btn.pri');if(b)b.href='v2.html';
+ const o=document.getElementById('other');o.textContent='v2 notes';o.href='details.html?doc=v2';}
 if(build){document.title='Box Truck Conversion — Build instructions';document.getElementById('ttl').textContent='Build instructions & cut list';
  const o=document.getElementById('other');o.textContent='Project details';o.href='details.html';}
 const SRC=[F,'../'+F,'https://raw.githubusercontent.com/yeoldawesome/box-truck-build/main/'+F];
@@ -42,7 +44,9 @@ const el=document.getElementById('doc');
 for(const u of SRC){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;
  el.innerHTML=marked.parse(await r.text());
  for(const a of el.querySelectorAll('a[href]')){const h=a.getAttribute('href');           // repo-relative links -> GitHub
-  if(!/^(https?:|#|mailto:)/.test(h)&&!/\.(html|csv)$/i.test(h.split('#')[0]))a.href='https://github.com/yeoldawesome/box-truck-build/blob/main/'+h.replace(/^\.\//,'');}
+  const MD={'README.md':'details.html','BUILD.md':'details.html?doc=build','V2.md':'details.html?doc=v2','BUILD_V2.md':'details.html?doc=build2','V16.md':'details.html?doc=v16'};
+  if(MD[h]){a.href=MD[h];continue}
+  if(!/^(https?:|#|mailto:)/.test(h)&&!/\.(html|csv)$/i.test(h.split(/[#?]/)[0]))a.href='https://github.com/yeoldawesome/box-truck-build/blob/main/'+h.replace(/^\.\//,'');}
  break}catch(e){}}
 if(el.querySelector('.mut'))el.innerHTML='<p>Could not load the write-up. <a href="https://github.com/yeoldawesome/box-truck-build#readme">Read it on GitHub</a>.</p>';
 </script>

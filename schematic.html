@@ -102,7 +102,7 @@ dash([[668,704],[668,740],[560,740],[560,780],[520,780]],'b12');box(380,764,140,
 // 5026 fuse block
 wire([[632,370],[720,370]],'pos');fuse(670,370,'100 A');gauge(670,388,'4 AWG','pos');
 box(720,334,150,72,'Blue Sea 5026','12-circuit fuse block','with − bus');
-const B12=[['Water pump','15 A','14 AWG'],['Lights – bed','5 A','16 AWG'],['Lights – living','5 A','16 AWG'],['Battery monitor','1 A','18 AWG'],['Girard water heater','5 A','14 AWG'],['Spares','—','']];
+const B12=[['Water pump','15 A','14 AWG'],['Lights – bed','5 A','16 AWG'],['Lights – living + rear','5 A','16 AWG'],['Battery monitor','1 A','18 AWG'],['Girard water heater','5 A','14 AWG'],['Spares','—','']];
 B12.forEach(([n,a,g],k)=>{const y=316+k*18;wire([[870,370],[900,370],[900,y],[960,y]],'b12');T(965,y+4,`${a}  ${n}`);if(g)gauge(1130,y+4,g,'b12');});
 
 // inverter

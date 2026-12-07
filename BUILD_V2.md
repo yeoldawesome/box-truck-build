@@ -1,0 +1,441 @@
+# v2 build plan & cut list — 18 ft, wet bath, rear bench
+
+This is the complete plan for **v2**, written to be used on its own. It follows the same order as v1's [`BUILD.md`](BUILD.md); every step that's different for v2 is marked **(v2)**. The parts and prices are in [`docs/Box Truck Budget v2.csv`](docs/Box%20Truck%20Budget%20v2.csv) (view it at [`budget.html?v=2`](budget.html?v=2)), and the layout is in [`v2.html`](v2.html) and [`V2.md`](V2.md).
+
+**Box interiors vary — measure yours first and adjust.** Openings are measured from the **inside face of the bare front (cab) wall**. Everything else (layout, blocking, fixtures) is measured from the **finished cab-wall face**, 2-13/16″ further back. Heights are from the **finished floor**. Lumber sizes are actual: 2×2 = 1½ × 1½, 2×3 = 1½ × 2½, 2×4 = 1½ × 3½.
+
+## Key dimensions
+
+| | |
+|---|---|
+| Inside of box (bare) | 215½ L × 92⅜ W × 97⅛ H |
+| Finished room | ≈ 212¾ L × 86¾ W × 93 H |
+| Floor / wall / ceiling build-up | 2¼″ / 2-13/16″ / 1-13/16″ |
+| Wall stud, full height | 91⅞″ |
+| Roll-up door track zone | Rear 93¼″ of both side walls, above 87½″. No framing, insulation or panelling here. The door stows at ≈ 90–91″, about 2″ below the finished ceiling. |
+| Stud layout | 16″ o.c. from the bare cab wall |
+
+## Layout (from the finished cab-wall face)
+
+| Zone | Left (street) | Right (curb) |
+|---|---|---|
+| 0–76 | King bed (top at 42″), systems bay under it | ← same |
+| 77–129 | **(v2) Wet bath**, 52 × 34 outside: Getpro 48 × 32 pan, Dometic 310 at the front end, shower at the rear end, 24″ folding door | **(v2) Pantry** 36 W × 24 D, floor to ceiling, 77–113 · fridge 114–138 |
+| 129–213 | Cabinet 131–167 (one 12″ base + one upper, 2 GFCI outlets) · **entry door 167–191** · bench from 195 | 72″ counter 138–210: sink, induction, **3-drawer stack** in the last 18″ bay |
+| Rear | **(v2) Storage bench** 62 × 18 across the rear wall, 20 × 36 table on a folding leg, **3 pod lights over it** | — |
+
+## Tools
+
+- **Cutting:** circular saw with a track or straightedge, jigsaw, oscillating multi-tool, a metal blade or nibbler for the box skin.
+- **Drilling:** drill/driver and impact; ¾–1″ spade/auger bits; hole saws 1½″, 2″, **2¼″ (pod lights)**, 3½″ and 4″.
+- **Plumbing:** PEX crimp tool, ABS saw and cement, caulk gun.
+- **Electrical:** wire strippers, a 2/0 lug crimper, a multimeter.
+- **Layout:** level, square, chalk line, tape.
+- **FRP:** a fine-tooth blade and a ⅛″ notched trowel.
+
+## Order of work
+
+### 0 — Measure and plan
+1. Measure the box:
+   - inside length, width and height;
+   - wall-post spacing and roof-bow spacing;
+   - floor crossmembers;
+   - the rear-axle centre to the box front (the model assumes 140″).
+2. **(v2) Under the truck, left side:**
+   - Find where the **fuel tank** on the left rail ends.
+   - The 40 gal black tank (63 × 24 × 8) needs **50–113″** outboard of the left rail, ending ≥ 6″ ahead of the rear duals.
+   - If the fuel tank is in the way, use a 25–30 gal black tank or move the toilet back.
+3. Right side: check the rail for exhaust or battery boxes where the grey tank hangs (77–113″, under the pantry).
+4. Buy the used windows and entry door now, and frame every opening to what you actually get.
+5. Weigh the empty truck; keep the conversion inside the GVWR.
+
+### 1 — Strip, clean, seal
+1. Remove the E-track you won't reuse, then degrease.
+2. Run Sikaflex-221 along every inside joint.
+3. Eternabond the roof seams. Optional: white elastomeric roof coat (Arizona).
+
+### 2 — Cut the openings
+| Opening | Position (from the bare front wall) |
+|---|---|
+| Left window, over the bed | 30¾–60¾″; 58–78″ up |
+| **(v2) Entry door, left wall** | **169¾–193¾″**; floor to 72″ (size to your door) |
+| Right window, over the sink | 146⅜–176⅜″; 41–61″ up |
+| Girard water-heater door, right | 142–155″, 13 × 13 at floor level |
+| Propane-locker door, right | 169½–183″, 1–23½″ up, plus a floor vent inside the locker |
+| Fresh fill, right | 15″ back, 24″ up |
+| Shore inlet, left | 7″ back, 18″ up |
+| Mini-split line set, front wall | 8–11″ right of centre, 83″ up |
+| **(v2) Toilet drop, floor** | 3½″ hole at **91¾″**, 16″ from the finished left wall (check it against your toilet's template) |
+| **(v2) Shower drain, floor** | 2½″ hole at **125¾″**, 16″ from the finished left wall (to the pan's drain) |
+| **(v2) Roof: wet-bath fan** | MaxxFan Dome Plus cut-out (to its template), **103¾″** back, **24″** from the finished left wall |
+| **(v2) Roof: black-tank vent** | 2″ hole for the 1½″ ABS, **83¾″** back, 4″ from the finished left wall |
+
+Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plus Dicor self-leveling lap sealant.
+
+### 3 — Under the floor
+1. **Grey tank** (30 gal): outboard of the right rail under the pantry (77–113″). Hang it on steel strap or angle bolted to the crossmembers, never to the floor, with rubber isolators. Fit a 1½″ valve plus a 3″ bayonet at the curb side.
+2. **(v2) Black tank** (RecPro H1064003, 40 gal): outboard of the left rail, 50–113″.
+   - Mount it on angle brackets plus 2 straps, tank top tight under the crossmembers.
+   - Put the 3″ valve (Valterra T1003PBC) at the rear-outboard corner.
+   - Keep the bottom above the rail bottoms.
+3. **(v2) Shower drain line:** 1½″ ABS from the pan drain (125¾″, left) **across under the box** to the grey tank inlet.
+   - Slope it ¼″/ft and keep it above the rail bottoms.
+   - Clip it every 32″ and fit a P-trap below the pan.
+   - Insulate it in winter.
+
+### 4 — Floor
+1. 2×4 sleepers flat across the box, 16″ o.c., the first 1″ off the front wall (14 total).
+2. 1½″ XPS between the sleepers; tape the seams; foam the edges.
+   - **(v2)** Leave one bay open for now at ≈ 141″ from the finished cab wall. The ½″ hot and cold PEX cross the floor there to the left wall.
+3. Glue and screw the 23/32″ T&G Sturd-I-Floor (5 sheets), #9 screws every 8″.
+4. **(v2)** Cut the toilet hole (3½″) and the shower drain hole (2½″) now.
+5. Vinyl goes down later (step 10b), and only in the aisle and the rear floor.
+
+### 5 — Framing
+1. Cab wall, then side walls: plates, studs, cap plate in the track zone, jambs, headers.
+   - **(v2) Entry-door rough opening at 167–191″** from the finished cab wall.
+   - Use the cut list below.
+2. **Blocking** (2×3 flat between studs) before any panelling:
+   - **Right wall:**
+     - Kitchen uppers, 67–88″ up.
+     - Counter cleat at 34½″.
+     - **(v2)** Pantry: 2 rows at 30″ and 80″ across 77–113″, plus 2×2 blocks between the ceiling joists over the pantry top.
+   - **Left wall (v2):**
+     - Cabinet at 131–167″: 30–33″ up for the lower, 84–87″ up for the upper.
+     - Wet bath:
+       - shower valve at 117–121″, 44–54″ up;
+       - toilet supply stop at 82–86″, 6–10″ up;
+       - mirror backer at 98–112″, 34–82″ up;
+       - paper holder at ≈ 96″, 26″ up;
+       - towel hooks at ≈ 120″, 70″ up.
+     - Pod-light dimmer at **201½″, 42″ up** (over the bench).
+   - **Cab wall:** mini-split head; bed ledgers.
+3. **Ceiling:** 2×2 joists across, 16″ o.c., from the cab wall.
+   - **(v2)** Pod-light blocks: no block is needed, since the pods screw into the pine. Cut 2¼″ holes after panelling, between joists.
+4. **Fridge plinth** (3″). **(v2)** There's no shower platform: the pan sits on the subfloor.
+5. **(v2) Wet-bath walls** (2×2), on the subfloor, before panelling. Studs screw to the floor through the bottom plate and to the box ceiling joists through blocking.
+   1. **Rear wall** at 127–129″: 34″ plates, 3 studs 84½″.
+   2. **Aisle wall** 34″ off the left finished wall:
+      - bottom plates 12″ either side of a **24″ door opening** at 91–115″;
+      - top plate 48″;
+      - 4 studs 84½″;
+      - doubled 2×2 header at 75–78″;
+      - 1 cripple 9½″ to the top plate.
+   3. **Bed-side wall**: sits on the bed deck (42″) at 77″, from the deck to 87½″. 34″ plates, 3 studs 42½″.
+   4. **Dropped ceiling at 87½″** (finished at ≈ 87″ under the FRP):
+      - 48″ ledger screwed to the left-wall studs;
+      - 4 joists 32½″, ledger to aisle-wall top plate;
+      - a 2×2 box for the 6″ fan between two of them at ≈ 101″, 24″ off the left wall.
+
+### 6 — Rough-in (before insulation)
+1. **Plumbing:**
+   - ¾″ PEX trunk in the right-wall cavity from the pump to the kitchen; ½″ branches.
+   - Sink drain under the counter toe-kick to the grey tank, with an AAV in the sink base.
+   - **(v2)** ½″ hot + cold cross the floor at ≈ 141″, between two sleepers, in the bay left open in step 4. They run forward in the left-wall cavity to:
+     - the **Moen valve** at ≈ 119″, 48″ up;
+     - the **toilet supply** at 84″, 8″ up (cold only).
+   - **(v2)** Valve outlet: ½″ PEX up the left-wall cavity into the dropped-ceiling space, then across to a drop-ear elbow on a 2×2 block at ≈ 114″, 16″ off the left wall (rain head).
+   - **(v2) Black-tank vent:** 1½″ ABS from the tank's top fitting up beside the toilet drop. It runs boxed in the corner of the bed-side wall (4″ off the left wall) to the roof cap. No AAV on a black tank.
+   - **(v2) Toilet drop:** closet flange in the 3½″ hole → 3″ ABS straight down → tank adapter.
+   - Pressure-test all supply lines at 60–80 psi for an hour.
+2. **Propane:** same as v1. 20 lb cylinder in the sealed aluminium locker in the sink base, an exterior door only, a floor vent. Leak-test. Fit the LP/CO detector.
+3. **120 V:**
+   - NM-B low in the left-wall cavity (10–22″), 12/2 for 20 A and 14/2 for 15 A, with nail plates at every stud.
+   - Fridge receptacle behind the fridge, 6″ up.
+   - **(v2) Left counter (20 A, 12/2):** GFCI box at **139″**, 45″ up, then its LOAD to a duplex at **159″**, 45″ up.
+   - Kitchen counter GFCIs, microwave and cooktop as v1.
+   - 9 boxes total.
+4. **12 V (v2 lighting):**
+   - **Bed circuit:** 4 pods at 36″ and 66″ back, 23⅜″ and 63⅜″ from the left wall. Dimmer at 16″, 66″ up.
+   - **Living circuit:**
+     - 1 aisle pod at **95″**, 48⅜″ from the left wall. It sits between the wet bath and the pantry, in the only open ceiling there.
+     - Mirror sconce **inside the wet bath** at 105″, 83½″ up, under the dropped ceiling.
+     - Under-cabinet strips.
+     - Dimmer at the door, 163″, 48″ up.
+   - **Rear-bench circuit (new):**
+     1. Wire: a branch off the living run, over the door header on the left wall at ≈ 85″, back to 201½″.
+     2. Dimmer: down to a new Facon dimmer at 201½″, 42″ up (above the bench seat).
+     3. Up to the ceiling: back up and through the cap plate. Then up the 8″ of open wall in the track zone in a short piece of split loom, tucked behind the track brackets.
+     4. Across the ceiling: one ceiling bay at 201½″ to **3 pods**, at **13⅜″, 35⅜″ and 57⅜″ from the left wall**.
+     - **Door clearance:** the pods sit on the ceiling above the stowed roll-up door. They are covered when it's open and light the seating when it's closed. **Before you drill, roll the door up and check there's ≥ 1″ between the slats and the ceiling there.** The pods stand ⅝″ proud. If it's tighter, move them to the side walls just below the cap plate (87″).
+   - **Fan:** the MaxxFan Dome Plus has its own switch on 14/2, fed from a spare 5 A on the Blue Sea 5026.
+   - High in the walls and across the ceiling between joists, in foam channels. Separate holes from 120 V.
+5. Mini-split power (15 A) up the cab-wall cavity.
+6. Photograph every wall with a tape in frame.
+
+### 7 — Insulation
+- R-13 kraft-faced batts in the walls; 1½″ polyiso between the ceiling joists (tape the seams).
+- Nothing in the door-track zone.
+- **(v2)** Also batt the wet-bath walls and the pantry back wall for sound. Put foam over the dropped ceiling.
+
+### 8 — Panelling
+- Ceiling first (lengthwise), then walls (vertical). In the track zone the walls stop at the cap plate.
+- Cut around the 9 outlet boxes and the **3 dimmer boxes**.
+- **(v2) Inside the wet bath, no pine:** the left wall, bed-side wall, rear wall, aisle wall and dropped ceiling all get FRP in step 10.
+- Pine goes on the **outside** faces of the wet bath (aisle side and rear).
+- After the ceiling is up, cut the 2¼″ pod holes and pull the wires through.
+
+### 9 — Bed + under-bed + power system
+1. Ledgers, doubled 2×6 header, 2×4 joists, ¾″ ply deck (top at 42″).
+2. **Systems bay:**
+   - Fresh tank: T-10000 50 × 26 × 18, centred against the cab wall on cleats + 2 straps.
+   - Pump and HF-150A filter at the curb end.
+   - 3 × 280 Ah batteries from 27″ back under a ply lid.
+   - Inverter charger and fuse centre on the cab wall; MPPTs and the 120 V panel on the left wall.
+   - See [`bay.html`](bay.html).
+3. **(v2) Under-bed front:** the wet bath and pantry close off both ends. Only the middle **28¾″** faces the aisle:
+   - **one 22″ drawer** (KV8400 slides) on top;
+   - below it, a **hinged 25½ × 21 crawl door** into the open bin and systems bay;
+   - fixed ¾″ faces behind the wet bath (34″, FRP on the bath side) and behind the pantry (24″).
+4. Bed curtain track.
+
+### 10 — Wet bath, pantry, kitchen, bench
+1. **(v2) Wet bath** (52 × 34 outside):
+   1. Set the **Getpro G-SB4832R pan** on a mortar or foam bed per its instructions, drain at the rear end. Connect the drain to the trap below. Screw the flanges to the studs.
+   2. **FRP (4 sheets):** walls from the pan flange to the ceiling, then the ceiling. Use Henry 444 with a ⅛″ notched trowel, then rivet or screw every 16″ along the seams. Fit inside-corner and division mouldings, and run white silicone along the pan flange and every inside corner.
+   3. **Dometic 310** at the front end, facing the rear, over the closet flange. Bed the flange seal in sealant, check level, and shim the pan (not the toilet) if it rocks. Fit the cold supply with a ¼-turn stop.
+   4. **Mirror:** ¾″ backer 15½ × 49½ at 98–112″, then 4 acrylic 12 × 14 tiles (34–82″ up). The 12 V sconce goes above at 83½″.
+   5. **Shower:** Moen valve trim; brass nipple + rain head (face ≈ 3″ below the dropped ceiling, ≈ 80″ above the pan). Curtain rod at 99½″, across the room.
+   6. **Fan:** MaxxFan Dome Plus in the ceiling box, ducted to the roof cap.
+   7. **Door:** folding PVC door trimmed to the 24 × 75 opening; 1×3 casing.
+2. **(v2) Pantry** (36 W × 24 D, floor to ceiling, 77–113″ right):
+   - ¾″ ply sides, screwed to the wall blocking and ceiling blocks.
+   - Bottom on a 3½″ toe-kick.
+   - 3 adjustable shelves on pins (add more later).
+   - 2 full-height doors on 4 hinges, with RV push latches.
+3. **Kitchen**, same as v1 except the last bay:
+   - Fridge (Galanz, 120 V) on its plinth, strapped.
+   - Microwave cubby.
+   - IKEA bases, KARLBY counter cut to 72″ (sink and cooktop cut-outs), faucet with the Waterdrop 10UA filter.
+   - Uppers, 1½″ below the stowed door; LED strip under them.
+   - Girard in the sink base.
+   - **(v2) 3-drawer stack** in the last 18″ bay on 3 pairs of KV8400 22″ slides. Fronts are 9½″, 9¾″ and 10¼″.
+4. **(v2) Left cabinet (131–167″):**
+   - 2×4 plinth on edge, 36″ long.
+   - Hampton Bay KW3630-UF lower screwed through its back rail to the blocking.
+   - ¾″ ply top 36 × 12¾ (top at 34¼″).
+   - GFCI at 139″ and duplex at 159″, 45″ up.
+   - Matching upper on the blocking (bottom ≈ 57½″); LED strip under it.
+5. **(v2) Rear bench + table** (after the vinyl, step 10b):
+   1. Box: ¾″ ply front and two ends, glued and screwed to 2×2 corner cleats. 62 L × 18 D × 14 H. No bottom: the ply subfloor is the floor of the box. Seal the ply inside with poly.
+   2. Screw it down through 2×2 floor cleats inside the front and ends into the sleepers.
+   3. Lid 61½ × 17¼ on a 48″ piano hinge along the back edge. Fit a lid stay.
+   4. **Backrest:** 2×2 floor cleat 61½″ against the rear frame + 3 posts 33″ screwed to the bench back. ¾″ ply back 61½ × 16 on the upper part of the posts (17–33″ up; the back cushion covers it).
+      - It stands free of the roll-up door: leave ≥ ½″ between it and the closed door slats.
+   5. Cushions: 4″ foam, seat 17 × 62, back 13 × 62.
+   6. **Table:** 20 × 36 pine top, with a 1×2 cleat (12″) under the back edge that hooks onto a matching cleat on the bench front at 28½″. One Class A Customs folding leg near the front edge. It stows behind the back cushion for travel.
+   7. Wire the **3 rear pods** and the rear dimmer (left wall at 201½″, 42″ up), then test.
+
+### 10b — Vinyl plank floor (after the cabinets, before trim)
+1. Vacuum the ply, sink any proud screws, and fill dips over ⅛″ in 6 ft.
+2. Acclimate **2 cases** for 24 h with the A/C on.
+3. Lay Highland Lake 12 mil click plank lengthwise, floating, with a ¼″ gap at every wall and toe-kick.
+   - **(v2)** It covers only the **aisle and the rear floor** (≈ 38 sq ft): from the bed front, between the wet bath and the pantry, past the fridge, through the kitchen, and to the rear.
+   - The wet-bath pan, pantry, counter bases, left cabinet, fridge plinth and bench all sit on the ply.
+4. T-molding at the rear-door sill; ¼ round along the toe-kicks, the pantry, the wet-bath outside walls and the bench.
+
+### 11 — Mini-split + solar + roof
+1. Mini-split head on the cab wall, condenser on its bracket; HVAC tech to vacuum and charge.
+2. Solar Z-brackets into the roof bows with butyl and sealant; 5 used panels. Strings: 2 in series per EPEver 6415AN, the 5th alone on the 4210AN. Never 3 in series. See BUILD.md → *Solar wiring*.
+3. **(v2)** Dome Plus fan cap and the vent cap: butyl gasket + Dicor lap sealant. Keep both ≥ 6″ from the panel rails.
+
+### 12 — Commission
+1. Main switch off: check fuses, torque the lugs, check polarity.
+2. Set the LiFePO4 profiles on the inverter charger and all 3 MPPTs.
+3. 12 V loads one at a time: **bed pods, living pods, rear-bench pods (each dimmer)**, fan, pump. Then the inverter, then the 120 V circuits. Test all 3 GFCIs.
+4. Roll the door up and down with the rear pods on. Nothing should touch.
+5. **Water:** fill, run every tap and the shower, flush the toilet 10×, then check the black tank, the drain trap and the grey tank for leaks for a day. Dump both tanks once.
+6. LP: leak-test again.
+7. Drive it, then re-check every strap, lug and tank bracket.
+
+## Cut list
+
+### Floor
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Sleeper (flat, across) | 2×4 | 92⅛″ | 14 |
+| Insulation | 1½″ XPS | 12½ × 92⅛ (+ fillers) | 13 |
+| Subfloor | 23/32″ T&G Sturd-I-Floor | full sheet × 92⅛″ | 4 |
+| Subfloor, last piece | 23/32″ T&G | rip to fit × 92⅛″ | 1 |
+| **(v2)** Vinyl plank | Highland Lake 12 mil, 23.77 sq ft/case | aisle + rear ≈ 38 sq ft + 10 % | **2 cases** |
+| Vinyl trim | T-molding + ¼ round | 7 ft + ≈ 40 ft | 1 lot |
+
+### Cab wall
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Top + bottom plate | 2×3 | 86¾″ | 2 |
+| Stud | 2×3 | 91⅞″ | 7 |
+
+### Left (street) wall
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Bottom plate | 2×3 | 215½″ (96 + 96 + 23½) | 1 run |
+| Top plate (front zone) | 2×3 | 122¼″ | 1 run |
+| Cap plate (track zone, top at 87½″) | 2×3 | 93¼″ | 1 |
+| Full stud | 2×3 | 91⅞″ | 8 (incl. 2 window jambs) |
+| Short stud (track zone) | 2×3 | 84½″ | 7 (incl. 2 **door jambs at 167 / 191″**) |
+| Window header + sill | 2×3 | 30″ | 2 |
+| Cripples below / above window | 2×3 | 55″ / 13⅞″ | 2 / 2 |
+| Door header | 2×3 | 24″ | 1 |
+| Cripples above door | 2×3 | 12½″ | 2 |
+| **(v2)** Blocking: cabinet (6), valve (1), toilet stop (1), mirror (3), paper + hooks (2), rear dimmer (1) | 2×3 flat | 14½″ | 14 |
+
+### Right (curb) wall
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Bottom plate | 2×3 | 215½″ | 1 run |
+| Top plate (front zone) | 2×3 | 122¼″ | 1 run |
+| Cap plate (track zone) | 2×3 | 93¼″ | 1 |
+| Full stud | 2×3 | 91⅞″ | 8 |
+| Short stud (track zone) | 2×3 | 84½″ | 7 (incl. 2 window jambs) |
+| Window header + sill | 2×3 | 30″ | 2 |
+| Cripples below / above window | 2×3 | 38″ / 23½″ | 2 / 2 |
+| Blocking: uppers (10), counter cleat (5), **(v2) pantry (4)** | 2×3 flat | 14½″ | 19 |
+
+### Ceiling
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Joist (across) | 2×2 | 86¾″ | 15 |
+| Insulation | 1½″ polyiso | 14½ × 86¾ | 14 |
+| **(v2)** Pantry-top blocks | 2×2 | 14½″ | 3 |
+
+### (v2) Wet bath framing (2×2, room height 87½″)
+| Part | Size | Qty |
+|---|---|---|
+| Rear wall plates (top + bottom) | 34″ | 2 |
+| Rear wall studs | 84½″ | 3 |
+| Aisle wall bottom plates (either side of the door) | 12″ | 2 |
+| Aisle wall top plate | 48″ | 1 |
+| Aisle wall studs (incl. jambs) | 84½″ | 4 |
+| Door header (doubled) | 24″ | 2 |
+| Cripple over header | 9½″ | 1 |
+| Bed-side wall plates (on the bed deck) | 34″ | 2 |
+| Bed-side wall studs | 42½″ | 3 |
+| Ceiling ledger (left wall) | 48″ | 1 |
+| Ceiling joists | 32½″ | 4 |
+| Fan box | 13″ / 10″ | 2 / 2 |
+| Rain-head block | 14½″ | 1 |
+| Vent chase corner (closes the ABS) | 84½″ | 1 |
+
+### (v2) Wet bath finish
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Left wall (box wall) | .090 FRP | 48 × 83 | 1 |
+| Bed-side wall | .090 FRP | 32 × 83 | 1 |
+| Rear wall | .090 FRP | 32 × 83 | 1 |
+| Aisle wall, each side of the door | .090 FRP | 12 × 83 | 2 |
+| Over the door | .090 FRP | 24 × 12 | 1 |
+| Ceiling | .090 FRP | 48 × 32 | 1 |
+| → **4 sheets 4 × 8**: (1) left wall; (2) bed-side wall, offcut gives 1 aisle piece; (3) rear wall, offcut gives the other aisle piece + over-door; (4) ceiling | | | |
+| Inside corners / division mouldings | FRP trim | 8 ft | 6 |
+| Door casing | 1×3 pine | 76½″ / 27″ | 2 / 1 |
+| Mirror backer | ¾″ ply | 15½ × 49½ | 1 |
+
+### Bed platform (top at 42″)
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Cab-wall ledger | 2×4 | 86¾″ | 1 |
+| Side ledger | 2×3 | 73″ | 2 |
+| Header (doubled) | 2×6 | 86¾″ | 2 |
+| Joist | 2×4 | 71½″ | 5 |
+| Deck | ¾″ ply | 48 × 86¾ and 28 × 86¾ | 1 + 1 |
+
+### (v2) Under-bed front (23″ deep, 35½″ high)
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Top | ¾″ ply | 23 × 86¾ | 1 |
+| Bottom deck | ¾″ ply | 22¼ × 86¾ | 1 |
+| Fixed face behind the wet bath | ¾″ ply | 34 × 35½ | 1 |
+| Fixed face behind the pantry | ¾″ ply | 24 × 35½ | 1 |
+| Face-frame stiles | 1×2 pine | 31½″ | 2 |
+| Toe-kick | ¾″ ply | 4 × 28¾ | 1 |
+| Drawer front | ¾″ pine/ply | 25½ × 10¼ | 1 |
+| Crawl door | ¾″ pine/ply | 25½ × 21 | 1 |
+| Drawer sides | ½″ ply | 22 × 8 | 2 |
+| Drawer front/back (box) | ½″ ply | 23¾ × 8 | 2 |
+| Drawer bottom | ½″ ply | 23¾ × 21½ | 1 |
+| Battery lid, tank cleats | as v1 | | |
+
+### (v2) Pantry (36 W × 24 D × 93 H)
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Sides | ¾″ ply | 23¼ × 93 | 2 |
+| Bottom | ¾″ ply | 34½ × 22½ | 1 |
+| Adjustable shelves | ¾″ ply | 34⅜ × 22½ | 3 |
+| Doors | ¾″ ply | 17⅝ × 88⅜ | 2 |
+| Toe-kick | ¾″ ply | 34½ × 3½ | 1 |
+| Ceiling / wall cleats | 1×2 | 34½″ | 2 |
+| → **3 sheets**: (1) sides; (2) doors + toe-kick + cleats; (3) bottom + 3 shelves | | | |
+
+### Kitchen + left cabinet
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Fridge plinth | 2×4 ripped to 3″ | 25¾″ / 20⅝″ | 2 / 1 |
+| Countertop | IKEA KARLBY | cut to 72″ | 1 |
+| Cooktop cut-out | — | 14¼ × 22 | 1 |
+| **(v2)** Drawer-stack fronts | ¾″ pine/ply | 18 × 9½ / 18 × 9¾ / 18 × 10¼ | 1 / 1 / 1 |
+| **(v2)** Drawer-stack sides | ½″ ply | 22 × 6 / 22 × 7 / 22 × 8 | 2 / 2 / 2 |
+| **(v2)** Drawer-stack front/back | ½″ ply | 14½ × 6 / × 7 / × 8 | 2 / 2 / 2 |
+| **(v2)** Drawer-stack bottoms | ½″ ply | 15½ × 21½ | 3 |
+| **(v2)** Left cabinet plinth | 2×4 on edge | 36″ / 6″ returns | 2 / 2 |
+| **(v2)** Left cabinet top | ¾″ ply | 36 × 12¾ | 1 |
+| Fresh-tank cleats | ¾″ ply strip | 2 × 26 / 2 × 50 | 2 / 1 |
+
+### (v2) Rear bench + table
+| Part | Material | Size | Qty |
+|---|---|---|---|
+| Lid | ¾″ ply | 61½ × 17¼ | 1 |
+| Front | ¾″ ply | 61½ × 13¼ | 1 |
+| Ends | ¾″ ply | 17¼ × 13¼ | 2 |
+| Backrest panel | ¾″ ply | 61½ × 16 | 1 |
+| → 1 sheet ¾″ ply: rip the 3 long pieces across the 48″ width (17¼ + 13¼ + 16 + kerfs ≈ 47″), ends from the 34″ offcut | | | |
+| Corner cleats | 2×2 | 12½″ | 4 |
+| Floor cleats (front / ends) | 2×2 | 58½″ / 15″ | 1 / 2 |
+| Backrest floor cleat | 2×2 | 61½″ | 1 |
+| Backrest posts | 2×2 | 33″ | 3 |
+| Lid support cleat (along the back) | 2×2 | 58½″ | 1 |
+| Table top | edge-glued pine | 20 × 36 | 1 |
+| Table cleats (top + bench front) | 1×2 pine | 12″ | 2 |
+| Seat foam | 4″ HD foam | 17 × 62 | 1 |
+| Back foam | 4″ HD foam | 13 × 62 | 1 |
+
+### Panelling (5/16″ pine T&G)
+Walls ≈ 94⅞″ planks (87½″ in the track zone), ceiling lengthwise. **(v2)** Skip the walls inside the wet bath (FRP there). Add the wet bath's two outside faces (≈ 52 × 87 + 34 × 87) and the pantry's exposed side (24 × 93). About 630 sq ft with waste: **16 boxes**.
+
+### 2×2 / 2×3 totals (v2)
+| Stock (8 ft) | Uses | Qty |
+|---|---|---|
+| 2×3 | walls, cab wall, all blocking | **62** |
+| 2×2 | 15 ceiling joists, wet-bath framing ≈ 13, pantry blocks, bench cleats/posts | **36** |
+| ¾″ BC ply | bed deck + under-bed (5), pantry (3), bench (1), left top (1) | **10** |
+| ½″ ply | under-bed drawer + 3-drawer stack | **1** |
+
+## Lighting summary (v2)
+
+| Circuit (5 A, Blue Sea 5026) | Fixtures | Control |
+|---|---|---|
+| Lights – bed | 4 pods over the bed | Dimmer by the bed, 16″ / 66″ up |
+| Lights – living | 1 aisle pod (95″), wet-bath mirror sconce, kitchen + left under-cabinet strips | Dimmer at the entry door, 163″ / 48″ up |
+| Lights – living → rear bench | **3 pods on the ceiling over the bench at 201½″**, above the stowed roll-up door | **Own dimmer on the left wall above the bench, 201½″ / 42″ up** |
+| Fan (spare 5 A) | MaxxFan Dome Plus (built-in light) | Its own switch |
+
+8 Acegoo pods are used out of the 12 bought (2 six-packs), leaving 4 spare. The rear lights add **one Facon dimmer ($12.99)** and about 30 ft of the 14/2 already on the list.
+
+## Budget (v2)
+
+| Group | Low | High |
+|---|---|---|
+| Power | 3,790 | 5,021 |
+| Electrical | 923 | 983 |
+| HVAC | 1,322 | 1,522 |
+| Kitchen | 2,592 | 2,718 |
+| Plumbing | 2,356 | 2,654 |
+| Propane | 407 | 507 |
+| Bath | 1,241 | 1,322 |
+| Shell | 3,603 | 4,184 |
+| Bed & storage | 611 | 782 |
+| Seating | 215 | 308 |
+| Safety & misc | 343 | 645 |
+| **Total (required)** | **≈ 17,400** | **≈ 20,650** |
+
+Every line has a link in [`docs/Box Truck Budget v2.csv`](docs/Box%20Truck%20Budget%20v2.csv).
