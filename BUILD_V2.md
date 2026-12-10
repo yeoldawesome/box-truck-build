@@ -201,10 +201,14 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
   3. Panel adhesive on every joist, plus 1⅝″ trim-head screws into each joist every 8″, set in a flute groove so they hide. A helper or two T-braces makes this a lot easier.
   4. The roll-up door stows about 2″ below the ceiling at the rear: check it still clears with the panel up before you finish the rear row.
   - **Check in the store:** these panels are often ¼″ MDF or hardboard at about 30–35 lb a sheet. Screws at every joist matter in a truck that bounces. Keep them out of the wet bath; it has its own FRP ceiling.
-- Then the walls (vertical pine). In the track zone the walls stop at the cap plate.
+- **(v2) Then the walls: American Pacific 4 × 8 Rustic Pine Wall Panel** (Menards SKU 5011997, 14 sheets), grooves vertical.
+  1. Stand sheets vertically. The front zone is 93″ tall, so trim 3″; in the track zone the walls stop at the cap plate (87½″).
+  2. **Seams on studs:** the studs are 16″ o.c. from the bare cab wall, so rip the first sheet on each side wall to ≈ 46″ (from the finished cab-wall face to the centre of the stud at 48″). After that every 48″ seam lands on a stud.
+  3. Panel adhesive on every stud, plus 1″ panel nails every 8″ on seams and every 12″ in the field. Leave ⅛″ at the ceiling and floor; trim covers it.
+  4. Cut outlet and dimmer holes as you go (mark them off the photos from step 6).
 - Cut around the 9 outlet boxes and the **2 dimmer boxes** (bed, entry door).
-- **(v2) Inside the wet bath, no pine:** the left wall, bed-side wall, rear wall, aisle wall and dropped ceiling all get FRP in step 10.
-- Pine goes on the **outside** faces of the wet bath (aisle side and rear).
+- **(v2) Inside the wet bath, no wall panel:** the left wall, bed-side wall, rear wall, aisle wall and dropped ceiling all get FRP in step 10.
+- Wall panel goes on the **outside** faces of the wet bath (aisle side and rear).
 - After the ceiling is up, cut the 2¼″ pod holes and pull the wires through.
 
 ### 9 — Bed + under-bed + power system
@@ -441,8 +445,16 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | End row | 48 × 20¾ and 38¾ × 20¾ | 1 each (both from the 5th sheet) |
 | → **5 sheets** for the 212¾ × 86¾ ceiling | | |
 
-### Wall panelling (5/16″ pine T&G)
-Walls ≈ 94⅞″ planks (87½″ in the track zone). **(v2)** The ceiling is fluted panel, not pine. Skip the walls inside the wet bath (FRP there). Add the wet bath's two outside faces (≈ 52 × 87 + 34 × 87) and the pantry's exposed side (24 × 93). About 490 sq ft with waste: **12 boxes**.
+### Wall panelling (v2: American Pacific 4 × 8 Rustic Pine Wall Panel, Menards SKU 5011997)
+| Wall | Pieces | Sheets |
+|---|---|---|
+| Cab wall (86¾ × 93) | 48″ + 38¾″ | 2 |
+| Left wall, bed zone (0–77″) | ≈ 46″ first rip + 31″ | 2 |
+| Left wall, rear (129–213″, door at 167–191) | 38″ + 22″, header strip 24 × 15 over the door from an offcut | 2 |
+| Right wall (0–213″, no openings) | ≈ 46″ rip + 3 × 48″ + 23″ | 5 |
+| Wet bath outside faces (52 × 87 aisle, 34 × 87 rear) | 48″ + 4″ strip; 34″ | 2 |
+| Pantry exposed side (24 × 93) | 24″ | 1 |
+| **Total** | Skip inside the wet bath (FRP) and the rear (roll-up door) | **14** |
 
 ### 2×2 / 2×3 totals (v2)
 | Stock (8 ft) | Uses | Qty |
@@ -474,10 +486,10 @@ Walls ≈ 94⅞″ planks (87½″ in the track zone). **(v2)** The ceiling is f
 | Plumbing | 2,391 | 2,719 |
 | Propane | 407 | 507 |
 | Bath | 1,241 | 1,322 |
-| Shell | 3,271 | 3,661 |
+| Shell | 2,487 | 2,895 |
 | Bed & storage | 730 | 932 |
 | Seating | 180 | 253 |
 | Safety & misc | 343 | 645 |
-| **Total (required)** | **≈ 16,850** | **≈ 19,900** |
+| **Total (required)** | **≈ 16,050** | **≈ 19,150** |
 
 Every line has a link in [`docs/Box Truck Budget v2.csv`](docs/Box%20Truck%20Budget%20v2.csv).
