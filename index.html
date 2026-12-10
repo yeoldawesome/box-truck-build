@@ -153,7 +153,8 @@ const rows=[
  ['Cooktop','True Induction TI-2BN, 2-burner 120 V'],
  ['Counter','72″ IKEA KARLBY: sink, 2-burner induction, 3-drawer stack in the last bay'],
  ['Lighting','8 × 12 V dimmable LED pods (Dream Lighting 2.75″ warm white): 4 bed, 1 aisle, 2 over the side bench (ceiling, above the stowed door); mirror sconce, fan light, 2 LED strips; 2 wall dimmers — RecPro on/off toggle + side slide dimmer (bed, door)'],
- ['DC fuses','Fridge, pump, water heater, lights each on own fuse'],
+ ['DC fuses','Pump, water heater, lights each on own fuse'],
+ ['Pump switch','Lighted rocker (JR Products 37212525) on the wet-bath aisle wall by the door, 48″ up — reach it from the bed. It switches a 40 A relay at the pump'],
  ['120 V outlets','10 (2 at the kitchen counter, cooktop, microwave, bed head, TV, fridge, desk GFCI, 2 at the left counter — GFCI on both counters + desk)'],
  ['Weight (est.)','≈ 4,000–5,000 lb of conversion; ≈ 16,500–18,000 lb on the road (≈ 19,000 with every tank full). Front axle carries the bed, tank + batteries: weigh per axle at a CAT scale'],
  ['Heat','Mini split heat pump only (low-ambient model)'],
@@ -637,6 +638,8 @@ cable([[39.55,15.3,3.8],[46.4,15.3,3.8],[46.4,FL,3.8],[46.4,FL,-45.7],[46.4,DECK
 cable([[39.55,15.3,4.9],[40.8,15.3,4.9],[40.8,21.8,4.9],[40.8,21.8,-4.6],[40.1,21.8,-4.6]],.08,P12,BR12,'Monitor 1 A','Battery-monitor power: 5026 → shunt, on the board.');
 label('12 V branches (in the floor)',49,1.5,-20,BR12,'w');
 cable([[39.55,13,7.8],[45.2,13,7.8],[45.2,FL,7.8],[45.2,FL,33],[12.4,FL,33],[12.4,2.3,33],[11.6,2.3,33]],.12,0xe0569b,BR12,'Pump 15 A','14 AWG duplex: 5026 → down behind the fuse board → in the floor beside battery #3 → up at the pump.',{txt:'Pump 15 A',t:.55});
+tag(box(12.8,0,34.5,14.8,1.6,36.5,M.blk,BR12),'Pump relay','40 A 12 V automotive relay (SPDT, in a weather-sealed socket) on the floor beside the pump. The 15 A pump feed runs through its 30/87 contacts; the coil is switched by the pump switch on the wet-bath wall over a thin 18 AWG loop, so the heavy pump wire stays short.');
+cable([[13.8,.1,35.5],[13.8,FL,35.5],[47.6,FL,35.5],[47.6,FL,-10.4],[85,FL,-10.4],[85,48,-10.4]],.06,0xe0569b,BR12,'Pump switch loop (18 AWG)','18/2 from the pump relay coil → up inside the wet-bath aisle wall to the pump switch.');
 cable([[39.55,23,-5.5],[39.55,26.6,-5.5],[BED-3.5,26.6,-5.5],[BED-3.5,28.5,-5.5],[BED-3.5,28.5,-30],[BED-.2,28.5,-30]],.08,0x9aa0a6,BR12,'Monitor display cable','LiTime monitor: shunt → under the platform → screen in the bed header.');
 // 120 V
 cable([[4,18,-ZW-2.8],[4,18,-38.5]],.25,0x3d3d3d,AC,'Shore → inverter AC-in (10/3)','30 A inlet → inverter charger AC input. 10/3 with ground.',{txt:'10/3 shore in',t:.3});
@@ -668,6 +671,8 @@ cable([[46.9,11,zf+3.2],[46.9,15,zf+3.2]],R10,0xf39c12,PV,'Breaker C → MPPT 3'
  // bed outlet at the HEAD (right wall between the pillows, 50" up, next to the bed dimmer); TV outlet at the FOOT (left wall, 67" up); fridge outlet behind the fridge (6" up); 2 left-counter outlets between the left lowers and uppers (45" up)
  for(const[x,y,s]of outs)plate(x,y,s);                                                  // 20 A GFCI / duplex outlets
  const dimP=(x,y,sd)=>{const f=sd*(zr-.05),i=-sd;B(x-1,y-1.375,f-.15,x+1,y+1.375,f+.15,mat(0xfbfbfb),el);B(x-.45,y-.15,f+i*.15,x-.05,y+.55,f+i*.55,mat(0xf0f0f0),el);B(x+.45,y-.9,f+i*.15,x+.65,y+.9,f+i*.2,mat(0x9a9a9a),el);B(x+.38,y-.05,f+i*.15,x+.72,y+.35,f+i*.4,mat(0xf0f0f0),el);};
+ {const zf=-(zi-tw)+32+2+.02,px=x0+85,py=yF+48;   // water-pump switch on the wet-bath aisle wall, beside the door: reachable from the bed
+  B(px-.85,py-1.4,zf,px+.85,py+1.4,zf+.15,mat(0x1d1d1d),el);B(px-.3,py-.6,zf+.15,px+.3,py+.6,zf+.45,mat(0xd23a2a,{emissive:0x7a1010,emissiveIntensity:.8}),el);}
  dimP(x0+163,yF+48,-1);dimP(x0+34,yF+50,1);plate(x0+95,yF+38,1);  // dimmers: door (left), bed (right wall, by your head); desk outlet       // 12 V dimmers: bed, door (door dimmer also runs the bench pods)
  // wall + ceiling runs, coloured like the detail view: 12 V branches pink, 12/2 yellow, 14/2 white, PV orange. They pick up where the
  // under-bed cables leave the floor: lights up the LEFT-wall cavity at 45.8″ / 46.4″, 120 V up the RIGHT-wall cavity at 50.6–52.4″.

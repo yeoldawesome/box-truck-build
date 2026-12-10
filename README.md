@@ -1,6 +1,6 @@
 # Box Truck Tiny Home
 
-A full-time tiny-home conversion of the 18 ft box on a 2003 International 4200, built around living in Arizona: king bed up front with the power and water systems under it, a wet bath with a plumbed toilet, a desk, a full kitchen, a side bench and a wardrobe. Parts are real products with linked prices; the build comes in at **≈ $16,500–19,600** in parts.
+A full-time tiny-home conversion of the 18 ft box on a 2003 International 4200, built around living in Arizona: king bed up front with the power and water systems under it, a wet bath with a plumbed toilet, a desk, a full kitchen, a side bench and a wardrobe. Parts are real products with linked prices; the build comes in at **≈ $16,500–19,700** in parts.
 
 **Open the model:** https://yeoldawesome.github.io/box-truck-build/
 

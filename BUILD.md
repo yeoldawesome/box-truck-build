@@ -144,6 +144,7 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
       - top plate 48″;
       - 4 studs 84½″;
       - doubled 2×2 header at 75–78″;
+      - a 2×2 block at 47–49″ in the bay between 79″ and 91″ for the **pump switch** (85″ back, 48″ up, on the aisle face);
       - 1 cripple 9½″ to the top plate.
    3. **Bed-side wall**: sits on the bed deck (32″) at 77″, from the deck to 87½″. 34″ plates, 3 studs 52½″.
    4. **Dropped ceiling at 87½″** (finished at ≈ 87″ under the FRP):
@@ -202,6 +203,7 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
      3. Across the ceiling: one ceiling bay to **2 pods** over the bench and table, at **9⅜″ and 27⅜″ from the left wall**.
      - **Door clearance:** the pods sit on the ceiling above the stowed roll-up door. They're covered when it's open and light the seat when it's closed. **Before you drill, roll the door up and check there's ≥ 1″ between the slats and the ceiling.** The pods stand ⅝″ proud. If it's tighter, mount them on the wall just under the cap plate (87″) instead.
    - **Fan:** the MaxxFan Dome Plus has its own switch on 14/2, fed from a spare 5 A on the Blue Sea 5026.
+   - **Water-pump switch:** a lighted rocker (JR Products 37212525, red light) on the wet-bath aisle wall beside the door, **85″ back, 48″ up** — you can reach it from the bed and from the bath door. It can't carry the pump's 15 A itself, so it drives a **40 A relay** on the floor beside the pump: 15 A pump fuse → relay 30 → 87 → pump +; switch loop (18/2) from the relay's 86 terminal to the switch and back to the coil; 85 → negative. Run the 18/2 in the 12 V floor channel, under the bed front, and up inside the aisle wall. Light on = pump armed; turn it off when you leave the truck or travel.
    - High in the walls and across the ceiling between joists, in foam channels. Separate holes from 120 V.
 5. Mini-split power (15 A) up the cab-wall cavity.
 6. Photograph every wall with a tape in frame.
@@ -476,7 +478,7 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
 ### 2×2 / 2×3 totals 
 | Stock (8 ft) | Uses | Qty |
 |---|---|---|
-| 2×3 | walls, cab wall, all blocking | **60** |
+| 2×3 | walls, cab wall, all blocking, jambs + headers for the heater and LP-locker openings | **64** |
 | 2×2 | 15 ceiling joists, wet-bath framing ≈ 13, bench cleats, spares | **36** |
 | ¾″ BC ply | bed deck + under-bed (5), side bench (1), wardrobe (2) | **8** |
 | ½″ ply | under-bed drawer + 3-drawer stack | **1** |

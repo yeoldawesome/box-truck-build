@@ -278,6 +278,8 @@ cable([[39.55,15.3,3.8],[46.4,15.3,3.8],[46.4,FL,3.8],[46.4,FL,-45.7],[46.4,DECK
 cable([[39.55,15.3,4.9],[40.8,15.3,4.9],[40.8,21.8,4.9],[40.8,21.8,-4.6],[40.1,21.8,-4.6]],.08,P12,BR12,'Monitor 1 A','Battery-monitor power: 5026 → shunt, on the board.');
 label('12 V branches (in the floor)',49,1.5,-20,BR12,'w');
 cable([[39.55,13,7.8],[45.2,13,7.8],[45.2,FL,7.8],[45.2,FL,33],[12.4,FL,33],[12.4,2.3,33],[11.6,2.3,33]],.12,0xe0569b,BR12,'Pump 15 A','14 AWG duplex: 5026 → down behind the fuse board → in the floor beside battery #3 → up at the pump.',{txt:'Pump 15 A',t:.55});
+tag(box(12.8,0,34.5,14.8,1.6,36.5,M.blk,BR12),'Pump relay','40 A 12 V automotive relay (SPDT, in a weather-sealed socket) on the floor beside the pump. The 15 A pump feed runs through its 30/87 contacts; the coil is switched by the pump switch on the wet-bath wall over a thin 18 AWG loop, so the heavy pump wire stays short.');
+cable([[13.8,.1,35.5],[13.8,FL,35.5],[47.6,FL,35.5],[47.6,FL,-10.4],[BED,FL,-10.4]],.06,0xe0569b,BR12,'Pump switch loop (18 AWG)','18/2 from the pump relay coil, in the 12 V floor channel → under the bed front → up inside the wet-bath aisle wall to the pump switch by the door (85″ back, 48″ up).');
 cable([[39.55,23,-5.5],[39.55,26.6,-5.5],[BED-3.5,26.6,-5.5],[BED-3.5,28.5,-5.5],[BED-3.5,28.5,-30],[BED-.2,28.5,-30]],.08,0x9aa0a6,BR12,'Monitor display cable','LiTime monitor: shunt → under the platform → screen in the bed header.');
 tag(box(BED,27.1,-31.4,BED+.35,29.9,-28.6,M.lcd,BR12),'Battery monitor screen','LiTime 500 A monitor display (≈ 2.7″) flush in the bed header.');
 // 120 V
