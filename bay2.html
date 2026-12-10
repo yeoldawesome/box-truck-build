@@ -280,7 +280,7 @@ tag(box(BED,27.1,-31.4,BED+.35,29.9,-28.6,M.lcd,BR12),'Battery monitor screen','
 // 120 V
 cable([[4,18,-ZW-2.8],[4,18,-38.5]],.25,0x3d3d3d,AC,'Shore → inverter AC-in (10/3)','30 A inlet → inverter charger AC input. 10/3 with ground.',{txt:'10/3 shore in',t:.3});
 cable([[7.1,12.6,-34.6],[8.2,12.6,-34.6],[8.2,12.6,-38.2],[29.5,12.6,-38.2],[29.5,12.6,-41],[30.2,12.6,-41]],.25,0x3d3d3d,AC,'Inverter AC-out → panel (10/3)','Inverter charger AC output → 30 A main breaker. 10/3.',{txt:'10/3 AC out → panel',t:.6});
-const ac=[['Counter GFCI 20 A',.2,0xe6c229,32.5,13.5],['Cooktop 20 A',.2,0xe6c229,33.5,11.6],['Microwave 20 A',.2,0xe6c229,35,15],['General 15 A (bed, TV, fridge)',.18,0xf2f2f2,36.5,10.4]];
+const ac=[['Counter GFCI 20 A',.2,0xe6c229,32.5,13.5],['Cooktop 20 A',.2,0xe6c229,33.5,11.6],['Microwave 20 A',.2,0xe6c229,35,15],['General 15 A (bed head, TV, desk GFCI, fridge)',.18,0xf2f2f2,36.5,10.4]];
 ac.forEach(([n,r,c,x,y],k)=>cable([[31.5+k*1.6,24,zf+1.8],[31.5+k*1.6,24.8,zf+1.8],[31.5+k*1.6,24.8,-CAV],[x,24.8,-CAV],[x,y,-CAV],[x,y,CAV],[x,y,CAV+.01]],r,c,AC,n,(r>.19?'12/2':'14/2')+' NM-B: panel → left-wall cavity → across under the bed → right wall / outlets. Nail plates where it crosses studs.'));
 cable([[37,24,zf+1.8],[37,26,zf+1.8],[37,26,-CAV],[35,UND-1,-CAV],[-1.25,UND-1,-CAV],[-1.25,DECK+3,-CAV]],.18,0xf2f2f2,AC,'Mini split 15 A','14/2 NM-B: panel → left-wall cavity → cab-wall cavity → up to the mini-split head over the bed.');
 label('120 V circuits across under the bed',34,16.5,0,AC,'w');

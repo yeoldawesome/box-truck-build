@@ -175,7 +175,10 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
    - **(v2) Left counter (20 A, 12/2):** GFCI box at **139″**, 45″ up, then its LOAD to a duplex at **159″**, 45″ up.
    - Kitchen counter GFCIs, microwave and cooktop as v1.
    - **(v2) Bed outlets:** the bed outlet moves to the **head** (right wall, 42″ back, 50″ up, beside the bed dimmer) for phones and a lamp; the TV outlet moves to the **foot** (left wall, 38″ back, 67″ up).
-   - **(v2) Desk outlet:** duplex at **95″, 38″ up** on the right wall, on the 15 A general circuit (GFCI-protected downstream of the bed/fridge GFCI or its own GFCI).
+   - **(v2) Desk outlet:** a **15 A GFCI receptacle at 95″, 38″ up** on the right wall, on the 15 A general circuit. It's within 6 ft of the kitchen sink, so it gets GFCI.
+     - Wiring: the 14/2 general run comes along the right-wall cavity at 10½″ (from under the bed). At 94″ it goes up into the desk box, and a second 14/2 leaves the box at 96″, back down to 10½″ and on to the fridge outlet behind the fridge.
+     - In the box, join the in/out cables to the GFCI's **LINE** terminals (pigtail), not LOAD, so the fridge isn't on the GFCI and can't lose power to a nuisance trip.
+     - Bore the studs at 10½″ and 36″ through the centre, with nail plates.
    - 10 boxes total.
 4. **12 V (v2 lighting):**
    - **Bed circuit:** 4 pods at 36″ and 66″ back, 23⅜″ and 63⅜″ from the left wall. **(v2)** Dimmer on the **right wall at the head, 34″ back, 50″ up** (between the pillows, beside the bed outlet). Wire: across one ceiling bay at 34″, then down the right wall. The same dimmer runs a **warm COB LED strip under the head cabinets** (fed from the top of that drop, ≈ 6 ft of strip).
@@ -483,7 +486,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | Group | Low | High |
 |---|---|---|
 | Power | 3,671 | 4,902 |
-| Electrical | 918 | 985 |
+| Electrical | 932 | 1,002 |
 | HVAC | 1,322 | 1,522 |
 | Kitchen | 2,553 | 2,659 |
 | Plumbing | 2,391 | 2,719 |
