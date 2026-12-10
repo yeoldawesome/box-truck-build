@@ -144,7 +144,7 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
       - top plate 48″;
       - 4 studs 84½″;
       - doubled 2×2 header at 75–78″;
-      - a 2×2 block at 47–49″ in the bay between 79″ and 91″ for the **pump and water-heater switches** (85″ and 87½″ back, 48″ up, on the aisle face);
+      - a 2×2 block at 47–49″ in the bay between 79″ and 91″ for the **pump switch and the Girard control panel** (85″ and 88½″ back, 48″ up, on the aisle face);
       - 1 cripple 9½″ to the top plate.
    3. **Bed-side wall**: sits on the bed deck (32″) at 77″, from the deck to 87½″. 34″ plates, 3 studs 52½″.
    4. **Dropped ceiling at 87½″** (finished at ≈ 87″ under the FRP):
@@ -204,7 +204,8 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
      - **Door clearance:** the pods sit on the ceiling above the stowed roll-up door. They're covered when it's open and light the seat when it's closed. **Before you drill, roll the door up and check there's ≥ 1″ between the slats and the ceiling.** The pods stand ⅝″ proud. If it's tighter, mount them on the wall just under the cap plate (87″) instead.
    - **Fan:** the MaxxFan Dome Plus has its own switch on 14/2, fed from a spare 5 A on the Blue Sea 5026.
    - **LP/CO alarm (MTI Safe-T-Alert 25-741):** hard-wired 12 V, about 108 mA, **always on** from its own 2 A fuse on the 5026 (not through any switch). Mount it **low**, on the right wall under the desk at **100″ back, 10″ up** — propane is heavier than air, and it sits between the bed and the kitchen. Run 18/2 from the fuse block down into the 12 V floor channel, across to the right wall, aft in the floor and up the cavity. Put a 2×2 block behind it.
-   - **Girard water heater:** 5 A fuse → 14/2 in the floor channel under the bed front → up inside the wet-bath aisle wall to its **own switch** (a second JR 37212525 lighted rocker, **87½″ back, 48″ up**, right beside the pump switch) → back down → across the floor to the right wall → up the cavity to 20″ → aft into the sink base above the heater → down to the junction box on its inside end. It draws under 3 A, so the rocker switches it directly (no relay). Turn it off when you don't need hot water.
+   - **Girard water heater:** 5 A fuse → 14/2 in the floor channel to the right wall → up the cavity to 20″ → aft into the sink base above the heater → down to the junction box on its inside end (< 3 A).
+   - **Girard control panel (UCP):** mount the heater's digital User Control Panel on the wet-bath aisle wall beside the pump switch, **88½″ back, 48″ up**. It's the heater's on/off switch, sets the temperature (95–124 °F) and shows the outlet water temperature and any error code. Run its low-voltage cable down the aisle wall, across the floor to the right wall, up the cavity at 22″ and aft to the heater's control board. Check the supplied cable is long enough (about 14 ft of run) before you drill.
    - **Water-pump switch:** a lighted rocker (JR Products 37212525, red light) on the wet-bath aisle wall beside the door, **85″ back, 48″ up** — you can reach it from the bed and from the bath door. It can't carry the pump's 15 A itself, so it drives a **40 A relay** on the floor beside the pump: 15 A pump fuse → relay 30 → 87 → pump +; switch loop (18/2) from the relay's 86 terminal to the switch and back to the coil; 85 → negative. Run the 18/2 in the 12 V floor channel, under the bed front, and up inside the aisle wall. Light on = pump armed; turn it off when you leave the truck or travel.
    - High in the walls and across the ceiling between joists, in foam channels. Separate holes from 120 V.
 5. Mini-split power (15 A) up the cab-wall cavity.

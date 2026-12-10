@@ -155,7 +155,7 @@ const rows=[
  ['Lighting','8 × 12 V dimmable LED pods (Dream Lighting 2.75″ warm white): 4 bed, 1 aisle, 2 over the side bench (ceiling, above the stowed door); mirror sconce, fan light, 2 LED strips; 2 wall dimmers — RecPro on/off toggle + side slide dimmer (bed, door)'],
  ['DC fuses','Pump, water heater, lights each on own fuse'],
  ['LP/CO alarm','MTI Safe-T-Alert 25-741, 12 V hard-wired (≈ 108 mA, always on), low on the right wall under the desk, 10″ up'],
- ['Pump + water-heater switches','2 lighted rockers (JR Products 37212525) side by side on the wet-bath aisle wall by the door, 48″ up (85″ pump, 87½″ heater) — reach them from the bed. The pump one drives a 40 A relay at the pump; the heater one switches its 5 A feed directly'],
+ ['Pump switch + water-heater panel','Wet-bath aisle wall by the door, 48″ up — reach both from the bed. Pump: lighted rocker (JR Products 37212525) driving a 40 A relay at the pump. Water heater: Girard’s digital control panel — on/off, set 95–124 °F, shows the outlet water temperature'],
  ['120 V outlets','10 (2 at the kitchen counter, cooktop, microwave, bed head, TV, fridge, desk GFCI, 2 at the left counter — GFCI on both counters + desk)'],
  ['Weight (est.)','≈ 4,000–5,000 lb of conversion; ≈ 16,500–18,000 lb on the road (≈ 19,000 with every tank full). Front axle carries the bed, tank + batteries: weigh per axle at a CAT scale'],
  ['Heat','Mini split heat pump only (low-ambient model)'],
@@ -633,8 +633,8 @@ cable([FB(1.1,22.5,-12.35),FB(1.1,21.6,-12.35),FB(1.1,21.6,2),FB(1,22,2)],.2,0xc
 cable([FB(.65,22,7),FB(.65,21.2,7),FB(.65,21.2,-2),FB(.65,22.5,-2)],.2,0x1b1b1b,DCW,'5026 negative (4 AWG)','5026 negative bus → − bus bar. 4 AWG.');
 const pzP=32;const brs=[['Girard 5 A','14 AWG → right-wall cavity → water heater.'],['Lights (bed) 5 A','16 AWG → cab-wall cavity → ceiling → bed pods + bed dimmer on the right wall.'],['Lights (living) 5 A','16 AWG → left wall → ceiling.'],['Monitor 1 A','display power.']];
 const P12=0xe0569b;
-cable([[39.55,15.3,1.6],[53,15.3,1.6],[53,FL,1.6],[53,FL,-9.75],[87.2,FL,-9.75],[87.2,48,-9.75]],.13,P12,BR12,'Girard 5 A → water-heater switch','14 AWG: 5026 5 A fuse → floor → up inside the wet-bath aisle wall to the water-heater switch.');
-cable([[87.8,48,-9.75],[87.8,FL,-9.75],[87.8,FL,45.7],[87.8,20,45.7]],.13,P12,BR12,'Water-heater switch → Girard','14 AWG, switched: down the aisle wall → across the floor to the right wall → up the cavity → aft to the Girard junction box.');
+cable([[39.55,15.3,1.6],[53,15.3,1.6],[53,FL,1.6],[53,FL,45.7],[53,20,45.7],[BED,20,45.7]],.13,P12,BR12,'Girard 5 A','14 AWG: 5026 5 A fuse → down behind the fuse board → across in the floor to the right wall → up the right-wall cavity → aft into the sink base → the Girard junction box (≈ 3 A). On/off is at the Girard’s own control panel on the wet-bath wall.');
+cable([[87.8,48,-9.75],[87.8,FL,-9.75],[87.8,FL,44.1],[87.8,22,44.1],[87.8,22,45.7]],.08,0x9aa0a6,BR12,'Girard control-panel cable','Low-voltage cable from the Girard’s User Control Panel on the wet-bath wall → floor → right-wall cavity → aft to the heater’s control board.');
 cable([[39.55,15.3,2.7],[45.8,15.3,2.7],[45.8,FL,2.7],[45.8,FL,-45.7],[45.8,DECK+3,-45.7]],.1,P12,BR12,'Lights (bed) 5 A','16 AWG: across in the floor to the left wall, up the left-wall cavity → ceiling → 4 bed pods, head-cabinet strip, bed dimmer.');
 cable([[39.55,15.3,3.8],[46.4,15.3,3.8],[46.4,FL,3.8],[46.4,FL,-45.7],[46.4,DECK+3,-45.7]],.1,P12,BR12,'Lights (living) 5 A','16 AWG: across in the floor to the left wall, up the left-wall cavity → over the door → living pods, strips, sconce, door dimmer.');
 cable([[39.55,15.3,4.9],[40.8,15.3,4.9],[40.8,21.8,4.9],[40.8,21.8,-4.6],[40.1,21.8,-4.6]],.08,P12,BR12,'Monitor 1 A','Battery-monitor power: 5026 → shunt, on the board.');
@@ -676,8 +676,9 @@ cable([[46.9,11,zf+3.2],[46.9,15,zf+3.2]],R10,0xf39c12,PV,'Breaker C → MPPT 3'
  for(const[x,y,s]of outs)plate(x,y,s);                                                  // 20 A GFCI / duplex outlets
  const dimP=(x,y,sd)=>{const f=sd*(zr-.05),i=-sd;B(x-1,y-1.375,f-.15,x+1,y+1.375,f+.15,mat(0xfbfbfb),el);B(x-.45,y-.15,f+i*.15,x-.05,y+.55,f+i*.55,mat(0xf0f0f0),el);B(x+.45,y-.9,f+i*.15,x+.65,y+.9,f+i*.2,mat(0x9a9a9a),el);B(x+.38,y-.05,f+i*.15,x+.72,y+.35,f+i*.4,mat(0xf0f0f0),el);};
  B(x0+98.25,yF+8.75,zr-1.25,x0+101.75,yF+11.25,zr,mat(0xf4f4f2),el);B(x0+98.8,yF+9.4,zr-1.3,x0+99.6,yF+10.2,zr-1.25,mat(0x2fa84f,{emissive:0x1a7a35,emissiveIntensity:.8}),el);   // MTI Safe-T-Alert 25-741 LP/CO alarm, low on the right wall under the desk (propane is heavier than air)
- {const zf=-(zi-tw)+32+2+.02,px=x0+87.5,py=yF+48;   // water-heater switch, beside the pump switch
-  B(px-.85,py-1.4,zf,px+.85,py+1.4,zf+.15,mat(0x1d1d1d),el);B(px-.3,py-.6,zf+.15,px+.3,py+.6,zf+.45,mat(0xd23a2a,{emissive:0x7a1010,emissiveIntensity:.8}),el);}
+ {const zf=-(zi-tw)+32+2+.02,px=x0+88.6,py=yF+48;   // Girard digital User Control Panel (UCP): on/off, set 95–124 °F, shows outlet water temp + error codes
+  B(px-1.8,py-1.6,zf,px+1.8,py+1.6,zf+.35,mat(0xf2f2ee),el);B(px-1.3,py-.2,zf+.35,px+1.3,py+1.1,zf+.4,mat(0x1d2a33,{emissive:0x2a8fd0,emissiveIntensity:.6}),el);
+  for(const dx of[-1,0,1])B(px+dx-.3,py-1.15,zf+.35,px+dx+.3,py-.55,zf+.5,mat(0x9aa0a6),el);}
  {const zf=-(zi-tw)+32+2+.02,px=x0+85,py=yF+48;   // water-pump switch on the wet-bath aisle wall, beside the door: reachable from the bed
   B(px-.85,py-1.4,zf,px+.85,py+1.4,zf+.15,mat(0x1d1d1d),el);B(px-.3,py-.6,zf+.15,px+.3,py+.6,zf+.45,mat(0xd23a2a,{emissive:0x7a1010,emissiveIntensity:.8}),el);}
  dimP(x0+163,yF+48,-1);dimP(x0+34,yF+50,1);plate(x0+95,yF+38,1);  // dimmers: door (left), bed (right wall, by your head); desk outlet       // 12 V dimmers: bed, door (door dimmer also runs the bench pods)
@@ -694,7 +695,8 @@ cable([[46.9,11,zf+3.2],[46.9,15,zf+3.2]],R10,0xf39c12,PV,'Breaker C → MPPT 3'
  W([[x0+P.bedW+29,yl,-cav],[x0+P.bedW+29,yF+83.5,-cav]],P12,.1);                              // mirror sconce
  W([[x0+P.bedW+55,yl,-cav],[x0+P.bedW+55,yDeck+P.doorH-16.8,-cav],[x0+P.bedW+55,yDeck+P.doorH-16.8,-zr+9.75]],P12,.1);   // left upper LED strip
  W([[x0+163,yl,-cav],[x0+163,yF+48,-cav]],P12,.1);                                                   // door dimmer
- W([[x0+87.8,yF+20,zB],[cx-.4,yF+20,zB],[cx-.4,yF+20,hw-17.5],[cx+6,yF+20,hw-17.5],[cx+6,yF+10.25,hw-17.5],[cx+6,yF+10.25,hw-16.5]],P12,.1);   // Girard 5 A -> the heater's 12 V junction box on its inside end
+ W([[x0+76,yF+20,zB],[cx-.4,yF+20,zB],[cx-.4,yF+20,hw-17.5],[cx+6,yF+20,hw-17.5],[cx+6,yF+10.25,hw-17.5],[cx+6,yF+10.25,hw-16.5]],P12,.1);   // Girard 5 A -> the heater's 12 V junction box on its inside end
+ W([[x0+87.8,yF+22,zB],[cx-.75,yF+22,zB],[cx-.75,yF+22,hw-18.3],[cx+7.5,yF+22,hw-18.3],[cx+7.5,yF+10.75,hw-18.3],[cx+7.5,yF+10.75,hw-16.5]],0x9aa0a6,.08);   // Girard control-panel cable -> its control board
  // SOLAR: one 10 AWG PV pair per string (orange), roof -> cable-entry gland over the cab-wall corner -> left-wall cavity -> PV breakers (under the bed)
  {const yw=yTop+1.2,JP=0x777777;
   B(2.5,yTop,-46.6,8.5,yTop+2.4,-43.2,mat(0x2b2f33),el);                                          // roof cable-entry gland
