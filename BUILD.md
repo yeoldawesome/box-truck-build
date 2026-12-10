@@ -263,7 +263,7 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
 2. **Open floor + upper (77–113″ right):** hang one IKEA SEKTION 36 × 15 × 20 upper on its suspension rail, top 1½″ below the stowed roll-up door (bottom ≈ 67½″), and screw its back into the blocking. The desk (step 6) goes under it.
 3. **Kitchen:**
    - Fridge (Galanz, 120 V) on its plinth, strapped.
-   - Microwave cubby.
+   - Microwave cubby, boxed in: ¾″ ply face frame round the microwave (stiles 1⅞″, top rail 1¾″ → opening ≈ 18¾ W × 11½ H, its face 1½″ proud of the microwave), then a ¾″ shelf at 77″ and a **2-door cabinet above** to the cubby top (≈ 22½ W × 9 H × 15 D inside), RV push latches on the doors. Leave the gaps behind the frame (≈ 1″ above, ≈ 2″ each side) open for the microwave's vents, and check the Danby manual's clearances before you close it in.
    - IKEA bases, KARLBY counter cut to 72″ (sink and cooktop cut-outs), faucet with the Waterdrop 10UA filter.
    - Uppers, 1½″ below the stowed door; LED strip under them.
    - Girard in the sink base: it sits on the floor and slides through the framed 13 × 13″ opening (header at 13″) so its combustion end is flush with the skin behind the 15 × 15″ door. Cold, hot, ⅜″ LP and the 12 V lead all connect on its inside end; cut the cabinet back and bottom around it.
@@ -432,6 +432,10 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
 | Drawer-stack bottoms | ½″ ply | 15½ × 21½ | 3 |
 | Fresh-tank cleats | ¾″ ply strip | 2 × 26 / 2 × 50 | 2 / 1 |
 | Desk top | ¾″ ply | 36 × 20 | 1 |
+| Microwave face-frame stiles | ¾″ ply | 1⅞ × 13¼ | 2 |
+| Microwave face-frame top rail | ¾″ ply | 18¾ × 1¾ | 1 |
+| Cabinet bottom / shelf over the microwave | ¾″ ply | 22½ × 15 | 1 |
+| Cabinet doors over the microwave | ¾″ ply | 11⅛ × 8¾ | 2 |
 | Desk edge | 1×2 pine | 36″ | 1 |
 
 ### Wardrobe (15½ × 24 × 87½)

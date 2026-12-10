@@ -61,6 +61,7 @@ HVAC,Thermal blackout curtains 52 x 63 (pair),Deconovo,1,pair,17.77,27.89,17.77,
 HVAC,Ceiling curtain track ~8 ft + carriers,,1,set,25,50,25,50,Estimate,Amazon,https://www.amazon.com/s?k=ceiling+curtain+track+8+ft,,
 HVAC,Magnetic edge strips + weighted hem tape,,1,set,10,25,10,25,Estimate,Amazon,https://www.amazon.com/s?k=magnetic+curtain+edge+strip,,
 Kitchen,Fridge 120 V 10 cu ft top freezer (7.42 + 2.42),"Galanz GLR10TS5F, 23.6 x 25.7 x 59.7, Energy Star",1,ea,479.99,527.99,479.99,527.99,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/p/308964936,,
+Kitchen,Microwave surround + cabinet above: hardware,"2 pairs overlay hinges, 2 pulls, 2 RV push latches; face frame, shelf and 2 doors cut from 3/4 BC ply offcuts",1,set,20,35,20,35,Estimate,Home Depot,,,
 Kitchen,Microwave 0.7 cu ft 700 W,Danby DDMW007501G1,1,ea,104.51,104.51,104.51,104.51,Listing (Dec 2026),Home Depot,https://homedepot.com/p/Danby-Designer-17-8-in-W-0-7-cu-ft-Auto-Cook-700-Watt-Countertop-Microwave-in-Stainless-Steel-DDMW007501G1/321180332,,
 Kitchen,Induction cooktop 2-burner 120 V,True Induction TI-2BN,1,ea,336,336,336,336,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/p/306165033,,
 Kitchen,Countertop oak slab 98 in,"IKEA KARLBY, cut to 72 in",1,ea,259,259,259,259,Listing (Dec 2026),IKEA,https://www.ikea.com/us/en/p/karlby-countertop-oak-veneer-90335211/,,
@@ -181,6 +182,6 @@ Safety & misc,Smoke detector,Kidde battery,1,ea,17.97,19.97,17.97,19.97,Listing 
 Safety & misc,Fire extinguisher 2.5 lb 1-A:10-B:C,Kidde basic,1,ea,24.84,24.84,24.84,24.84,Listing (Dec 2026),Walmart,https://www.walmart.com/ip/Kidde-1A-10B-C-Recreational-Fire-Extinguisher-with-Wall-hanger-Red-3-25-x-3-25-x-13-75-2-Count/937163360,,
 Safety & misc,Contingency / small hardware,~3-5%,1,lot,300,600,300,600,Estimate,Home Depot,https://www.homedepot.com/s/hardware%2520assortment,,
 
-TOTAL (required),,,,,,,16545,19655
-TOTAL incl. recommended,,,,,,,16694,19865
+TOTAL (required),,,,,,,16565,19690
+TOTAL incl. recommended,,,,,,,16714,19900
 "Excludes: the truck, paid labour (except HVAC visit), tax, shipping, tools you don't own. Low = cheapest listing found Dec 2026; prices move."

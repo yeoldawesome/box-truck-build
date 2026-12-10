@@ -54,7 +54,7 @@ The aisle beside the wet bath is about 33″ wide at the desk (≈ 27″ at the 
 - **Bed:** king mattress across the box, deck at 32″, head on the right. 2 Hampton Bay KW3612-UF cabinets over the pillows with a warm LED strip under them. Bed outlet + bed dimmer together at the head (right wall, 50″ up); TV outlet at the foot (left wall, 67″ up). Battery-monitor screen in the bed header.
 - **Under-bed front:** one wide drawer over a 25½ × 12½ crawl door into the open bin, fuse board and systems bay; a hinged 23½ × 20½ storage door on the right; a fixed panel behind the wet bath.
 - **Desk:** 36 × 20 at 29″ on two Everbilt 20 × 13 brackets, 15 A GFCI outlet 38″ up, folding stool.
-- **Kitchen:** Galanz 10 cu ft 120 V fridge, Danby 0.7 cu ft microwave in a cubby over it, IKEA bases with a KARLBY oak counter cut to 72″, sink, True Induction 2-burner cooktop, 3-drawer stack in the last bay, SEKTION uppers with an LED strip under them.
+- **Kitchen:** Galanz 10 cu ft 120 V fridge, Danby 0.7 cu ft microwave boxed into a cubby over it with a 2-door cabinet above, IKEA bases with a KARLBY oak counter cut to 72″, sink, True Induction 2-burner cooktop, 3-drawer stack in the last bay, SEKTION uppers with an LED strip under them.
 - **Water heater:** Girard GSWH-2 tankless LP (12½ × 12½ × 15½) on the floor of the sink base, slid through a framed 13 × 13″ wall opening behind a 15 × 15″ exterior door. Water, LP and 12 V connect on its inside end.
 - **Propane:** 20 lb cylinder in a sealed aluminium locker (14½ W × 24 H) that runs from the sink base through a framed wall opening; the gasketed exterior door is its only opening, with a floor vent. Two-stage regulator in the locker, ⅜″ line out through a sealed bulkhead fitting.
 
@@ -88,7 +88,7 @@ The bed, tank and batteries all sit at the cab end, so the **front axle** is the
 | Power | 3,671–4,902 |
 | Electrical | 1,105–1,188 |
 | HVAC | 1,322–1,522 |
-| Kitchen | 2,553–2,659 |
+| Kitchen | 2,573–2,694 |
 | Plumbing | 2,396–2,724 |
 | Propane | 407–507 |
 | Bath | 1,241–1,322 |
@@ -96,6 +96,6 @@ The bed, tank and batteries all sit at the cab end, so the **front axle** is the
 | Bed & storage | 806–1,002 |
 | Seating | 180–253 |
 | Safety & misc | 343–645 |
-| **Total** | **≈ 16,500–19,700** |
+| **Total** | **≈ 16,600–19,700** |
 
 Every line, with its link and date, is in [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv).

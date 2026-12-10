@@ -140,7 +140,7 @@ const rows=[
  ['Under-bed front','Middle ≈ 29″ faces the aisle: 1 wide drawer over a 27 × 20 crawl door into the open bin + systems bay'],
  ['Wet bath','48 × 32 acrylic pan (Getpro G-SB4832R), FRP floor-to-ceiling, toilet + rain-head shower (no sink — use the kitchen sink), folding door, 12 V exhaust fan'],
  ['Seating','Side bench on the left wall, 129–167″ (38 × 20, seat 18″, ≈ 5 cu ft under the lid) facing the kitchen + 16 × 30 table on a folding leg — seats 2; 2 pods over it on the door switch; rear floor left open'],
- ['Storage','2 × 36″ cabinets over the bed head (right wall), wardrobe by the entry door, 36″ upper over the desk, bench box + 15″ upper, kitchen bases + uppers + drawer stack, under-bed drawer + right-hand door + crawl bin'],
+ ['Storage','2 × 36″ cabinets over the bed head (right wall), wardrobe by the entry door, 36″ upper over the desk, bench box + 15″ upper, kitchen bases + uppers + drawer stack, 2-door cabinet over the microwave, under-bed drawer + right-hand door + crawl bin'],
  ['Desk','36 × 20 at 29″ on the right wall (77–113″), steel brackets, outlet, folding stool'],
  ['Mirror','48″ × 14″ shatterproof acrylic in the wet bath, beside the toilet'],
  ['Fresh / grey / black','100 / 30 / 40 gal'],
@@ -391,7 +391,7 @@ const kit=G.kit=grp('kit');
   B(gx-1.25,y-1.25,hw,gx+13.75,y+13.75,hw+.5,wh,G.right);                                 // exterior: 15 x 15 hinged access door
   for(let k=0;k<6;k++)B(gx+1.5,y+2+k*1.6,hw+.5,gx+11,y+2.6+k*1.6,hw+.6,dkm,G.right);      //   combustion louvres
   B(gx+5,y+12.4,hw+.5,gx+7.5,y+13.1,hw+.8,dkm,G.right);}                                  //   latch
- // IKEA SEKTION uppers, 15" deep, 20" tall, tops held 1.5" below the stowed roll-up door; open microwave cubby over the fridge;
+ // IKEA SEKTION uppers, 15" deep, 20" tall, tops held 1.5" below the stowed roll-up door; microwave cubby over the fridge, boxed in with a face frame and a 2-door cabinet above it;
  // over the counter 36x15x30 + 18x15x30 + 18x15x30 (rear). 
  const yc=yDeck+P.doorH-1.5,cab=mat(0xf3f1ec),door=mat(0xe4dfd5);   // yc = top of the uppers (under the door)
  for(const[a,w,h]of[[-0.6,36,20],[35.4,18,20],[54,18,20]]){B(cx+a,yc-h,zr-15,cx+a+w,yc,zr,cab,kit);B(cx+a+.1,yc-h+.1,zr-15.75,cx+a+w-.1,yc-.1,zr-15,door,kit);}
@@ -401,6 +401,14 @@ const kit=G.kit=grp('kit');
  B(cx-.6,yc-20.4,zr-14,cx+72,yc-20.2,zr-12.5,mat(0xfff4d6,{emissive:0xffe3a0,emissiveIntensity:1.2}),kit); // 12 V LED strip under the uppers           // cubby side panels
  // Danby DDMW007501G1 0.7 cu ft 700 W microwave (18 W x 12.5 D x 10.5 H) on the cubby shelf
  B(cx-21.6,y+63.75,zr-13.5,cx-3.6,y+74.25,zr-1,mat(0x2d3135,{metalness:.5,roughness:.4}),kit);
+ // microwave boxed in: ¾″ ply face frame round it (opening ≈ 18¾ × 11½, 1½″ deeper than the microwave front so it reads built-in; the air gaps behind
+ // the frame, 1″ above and ≈ 2″ each side, stay open for its vents) + a ¾″ shelf at 77″ and a 2-door cabinet over it to the top of the cubby (≈ 22½ × 9 × 15 inside)
+ {const hn=mat(0x2b2b2b,{metalness:.6});
+  B(cx-23.85,y+63.75,zr-15.75,cx-22,y+77,zr-15,cab,kit);B(cx-3.2,y+63.75,zr-15.75,cx-1.35,y+77,zr-15,cab,kit);   // stiles
+  B(cx-22,y+75.25,zr-15.75,cx-3.2,y+77,zr-15,cab,kit);                                                     // top rail
+  B(cx-23.85,y+77,zr-15,cx-1.35,y+77.75,zr,cab,kit);                                                       // shelf / cabinet bottom
+  for(const[x0_,x1_]of[[cx-23.85,cx-12.65],[cx-12.55,cx-1.35]]){B(x0_+.05,y+77.85,zr-15.75,x1_-.05,yc-.85,zr-15,door,kit);}   // 2 doors
+  B(cx-13.4,y+80,zr-16.5,cx-13,y+83,zr-15.75,hn,kit);B(cx-12.2,y+80,zr-16.5,cx-11.8,y+83,zr-15.75,hn,kit);}   // pulls (+ RV push latches)
 }
 // ---- the last 18" bay of the counter is a 3-drawer stack (Knape & Vogt KV8400 22" slides) — the toilet moved to the wet bath
 const bath=G.bath=grp('bath');
