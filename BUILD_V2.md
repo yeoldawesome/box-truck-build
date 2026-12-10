@@ -1,6 +1,6 @@
 # v2 build plan & cut list — 18 ft, wet bath, side bench
 
-This is the complete plan for **v2**, written to be used on its own. It follows the same order as v1's [`BUILD.md`](BUILD.md); every step that's different for v2 is marked **(v2)**. The parts and prices are in [`docs/Box Truck Budget v2.csv`](docs/Box%20Truck%20Budget%20v2.csv) (view it at [`budget.html?v=2`](budget.html?v=2)), and the layout is in [`v2.html`](v2.html) and [`V2.md`](V2.md).
+This is the complete plan for **v2**, written to be used on its own. It follows the same order as v1's [`BUILD.md`](BUILD.md); every step that's different for v2 is marked **(v2)**. The wiring is in [`schematic2.html`](schematic2.html). The parts and prices are in [`docs/Box Truck Budget v2.csv`](docs/Box%20Truck%20Budget%20v2.csv) (view it at [`budget.html?v=2`](budget.html?v=2)), and the layout is in [`v2.html`](v2.html) and [`V2.md`](V2.md).
 
 **Box interiors vary — measure yours first and adjust.** Openings are measured from the **inside face of the bare front (cab) wall**. Everything else (layout, blocking, fixtures) is measured from the **finished cab-wall face**, 2-13/16″ further back. Heights are from the **finished floor**. Lumber sizes are actual: 2×2 = 1½ × 1½, 2×3 = 1½ × 2½, 2×4 = 1½ × 3½.
 
@@ -117,7 +117,10 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
    - **Right wall:**
      - Kitchen uppers, 67–88″ up.
      - Counter cleat at 34½″.
-     - **(v2)** Upper over the open floor: a row at 67–88″ across 77–113″.
+     - **(v2)** Upper over the desk: a row at 67–88″ across 77–113″.
+     - **(v2)** Desk brackets: 2 blocks at 81″ and 108″, 14–29″ up (or screw the brackets straight into studs if they line up).
+     - **(v2)** Head cabinets over the bed: a row at 81–92″ across 2–74″.
+     - **(v2)** Bed head plates: blocks at 34″ (dimmer) and 42″ (outlet), 48–52″ up; desk outlet at 95″, 36–40″ up.
    - **Left wall (v2):**
      - Side bench 129–167″: a row at 12″ (bench back cleat) and a row at 71–74″ for the short upper.
      - Wardrobe 193½–209″: rows at 12″ and 80″ to screw its side to.

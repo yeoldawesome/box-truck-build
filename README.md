@@ -13,6 +13,7 @@
 | `v2.html`, `V2.md` | **18 ft v2**: same parts re-organised — 48 × 32 wet bath with a plumbed Dometic 310 + 40 gal black tank (no bath sink), desk where the pantry was, lowered bed with cabinets over the head, side bench + table, wardrobe by the entry door, no bike (≈ $17,200–20,450) (budget: `budget.html?v=2`, `docs/Box Truck Budget v2.csv`) |
 | `bay2.html` | v2 under-bed systems bay: same gear as `bay.html` with v2's front (one drawer + crawl door, fixed face behind the wet bath, right-hand storage door) |
 | `PARKING.md` | Parking plan: free/cheap overnight spots (BLM, LTVA, Walmart, truck stops, rest areas, malls), Arizona city rules, season plan, dump routine — `details.html?doc=parking` |
+| `schematic2.html` | **v2 electrical one-line schematic**: fuse board aft of the batteries, 10 outlets, bed + living dimmers, head-cabinet LED strip, MaxxFan |
 | `BUILD_V2.md` | **v2 full build plan + cut list** (wet bath, side bench + table, wardrobe, bench lights), standalone — `details.html?doc=build2` |
 | `v16.html`, `bay16.html`, `V16.md` | **16 ft box truck version**: queen bed, 32 × 24 RV shower, 66″ counter, 4 panels — 3D model, under-bed bay, and what changes (budget: `budget.html?v=16`, `docs/Box Truck Budget 16ft.csv`) |
 | `schematic.html` | 2D one-line electrical schematic: solar, battery bank, fuses, 12 V and 120 V circuits with ratings and wire gauges. |
