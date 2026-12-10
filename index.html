@@ -125,7 +125,7 @@ const finL=intL-tw, finW=intW-2*tw, finH=P.intH-tf-tc;
 const xF=P.frontWall, zi=intW/2, yF=yDeck+tf;
 const X0=xF+tw, CX=X0+P.bedW+P.kOff+24.6;                 // finished cab-wall face; kitchen counter start
 // wall openings [x0,y0,x1,y1]: v2 has NO windows — the Lippert 24x72 entry door on the left is the only side-wall opening
-const HOLES={right:[[CX+.75,yF,CX+13.75,yF+13],[CX+26.5,yF+.75,CX+40,yF+23.5]],left:[[X0+167,yF,X0+191,yF+72]]};
+const HOLES={right:[[CX+.75,yF,CX+13.75,yF+13],[CX+26.5,yF+.75,CX+40,yF+23.5]],left:[[X0+167,yF,X0+191,yF+72],[X0+83.875,yF+76.875,X0+90.125,yF+83.125]]};   // + 6¼″ wet-bath fan hole
 // roll-up door track zone: top of both side walls from the rear frame forward ~93" (no framing/paneling there)
 const TRK=[xRear-P.doorH-2,yDeck+P.doorH-1.5,xRear,yCeil+.1];
 const cut=(r,hs)=>{let out=[r];for(const h of hs){const n=[];for(const q of out){
@@ -151,7 +151,7 @@ const rows=[
  ['Under-bed storage',`${fi(P.bedH-.75-5.5)} at header, ${fi(P.bedH-.75-3.5)} behind`],
  ['Open floor past bed',`${fi(finL-P.bedW)}`],
  ['Under-bed front','Middle ≈ 29″ faces the aisle: 1 wide drawer over a 27 × 20 crawl door into the open bin + systems bay'],
- ['Wet bath','48 × 32 acrylic pan (Getpro G-SB4832R), FRP floor-to-ceiling, toilet + rain-head shower (no sink — use the kitchen sink), folding door, 12 V exhaust fan'],
+ ['Wet bath','48 × 32 acrylic pan (Getpro G-SB4832R), FRP floor-to-ceiling, toilet + rain-head shower (no sink — use the kitchen sink), folding door, 12 V MaxxFan exhaust through the side wall over the toilet (no roof hole)'],
  ['Seating','Side bench on the left wall, 129–167″ (38 × 20, seat 18″, ≈ 5 cu ft under the lid) facing the kitchen + 16 × 30 table on a folding leg — seats 2; 2 pods over it on the door switch; rear floor left open'],
  ['Storage','2 × 36″ cabinets over the bed head (right wall), wardrobe by the entry door, 36″ upper over the desk, bench box + 15″ upper, kitchen bases + uppers + drawer stack, 2-door cabinet over the microwave, under-bed drawer + right-hand door + crawl bin'],
  ['Desk','36 × 20 at 29″ on the right wall (77–113″), steel brackets, outlet, folding stool'],
@@ -348,7 +348,7 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
  // ---- left side: WET BATH 52 x 34 outside (48 x 32 Getpro G-SB4832R acrylic pan, right/rear drain), bed-side wall at the bed front,
  //      2x2 + pine walls outside, white FRP floor-to-ceiling inside + on the ceiling; 24" folding door centred on the aisle wall.
  //      Dometic 310 at the FRONT end (over the black tank), 14 x 48 mirror on the outside wall (no sink: use the kitchen's), shower at the REAR end
- //      (pan drain end), rain head on a ceiling drop, valve on the outside wall, MaxxFan Dome Plus exhaust in the ceiling.
+ //      (pan drain end), rain head on a ceiling drop, valve on the outside wall, MaxxFan Dome Plus exhaust through the outside wall over the toilet.
  {const zl=-zr,wa=x0+P.bedW+1,wl=52,wd=34,yt=Math.min(yF+finH,TRK[1]-.5),   // dropped ceiling: the rear of the room is under the stowed roll-up door
   pine=mat(0xd9b27a,{roughness:.7}),frp=mat(0xf2f2ee,{roughness:.35}),
    wh=mat(0xf7f7f5,{roughness:.25}),chr=mat(0xc9ced3,{metalness:.9,roughness:.2}),p0=wa+2,p1=wa+50,dz=zl+wd-2;
@@ -370,7 +370,13 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
   B(wa+36.6,yt-2.75,zl+15.6,wa+37.4,yt,zl+16.4,chr,shw);
   const rod=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,32,16),chr);rod.rotation.x=Math.PI/2;rod.position.set(wa+22.5,yt-6,zl+16);shw.add(rod);
   B(wa+22.1,y+10,zl+1,wa+22.9,yt-6,zl+8,mat(0xe9e3d6,{roughness:.9}),shw);       // curtain, pulled to the wall
-  const fan=new THREE.Mesh(new THREE.CylinderGeometry(4.5,4.5,.6,24),mat(0xe8e8e8));fan.position.set(wa+24,yt-.4,zl+24);shw.add(fan);  // MaxxFan Dome Plus
+  // MaxxFan Dome Plus 00-03810W through the LEFT (outside) wall, high over the toilet (no roof hole): 6¼″ round cut-out, 87″ back, 80″ up
+  {const fx=wa+10,fy=y+80,gw=mat(0xf2f2ee,{roughness:.5});
+   B(fx-4.25,fy-4.25,zl+.15,fx+4.25,fy+4.25,zl+.55,gw,shw);                                        // inside trim ring / grille
+   const g=new THREE.Mesh(new THREE.CylinderGeometry(3,3,.1,24),mat(0x3a3f46));g.rotation.x=Math.PI/2;g.position.set(fx,fy,zl+.6);shw.add(g);   // fan opening
+   const lt=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,.12,20),mat(0xfff4d6,{emissive:0xffe3a0,emissiveIntensity:1.2}));lt.rotation.x=Math.PI/2;lt.position.set(fx,fy,zl+.66);shw.add(lt);   // LED light
+   const d=new THREE.Mesh(new THREE.CylinderGeometry(4.6,4.6,2.2,28),mat(0xf4f4f2,{roughness:.4}));d.rotation.x=Math.PI/2;d.position.set(fx,fy,-hw-1.1);G.left.add(d);   // exterior dome lid + rain shield
+  }
  }
 }
 
@@ -660,6 +666,7 @@ cable([[87.8,48,-9.75],[87.8,FL,-9.75],[87.8,FL,44.1],[87.8,22,44.1],[87.8,22,45
 cable([[39.55,15.3,2.7],[45.8,15.3,2.7],[45.8,FL,2.7],[45.8,FL,-45.7],[45.8,DECK+3,-45.7]],.1,P12,BR12,'Lights (bed) 5 A','16 AWG: across in the floor to the left wall, up the left-wall cavity → ceiling → 4 bed pods, head-cabinet strip, bed dimmer.');
 cable([[39.55,15.3,3.8],[46.4,15.3,3.8],[46.4,FL,3.8],[46.4,FL,-45.7],[46.4,DECK+3,-45.7]],.1,P12,BR12,'Lights (living) 5 A','16 AWG: across in the floor to the left wall, up the left-wall cavity → over the door → living pods, strips, sconce, door dimmer.');
 cable([[39.55,15.3,4.9],[40.8,15.3,4.9],[40.8,21.8,4.9],[40.8,21.8,-4.6],[40.1,21.8,-4.6]],.08,P12,BR12,'Monitor 1 A','Battery-monitor power: 5026 → shunt, on the board.');
+cable([[39.55,15.3,5.9],[47,15.3,5.9],[47,FL,5.9],[47,FL,-45.7],[47,DECK+3,-45.7]],.13,P12,BR12,'Wet-bath fan 5 A','14 AWG: spare 5 A on the 5026 → down behind the fuse board → across in the floor to the left wall → up the left-wall cavity to 78″ → aft to the MaxxFan in the wet-bath wall (87″ back). Its own switch is on the fan.');
 label('12 V branches (in the floor)',49,1.5,-20,BR12,'w');
 cable([[39.55,13,7.8],[45.2,13,7.8],[45.2,FL,7.8],[45.2,FL,33],[14.2,FL,33],[14.2,FL,35],[14.2,.1,35]],.12,0xe0569b,BR12,'Pump 15 A','14 AWG duplex: 5026 15 A fuse → down behind the fuse board → in the floor beside battery #3 → up into the pump relay (+ to terminal 30, − straight through).',{txt:'Pump 15 A',t:.55});
 tag(box(12.8,0,34.5,14.8,1.6,36.5,M.blk,BR12),'Pump relay','40 A 12 V automotive relay (SPDT, in a weather-sealed socket) on the floor beside the pump. The 15 A pump feed runs through its 30/87 contacts; the coil is switched by the pump switch on the wet-bath wall over a thin 18 AWG loop, so the heavy pump wire stays short. Terminals: 30 ← 15 A feed +, 87 → pump +, 86 ← switch loop, 85 → −.');
@@ -713,7 +720,8 @@ cable([[46.9,11,zf+3.2],[46.9,15,zf+3.2]],R10,0xf39c12,PV,'Breaker C → MPPT 3'
  W([[x0+46.4,yF+35,-zB],[x0+46.4,yl,-zB],[x0+46.4,yl,-cav],[x0+171,yl,-cav]],P12,.1);   // living circuit along the left wall (over the door header)
  W([[x0+P.bedW+19,yl,-cav],[x0+P.bedW+19,yc2,-cav],[x0+P.bedW+19,yc2,cav],[x0+P.bedW+19,yl,cav],[cx+60,yl,cav],[cx+60,yDeck+P.doorH-21.8,cav],[cx+60,yDeck+P.doorH-21.8,zr-13.2]],P12,.1); // aisle pod + kitchen strip
  W([[x0+P.bedW+72,yl,-cav],[x0+P.bedW+72,yc2,-cav],[x0+P.bedW+72,yc2,-16]],P12,.1);   // side-bench pods
- W([[x0+P.bedW+29,yl,-cav],[x0+P.bedW+29,yF+83.5,-cav]],P12,.1);                              // mirror sconce
+ W([[x0+P.bedW+29,yl,-cav],[x0+P.bedW+29,yF+83.5,-cav]],P12,.1);
+ W([[x0+47,yF+35,-zB],[x0+47,yF+78,-zB],[x0+83.6,yF+78,-zB]],P12,.13);   // wet-bath fan 5 A: left-wall cavity -> fan                              // mirror sconce
  W([[x0+P.bedW+55,yl,-cav],[x0+P.bedW+55,yDeck+P.doorH-16.8,-cav],[x0+P.bedW+55,yDeck+P.doorH-16.8,-zr+9.75]],P12,.1);   // left upper LED strip
  W([[x0+163,yl,-cav],[x0+163,yF+48,-cav]],P12,.1);                                                   // door dimmer
  W([[x0+76,yF+20,zB],[cx-.4,yF+20,zB],[cx-.4,yF+20,hw-17.5],[cx+6,yF+20,hw-17.5],[cx+6,yF+10.25,hw-17.5],[cx+6,yF+10.25,hw-16.5]],P12,.1);   // Girard 5 A -> the heater's 12 V junction box on its inside end

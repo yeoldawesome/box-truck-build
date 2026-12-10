@@ -69,10 +69,10 @@ The complete build, in order. The wiring is in [`schematic.html`](schematic.html
 | Mini-split line set, front wall | 8–11″ right of centre, 83″ up |
 | **Toilet drop, floor** | 3½″ hole at **91¾″**, 16″ from the finished left wall (check it against your toilet's template) |
 | **Shower drain, floor** | 2½″ hole at **126¾″**, 16″ from the finished left wall (to the pan's drain; keep it ≥ 1″ clear of the floor crossmember underneath) |
-| **Roof: wet-bath fan** | MaxxFan Dome Plus cut-out (to its template), **103¾″** back, **24″** from the finished left wall |
+| **Left wall: wet-bath fan** | 6¼″ round cut-out through the skin and liner (to the MaxxFan template), centre **89¾″** back, **80″** above the finished floor — over the toilet, clear of the mirror and the curtain rod. No roof hole: the roof stays clear for the solar. |
 | **Floor: kitchen drain** | 2″ hole under the fridge plinth at 116″, 20″ off the right wall |
 
-Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl gasket plus Dicor self-leveling lap sealant.
+Seal every cut with butyl and sealant. The side-wall fan hole gets butyl tape under the dome flange plus Dicor lap sealant around it.
 
 ### 3 — Under the floor
 1. **Grey tank** (30 gal): outboard of the right rail (77–113″). Hang it on steel strap or angle bolted to the crossmembers, never to the floor, with rubber isolators. Fit a 1½″ valve plus a 3″ bayonet at the curb side.
@@ -202,7 +202,7 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
      2. Up to the ceiling: at **148″**, up through the cap plate (this part of the wall is in the roll-up door's track zone). Run the 8″ of open wall above it in split loom, tucked behind the track brackets.
      3. Across the ceiling: one ceiling bay to **2 pods** over the bench and table, at **9⅜″ and 27⅜″ from the left wall**.
      - **Door clearance:** the pods sit on the ceiling above the stowed roll-up door. They're covered when it's open and light the seat when it's closed. **Before you drill, roll the door up and check there's ≥ 1″ between the slats and the ceiling.** The pods stand ⅝″ proud. If it's tighter, mount them on the wall just under the cap plate (87″) instead.
-   - **Fan:** the MaxxFan Dome Plus has its own switch on 14/2, fed from a spare 5 A on the Blue Sea 5026.
+   - **Fan:** MaxxFan Dome Plus, its own switch on the fan. 14/2 from a spare 5 A on the Blue Sea 5026 → 12 V floor channel → up the left-wall cavity at 47″ → along at 78″ → the fan at 87″ back.
    - **CO alarm:** First Alert CO400, battery (9 V) — no wiring. Screw it to the right wall in the bed nook, **60″ back, 70″ up** (under the head cabinets). Test it monthly; replace the battery yearly and the alarm when its end-of-life chirp starts.
    - **Girard water heater:** 5 A fuse → 14/2 in the floor channel to the right wall → up the cavity to 20″ → aft into the sink base above the heater → down to the junction box on its inside end (< 3 A).
    - **Girard control panel (UCP):** mount the heater's digital User Control Panel on the wet-bath aisle wall beside the pump switch, **88½″ back, 48″ up**. It's the heater's on/off switch, sets the temperature (95–124 °F) and shows the outlet water temperature and any error code. Run its low-voltage cable down the aisle wall, across the floor to the right wall, up the cavity at 22″ and aft to the heater's control board. Check the supplied cable is long enough (about 14 ft of run) before you drill.
@@ -258,7 +258,7 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
    3. **Dometic 310** at the front end, facing the rear, over the closet flange. Bed the flange seal in sealant, check level, and shim the pan (not the toilet) if it rocks. Fit the cold supply with a ¼-turn stop.
    4. **Mirror:** ¾″ backer 15½ × 49½ at 98–112″, then 4 acrylic 12 × 14 tiles (34–82″ up). The 12 V sconce goes above at 83½″.
    5. **Shower:** Moen valve trim; brass nipple + rain head (face ≈ 3″ below the dropped ceiling, ≈ 80″ above the pan). Curtain rod at 99½″, across the room.
-   6. **Fan:** MaxxFan Dome Plus in the ceiling box, ducted to the roof cap.
+   6. **Fan:** MaxxFan Dome Plus through the left wall, high over the toilet. Frame the opening with 2×3 jambs + a header/sill (step 5), line the 6¼″ hole through the ≈ 4½″ wall with a sleeve (MaxxAir's extension or a short length of 6″ duct), set the exterior dome on butyl tape + Dicor, and trim the inside ring over the FRP.
    7. **Door:** folding PVC door trimmed to the 24 × 75 opening; 1×3 casing.
 2. **Open floor + upper (77–113″ right):** hang one IKEA SEKTION 36 × 15 × 20 upper on its suspension rail, top 1½″ below the stowed roll-up door (bottom ≈ 67½″), and screw its back into the blocking. The desk (step 6) goes under it.
 3. **Kitchen:**
@@ -303,7 +303,7 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
 ### 11 — Mini-split + solar + roof
 1. Mini-split head on the cab wall, condenser on its bracket; HVAC tech to vacuum and charge.
 2. Solar Z-brackets into the roof bows with butyl and sealant; 5 used panels. Strings: 2 in series per EPEver 6415AN, the 5th alone on the 4210AN. Never 3 in series. See BUILD.md → *Solar wiring*.
-3. Dome Plus fan cap: butyl gasket + Dicor lap sealant (it's the only extra roof hole now; both tank vents go out the bottom). Keep them ≥ 6″ from the panel rails.
+3. No roof holes besides the solar brackets and the cable gland: the wet-bath fan goes out the side wall and both tank vents go out the bottom.
 
 ### 12 — Commission
 1. Main switch off: check fuses, torque the lugs, check polarity.
@@ -374,7 +374,7 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
 | Bed-side wall studs | 42½″ | 3 |
 | Ceiling ledger (left wall) | 48″ | 1 |
 | Ceiling joists | 32½″ | 4 |
-| Fan box | 13″ / 10″ | 2 / 2 |
+| Fan opening header + sill (2×3, between the jamb studs) | 6¼″ | 2 |
 | Rain-head block | 14½″ | 1 |
 | Vent chase corner (closes the ABS) | 84½″ | 1 |
 

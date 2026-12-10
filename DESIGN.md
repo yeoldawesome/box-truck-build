@@ -30,7 +30,7 @@ The aisle beside the wet bath is about 33″ wide at the desk (≈ 27″ at the 
 | Walls | 2×2 framing; rustic-pine panel outside, white .090 FRP inside floor to ceiling + on the ceiling (4 sheets) | |
 | Ceiling | **Dropped to about 87½″** | The rear of the room sits under the stowed roll-up door. The rain head is still about 80″ above the pan (OK at 6′3″). |
 | Door | Folding PVC door 32 × 80, trimmed to a 24 × 75 opening ($44) | |
-| Fan | MaxxAir MaxxFan Dome Plus, 6″ 12 V exhaust with light ($86.62) | Ceiling between the toilet and the shower. Run it every shower. |
+| Fan | MaxxAir MaxxFan Dome Plus, 6″ 12 V exhaust with light ($86.62) | **Through the side (left) wall**, high over the toilet, 80″ up — the roof stays clear for the solar. Run it every shower. |
 
 **Checks before you build**
 - **Toilet on the pan:** pans slope about ¼″/ft to the drain. Put the toilet at the flat, highest end, bed the flange seal in sealant, and check it with a level. If it rocks, shim under the pan's foam base, not under the toilet.
