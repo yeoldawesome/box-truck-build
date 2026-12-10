@@ -63,7 +63,7 @@ body.nopan #show{display:inline-flex;align-items:center}
   <button id="hide" type="button" aria-label="Hide menu" title="Hide menu">✕</button>
   <h1>18 ft box — v2 (wet bath, no bike)</h1>
   <p class="sub">Same parts as v1, re-organised: king bed up front, wet bath with a plumbed toilet, full kitchen, open floor where the pantry was, no bike. Drag to orbit, pinch to zoom. <a href="v1.html" style="color:inherit">v1 (bike layout) →</a></p>
-  <table id="spec"></table>
+  <details id="specD"><summary>Dimensions &amp; specs</summary><table id="spec"></table></details>
   <div class="tg" id="tg"></div>
   <div class="btns">
    <button data-v="iso">Iso</button><button data-v="rear">Rear</button><button data-v="top">Plan</button><button data-v="side">Side</button>
@@ -745,7 +745,7 @@ L('Cabinets over the head',xF+tw+38,yF+finH+3,zi-tw-6);
 L(`Swing doors ${fi(P.doorW)} × ${fi(P.doorH)}`,P.extL+8,yDeck+P.doorH+8,0);
 
 // ---- Toggles ----
-const T=[['roof','Roof',false],['left','Left wall',true],['right','Right wall',false],['front','Front wall',true],
+const T=[['roof','Roof',false],['left','Left wall',false],['right','Right wall',false],['front','Front wall',false],
  ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Wet bath',true],['kit','Kitchen',true],['bath','Drawer stack',true],['tout','Drawers out',false],['ns','Drawer out',false],['sdo','Crawl door open',false],['chas','Chassis (approx.)',true],['bike','Gold Wing',false],['doors','Doors',true],['top','Solar',true],['ms','Mini split',true],['bc','Bed curtain',true],['bcc','Curtain closed',false],['elec','Electrical',true],['plb','Plumbing',true],['ins','Insulation',true],['seal','Seals',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
  for(const k of['roof','left','right','front','struct','grid','lbl','bed','drw','sys','shw','kit','bath','bike','chas','ms','bc','top','elec','plb'])if(G[k])G[k].visible=s[k];
