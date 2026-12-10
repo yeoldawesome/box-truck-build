@@ -16,6 +16,16 @@
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#walk{position:absolute;inset:0;pointer-events:none;display:none;z-index:6}
+body.walk #walk{display:block}
+body.walk #pan,body.walk #show{display:none!important}
+body.walk #view{position:fixed;inset:0;height:100dvh;z-index:20;touch-action:none}
+#wbar{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:auto}
+#wbar button{min-height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--pan);color:var(--ink);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+#wExit{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
+#whint{position:absolute;bottom:150px;left:0;right:0;text-align:center;color:#fff;font:12px Inter,system-ui,sans-serif;text-shadow:0 1px 3px #000;opacity:.85}
+#joy{position:absolute;left:24px;bottom:28px;width:116px;height:116px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);pointer-events:auto;touch-action:none}
+#knob{position:absolute;left:38px;top:38px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.75)}
 </style>
 </head>
 <body>
@@ -57,7 +67,9 @@ body.nopan #show{display:inline-flex;align-items:center}
 @media(max-width:600px){body.nopan #view{height:100dvh}body.nopan #show{position:fixed}}
 </style>
 <div id="app">
- <div id="view"><p id="msg">Loading 3D model…</p></div>
+ <div id="view"><p id="msg">Loading 3D model…</p>
+  <div id="walk"><div id="wbar"><button id="wExit">✕ Exit</button><button data-p="door">Door</button><button data-p="bed">Bed</button><button data-p="bath">Bath</button><button data-p="desk">Desk</button><button data-p="kit">Kitchen</button></div>
+   <div id="whint">Drag to look · stick or W A S D to walk · eyes at 6′3″ (sitting height on the bed)</div><div id="joy"><div id="knob"></div></div></div></div>
  <button id="show" type="button" aria-label="Show menu">☰ Menu</button>
  <aside id="pan">
   <button id="hide" type="button" aria-label="Hide menu" title="Hide menu">✕</button>
@@ -66,7 +78,7 @@ body.nopan #show{display:inline-flex;align-items:center}
   <details id="specD"><summary>Dimensions &amp; specs</summary><table id="spec"></table></details>
   <div class="tg" id="tg"></div>
   <div class="btns">
-   <button data-v="iso">Iso</button><button data-v="rear">Rear</button><button data-v="top">Plan</button><button data-v="side">Side</button>
+   <button data-v="iso">Iso</button><button data-v="rear">Rear</button><button data-v="top">Plan</button><button data-v="side">Side</button><button id="walkBtn" style="background:var(--acc);color:#fff;border-color:var(--acc)">👣 Walk inside</button>
   </div>
   <div class="btns"><a class="blink" href="details.html?doc=design">Design notes →</a><a class="blink" href="details.html?doc=build">Build plan →</a><a class="blink" href="budget.html">Budget →</a><a class="blink" href="bay.html">Under-bed systems →</a><a class="blink" href="schematic.html">Wiring schematic →</a><a class="blink" href="details.html?doc=parking">Parking plan →</a></div>
   <details><summary>Assumptions</summary>
@@ -154,7 +166,7 @@ const rows=[
  ['Counter','72″ IKEA KARLBY: sink, 2-burner induction, 3-drawer stack in the last bay'],
  ['Lighting','8 × 12 V dimmable LED pods (Dream Lighting 2.75″ warm white): 4 bed, 1 aisle, 2 over the side bench (ceiling, above the stowed door); mirror sconce, fan light, 2 LED strips; 2 wall dimmers — RecPro on/off toggle + side slide dimmer (bed, door)'],
  ['DC fuses','Pump, water heater, lights each on own fuse'],
- ['LP/CO alarm','MTI Safe-T-Alert 25-741, 12 V hard-wired (≈ 108 mA, always on), low on the right wall under the desk, 10″ up'],
+ ['CO alarm','First Alert CO400, battery (9 V), on the right wall in the bed nook, 70″ up, under the head cabinets. No propane-leak detector: shut the propane valve when you don’t need hot water'],
  ['Pump switch + water-heater panel','Wet-bath aisle wall by the door, 48″ up — reach both from the bed. Pump: lighted rocker (JR Products 37212525) driving a 40 A relay at the pump. Water heater: Girard’s digital control panel — on/off, set 95–124 °F, shows the outlet water temperature'],
  ['120 V outlets','10 (2 at the kitchen counter, cooktop, microwave, bed head, TV, fridge, desk GFCI, 2 at the left counter — GFCI on both counters + desk)'],
  ['Weight (est.)','≈ 4,000–5,000 lb of conversion; ≈ 16,500–18,000 lb on the road (≈ 19,000 with every tank full). Front axle carries the bed, tank + batteries: weigh per axle at a CAT scale'],
@@ -646,7 +658,6 @@ cable([[87.8,48,-9.75],[87.8,FL,-9.75],[87.8,FL,44.1],[87.8,22,44.1],[87.8,22,45
 cable([[39.55,15.3,2.7],[45.8,15.3,2.7],[45.8,FL,2.7],[45.8,FL,-45.7],[45.8,DECK+3,-45.7]],.1,P12,BR12,'Lights (bed) 5 A','16 AWG: across in the floor to the left wall, up the left-wall cavity → ceiling → 4 bed pods, head-cabinet strip, bed dimmer.');
 cable([[39.55,15.3,3.8],[46.4,15.3,3.8],[46.4,FL,3.8],[46.4,FL,-45.7],[46.4,DECK+3,-45.7]],.1,P12,BR12,'Lights (living) 5 A','16 AWG: across in the floor to the left wall, up the left-wall cavity → over the door → living pods, strips, sconce, door dimmer.');
 cable([[39.55,15.3,4.9],[40.8,15.3,4.9],[40.8,21.8,4.9],[40.8,21.8,-4.6],[40.1,21.8,-4.6]],.08,P12,BR12,'Monitor 1 A','Battery-monitor power: 5026 → shunt, on the board.');
-cable([[39.55,15.3,5.9],[49.2,15.3,5.9],[49.2,-1.42,5.9],[49.2,-1.42,44.1],[100,-1.42,44.1],[100,10,44.1],[100,10,43.2]],.11,0xe0569b,BR12,'LP/CO detector 2 A (18 AWG)','18/2, always on: 5026 2 A fuse → floor → right-wall cavity → detector under the desk.');
 label('12 V branches (in the floor)',49,1.5,-20,BR12,'w');
 cable([[39.55,13,7.8],[45.2,13,7.8],[45.2,FL,7.8],[45.2,FL,33],[14.2,FL,33],[14.2,FL,35],[14.2,.1,35]],.12,0xe0569b,BR12,'Pump 15 A','14 AWG duplex: 5026 15 A fuse → down behind the fuse board → in the floor beside battery #3 → up into the pump relay (+ to terminal 30, − straight through).',{txt:'Pump 15 A',t:.55});
 tag(box(12.8,0,34.5,14.8,1.6,36.5,M.blk,BR12),'Pump relay','40 A 12 V automotive relay (SPDT, in a weather-sealed socket) on the floor beside the pump. The 15 A pump feed runs through its 30/87 contacts; the coil is switched by the pump switch on the wet-bath wall over a thin 18 AWG loop, so the heavy pump wire stays short. Terminals: 30 ← 15 A feed +, 87 → pump +, 86 ← switch loop, 85 → −.');
@@ -683,7 +694,7 @@ cable([[46.9,11,zf+3.2],[46.9,15,zf+3.2]],R10,0xf39c12,PV,'Breaker C → MPPT 3'
  // bed outlet at the HEAD (right wall between the pillows, 50" up, next to the bed dimmer); TV outlet at the FOOT (left wall, 67" up); fridge outlet behind the fridge (6" up); 2 left-counter outlets between the left lowers and uppers (45" up)
  for(const[x,y,s]of outs)plate(x,y,s);                                                  // 20 A GFCI / duplex outlets
  const dimP=(x,y,sd)=>{const f=sd*(zr-.05),i=-sd;B(x-1,y-1.375,f-.15,x+1,y+1.375,f+.15,mat(0xfbfbfb),el);B(x-.45,y-.15,f+i*.15,x-.05,y+.55,f+i*.55,mat(0xf0f0f0),el);B(x+.45,y-.9,f+i*.15,x+.65,y+.9,f+i*.2,mat(0x9a9a9a),el);B(x+.38,y-.05,f+i*.15,x+.72,y+.35,f+i*.4,mat(0xf0f0f0),el);};
- B(x0+98.25,yF+8.75,zr-1.25,x0+101.75,yF+11.25,zr,mat(0xf4f4f2),el);B(x0+98.8,yF+9.4,zr-1.3,x0+99.6,yF+10.2,zr-1.25,mat(0x2fa84f,{emissive:0x1a7a35,emissiveIntensity:.8}),el);   // MTI Safe-T-Alert 25-741 LP/CO alarm, low on the right wall under the desk (propane is heavier than air)
+ B(x0+57.5,yF+68.3,zr-1.5,x0+62.5,yF+71.7,zr,mat(0xf6f6f3),el);B(x0+58.2,yF+70.6,zr-1.55,x0+59,yF+71.2,zr-1.5,mat(0x2fa84f,{emissive:0x1a7a35,emissiveIntensity:.8}),el);   // First Alert CO400 battery CO alarm (5 × 3.4 × 1.5), right wall in the bed nook, 70″ up
  {const zf=-(zi-tw)+32+2+.02,px=x0+88.6,py=yF+48;   // Girard digital User Control Panel (UCP): on/off, set 95–124 °F, shows outlet water temp + error codes
   B(px-1.8,py-1.6,zf,px+1.8,py+1.6,zf+.35,mat(0xf2f2ee),el);B(px-1.3,py-.2,zf+.35,px+1.3,py+1.1,zf+.4,mat(0x1d2a33,{emissive:0x2a8fd0,emissiveIntensity:.6}),el);
   for(const dx of[-1,0,1])B(px+dx-.3,py-1.15,zf+.35,px+dx+.3,py-.55,zf+.5,mat(0x9aa0a6),el);}
@@ -745,7 +756,7 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
  // Propane: 20 lb DOT cylinder (≈ 12.25 dia x 18 tall, upright) in a SEALED locker in the sink base, right of the sink drain, under the cooktop.
  // Vapour-tight to the cabin (welded/riveted aluminium, all seams sealed), opened only from OUTSIDE through a gasketed door in the right wall,
  // with a low vent through the locker floor to outside (propane is heavier than air). Two-stage regulator in the locker; ⅜" line through a
- // sealed bulkhead fitting -> along the toe kick -> Girard. LP/CO detector low in the cabin.
+ // sealed bulkhead fitting -> along the toe kick -> Girard. Battery CO alarm in the bed nook.
  {const lx=cx+26,lw=14.5,ld=15.5,lh=24;
   // welded 0.063 aluminium locker, 14.5 W x 24 H, 15.5" into the sink base and on through the framed wall opening to the skin: vapour-tight
   // to the cabin, the gasketed exterior door is its only opening (shell drawn see-through so the cylinder shows)
@@ -920,7 +931,51 @@ go('iso');
 const size=()=>{const w=host.clientWidth,h=host.clientHeight;ren.setSize(w,h);lr.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};
 new ResizeObserver(size).observe(host);size();
 window.__ok=true;document.getElementById('msg')?.remove();
-ren.setAnimationLoop(()=>{ctl.update();ren.render(scene,cam);lr.render(scene,cam)});
+// ---- Walk inside: first person, eyes at 6'3" (≈ 70½″ above the finished floor), sitting height on the bed ----
+const WK={on:false,yaw:Math.PI,pitch:0,jx:0,jy:0,keys:{},prev:null,h:0};
+{const zr_=zi-tw,R_=7,EYE=70.5,SIT=P.bedH+P.matt+31,X0w=X0;
+ const OB=[[X0w+77,-zr_,X0w+79,-9.4],[X0w+127,-zr_,X0w+129,-9.4],[X0w+79,-11.4,X0w+91,-9.4],[X0w+115,-11.4,X0w+127,-9.4],   // wet-bath walls (door 91–115)
+  [CX-24.6,zr_-25.7,CX+P.ctrL,zr_],[X0w+77,zr_-20,X0w+113,zr_],[X0w+P.bedW+53,-zr_,X0w+P.bedW+91,-zr_+20],[X0w+193.5,-zr_,xRear-3.5,-zr_+24]];   // fridge+counter, desk, bench, wardrobe
+ const PR={door:[X0w+179,-zr_+14,Math.PI],bed:[X0w+42,0,0],bath:[X0w+106,-24,Math.PI/2],desk:[X0w+95,6,Math.PI/2],kit:[CX+30,6,Math.PI/2]};
+ const amb=new THREE.AmbientLight(0xfff4e6,.55);amb.visible=false;scene.add(amb);
+ const free=(x,z)=>{if(x<X0w+R_||x>xRear-R_||Math.abs(z)>zr_-R_)return false;for(const[a,b,c,d]of OB)if(x>a-R_&&x<c+R_&&z>b-R_&&z<d+R_)return false;return true};
+ const eyeY=x=>yF+(x<X0w+P.bedW?SIT:EYE);
+ const place=k=>{const[x,z,yw]=PR[k];cam.position.set(x,eyeY(x),z);WK.h=eyeY(x);WK.yaw=yw;WK.pitch=k==='bed'?.12:0};
+ const setT=o=>{for(const k in o){const e=document.getElementById('t-'+k);if(e)e.checked=o[k]}apply()};
+ const enter=()=>{WK.prev=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
+  setT({fin:true,flr:true,ins:false,seal:false,lbl:false,roof:false,left:false,right:false,front:false,doors:true,open:false,grid:false,chas:false,top:false,bcc:false});
+  WK.on=true;document.body.classList.add('walk');ctl.enabled=false;cam.fov=72;cam.near=1;cam.updateProjectionMatrix();sun.castShadow=false;amb.visible=true;place('door');
+  requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))};
+ const exit=()=>{WK.on=false;document.body.classList.remove('walk');setT(WK.prev||{});ctl.enabled=true;cam.fov=40;cam.near=3;cam.updateProjectionMatrix();sun.castShadow=true;amb.visible=false;go('iso');
+  requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))};
+ document.getElementById('walkBtn').addEventListener('click',enter);
+ document.getElementById('wExit').addEventListener('click',exit);
+ document.getElementById('wbar').addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.p;if(k)place(k)});
+ // look: drag anywhere on the view
+ let lp=null;const cv=ren.domElement;
+ cv.addEventListener('pointerdown',e=>{if(!WK.on)return;lp=[e.clientX,e.clientY,e.pointerId]});
+ cv.addEventListener('pointermove',e=>{if(!WK.on||!lp||e.pointerId!==lp[2])return;WK.yaw-=(e.clientX-lp[0])*.005;WK.pitch=Math.max(-1.3,Math.min(1.3,WK.pitch-(e.clientY-lp[1])*.005));lp=[e.clientX,e.clientY,e.pointerId]});
+ const up=()=>{lp=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',up);
+ // move: on-screen stick (touch) or W A S D / arrows (Q / E turn)
+ const joy=document.getElementById('joy'),knob=document.getElementById('knob');let jid=null;
+ const jmove=e=>{const r=joy.getBoundingClientRect(),cx_=r.left+r.width/2,cy_=r.top+r.height/2;let dx=e.clientX-cx_,dy=e.clientY-cy_;const m=Math.hypot(dx,dy),M=r.width/2-20;if(m>M){dx*=M/m;dy*=M/m}
+  WK.jx=dx/M;WK.jy=dy/M;knob.style.transform=`translate(${dx}px,${dy}px)`};
+ joy.addEventListener('pointerdown',e=>{jid=e.pointerId;if(joy.setPointerCapture)joy.setPointerCapture(e.pointerId);jmove(e);e.stopPropagation()});
+ joy.addEventListener('pointermove',e=>{if(e.pointerId===jid)jmove(e)});
+ const jend=()=>{jid=null;WK.jx=WK.jy=0;knob.style.transform=''};joy.addEventListener('pointerup',jend);joy.addEventListener('pointercancel',jend);
+ addEventListener('keydown',e=>{if(!WK.on)return;WK.keys[e.key.toLowerCase()]=true;if(e.key==='Escape')exit()});
+ addEventListener('keyup',e=>{WK.keys[e.key.toLowerCase()]=false});
+ let tPrev=performance.now();
+ WK.step=()=>{const t=performance.now(),dt=Math.min(.05,(t-tPrev)/1000);tPrev=t;const k=WK.keys;
+  const f=-WK.jy+((k.w||k.arrowup)?1:0)-((k.s||k.arrowdown)?1:0),sd=WK.jx+((k.d||k.arrowright)?1:0)-((k.a||k.arrowleft)?1:0);
+  if(k.q)WK.yaw-=1.6*dt;if(k.e)WK.yaw+=1.6*dt;
+  const sp=40*dt,fx=Math.cos(WK.yaw),fz=Math.sin(WK.yaw),rx=-fz,rz=fx,p=cam.position;
+  const nx=p.x+(fx*f+rx*sd)*sp,nz=p.z+(fz*f+rz*sd)*sp;
+  if(free(nx,p.z))p.x=nx;if(free(p.x,nz))p.z=nz;
+  WK.h+=(eyeY(p.x)-WK.h)*Math.min(1,dt*6);p.y=WK.h;
+  const cp=Math.cos(WK.pitch);cam.lookAt(p.x+fx*cp,p.y+Math.sin(WK.pitch),p.z+fz*cp)};}
+ren.setAnimationLoop(()=>{if(WK.on)WK.step();else ctl.update();ren.render(scene,cam);lr.render(scene,cam)});
+
 </script>
 <script>(()=>{const b=document.body,k='boxPanHidden',set=h=>{b.classList.toggle('nopan',h);try{localStorage.setItem(k,h?'1':'0')}catch(e){}requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))};
 try{if(localStorage.getItem(k)==='1')b.classList.add('nopan')}catch(e){}

@@ -62,7 +62,7 @@ The aisle beside the wet bath is about 33″ wide at the desk (≈ 27″ at the 
 
 - **Power:** 3 × LiTime 280 Ah LiFePO4 (840 Ah / 10.75 kWh), LiTime 3000 W inverter-charger, 5 used ≈ 400 W panels in 3 strings → 2 × EPEver 6415AN + 1 × 4210AN through a PV breaker box, 30 A shore inlet. Fuse board (Class-T, main switch, shunt, 600 A bus bars, MEGA fuses, Blue Sea 5026) just aft of the batteries, reached through the crawl door.
 - **Wiring:** only the battery cables run on top of the batteries. Inverter, controller, 12 V and 120 V runs drop behind the fuse board into ENT-lined channels in the floor (12 V/DC 1″ down, 120 V 1¾″ down) and come up in the wall cavities. Kitchen 120 V runs climb to 29–31″ before the counter so they pass over the heater and locker openings. Cable colours in the models: + red, − black, 12 V pink, 12/2 yellow, 14/2 white, PV orange.
-- **Propane safety:** MTI Safe-T-Alert 25-741 LP/CO alarm, hard-wired 12 V and always on (own 2 A fuse), low on the right wall under the desk. The Girard is on its own 5 A circuit; its digital control panel (on/off, 95–124 °F set point, outlet-temperature readout) sits beside the pump switch on the wet-bath wall.
+- **Propane safety:** battery CO alarm (First Alert CO400) in the bed nook. There's no propane-leak detector, so shut the cylinder valve when you don't need hot water (propane only feeds the water heater; the cooktop is induction), and leak-test every fitting at install and each season.
 - **Lights:** 12 V dimmable recessed pods (Dream Lighting 2.75″ warm white) — 4 over the bed, 1 aisle, 2 over the bench — plus a mirror sconce, the fan light and 2 LED strips. Two wall dimmers (RecPro RP-1150: on/off toggle with a side slide dimmer, no remotes): one at the bed head, one at the entry door.
 - **Water:** 100 gal fresh tank against the cab wall, Remco Aquajet pump (switched from a lighted rocker on the wet-bath aisle wall by the door, 48″ up — reachable from the bed — through a 40 A relay at the pump), Culligan HF-150A filter with a shut-off each side; ¾″ PEX trunk in the right-wall cavity. The kitchen cold and the heater's hot lines run inside the sink base; the wet-bath hot + cold cross inside the floor at ≈ 133–141″. Grey 30 gal (outboard right) and black 40 gal (outboard left), both vented under the truck.
 - **Climate:** Pioneer Quantum Ultra 9,000 BTU 23 SEER2 mini split heat pump over the bed; an insulated curtain closes the bed nook so it only cools that space at night.
@@ -86,16 +86,16 @@ The bed, tank and batteries all sit at the cab end, so the **front axle** is the
 | Group | $ |
 |---|---|
 | Power | 3,671–4,902 |
-| Electrical | 1,105–1,188 |
+| Electrical | 1,106–1,189 |
 | HVAC | 1,322–1,522 |
 | Kitchen | 2,573–2,694 |
 | Plumbing | 2,396–2,724 |
-| Propane | 407–507 |
+| Propane | 333–428 |
 | Bath | 1,241–1,322 |
 | Shell | 2,523–2,930 |
 | Bed & storage | 806–1,002 |
 | Seating | 180–253 |
-| Safety & misc | 343–645 |
-| **Total** | **≈ 16,600–19,700** |
+| Safety & misc | 363–665 |
+| **Total** | **≈ 16,500–19,600** |
 
 Every line, with its link and date, is in [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv).

@@ -1,12 +1,12 @@
 # Box Truck Tiny Home
 
-A full-time tiny-home conversion of the 18 ft box on a 2003 International 4200, built around living in Arizona: king bed up front with the power and water systems under it, a wet bath with a plumbed toilet, a desk, a full kitchen, a side bench and a wardrobe. Parts are real products with linked prices; the build comes in at **≈ $16,600–19,700** in parts.
+A full-time tiny-home conversion of the 18 ft box on a 2003 International 4200, built around living in Arizona: king bed up front with the power and water systems under it, a wet bath with a plumbed toilet, a desk, a full kitchen, a side bench and a wardrobe. Parts are real products with linked prices; the build comes in at **≈ $16,500–19,600** in parts.
 
 **Open the model:** https://yeoldawesome.github.io/box-truck-build/
 
 | Page | What |
 |---|---|
-| [`index.html`](index.html) | Interactive 3D model (three.js): every wall layer, cabinet, appliance, wire and pipe. Menu toggles for the outside skin, paneling, insulation + studs, floor layers, systems, labels. |
+| [`index.html`](index.html) | Interactive 3D model (three.js): every wall layer, cabinet, appliance, wire and pipe. Menu toggles for the outside skin, paneling, insulation + studs, floor layers, systems, labels. **👣 Walk inside** puts you in the box at 6′3″ eye height (sitting height on the bed): drag to look, on-screen stick or W A S D to walk, jump buttons for door / bed / bath / desk / kitchen. |
 | [`bay.html`](bay.html) | Under-bed systems in detail: batteries, fuse board, inverter, controllers, breaker panels and every cable — tap any part or cable for its spec. |
 | [`schematic.html`](schematic.html) | One-line electrical schematic: solar, battery bank, fusing, 12 V and 120 V circuits with ratings and wire gauges. |
 | [`DESIGN.md`](DESIGN.md) | Design notes: layout, wet bath, seating, kitchen, systems, weight estimate, budget summary. |

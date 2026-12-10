@@ -47,7 +47,7 @@ Electrical - 12 V,12 V wall dimmer switches (on/off toggle + side slide dimmer),
 Electrical - 12 V,"Floor cable channels: 1 in ENT conduit, 25 ft coil","Carlon 12008-025 blue ENT laid in the XPS under the bed (separate runs for DC, 12 V and 120 V)",2,coil,43.86,43.86,87.72,87.72,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/202688856,,
 Electrical - 12 V,"Water-pump switch, lighted rocker with plate","JR Products 37212525, 12 V SPST, red light, black plate - wet-bath aisle wall by the door, 48 in up (reach it from the bed)",1,ea,11.35,11.35,11.35,11.35,Listing (Dec 2026),etrailer,https://www.etrailer.com/RV-Light-Switch/JR%20Products/37212525.html,,
 Electrical - 12 V,Pump relay 40 A 12 V SPDT + sealed socket harness,"automotive 30/87 relay beside the pump; the 15 A pump feed runs through it, the switch only drives the coil",1,ea,8,15,8,15,Estimate,auto parts / Amazon,,,
-Electrical - 12 V,"18/2 wire, 50 ft (pump-switch loop + LP/CO alarm feed)",relay coil -> floor channel -> wet-bath wall; 5026 2 A -> floor -> right wall under the desk,1,roll,10,16,10,16,Estimate,Home Depot,,,
+Electrical - 12 V,"18/2 wire, 50 ft (pump-switch loop)",relay coil -> floor channel -> wet-bath wall,1,roll,10,16,10,16,Estimate,Home Depot,,,
 Electrical - 12 V,14/2 tinned duplex 100 ft,"Ancor 121510 (lights, pump, fans)",1,roll,63.33,63.33,63.33,63.33,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/Ancor-Marine-Grade-Tinned-Duplex-Cable-Red-and-Black-with-White-Jacket-14-2-AWG-100-ft-121510/316303742,,
 Electrical - 12 V,10 AWG duplex ~25 ft (water heater),,1,lot,35,50,35,50,Estimate,Amazon,https://www.amazon.com/s?k=10+awg+duplex+marine+wire+25+ft,,
 Electrical - install,"Nail stops 1-1/2 x 6, 14 ga",Simpson NS2,40,ea,0.88,0.88,35.2,35.2,Listing (Dec 2026),Home Depot,https://Homedepot.com/b/Building-Materials-Building-Hardware-Nail-Plates/N-5yc1vZc8ht,,
@@ -98,7 +98,7 @@ Propane (water heater),Pigtail + fittings,Camco 59843 + 3/8 flare,1,set,20,35,20
 Propane (water heater),"LP locker exterior door 12 x 20, keyed",RecPro RP-400S-1220,1,ea,154.95,154.95,154.95,154.95,Listing (Dec 2026),RecPro,https://recpro.com/square-rv-baggage-door-and-compartment-storage-12w-x-20h/,,Add a foam gasket; door must be the only opening
 Propane (water heater),Sealed aluminium locker box + floor vent + sealant,"sheet aluminium, pop rivets, Sikaflex",1,set,40,90,40,90,Estimate,Home Depot,https://www.homedepot.com/s/aluminum%20sheet,,
 Propane (water heater),"3/8 in LP line, floor grommet, leak-test",,1,set,30,60,30,60,Estimate,Home Depot,https://www.homedepot.com/s/3%252F8%2520soft%2520copper%2520refrigeration%2520tubing,,
-Propane (water heater),LP / CO detector 12 V,MTI Safe-T-Alert 25-741-WT,1,ea,73.71,78.69,73.71,78.69,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/-/311229093,,
+Safety & misc,"CO alarm, battery","First Alert CO400, 9 V, electrochemical, 85 dB - right wall in the bed nook, 70 in up (no wiring)",1,ea,19.99,19.99,19.99,19.99,Listing (Dec 2026),Target,https://www.target.com/p/first-alert-co400-battery-powered-carbon-monoxide-detector/-/A-11134898,,
 Plumbing,Grey tank 30 gal 47-1/2 x 24-1/2 x 8,Elkhart Plastics EPI 4692,1,ea,277.95,324.95,277.95,324.95,Listing (Dec 2026),RecPro,https://recpro.com/30-gallon-rv-holding-tank-47-1-2-x-24-1-2-x-8-elkhart-plastics-epi-4692,,
 Plumbing,Tank straps / angle hangers,,1,set,40,60,40,60,Estimate,Home Depot,https://www.homedepot.com/s/galvanized%2520angle%2520iron,,
 Plumbing,Grey dump valve 3 in + bayonet cap,Valterra T50,1,ea,23.35,32.55,23.35,32.55,Listing (Dec 2026),Zoro,https://zoro.com/valterra-waste-valve-3in-hub-x-3in-bayonet-cap-t50/i/G4157663,,
@@ -182,6 +182,6 @@ Safety & misc,Smoke detector,Kidde battery,1,ea,17.97,19.97,17.97,19.97,Listing 
 Safety & misc,Fire extinguisher 2.5 lb 1-A:10-B:C,Kidde basic,1,ea,24.84,24.84,24.84,24.84,Listing (Dec 2026),Walmart,https://www.walmart.com/ip/Kidde-1A-10B-C-Recreational-Fire-Extinguisher-with-Wall-hanger-Red-3-25-x-3-25-x-13-75-2-Count/937163360,,
 Safety & misc,Contingency / small hardware,~3-5%,1,lot,300,600,300,600,Estimate,Home Depot,https://www.homedepot.com/s/hardware%2520assortment,,
 
-TOTAL (required),,,,,,,16565,19690
-TOTAL incl. recommended,,,,,,,16714,19900
+TOTAL (required),,,,,,,16512,19632
+TOTAL incl. recommended,,,,,,,16661,19841
 "Excludes: the truck, paid labour (except HVAC visit), tax, shipping, tools you don't own. Low = cheapest listing found Dec 2026; prices move."
