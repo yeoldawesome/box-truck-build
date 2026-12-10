@@ -69,7 +69,7 @@ body.nopan #show{display:inline-flex;align-items:center}
 <div id="app">
  <div id="view"><p id="msg">Loading 3D model…</p>
   <div id="walk"><div id="wbar"><button id="wExit">✕ Exit</button><button data-p="door">Door</button><button data-p="bed">Bed</button><button data-p="bath">Bath</button><button data-p="desk">Desk</button><button data-p="kit">Kitchen</button></div>
-   <div id="whint">Drag to look · stick or W A S D to walk · eyes at 6′3″ (sitting height on the bed)</div><div id="joy"><div id="knob"></div></div></div></div>
+   <div id="whint">Drag to look · stick or W A S D to walk · eyes at 69½″ (head 6′2″; sitting height on the bed)</div><div id="joy"><div id="knob"></div></div></div></div>
  <button id="show" type="button" aria-label="Show menu">☰ Menu</button>
  <aside id="pan">
   <button id="hide" type="button" aria-label="Hide menu" title="Hide menu">✕</button>
@@ -931,9 +931,9 @@ go('iso');
 const size=()=>{const w=host.clientWidth,h=host.clientHeight;ren.setSize(w,h);lr.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};
 new ResizeObserver(size).observe(host);size();
 window.__ok=true;document.getElementById('msg')?.remove();
-// ---- Walk inside: first person, eyes at 6'3" (≈ 70½″ above the finished floor), sitting height on the bed ----
+// ---- Walk inside: first person; top of head 6'2" (74″), eyes ≈ 4½″ lower = 69½″ above the finished floor; sitting height on the bed ----
 const WK={on:false,yaw:Math.PI,pitch:0,jx:0,jy:0,keys:{},prev:null,h:0};
-{const zr_=zi-tw,R_=7,EYE=70.5,SIT=P.bedH+P.matt+31,X0w=X0;
+{const zr_=zi-tw,R_=7,EYE=74-4.5,SIT=P.bedH+P.matt+31,X0w=X0;
  const OB=[[X0w+77,-zr_,X0w+79,-9.4],[X0w+127,-zr_,X0w+129,-9.4],[X0w+79,-11.4,X0w+91,-9.4],[X0w+115,-11.4,X0w+127,-9.4],   // wet-bath walls (door 91–115)
   [CX-24.6,zr_-25.7,CX+P.ctrL,zr_],[X0w+77,zr_-20,X0w+113,zr_],[X0w+P.bedW+53,-zr_,X0w+P.bedW+91,-zr_+20],[X0w+193.5,-zr_,xRear-3.5,-zr_+24]];   // fridge+counter, desk, bench, wardrobe
  const PR={door:[X0w+179,-zr_+14,Math.PI],bed:[X0w+42,0,0],bath:[X0w+106,-24,Math.PI/2],desk:[X0w+95,6,Math.PI/2],kit:[CX+30,6,Math.PI/2]};

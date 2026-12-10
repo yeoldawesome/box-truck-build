@@ -6,7 +6,7 @@ A full-time tiny-home conversion of the 18 ft box on a 2003 International 4200, 
 
 | Page | What |
 |---|---|
-| [`index.html`](index.html) | Interactive 3D model (three.js): every wall layer, cabinet, appliance, wire and pipe. Menu toggles for the outside skin, paneling, insulation + studs, floor layers, systems, labels. **👣 Walk inside** puts you in the box at 6′3″ eye height (sitting height on the bed): drag to look, on-screen stick or W A S D to walk, jump buttons for door / bed / bath / desk / kitchen. |
+| [`index.html`](index.html) | Interactive 3D model (three.js): every wall layer, cabinet, appliance, wire and pipe. Menu toggles for the outside skin, paneling, insulation + studs, floor layers, systems, labels. **👣 Walk inside** puts you in the box at your eye height (69½″ — top of head 6′2″; sitting height on the bed): drag to look, on-screen stick or W A S D to walk, jump buttons for door / bed / bath / desk / kitchen. |
 | [`bay.html`](bay.html) | Under-bed systems in detail: batteries, fuse board, inverter, controllers, breaker panels and every cable — tap any part or cable for its spec. |
 | [`schematic.html`](schematic.html) | One-line electrical schematic: solar, battery bank, fusing, 12 V and 120 V circuits with ratings and wire gauges. |
 | [`DESIGN.md`](DESIGN.md) | Design notes: layout, wet bath, seating, kitchen, systems, weight estimate, budget summary. |
