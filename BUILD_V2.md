@@ -70,7 +70,6 @@ This is the complete plan for **v2**, written to be used on its own. It follows 
 | **(v2) Toilet drop, floor** | 3½″ hole at **91¾″**, 16″ from the finished left wall (check it against your toilet's template) |
 | **(v2) Shower drain, floor** | 2½″ hole at **126¾″**, 16″ from the finished left wall (to the pan's drain; keep it ≥ 1″ clear of the floor crossmember underneath) |
 | **(v2) Roof: wet-bath fan** | MaxxFan Dome Plus cut-out (to its template), **103¾″** back, **24″** from the finished left wall |
-| **(v2) Roof: black-tank vent** | 2″ hole for the 1½″ ABS, **83¾″** back, 4″ from the finished left wall |
 | **(v2) Floor: kitchen drain** | 2″ hole under the fridge plinth at 116″, 20″ off the right wall |
 
 Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plus Dicor self-leveling lap sealant.
@@ -161,10 +160,13 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
      - Fit a ball valve on each branch at the tee, so the wet bath can be shut off alone.
    - **(v2)** Valve outlet: ½″ PEX up the left-wall cavity into the dropped-ceiling space, then across to a drop-ear elbow on a 2×2 block at ≈ 114″, 16″ off the left wall (rain head).
    - **(v2) Black-tank vent** (no AAV on a black tank):
-     1. 1½″ ABS from the tank's top fitting (outboard end), between two crossmembers, up into the **left-wall cavity** at ≈ 81″.
-     2. Up the cavity behind the FRP.
-     3. Above the wet bath's dropped ceiling (87″), elbow 4″ in from the wall so the roof hole clears the box's roof side rail.
-     4. Straight up through the ceiling and roof to the cap.
+     **(v2) Out the bottom, like the grey — no roof hole, nothing in the walls:**
+     1. 1½″ ABS from a fitting on the tank top near its **front** end (≈ 60″ back from the box front), through an **in-line charcoal vent filter** to cut the smell.
+     2. Up to just under the floor deck, between two crossmembers (the highest point under there).
+     3. Across to the outside edge of the box (left side).
+     4. Down to a **screened, down-facing vent cap** about 1″ below the box side.
+     - The run must rise from the tank to the high point all the way, so nothing can sit in it.
+     - **Trade-off:** sewer gas now comes out under the truck instead of above the roof. It's on the street side, ≈ 9 ft forward of the entry door, and the filter takes most of the smell. On still days you may still notice it outside; swap the filter cartridge as it says (usually every few months).
      - Pressure-test the drains too: plug the tank outlets, fill to the pan drain, and check for 15 min.
    - **(v2) Toilet drop:** closet flange in the 3½″ hole → 3″ ABS straight down → tank adapter.
    - Pressure-test all supply lines at 60–80 psi for an hour.
@@ -288,7 +290,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 ### 11 — Mini-split + solar + roof
 1. Mini-split head on the cab wall, condenser on its bracket; HVAC tech to vacuum and charge.
 2. Solar Z-brackets into the roof bows with butyl and sealant; 5 used panels. Strings: 2 in series per EPEver 6415AN, the 5th alone on the 4210AN. Never 3 in series. See BUILD.md → *Solar wiring*.
-3. **(v2)** Dome Plus fan cap and the black-tank vent cap: butyl gasket + Dicor lap sealant. Keep them ≥ 6″ from the panel rails.
+3. **(v2)** Dome Plus fan cap: butyl gasket + Dicor lap sealant (it's the only extra roof hole now; both tank vents go out the bottom). Keep them ≥ 6″ from the panel rails.
 
 ### 12 — Commission
 1. Main switch off: check fuses, torque the lugs, check polarity.
@@ -489,7 +491,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | Electrical | 932 | 1,002 |
 | HVAC | 1,322 | 1,522 |
 | Kitchen | 2,553 | 2,659 |
-| Plumbing | 2,391 | 2,719 |
+| Plumbing | 2,396 | 2,724 |
 | Propane | 407 | 507 |
 | Bath | 1,241 | 1,322 |
 | Shell | 2,509 | 2,916 |

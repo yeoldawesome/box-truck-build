@@ -636,9 +636,10 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
    pipe([[dx,y+4,zt],[dx,3,zt],[tx,3,zt],[tx,yA,zt],[tx,yA,G2+4],[tx,4.6,G2+4],[gE,4.6,G2+4]],DR,.95);
    B(dx-1.3,1.6,zt-1.3,tx+1.3,3.9,zt+1.3,mat(0x2a2a2a),plb);}                                                                  // trap
   pipe([[wa+12,y+4,zl+16],[wa+12,4,zl+16]],DK,1.6);                                                                           // toilet: 3" straight down into the black tank
-  // black-tank vent (1½" ABS, no AAV): tank top -> between crossmembers into the left-wall cavity -> up the cavity -> above the wet bath's
-  //   dropped ceiling, jog 4" in from the wall (clear of the roof's side rail) -> through the ceiling + roof to a cap
-  pipe([[wa+4,6,-(G2+24)],[wa+4,7.5,-(G2+24)],[wa+4,7.5,lc],[wa+4,y+89.5,lc],[wa+4,y+89.5,zl+4],[wa+4,yF+finH+5,zl+4]],DR,.95);
+  // black-tank vent (1½" ABS, no AAV): v2 = under the truck, like the grey (no roof hole)
+  {const bx=60,bz=-(hw-1.4);   // v2: black vent goes OUT THE BOTTOM too: tank front-top -> deck underside (between crossmembers) -> box edge -> down to a screened cap, carbon filter in line
+   pipe([[bx,6,-(G2+24)],[bx,8,-(G2+24)],[bx,8,bz],[bx,2.5,bz]],DR,.95);
+   B(bx-1.3,1.2,bz-1.3,bx+1.3,2.6,bz+1.3,mat(0x2a2a2a),plb);B(bx-1.6,4,-(G2+24)-1.2,bx+1.6,6,-(G2+24)+1.2,mat(0x3a3d40),plb);}   // cap + in-line charcoal filter
   // grey-tank vent, UNDER the truck (nothing through the box): 1½" ABS from the tank's front-top fitting up to the underside of the deck
   //   (between two crossmembers = highest point), outboard to the box edge, then down to a screened, down-facing vent cap just below the
   //   box side — away from the dump valve (rear corner) and the Girard / LP locker doors.
