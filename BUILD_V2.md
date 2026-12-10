@@ -174,7 +174,7 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
      - Pressure-test the drains too: plug the tank outlets, fill to the pan drain, and check for 15 min.
    - **(v2) Toilet drop:** closet flange in the 3½″ hole → 3″ ABS straight down → tank adapter.
    - Pressure-test all supply lines at 60–80 psi for an hour.
-2. **Propane:** same as v1. 20 lb cylinder in the sealed aluminium locker in the sink base, an exterior door only, a floor vent. Leak-test. Fit the LP/CO detector.
+2. **Propane:** same as v1. 20 lb cylinder (12.2″ dia, ≈ 18″ tall, strapped) in the sealed aluminium locker in the sink base. The locker (14½ W × 24 H) runs from 15½″ inside the cabinet through the framed wall opening to the skin, so the gasketed exterior door is its only opening; floor vent inside. Two-stage regulator in the locker, ⅜″ line out through a sealed bulkhead fitting. Leak-test. Fit the LP/CO detector.
 3. **120 V:**
    - **(v2)** The 4 under-bed home runs (microwave, cooktop, kitchen counter, general) leave the bottom of the panel into the 120 V floor channel and come up the right-wall cavity at 50½–52½″. Mini split, TV-outlet run and left counter leave the top/side of the panel into the left-wall cavity.
    - NM-B 12/2 (yellow) for 20 A and 14/2 (white) for 15 A, with nail plates at every stud.
@@ -261,7 +261,8 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
    - Microwave cubby.
    - IKEA bases, KARLBY counter cut to 72″ (sink and cooktop cut-outs), faucet with the Waterdrop 10UA filter.
    - Uppers, 1½″ below the stowed door; LED strip under them.
-   - Girard in the sink base.
+   - Girard in the sink base: it sits on the floor and slides through the framed 13 × 13″ opening (header at 13″) so its combustion end is flush with the skin behind the 15 × 15″ door. Cold, hot, ⅜″ LP and the 12 V lead all connect on its inside end; cut the cabinet back and bottom around it.
+   - **(v2) Nothing runs across the heater or LP-locker openings:** the cold trunk and the Girard hot line climb to 16–18″ before the counter and cross above the heater header; the kitchen 120 V runs climb to 29–31″ (above both headers) before the counter starts.
    - **(v2) 3-drawer stack** in the last 18″ bay on 3 pairs of KV8400 22″ slides. Fronts are 9½″, 9¾″ and 10¼″.
 4. **(v2) Side bench + table (129–167″, left wall)** — after the vinyl, step 10b:
    1. **Box:** 38 L × 20 D × 14 H. ¾″ ply front and two ends, glued and screwed to 2×2 corner cleats. No back (the wall) and no bottom (the ply subfloor). Seal the inside with poly.

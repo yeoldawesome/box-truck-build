@@ -113,7 +113,7 @@ const finL=intL-tw, finW=intW-2*tw, finH=P.intH-tf-tc;
 const xF=P.frontWall, zi=intW/2, yF=yDeck+tf;
 const X0=xF+tw, CX=X0+P.bedW+P.kOff+24.6;                 // finished cab-wall face; kitchen counter start
 // wall openings [x0,y0,x1,y1]: v2 has NO windows — the Lippert 24x72 entry door on the left is the only side-wall opening
-const HOLES={right:[],left:[[X0+167,yF,X0+191,yF+72]]};
+const HOLES={right:[[CX+.75,yF,CX+13.75,yF+13],[CX+26.5,yF+.75,CX+40,yF+23.5]],left:[[X0+167,yF,X0+191,yF+72]]};
 // roll-up door track zone: top of both side walls from the rear frame forward ~93" (no framing/paneling there)
 const TRK=[xRear-P.doorH-2,yDeck+P.doorH-1.5,xRear,yCeil+.1];
 const cut=(r,hs)=>{let out=[r];for(const h of hs){const n=[];for(const q of out){
@@ -365,16 +365,30 @@ const kit=G.kit=grp('kit');
  B(fx,y+46,zr-25.8,fx+23.6,y+46.2,zr-25.7,mat(0x444444),kit);                         // freezer / fridge door split
  for(const z of[zr-27.5,zr-1.5])B(fx,y,z,fx+23.625,y+3,z+1.5,M.ply,kit);B(fx,y,zr-27.5,fx+1.5,y+3,zr,M.ply,kit); // 3" plinth: sink drain runs under the fridge
  const cx=fx+24.6,cL=P.ctrL,cd=25.625;                                                 // KARLBY (98-3/8" slab) cut to 72"
- B(cx+.02,y+.05,zr-cd+1,cx+cL-.02,y+34.5,zr-.15,mat(0xe9e5dc),kit);                                   // base cabinets 34.5"
+ {const cm=mat(0xe9e5dc),zf0=zr-cd+1,zbk=zr-.15,gzc=hw-15.5;   // base cabinets as a carcass (front, toe kick, ends, bottom, back) so the heater + locker read through it
+  B(cx,y+4,zf0,cx+cL,y+34.5,zf0+.75,cm,kit);                                            // face frame + doors
+  B(cx,y,zf0+3,cx+cL,y+4,zf0+3.75,mat(0x30353a),kit);                                    // toe kick (3" recess)
+  for(const a of[0,cL-.75])B(cx+a,y,zf0+.75,cx+a+.75,y+34.5,zbk,cm,kit);                 // end panels
+  for(const q of cut([cx+.75,zf0+.75,cx+cL-.75,zbk],[[cx+.25,gzc-.5,cx+14.25,zr],[cx+25.75,zr-15.75,cx+40.75,zr]]))B(q[0],y+4,q[1],q[2],y+4.75,q[3],cm,kit);   // bottom, cut round both
+  for(const q of cut([cx+.75,y,cx+cL-.75,y+34.5],[[cx+.25,y,cx+14.25,y+13.25],[cx+25.75,y,cx+40.75,y+24.25]]))B(q[0],q[1],zbk-.5,q[2],q[3],zbk,cm,kit);}   // back, cut round both                                   // base cabinets 34.5"
  B(cx,y+34.5,zr-cd,cx+cL,y+36,zr,mat(0xb98a54),kit);                                  // KARLBY oak 1-1/2"
  B(cx+8.5,y+35.9,zr-cd+3,cx+8.5+23,y+36.05,zr-cd+3+17,mat(0x8e9499,{metalness:.8,roughness:.25}),kit); // 23 x 17 sink
  B(cx+19.25,y+36,zr-3,cx+20.75,y+40,zr-1.5,mat(0x8e9499,{metalness:.8}),kit);         // faucet (below sill)
  // True Induction TI-2BN 120 V 2-burner induction cooktop, 15 W x 23 D, front/back burners, cutout 14-1/4 x 22
  B(cx+37,y+36,zr-24,cx+52,y+36.3,zr-1,mat(0x111317,{metalness:.3,roughness:.15}),kit);
  for(const zz of[zr-18,zr-7])B(cx+40.5,y+36.31,zz-3.5,cx+48.5,y+36.33,zz+3.5,mat(0x3a3f46),kit);
- // Girard GSWH-2 tankless LP water heater (12.5 x 12.5 x 15.5) in the sink base against the right wall; 13 x 13 exterior cut-out
- B(cx+1,y,zr-15.5,cx+13.5,y+12.5,zr,mat(0x9aa0a6,{metalness:.5}),kit);
- B(cx+.75,y-.25,hw,cx+13.75,y+12.75,hw+.3,mat(0x30353a),G.right);
+ // Girard GSWH-2 tankless LP water heater: 12.5 W x 12.5 H x 15.5 D, on the floor, slid through a framed 13 x 13 opening in the right wall so its
+ // combustion end is flush with the skin behind a 15 x 15 hinged door; water, LP and 12 V all connect on the INSIDE end (in the sink base).
+ {const gx=cx+1,gz=hw-15.5,st=mat(0xa7adb3,{metalness:.6,roughness:.4}),wh=mat(0xf2f2ee,{roughness:.5}),dkm=mat(0x30353a),tub=(x,yy,z,r,len,c)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,14),mat(c,{metalness:.5}));m.rotation.x=Math.PI/2;m.position.set(x,yy,z);kit.add(m);};
+  B(gx,y+.5,gz,gx+12.5,y+12.5,hw-.7,st,kit);                                             // steel casing
+  B(gx-.5,y,gz,gx+13,y+.5,hw-.7,mat(0x6b6f73),kit);                                      // base / drip tray on the floor
+  B(gx+1.5,y+2,gz-.15,gx+11,y+11.5,gz,mat(0x8e949a,{metalness:.5}),kit);                 // inside-end service plate
+  tub(gx+3,y+3.5,gz-.6,.45,1.2,0x2f7fd8);tub(gx+8,y+3.5,gz-.6,.45,1.2,0xd8402f);          // ½" cold in / hot out
+  tub(gx+10,y+1.5,gz-.6,.3,1.2,0xd4a017);                                                 // ⅜" LP inlet
+  B(gx+4.5,y+9,gz-1,gx+7.5,y+11.5,gz-.15,mat(0x222222),kit);                             // 12 V junction box (< 3 A)
+  B(gx-1.25,y-1.25,hw,gx+13.75,y+13.75,hw+.5,wh,G.right);                                 // exterior: 15 x 15 hinged access door
+  for(let k=0;k<6;k++)B(gx+1.5,y+2+k*1.6,hw+.5,gx+11,y+2.6+k*1.6,hw+.6,dkm,G.right);      //   combustion louvres
+  B(gx+5,y+12.4,hw+.5,gx+7.5,y+13.1,hw+.8,dkm,G.right);}                                  //   latch
  // IKEA SEKTION uppers, 15" deep, 20" tall, tops held 1.5" below the stowed roll-up door; open microwave cubby over the fridge;
  // over the counter 36x15x30 + 18x15x30 + 18x15x30 (rear). 
  const yc=yDeck+P.doorH-1.5,cab=mat(0xf3f1ec),door=mat(0xe4dfd5);   // yc = top of the uppers (under the door)
@@ -650,7 +664,7 @@ cable([[46.9,11,zf+3.2],[46.9,15,zf+3.2]],R10,0xf39c12,PV,'Breaker C → MPPT 3'
 }
  const plate=(x,y,side)=>B(x-1.375,y-2.25,side*(zr-.05)-.15,x+1.375,y+2.25,side*(zr-.05)+.15,mat(0xfbfbfb),el);
  const la=x0+P.bedW+55;                                                                // left-wall cabinets start (bike side)
- const outs=[[cx+40,yF+20,1],[cx+42.5,yF+44,1],[cx+50,yF+44,1],[cx-12,yF+70,1],[x0+42,yF+50,1],[x0+38,yF+67,-1],[x0+P.bedW+P.kOff+12,yF+6,1],[la+8,yF+45,-1],[la+28,yF+45,-1]];
+ const outs=[[cx+46,yF+20,1],[cx+42.5,yF+44,1],[cx+50,yF+44,1],[cx-12,yF+70,1],[x0+42,yF+50,1],[x0+38,yF+67,-1],[x0+P.bedW+P.kOff+12,yF+6,1],[la+8,yF+45,-1],[la+28,yF+45,-1]];
  // v2: bed outlet at the HEAD (right wall between the pillows, 50" up, next to the bed dimmer); TV outlet at the FOOT (left wall, 67" up); fridge outlet behind the fridge (6" up); 2 left-counter outlets between the left lowers and uppers (45" up)
  for(const[x,y,s]of outs)plate(x,y,s);                                                  // 20 A GFCI / duplex outlets
  const dimP=(x,y,sd)=>{const f=sd*(zr-.05),i=-sd;B(x-1,y-1.375,f-.15,x+1,y+1.375,f+.15,mat(0xfbfbfb),el);B(x-.45,y-.15,f+i*.15,x-.05,y+.55,f+i*.55,mat(0xf0f0f0),el);B(x+.45,y-.9,f+i*.15,x+.65,y+.9,f+i*.2,mat(0x9a9a9a),el);B(x+.38,y-.05,f+i*.15,x+.72,y+.35,f+i*.4,mat(0xf0f0f0),el);};
@@ -668,7 +682,7 @@ cable([[46.9,11,zf+3.2],[46.9,15,zf+3.2]],R10,0xf39c12,PV,'Breaker C → MPPT 3'
  W([[x0+P.bedW+29,yl,-cav],[x0+P.bedW+29,yF+83.5,-cav]],P12,.1);                              // mirror sconce
  W([[x0+P.bedW+55,yl,-cav],[x0+P.bedW+55,yDeck+P.doorH-16.8,-cav],[x0+P.bedW+55,yDeck+P.doorH-16.8,-zr+9.75]],P12,.1);   // left upper LED strip
  W([[x0+163,yl,-cav],[x0+163,yF+48,-cav]],P12,.1);                                                   // door dimmer
- W([[x0+76,yF+20,zB],[cx+7,yF+20,zB],[cx+7,yF+16,zB]],P12,.1);                                      // Girard 5 A, on from the under-bed run
+ W([[x0+76,yF+20,zB],[cx-.4,yF+20,zB],[cx-.4,yF+20,hw-17.5],[cx+6,yF+20,hw-17.5],[cx+6,yF+10.25,hw-17.5],[cx+6,yF+10.25,hw-16.5]],P12,.1);   // Girard 5 A -> the heater's 12 V junction box on its inside end
  // SOLAR: one 10 AWG PV pair per string (orange), roof -> cable-entry gland over the cab-wall corner -> left-wall cavity -> PV breakers (under the bed)
  {const yw=yTop+1.2,JP=0x777777;
   B(2.5,yTop,-46.6,8.5,yTop+2.4,-43.2,mat(0x2b2f33),el);                                          // roof cable-entry gland
@@ -679,8 +693,9 @@ cable([[46.9,11,zf+3.2],[46.9,15,zf+3.2]],R10,0xf39c12,PV,'Breaker C → MPPT 3'
  // 120 V, on from the under-bed runs
  W([[x0-1.25,yF+35,-zB],[x0-1.25,yCeil-tc-8,-zB],[x0-1.25,yCeil-tc-8,12],[x0+.5,yCeil-tc-8,12]],WH,.18);   // mini split 15 A -> head unit over the bed
  W([[x0+38,yF+35,-cav],[x0+38,yF+67,-cav]],WH,.18);                                                       // general -> TV outlet
- W([[x0+51.8,yF+12,cav],[cx+50,yF+12,cav],[cx+50,yF+44,cav]],YEL,.2);W([[cx+42.5,yF+12,cav],[cx+42.5,yF+44,cav]],YEL,.2);   // kitchen counter GFCI + 2nd receptacle
- W([[x0+51.2,yF+13.5,cav],[cx+40,yF+13.5,cav],[cx+40,yF+20,cav]],YEL,.2);                                // cooktop 20 A (outlet under the cooktop, 40″ into the counter)
+ // kitchen runs climb to 29–31″ BEFORE the counter starts, so they pass over the water-heater and LP-locker wall openings (framed headers at 13″ and 24½″)
+ W([[x0+51.8,yF+12,cav],[cx-4.5,yF+12,cav],[cx-4.5,yF+31,cav],[cx+50,yF+31,cav],[cx+50,yF+44,cav]],YEL,.2);W([[cx+42.5,yF+31,cav],[cx+42.5,yF+44,cav]],YEL,.2);   // kitchen counter GFCI + 2nd receptacle
+ W([[x0+51.2,yF+13.5,cav],[cx-10,yF+13.5,cav],[cx-10,yF+13.5,zC],[cx-10,yF+29,zC],[cx+46,yF+29,zC],[cx+46,yF+20,zC]],YEL,.2);   // cooktop 20 A (outlet under the cooktop, past the LP locker)
  W([[x0+50.6,yF+15,cav],[cx-12,yF+15,cav],[cx-12,yF+70,cav]],YEL,.2);                                     // microwave 20 A
  W([[x0+52.4,yF+10.5,cav],[x0+94,yF+10.5,cav],[x0+94,yF+10.5,zC],[x0+94,yF+36,zC],[x0+96,yF+36,zC],[x0+96,yF+10.5,zC],[x0+96,yF+10.5,cav],[x0+P.bedW+P.kOff+12,yF+10.5,cav],[x0+P.bedW+P.kOff+12,yF+6,cav]],WH,.18); // general: desk GFCI (fridge on its LINE side) -> fridge
  W([[x0+52.4,yF+10.5,cav],[x0+52.4,yF+10.5,zB],[x0+42,yF+10.5,zB],[x0+42,yF+50,zB]],WH,.18);             // general -> bed-head outlet
@@ -699,23 +714,41 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
  for(const[a,b,c]of[[x0+1,y+14.5,34.3],[x0+4,y+10,42]])B(a-.7,b-.7,c-.7,a+.7,b+.7,c+.7,mat(0xc33b2b),plb);   // ball valves either side of the housing
  // cold 3/4": pump -> filter housing -> into right-wall cavity -> along to sink base
  pipe([[x0+2,y+2.3,32],[x0+1,y+2.3,32],[x0+1,y+14.5,32],[x0+1,y+14.5,37]],CW,.45);
- pipe([[x0+4,y+14.5,40.8],[x0+4,y+14.5,42],[x0+4,y+3.5,42],[x0+4,y+3.5,cw],[cx+18,y+3.5,cw],[cx+18,y+18,cw],[cx+18,y+18,zr-2],[cx+18,y+33,zr-2]],CW,.45);
- pipe([[cx+3,y+3.5,cw],[cx+3,y+3.5,zr-1]],CW);
+ pipe([[x0+4,y+14.5,40.8],[x0+4,y+14.5,42],[x0+4,y+3.5,42],[x0+4,y+3.5,cw],[cx-1,y+3.5,cw],[cx-1,y+18,cw],[cx+18,y+18,cw],[cx+18,y+18,zr-2],[cx+18,y+33,zr-2]],CW,.45);   // up and over the heater opening
+ pipe([[cx-1,y+3.5,cw],[cx-.5,y+3.5,cw],[cx-.5,y+3.5,hw-17],[cx+4,y+3.5,hw-17],[cx+4,y+3.5,hw-16.1]],CW);   // cold -> Girard inlet (inside end)
  // Waterdrop 10UA drinking-water filter (3.6 x 3.85 x 12.3) in the sink base, front-left, on the cold line to the faucet
  B(cx+3,y+4,zr-23,cx+6.85,y+16.3,zr-19.4,mat(0xf2f2f2),plb);
- pipe([[cx+18,y+14,zr-2],[cx+18,y+14,zr-21],[cx+6.85,y+14,zr-21]],CW,.25);         // cold -> filter in (filtered out -> faucet cold)
+ pipe([[cx+18,y+18,zr-2],[cx+18,y+18,zr-21],[cx+5,y+18,zr-21],[cx+5,y+16.3,zr-21]],CW,.25);         // cold -> filter in (filtered out -> faucet cold)
  // Propane: 20 lb DOT cylinder (≈ 12.25 dia x 18 tall, upright) in a SEALED locker in the sink base, right of the sink drain, under the cooktop.
  // Vapour-tight to the cabin (welded/riveted aluminium, all seams sealed), opened only from OUTSIDE through a gasketed door in the right wall,
  // with a low vent through the locker floor to outside (propane is heavier than air). Two-stage regulator in the locker; ⅜" line through a
  // sealed bulkhead fitting -> along the toe kick -> Girard. LP/CO detector low in the cabin.
  {const lx=cx+26,lw=14.5,ld=15.5,lh=24;
-  B(lx,y,zr-ld,lx+lw,y+lh,zr,mat(0xb8bec4,{metalness:.6,transparent:true,opacity:.4}),plb);                 // sealed aluminium locker
-  const c=new THREE.Mesh(new THREE.CylinderGeometry(6.1,6.1,18,24),mat(0xf2f2f2));c.position.set(lx+lw/2,y+9.6,zr-ld/2);plb.add(c);
-  B(lx+lw/2-1.5,y+18.6,zr-ld/2-1.5,lx+lw/2+1.5,y+20.4,zr-ld/2+1.5,mat(0x8a8f96,{metalness:.7}),plb);           // valve
-  B(lx+2,y+19,zr-4,lx+5,y+22,zr-1,mat(0x8a8f96,{metalness:.7}),plb);                                          // two-stage regulator
-  B(lx+.5,y+.75,hw,lx+lw-.5,y+lh-.5,hw+.3,mat(0x30353a),G.right);                                                  // exterior access door (gasketed)
-  B(lx+3,y-2.25,zr-6,lx+8,y,zr-3,mat(0x30353a),plb);                                                          // floor vent to outside
-  pipe([[lx+3.5,y+20.5,zr-2.5],[lx-.5,y+20.5,zr-2.5],[lx-.5,y+1.5,zr-2.5],[cx+15,y+1.5,zr-2.5],[cx+15,y+6,zr-2.5],[cx+13.5,y+6,zr-2.5]],0xd4a017,.25);   // ⅜" LP line -> Girard
+  // welded 0.063 aluminium locker, 14.5 W x 24 H, 15.5" into the sink base and on through the framed wall opening to the skin: vapour-tight
+  // to the cabin, the gasketed exterior door is its only opening (shell drawn see-through so the cylinder shows)
+  const al=mat(0xc3c8cd,{metalness:.6,roughness:.35,transparent:true,opacity:.3,depthWrite:false}),alF=mat(0xaeb4ba,{metalness:.7,roughness:.35}),zb=zr-ld,ze=hw-.7,e=.25;
+  B(lx+.05,y+.05,zb+.05,lx+lw-.05,y+lh-.05,ze-.05,al,plb);
+  for(const[a0,a1]of[[lx,lx+e],[lx+lw-e,lx+lw]])for(const[b0,b1]of[[y,y+e],[y+lh-e,y+lh]])B(a0,b0,zb,a1,b1,ze,alF,plb);           // edge angles, front-back
+  for(const[c0,c1]of[[zb,zb+e],[ze-e,ze]]){for(const[b0,b1]of[[y,y+e],[y+lh-e,y+lh]])B(lx+e,b0,c0,lx+lw-e,b1,c1,alF,plb);       // edge angles, across
+   for(const[a0,a1]of[[lx,lx+e],[lx+lw-e,lx+lw]])B(a0,y+e,c0,a1,y+lh-e,c1,alF,plb);}                                              // edge angles, up
+  // 20 lb DOT cylinder: 12.2" dia, ≈ 18" tall, foot ring, dome, protective collar, OPD valve
+  const tx=lx+lw/2,tz=zr-ld/2,wt=mat(0xf2f2f2,{roughness:.45}),cyl=(r0,r1,h,yy,m,open=false)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(r0,r1,h,28,1,open),m);c.position.set(tx,yy,tz);plb.add(c);return c};
+  cyl(5.6,5.6,1.2,y+.6,wt,true).material.side=THREE.DoubleSide;                             // foot ring
+  cyl(6.1,6.1,11.8,y+7.1,wt);                                                                // body
+  {const d=new THREE.Mesh(new THREE.SphereGeometry(6.1,28,12,0,Math.PI*2,0,Math.PI/2),wt);d.scale.y=.42;d.position.set(tx,y+13,tz);plb.add(d);}   // top dome
+  cyl(3.7,3.7,3.4,y+16.3,wt,true).material.side=THREE.DoubleSide;                            // collar (handles)
+  cyl(6.2,6.2,1,y+9,mat(0x30353a));                                                          // hold-down strap
+  cyl(.7,.7,2.2,y+16.2,mat(0xc9a23a,{metalness:.8,roughness:.3}));                          // OPD valve body (brass)
+  cyl(1.2,1.2,.4,y+17.5,mat(0x2b5fa8));                                                      // handwheel
+  B(lx+2,y+19,zr-4,lx+5,y+22,zr-1,mat(0x8a8f96,{metalness:.7}),plb);                         // two-stage regulator
+  {const d=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.4,.9,20),mat(0x8a8f96,{metalness:.7}));d.rotation.x=Math.PI/2;d.position.set(lx+3.5,y+20.5,zr-4.4);plb.add(d);}   // regulator dome
+  pipe([[tx+.7,y+16.6,tz],[tx+2.6,y+16.6,tz],[tx+2.6,y+20.5,tz],[tx+2.6,y+20.5,zr-2.5],[lx+5,y+20.5,zr-2.5]],0x3a3a3a,.22);   // pigtail hose valve -> regulator
+  B(lx-.6,y+19.9,zr-3.1,lx,y+21.1,zr-1.9,mat(0xc9a23a,{metalness:.8}),plb);                  // sealed bulkhead fitting through the locker side
+  B(lx+.4,y+.9,hw,lx+lw-.4,y+lh-.4,hw+.45,mat(0xd9dcdf,{metalness:.55,roughness:.4}),G.right);     // exterior: gasketed, keyed aluminium door
+  B(lx+lw/2-1,y+lh-3.5,hw+.45,lx+lw/2+1,y+lh-2.2,hw+.75,mat(0x30353a),G.right);                  //   latch
+  for(let k=0;k<3;k++)B(lx+2,y+2+k*1.2,hw+.45,lx+lw-2,y+2.5+k*1.2,hw+.55,mat(0x30353a),G.right); //   low vent louvres
+  B(lx+3,y-2.25,zr-6,lx+8,y,zr-3,mat(0x30353a),plb);                                          // floor vent to outside
+  pipe([[lx-.6,y+20.5,zr-2.5],[lx-1.2,y+20.5,zr-2.5],[lx-1.2,y+1.5,zr-2.5],[cx+15,y+1.5,zr-2.5],[cx+15,y+1.5,hw-17],[cx+11,y+1.5,hw-17],[cx+11,y+1.5,hw-16.1]],0xd4a017,.25);   // ⅜" LP line -> Girard
  }                                      // cold -> Girard inlet (sink base)
  // v2 wet bath (left) supplies: ½" cold + hot drop out of the right-wall cavity behind the fridge, cross the box INSIDE the floor (in the 1½"
  //   XPS between two sleepers, ≈ 138–140" from the box front), come up into the left-wall cavity and run forward LOW (5–6½" up, under the
@@ -725,7 +758,7 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
  {const zl=-zr,wa=x0+P.bedW+1,lc=-cw,yx=y-1.5,xc=cx-5,xh=cx-3,G2=P.sillGap/2,gE=Math.min(x0+P.bedW-4,P.axleX-74.3)+47.5,DK=0x3a3d40;
   pipe([[xc,y+3.5,cw],[xc,yx,cw],[xc,yx,lc],[xc,y+5,lc],[wa+8,y+5,lc],[wa+8,y+8,lc],[wa+8,y+8,zl+1]],CW,.3);                  // cold: floor crossing -> left wall -> toilet stop (8" up)
   pipe([[wa+42,y+5,lc],[wa+42,y+49,lc],[wa+42,y+49,zl+.5]],CW,.3);                                                            // cold riser -> shower valve
-  pipe([[cx+11,y+6,hwz],[xh,y+6,hwz],[xh,yx,hwz],[xh,yx,lc+.6],[xh,y+6.5,lc+.6],[wa+43,y+6.5,lc+.6],[wa+43,y+50,lc+.6],[wa+43,y+50,zl+.5]],HW,.3); // hot: Girard -> floor crossing -> shower valve
+  pipe([[cx+14.4,y+3.5,hwz],[cx+14.4,y+16.5,hwz],[xh,y+16.5,hwz],[xh,yx,hwz],[xh,yx,lc+.6],[xh,y+6.5,lc+.6],[wa+43,y+6.5,lc+.6],[wa+43,y+50,lc+.6],[wa+43,y+50,zl+.5]],HW,.3); // hot: Girard -> floor crossing -> shower valve
   pipe([[wa+42,y+49,zl+.5],[wa+42,TRK[1]+.5,zl+.5],[wa+42,TRK[1]+.5,zl+16],[wa+37,TRK[1]+.5,zl+16],[wa+37,TRK[1]-3.25,zl+16]],HW,.35);                 // valve -> above the dropped ceiling -> rain head
   // shower: pan drain -> tailpiece through the floor -> 1½" P-trap hung below the deck (outboard of the left sill, behind the black tank)
   //   -> across the box between two crossmembers, over both long-sills -> down outboard of the right sill -> forward under the crossmembers
@@ -746,7 +779,7 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
    B(vx-1.3,1.2,vz-1.3,vx+1.3,2.6,vz+1.3,mat(0x2a2a2a),plb);}                                                                 // screened vent cap, opening down
  }
  // hot 1/2": Girard outlet -> cavity -> shower valve + sink
- pipe([[cx+11,y+6,zr-1],[cx+11,y+6,hwz],[cx+21.5,y+6,hwz],[cx+21.5,y+18,hwz],[cx+21.5,y+18,zr-2],[cx+21.5,y+33,zr-2]],HW);
+ pipe([[cx+9,y+3.5,hw-16.1],[cx+9,y+3.5,hw-17],[cx+14.4,y+3.5,hw-17],[cx+14.4,y+3.5,hwz],[cx+21.5,y+3.5,hwz],[cx+21.5,y+18,hwz],[cx+21.5,y+18,zr-2],[cx+21.5,y+33,zr-2]],HW);
  // kitchen sink -> trap + AAV -> floor (under the fridge plinth) -> wye into the shower drain -> grey tank
  pipe([[cx+20,y+30,zr-11.5],[cx+20,y+22,zr-11.5],[cx+20,y+22,zr-20],[cx+20,y+2.1,zr-20],[sx+39,y+2.1,zr-20],[sx+39,4.6,zr-20],[sx+39,4.6,P.sillGap/2+4]],DR,.95); // sink: forward along the base toe-kick, under the fridge plinth, down through the floor between two crossmembers and a wye into the shower line to the grey tank (≥ ¼"/ft)
  B(cx+22.5,y+24,zr-6.5,cx+25.5,y+29,zr-3.5,mat(0x2a2a2a),plb);                      // Oatey Sure-Vent AAV
