@@ -336,10 +336,10 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
  {const zl=-zr,wa=x0+P.bedW+1,wl=52,wd=34,yt=Math.min(yF+finH,TRK[1]-.5),   // dropped ceiling: the rear of the room is under the stowed roll-up door
   pine=mat(0xd9b27a,{roughness:.7}),frp=mat(0xf2f2ee,{roughness:.35}),
    wh=mat(0xf7f7f5,{roughness:.25}),chr=mat(0xc9ced3,{metalness:.9,roughness:.2}),p0=wa+2,p1=wa+50,dz=zl+wd-2;
-  B(wa,y,zl,wa+2,yt,zl+wd,pine,shw);                                          // bed-side wall
-  B(wa+50,y,zl,wa+52,yt,zl+wd,pine,shw);                                      // rear wall (left cabinet side)
-  B(wa+2,y,dz,wa+14,yt,dz+2,pine,shw);B(wa+38,y,dz,wa+50,yt,dz+2,pine,shw);    // aisle wall either side of the door
-  B(wa+14,y+75,dz,wa+38,yt,dz+2,pine,shw);                                    // header over the 24 x 75 door
+  B(wa,y,zl,wa+2,yt,zl+wd,plank(false,wd/4,1),shw);                                          // bed-side wall
+  B(wa+50,y,zl,wa+52,yt,zl+wd,plank(false,wd/4,1),shw);                                      // rear wall (left cabinet side)
+  B(wa+2,y,dz,wa+14,yt,dz+2,plank(false,3,1),shw);B(wa+38,y,dz,wa+50,yt,dz+2,plank(false,3,1),shw);    // aisle wall either side of the door
+  B(wa+14,y+75,dz,wa+38,yt,dz+2,plank(false,6,.15),shw);                                    // header over the 24 x 75 door
   B(wa+14.5,y+.5,dz+.4,wa+18,y+75,dz+1.6,mat(0xe9e3d6),shw);                  // folding door, stacked open at the toilet side
   B(p0,y,zl,p1,y+4,dz,wh,shw);                                                 // 48 x 32 pan (4" tall)
   for(const[a,b,c,d]of[[p0,zl,p1,zl+.15],[p0,zl,p0+.15,dz],[p1-.15,zl,p1,dz],[p0,dz-.15,wa+14,dz],[wa+38,dz-.15,p1,dz]])B(a,y+4,b,c,yt,d,frp,shw); // FRP walls
@@ -878,14 +878,14 @@ L(`Swing doors ${fi(P.doorW)} × ${fi(P.doorH)}`,P.extL+8,yDeck+P.doorH+8,0);
 
 // ---- Toggles ----
 const T=[['roof','Roof',false],['left','Left wall',false],['right','Right wall',false],['front','Front wall',false],
- ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Wet bath',true],['kit','Kitchen',true],['bath','Drawer stack',true],['tout','Drawers out',false],['ns','Drawer out',false],['sdo','Crawl door open',false],['chas','Chassis (approx.)',true],['bike','Gold Wing',false],['doors','Doors',true],['top','Solar',true],['ms','Mini split',true],['bc','Bed curtain',true],['bcc','Curtain closed',false],['elec','Electrical',true],['plb','Plumbing',true],['ins','Insulation',true],['seal','Seals',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
+ ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Wet bath',true],['kit','Kitchen',true],['bath','Drawer stack',true],['tout','Drawers out',false],['ns','Drawer out',false],['sdo','Crawl door open',false],['chas','Chassis (approx.)',true],['bike','Gold Wing',false],['doors','Doors',true],['top','Solar',true],['ms','Mini split',true],['bc','Bed curtain',true],['bcc','Curtain closed',false],['elec','Electrical',true],['plb','Plumbing',true],['fin','Paneling (walls + ceiling)',false],['ins','Insulation + studs',false],['flr','Floor layers',true],['seal','Seals',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
  for(const k of['roof','left','right','front','struct','grid','lbl','bed','drw','sys','shw','kit','bath','bike','chas','ms','bc','top','elec','plb'])if(G[k])G[k].visible=s[k];
  G.bcC.visible=s.bcc;G.bcO.visible=!s.bcc;
  G.ns.position.x=s.ns?20:0;G.sd.rotation.y=s.sdo?-Math.PI/2:0;G.bath.position.z=s.tout?-20:0;
  G.doorO.visible=s.open&&s.doors;G.doorC.visible=!s.open&&s.doors;   // roll-up door + its ceiling tracks
  lr.domElement.style.display=s.lbl?'':'none';   // CSS2D labels ignore parent visibility
- for(const p of parts)p.m.visible=(!p.side||s[p.side])&&(!p.kind||s[p.kind]);};
+ for(const p of parts)p.m.visible=p.kind==='doors'?(s[p.side]&&s.doors):p.kind==='seal'?s.seal:p.side?s[p.kind]:s.flr;};
 document.getElementById('tg').innerHTML=T.map(([k,l,v])=>`<label><input type="checkbox" id="t-${k}" ${v?'checked':''}>${l}</label>`).join('');
 document.getElementById('tg').addEventListener('change',apply);apply();
 
