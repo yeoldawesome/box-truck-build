@@ -32,8 +32,8 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 </head>
 <body>
 <header>
- <h1>Parts budget — 18 ft v2 (main)</h1>
- <div class="act"><a class="btn pri" id="bBack" href="index.html">← Back to 3D model</a><a class="btn" id="bNotes" href="details.html">v2 notes</a><a class="btn" id="bBuild" href="details.html?doc=build2">v2 build plan</a><a class="btn" id="bBay" href="bay2.html">Under-bed systems</a><a class="btn" id="dl" href="#" download="Box Truck Budget.csv">Download CSV</a></div>
+ <h1>Parts budget — 18 ft box truck</h1>
+ <div class="act"><a class="btn pri" href="index.html">← Back to 3D model</a><a class="btn" href="details.html?doc=design">Design notes</a><a class="btn" href="details.html?doc=build">Build plan</a><a class="btn" href="bay.html">Under-bed systems</a><a class="btn" id="dl" href="#" download="Box Truck Budget.csv">Download CSV</a></div>
 </header>
 <main>
  <div class="sum" id="sum"></div>
@@ -42,13 +42,9 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
  <p class="mut" id="foot"></p>
 </main>
 <script>
-const VV=new URLSearchParams(location.search).get('v'),V16=VV==='16',V1=VV==='1',V2=!V16&&!V1;   // v2 is the default
-const FN=V16?'Box%20Truck%20Budget%2016ft.csv':V1?'Box%20Truck%20Budget.csv':'Box%20Truck%20Budget%20v2.csv';
-{const S=(id,h,t)=>{const e=document.getElementById(id);if(e){e.href=h;e.textContent=t}};
- document.title=(V16?'16 ft':V1?'18 ft v1':'18 ft v2')+' Box Truck — Budget';
- if(V1){document.querySelector('h1').textContent='Parts budget — 18 ft v1 (bike layout)';S('bBack','v1.html','← v1 3D model');S('bNotes','details.html?doc=readme','Project overview');S('bBuild','details.html?doc=build','v1 build instructions');S('bBay','bay.html','Under-bed systems');}
- if(V16){document.querySelector('h1').textContent='Parts budget — 16 ft version';S('bBack','v16.html','← 16 ft 3D model');S('bNotes','details.html?doc=v16','16 ft notes');S('bBuild','details.html?doc=build','Build instructions (v1 base)');S('bBay','bay16.html','Under-bed systems');}}
-const SRC=[V16?'budget16.csv':V1?'budget.csv':'budgetv2.csv','docs/'+FN,'../docs/'+FN,'https://raw.githubusercontent.com/yeoldawesome/box-truck-build/main/docs/'+FN],
+const FN='Box%20Truck%20Budget.csv';
+document.title='Box Truck — Budget';
+const SRC=['budget.csv','docs/'+FN,'../docs/'+FN,'https://raw.githubusercontent.com/yeoldawesome/box-truck-build/main/docs/'+FN],
  GH='https://github.com/yeoldawesome/box-truck-build/blob/main/docs/'+FN;
 const parse=t=>{const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}

@@ -27,26 +27,25 @@ pre{overflow:auto;background:var(--pan);border:1px solid var(--line);border-radi
 </head>
 <body>
 <header>
- <b id="ttl">18 ft v2 — notes</b>
- <div class="act"><a class="btn pri" id="bBack" href="index.html">← 3D model</a><a class="btn" id="other" href="details.html?doc=build2">v2 build plan</a><a class="btn" id="bBud" href="budget.html">Budget</a><a class="btn" id="bBay" href="bay2.html">Under-bed systems</a><a class="btn" id="bX" href="details.html?doc=readme">Project overview</a></div>
+ <b id="ttl">Design notes</b>
+ <div class="act"><a class="btn pri" href="index.html">← 3D model</a><a class="btn" id="other" href="details.html?doc=build">Build plan</a><a class="btn" href="budget.html">Budget</a><a class="btn" href="bay.html">Under-bed systems</a><a class="btn" id="bX" href="details.html?doc=readme">Project overview</a></div>
 </header>
 <main id="doc"><p class="mut">Loading…</p></main>
 <script type="module">
 import {marked} from 'https://cdn.jsdelivr.net/npm/marked@12.0.2/+esm';
-const DOC=new URLSearchParams(location.search).get('doc')||'v2',build=DOC==='build',v16=DOC==='v16',b2=DOC==='build2',rd=DOC==='readme',pk=DOC==='parking',
- F=build?'BUILD.md':v16?'V16.md':b2?'BUILD_V2.md':rd?'README.md':pk?'PARKING.md':'V2.md';
+const DOC=new URLSearchParams(location.search).get('doc')||'design',build=DOC==='build'||DOC==='build2',rd=DOC==='readme',pk=DOC==='parking',
+ F=build?'BUILD.md':rd?'README.md':pk?'PARKING.md':'DESIGN.md';
 {const S=(id,h,t)=>{const e=document.getElementById(id);if(e){e.href=h;e.textContent=t}},T=t=>{document.title=t;document.getElementById('ttl').textContent=t};
- if(pk){T('Parking plan — where the box truck sleeps');S('other','details.html','v2 notes');}
- if(b2){T('18 ft v2 — build plan & cut list');S('other','details.html','v2 notes');}
- if(rd){T('Box truck conversion — project overview');S('other','details.html?doc=build2','v2 build plan');S('bX','v1.html','v1 (bike layout)');}
- if(build){T('18 ft v1 — build instructions & cut list');S('bBack','v1.html','← v1 3D model');S('other','details.html?doc=readme','Project overview');S('bBud','budget.html?v=1','v1 budget');S('bBay','bay.html','Under-bed systems');S('bX','schematic.html','Wiring schematic');}
- if(v16){T('16 ft version — what changes');S('bBack','v16.html','← 16 ft 3D model');S('other','details.html?doc=build','Build instructions (v1 base)');S('bBud','budget.html?v=16','16 ft budget');S('bBay','bay16.html','Under-bed systems');}}
+ if(pk){T('Parking plan — where the box truck sleeps');S('other','details.html?doc=design','Design notes');}
+ if(build){T('Build plan & cut list');S('other','details.html?doc=design','Design notes');}
+ if(rd){T('Box truck conversion — project overview');}
+ if(!build&&!rd&&!pk)T('Design notes');}
 const SRC=[F,'../'+F,'https://raw.githubusercontent.com/yeoldawesome/box-truck-build/main/'+F];
 const el=document.getElementById('doc');
 for(const u of SRC){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;
  el.innerHTML=marked.parse(await r.text());
  for(const a of el.querySelectorAll('a[href]')){const h=a.getAttribute('href');           // repo-relative links -> GitHub
-  const MD={'README.md':'details.html?doc=readme','BUILD.md':'details.html?doc=build','V2.md':'details.html','BUILD_V2.md':'details.html?doc=build2','V16.md':'details.html?doc=v16','PARKING.md':'details.html?doc=parking'};
+  const MD={'README.md':'details.html?doc=readme','BUILD.md':'details.html?doc=build','DESIGN.md':'details.html?doc=design','PARKING.md':'details.html?doc=parking','bay.html':'bay.html','schematic.html':'schematic.html','budget.html':'budget.html','index.html':'index.html'};
   if(MD[h]){a.href=MD[h];continue}
   if(!/^(https?:|#|mailto:)/.test(h)&&!/\.(html|csv)$/i.test(h.split(/[#?]/)[0]))a.href='https://github.com/yeoldawesome/box-truck-build/blob/main/'+h.replace(/^\.\//,'');}
  break}catch(e){}}

@@ -61,17 +61,16 @@ body.nopan #show{display:inline-flex;align-items:center}
  <button id="show" type="button" aria-label="Show menu">☰ Menu</button>
  <aside id="pan">
   <button id="hide" type="button" aria-label="Hide menu" title="Hide menu">✕</button>
-  <h1>18 ft box — v2 (wet bath, no bike)</h1>
-  <p class="sub">Same parts as v1, re-organised: king bed up front, wet bath with a plumbed toilet, full kitchen, open floor where the pantry was, no bike. Drag to orbit, pinch to zoom. <a href="v1.html" style="color:inherit">v1 (bike layout) →</a></p>
+  <h1>18 ft box truck tiny home</h1>
+  <p class="sub">King bed up front, wet bath with a plumbed toilet, full kitchen, desk and side bench. Drag to orbit, pinch to zoom.</p>
   <details id="specD"><summary>Dimensions &amp; specs</summary><table id="spec"></table></details>
   <div class="tg" id="tg"></div>
   <div class="btns">
    <button data-v="iso">Iso</button><button data-v="rear">Rear</button><button data-v="top">Plan</button><button data-v="side">Side</button>
   </div>
-  <div class="btns"><a class="blink" id="docLink" href="details.html?doc=v2">v2 notes →</a><a class="blink" href="details.html?doc=parking">Parking plan →</a><a class="blink" href="schematic2.html">Wiring schematic →</a><a class="blink" id="bldLink" href="details.html?doc=build2">v2 build plan →</a><a class="blink" id="budLink" href="budget.html?v=2">v2 budget →</a><a class="blink" id="bayLink" href="bay2.html">Under-bed systems →</a><a class="blink" id="schLink" href="schematic.html">Wiring schematic →</a><a class="blink" id="v16Link" href="v1.html">v1 (bike layout) →</a></div>
-  <script>if(/\/viewer\/(index\.html)?$/.test(location.pathname)){document.getElementById('docLink').href='../details.html';document.getElementById('budLink').href='../budget.html';document.getElementById('bayLink').href='../bay.html';document.getElementById('schLink').href='../schematic.html';document.getElementById('bldLink').href='../details.html?doc=build';document.getElementById('v16Link').href='../v16.html';document.getElementById('v2Link').href='../v2.html'}</script>
+  <div class="btns"><a class="blink" href="details.html?doc=design">Design notes →</a><a class="blink" href="details.html?doc=build">Build plan →</a><a class="blink" href="budget.html">Budget →</a><a class="blink" href="bay.html">Under-bed systems →</a><a class="blink" href="schematic.html">Wiring schematic →</a><a class="blink" href="details.html?doc=parking">Parking plan →</a></div>
   <details><summary>Assumptions</summary>
-   <p class="note">International built the 4200 chassis only; the box is aftermarket (Morgan, Supreme, etc.). This uses Morgan Gold Star GVSD97 published dims: 18′ 5⅝″ outside length, 17′ 11½″ inside, 96″ wide (92⅜″ inside), 97⅛″ inside height, 88″ × 91¼″ roll-up opening. Conversion: 2×3 stud walls @16″ with 2½″ polyiso, 2×2 ceiling joists with 1½″ polyiso, 1×3 sleeper floor with ¾″ polyiso + ½″ ply, 5/16″ knotty-pine T&G on walls and ceiling. Same body also came 85″/91″/103″ tall — check the body maker's plate on the front wall or door frame. 3″ crossmembers @ 12″ o.c. on longsills spaced for the 34″ chassis frame. Edit <code>P</code> in the script (and <code>cad/box.scad</code>) to match your actual box once measured.</p>
+   <p class="note">International built the 4200 chassis only; the box is aftermarket (Morgan, Supreme, etc.). This uses Morgan Gold Star GVSD97 published dims: 18′ 5⅝″ outside length, 17′ 11½″ inside, 96″ wide (92⅜″ inside), 97⅛″ inside height, 88″ × 91¼″ roll-up opening. Conversion: 2×3 stud walls @16″ with R-13 batts, 2×2 ceiling joists with 1½″ foam, 2×4 sleepers on flat with 1½″ XPS + 23/32″ subfloor, 4×8 rustic-pine panels on the walls and white-oak fluted panels on the ceiling. Same body also came 85″/91″/103″ tall — check the body maker's plate on the front wall or door frame. 3″ crossmembers @ 12″ o.c. on longsills spaced for the 34″ chassis frame. Edit <code>P</code> in the script (and <code>cad/box.scad</code>) to match your actual box once measured.</p>
   </details>
  </aside>
 </div>
@@ -150,12 +149,13 @@ const rows=[
  ['A/C','Pioneer Quantum Ultra 9,000 BTU 23 SEER2 115 V mini split heat pump'],
  ['Toilet','Dometic 310 gravity flush on the wet-bath pan, straight down into a 40 gal black tank'],
  ['Holding tanks','Grey 30 gal outboard right (sinks + shower), black 40 gal outboard left under the toilet — both ahead of the rear duals, one 3″ dump each'],
- ['120 V circuits','Main 30 A · counter GFCI 20 · cooktop 20 · microwave 20 · left counter GFCI 20 · mini split 15 · general 15 (bed, TV, fridge)'],
+ ['120 V circuits','Main 30 A · counter GFCI 20 · cooktop 20 · microwave 20 · left counter GFCI 20 · mini split 15 · general 15 (bed head, TV, desk GFCI, fridge)'],
  ['Cooktop','True Induction TI-2BN, 2-burner 120 V'],
  ['Counter','72″ IKEA KARLBY: sink, 2-burner induction, 3-drawer stack in the last bay'],
  ['Lighting','8 × 12 V dimmable LED pods (Dream Lighting 2.75″ warm white): 4 bed, 1 aisle, 2 over the side bench (ceiling, above the stowed door); mirror sconce, fan light, 2 LED strips; 2 wall dimmers — RecPro on/off toggle + side slide dimmer (bed, door)'],
  ['DC fuses','Fridge, pump, water heater, lights each on own fuse'],
- ['120 V outlets','9 (2 at kitchen counter, cooktop, microwave, bed, TV, fridge, 2 over the side bench — GFCI on both counters)'],
+ ['120 V outlets','10 (2 at the kitchen counter, cooktop, microwave, bed head, TV, fridge, desk GFCI, 2 at the left counter — GFCI on both counters + desk)'],
+ ['Weight (est.)','≈ 4,000–5,000 lb of conversion; ≈ 16,500–18,000 lb on the road (≈ 19,000 with every tank full). Front axle carries the bed, tank + batteries: weigh per axle at a CAT scale'],
  ['Heat','Mini split heat pump only (low-ambient model)'],
  ['Bed curtain','Insulated curtain closes the bed nook (~195 cu ft) so the mini split cools just the bed at night'],
  ['Rear door','Roll-up, 88″ × 91¼″ opening (stows under the ceiling)'],
@@ -282,7 +282,7 @@ for(const s of[-1,1]){const side=s<0?'left':'right',zo=s*zi,zs=s*(zi-P.stud),zp=
  for(const q of C([xF+tw,-z,xRear,z]))A('roof','ins',q[0],y0+.02,q[1],q[2],yCeil-.1,q[3],M.foam);
  for(let x=xF+tw;x<xRear-P.joistW;x+=P.OC)for(const q of C([x,-z,x+P.joistW,z]))A('roof','ins',q[0],y0,q[1],q[2],yCeil,q[3],M.fur);
  A('roof','ins',xRear-P.joistW,y0,-z,xRear,yCeil,z,M.fur);
- for(const q of C([xF+tw,-z,xRear,z]))A('roof','fin',q[0],yCeil-tc,q[1],q[2],y0,q[3],flute(1,(q[3]-q[1])/1.2));}   // v2: white-oak fluted 4x8 panels, flutes lengthwise
+ for(const q of C([xF+tw,-z,xRear,z]))A('roof','fin',q[0],yCeil-tc,q[1],q[2],y0,q[3],flute(1,(q[3]-q[1])/1.2));}   // white-oak fluted 4x8 panels, flutes lengthwise
 
 // ---- King bed platform at cab end ----
 const bed=G.bed=grp('bed');
@@ -323,13 +323,13 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
  B(gx,-2,P.sillGap/2+3,gx+47.5,6,P.sillGap/2+27.5,mat(0x8a8f94),sys);
   // dump: 1-1/2" valve at the tank's rear corner -> 3" bayonet at the curb side, just ahead of the rear wheels
   const m=mat(0x6b6f73);B(gx+44,-1.5,P.sillGap/2+27.5,gx+47,1.5,hw-2,m,sys);B(gx+43.5,-2,hw-5,gx+47.5,2,hw-3.5,mat(0x222222),sys);}
- // ---- v2 right side (77–113"): OPEN FLOOR (no pantry). One IKEA SEKTION 36x15x20 upper on the wall, top 1-1/2" under the stowed
+ // ---- right side (77–113"): OPEN FLOOR (no pantry). One IKEA SEKTION 36x15x20 upper on the wall, top 1-1/2" under the stowed
  //      roll-up door line like the kitchen uppers, so the floor below stays clear.
  {const px=x0+P.bedW+1,yc=yDeck+P.doorH-1.5,cab=mat(0xf3f1ec),door=mat(0xe4dfd5),hnd=mat(0x2b2b2b,{metalness:.6});
   B(px,yc-20,zr-15,px+36,yc,zr,cab,shw);
   for(const d of[0,18])B(px+d+.1,yc-19.9,zr-15.75,px+d+17.9,yc-.1,zr-15,door,shw);
   for(const d of[15.5,19.5])B(px+d,yc-19,zr-16.5,px+d+1,yc-15,zr-15.75,hnd,shw);}
- // ---- v2 left side: WET BATH 52 x 34 outside (48 x 32 Getpro G-SB4832R acrylic pan, right/rear drain), bed-side wall at the bed front,
+ // ---- left side: WET BATH 52 x 34 outside (48 x 32 Getpro G-SB4832R acrylic pan, right/rear drain), bed-side wall at the bed front,
  //      2x2 + pine walls outside, white FRP floor-to-ceiling inside + on the ceiling; 24" folding door centred on the aisle wall.
  //      Dometic 310 at the FRONT end (over the black tank), 14 x 48 mirror on the outside wall (no sink: use the kitchen's), shower at the REAR end
  //      (pan drain end), rain head on a ceiling drop, valve on the outside wall, MaxxFan Dome Plus exhaust in the ceiling.
@@ -400,15 +400,15 @@ const kit=G.kit=grp('kit');
  // Danby DDMW007501G1 0.7 cu ft 700 W microwave (18 W x 12.5 D x 10.5 H) on the cubby shelf
  B(cx-21.6,y+63.75,zr-13.5,cx-3.6,y+74.25,zr-1,mat(0x2d3135,{metalness:.5,roughness:.4}),kit);
 }
-// ---- v2: the last 18" bay of the counter is a 3-drawer stack (Knape & Vogt KV8400 22" slides) — the toilet moved to the wet bath
+// ---- the last 18" bay of the counter is a 3-drawer stack (Knape & Vogt KV8400 22" slides) — the toilet moved to the wet bath
 const bath=G.bath=grp('bath');
 {const zr=zi-tw,y=yF,cd=25.625,a=CX+P.ctrL-18.75,b=CX+P.ctrL-.75,z0=zr-cd+1,fr=mat(0xe4dfd5),hnd=mat(0x2b2b2b,{metalness:.6});
  for(const[y0,y1]of[[4,13.5],[13.7,23.5],[23.7,34]]){B(a,y+y0,z0-.75,b,y+y1,z0,fr,bath);B((a+b)/2-3,y+y1-3,z0-1.6,(a+b)/2+3,y+y1-2.2,z0-.75,hnd,bath);}
 }
-// (v2: no bike, no rear bench — the rear floor inside the roll-up door is left open)
+// (no bike, no rear bench — the rear floor inside the roll-up door is left open)
 const bike=G.bike=grp('bike');
 
-// ---- v2 SIDE SEATING on the left wall, 129–167" (where v1/v2 had the 36" lower cabinet): storage bench 38 L x 20 D, seat 18" high,
+// ---- SIDE SEATING on the left wall, 129–167" (where v1/v2 had the 36" lower cabinet): storage bench 38 L x 20 D, seat 18" high,
 //      3/4 ply box with a piano-hinged lift-up lid, 4" foam seat + 4" back cushion against the wall; a 16 x 30 table hooks onto a cleat on
 //      the bench front and stands on one folding leg (stows for travel). Above it a SHORT upper (Hampton Bay KW3615-UF, 36 x 12 x 15) so a
 //      6'3" person sits upright under it (bottom ≈ 72½"); LED strip under it.
@@ -428,7 +428,7 @@ const bike=G.bike=grp('bike');
  for(const d of[15.5,19.5])B(a+1+d,yt-14,zl+12,a+2+d,yt-10,zl+12.8,hnd,kit);
  B(a+1,yt-15.4,zl+9,a+37,yt-15.2,zl+10.5,mat(0xfff4d6,{emissive:0xffe3a0,emissiveIntensity:1.2}),kit); // LED strip under the upper
 }
-// ---- v2 WARDROBE: left wall, rear of the entry door (193½–209"), 15½ W x 24 D, 87½" tall (top 1½" under the stowed roll-up door,
+// ---- WARDROBE: left wall, rear of the entry door (193½–209"), 15½ W x 24 D, 87½" tall (top 1½" under the stowed roll-up door,
 //      clear of its ceiling tracks), back 3½" short of the rear frame so the roll-up door's vertical track and rollers clear it.
 //      3/4 ply carcass, one hinged door on the aisle face with an RV push latch, top shelf + hanging rod (jackets), 3 hooks.
 {const zl=-(zi-tw),y=yF,a=X0+P.bedW+117.5,b=xRear-3.5,d=24,yt=yDeck+P.doorH-1.5,cab=mat(0xf3f1ec),door=mat(0xe4dfd5),hnd=mat(0x2b2b2b,{metalness:.6}),chr=mat(0xc9ced3,{metalness:.9,roughness:.2});
@@ -440,21 +440,21 @@ const bike=G.bike=grp('bike');
  B(a+.1,y+4.3,zl+d,b-.1,yt-.1,zl+d+.75,door,kit);                                // door (hinged on the front edge, swings toward the door opening)
  B(b-3,y+44,zl+d+.75,b-2,y+50,zl+d+1.5,hnd,kit);                                 // pull + push latch
 }
-// (v2: the mirror is in the wet bath, over its sink)
-// ---- v2 HEAD-END CABINETS: 2 x Hampton Bay KW3612-UF (36 W x 12 D x 12 H) on the RIGHT wall over the pillows, tops at the ceiling.
+// (the mirror is in the wet bath, over its sink)
+// ---- HEAD-END CABINETS: 2 x Hampton Bay KW3612-UF (36 W x 12 D x 12 H) on the RIGHT wall over the pillows, tops at the ceiling.
 //      Bed deck 32", mattress top 42", cabinet bottoms ≈ 81" -> ≈ 39" to sit up even right under them (6'3" = ~38" sitting height).
 {const zr=zi-tw,yt=yF+finH-.25,cab=mat(0xf3f1ec),door=mat(0xe4dfd5),hnd=mat(0x2b2b2b,{metalness:.6});
  for(const a of[X0+2,X0+38]){B(a,yt-12,zr-12,a+36,yt,zr,cab,bed);
   for(const d of[0,18])B(a+d+.1,yt-11.9,zr-12.75,a+d+17.9,yt-.1,zr-12,door,bed);
   for(const d of[15.5,19.5])B(a+d,yt-11,zr-13.5,a+d+1,yt-8,zr-12.75,hnd,bed);}
  B(X0+2,yt-12.25,zr-11,X0+74,yt-12.05,zr-9.5,mat(0xfff4d6,{emissive:0xffe3a0,emissiveIntensity:1.2}),bed);}   // warm COB LED strip under both head cabinets (bed dimmer)
-// ---- v2 DESK on the right wall where the pantry was (77–113"): 36 x 20 top at 29", on 2 Everbilt 20 x 13 heavy-duty brackets
+// ---- DESK on the right wall where the pantry was (77–113"): 36 x 20 top at 29", on 2 Everbilt 20 x 13 heavy-duty brackets
 //      (no legs: knee room + the under-bed storage door can swing under it); outlet 38" up; folding stool tucks under.
 {const zr=zi-tw,px=X0+P.bedW+1,y=yF,top=mat(0xc9a06b,{roughness:.6}),stl=mat(0xf2f2f2,{metalness:.3});
  B(px,y+28.25,zr-20,px+36,y+29,zr,top,kit);B(px,y+27.5,zr-20,px+36,y+28.25,zr-19.25,mat(0xb08a5a),kit);
  for(const dx of[4,31]){B(px+dx,y+15.25,zr-1.2,px+dx+1,y+28.25,zr,stl,kit);B(px+dx,y+27.25,zr-19,px+dx+1,y+28.25,zr,stl,kit);}
  B(px+12,y,zr-15,px+24,y+17,zr-3,mat(0x4a4f55),kit);}                                   // folding stool, tucked under
-// ---- v2 under-bed front: the wet bath (left) sits against the bed front; the middle ≈ 29" has a drawer + crawl door, the right third a hinged storage door
+// ---- under-bed front: the wet bath (left) sits against the bed front; the middle ≈ 29" has a drawer + crawl door, the right third a hinged storage door
 //      faces the aisle: 1 clothes drawer on top (KV8400 22" slides) + a 27 x 20 hinged crawl door below into the open bin
 //      (systems access, fuse centre). The left and right thirds are fixed panels; reach them through the crawl door.
 const drw=G.drw=grp('drw');
@@ -511,13 +511,13 @@ const el=G.elec=grp('elec');
  // DC fuse centre on the cab wall above the fresh tank (reach it by crawling through the storage door):
  //  row y 31-34: Class-T 400 A -> manual main battery switch (Blue Sea m-Series, on/off) -> LiTime 500 A monitor shunt
  //  row y 22-29: + bus bar with MEGA fuse holders | - bus bar | Blue Sea 5026 fuse block
- // v2: the whole under-bed power system — batteries, fuse board, inverter, controllers, panels and EVERY cable — is the same
- // geometry (and colours) as the under-bed detail view, bay2.html, placed at the cab-wall face. Cables that used to cross over
+ // the whole under-bed power system — batteries, fuse board, inverter, controllers, panels and EVERY cable — is the same
+ // geometry (and colours) as the under-bed detail view, bay.html, placed at the cab-wall face. Cables that used to cross over
  // the batteries run in channels in the floor; only the battery cables stay on top.
  {const UB=new THREE.Group();UB.position.set(x0,yF,0);el.add(UB);
   const grp=()=>{const g=new THREE.Group();UB.add(g);return g},tag=o=>o,label=()=>{};
   const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.05,...o});
-const ZW=43.375,CAV=44.94,BED=76,UND=27.75,DECK=32;   // v2: bed 10" lower than v1
+const ZW=43.375,CAV=44.94,BED=76,UND=27.75,DECK=32;   // bed 10" lower than v1
 const box=(x0,y0,z0,x1,y1,z1,m,g,r=0)=>{const geo=r?new RoundedBoxGeometry(x1-x0,y1-y0,z1-z0,3,Math.min(r,(x1-x0)/2.1,(y1-y0)/2.1,(z1-z0)/2.1)):new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0);
  const mesh=new THREE.Mesh(geo,m);mesh.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);g.add(mesh);return mesh};
 const cyl=(x,y,z,r,h,m,g,axis='y',seg=20)=>{const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg),m);mesh.position.set(x,y,z);
@@ -554,7 +554,7 @@ for(let i=0;i<2;i++){cable([[TX,BH+.9,BZ[i]+2.2],[TX,BH+1.2,BZ[i]+2.2],[TX,BH+1.
 
 // ---------- DC fuse centre: v2 = ¾″ ply board just aft of the batteries (x ≈ 39), 10″ lower, facing the crawl door ----------
 const DC=grp('dc');
-{tag(box(-.75,20,-25,0,36,9,M.ply,DC),'Fuse board','¾″ ply board on two 2×2 legs, screwed to the floor and to the battery-lid cleat, just aft of the batteries. Faces the crawl door, so every fuse and the main switch are within arm\'s reach (v2: the cab wall above the tank is too short with the bed 10″ lower).');
+{tag(box(-.75,20,-25,0,36,9,M.ply,DC),'Fuse board','¾″ ply board on two 2×2 legs, screwed to the floor and to the battery-lid cleat, just aft of the batteries. Faces the crawl door, so every fuse and the main switch are within arm\'s reach (the cab wall above the tank is too short with the bed at 32″).');
  // Class-T
  tag(box(0,31,-22,2.5,33.5,-16.5,mat(0x8a1c1c),DC,.2),'Class-T fuse 400 A','Blue Sea Class-T holder + 400 A fuse. Within 7″ of cable run from the battery + (as close as practical). Protects the 2/0 main.');
  label('Class-T 400 A',1.2,34.8,-19.2,DC);
@@ -597,7 +597,7 @@ MP.forEach(([x,y,n,s])=>{const g=new THREE.Group();LW.add(g);box(x,y,zf,x+9.29,y
  for(let k=0;k<7;k++)box(x+.8+k*1.2,y+1,zf+4.69,x+1.3+k*1.2,y+12.4,zf+5,M.steel,g);
  box(x+2.5,y+9,zf+5,x+6.8,y+11.5,zf+5.05,M.lcd,g);tag(g,n,s);label(n.replace('EPEver Tracer ',''),x+4.6,y+15,zf+3,LW);});
 {const g=new THREE.Group();LW.add(g);box(41,15,zf,48.5,22.5,zf+3.5,M.blue,g,.3);box(42.2,19.5,zf+3.5,47.3,21.3,zf+3.55,M.lcd,g);
- tag(g,'EPEver Tracer 4210AN','100 V / 40 A MPPT for the 5th panel alone (≈ 55 V cold). Battery: 8 AWG to MEGA 40 A. v2: low on the left wall aft of the 120 V panel.');label('4210AN',44.7,24,zf+2,LW);}
+ tag(g,'EPEver Tracer 4210AN','100 V / 40 A MPPT for the 5th panel alone (≈ 55 V cold). Battery: 8 AWG to MEGA 40 A. Low on the left wall aft of the 120 V panel.');label('4210AN',44.7,24,zf+2,LW);}
 {const g=new THREE.Group();LW.add(g);box(41,5,zf,48.5,11,zf+3,mat(0xe9eaec),g,.3);
  for(let k=0;k<3;k++){box(41.8+k*2.3,6.5,zf+3,43.6+k*2.3,9.8,zf+3.4,M.dark,g);box(42.3+k*2.3,8,zf+3.4,43.1+k*2.3,9.2,zf+3.8,M.red,g);}
  tag(g,'PV breaker box','3 × 20 A DC breakers, one per string — your solar disconnect. PV in from the roof (left-wall cavity), out to the three controllers.');label('PV breakers A·B·C',44.7,3,zf+2,LW);}
@@ -612,7 +612,7 @@ MP.forEach(([x,y,n,s])=>{const g=new THREE.Group();LW.add(g);box(x,y,zf,x+9.29,y
 // ---------- cables ----------
 const DCW=grp('dcw'),BR12=grp('br12'),AC=grp('ac'),PV=grp('pv');
 const R20=.28,R6=.17,R8=.14,R4=.2,R10=.12;
-// v2: board face at x 39 (components x 39–41.6), rows 10" lower than v1. Cables go OVER the board top (26") and the batteries, under the joists (27¾").
+// board face at x 39 (components x 39–41.6), rows 10" lower than v1. Cables go OVER the board top (26") and the batteries, under the joists (27¾").
 const FB=(x,y,z)=>[x+38.75,y-10,z];
 const FL=-1.1,FA=-1.75;   // in-floor channels: 12 V + DC at 1.1" below the finished floor, 120 V at 1.75" (crosses under the DC)
 cable([[TX,BH+.9,BZ[0]+2.2],[TX,26.6,BZ[0]+2.2],[TX,26.6,-24],[41.6,26.6,-24],[41.6,22.2,-24],[41.6,22.2,-22]],R20,0xc62828,DCW,'Main + (2/0)','Battery #1 + → Class-T 400 A on the fuse board. 2/0 AWG, ≈ 2 ft.',{txt:'2/0 main +',t:.35});
@@ -665,7 +665,7 @@ cable([[46.9,11,zf+3.2],[46.9,15,zf+3.2]],R10,0xf39c12,PV,'Breaker C → MPPT 3'
  const plate=(x,y,side)=>B(x-1.375,y-2.25,side*(zr-.05)-.15,x+1.375,y+2.25,side*(zr-.05)+.15,mat(0xfbfbfb),el);
  const la=x0+P.bedW+55;                                                                // left-wall cabinets start (bike side)
  const outs=[[cx+46,yF+20,1],[cx+42.5,yF+44,1],[cx+50,yF+44,1],[cx-12,yF+70,1],[x0+42,yF+50,1],[x0+38,yF+67,-1],[x0+P.bedW+P.kOff+12,yF+6,1],[la+8,yF+45,-1],[la+28,yF+45,-1]];
- // v2: bed outlet at the HEAD (right wall between the pillows, 50" up, next to the bed dimmer); TV outlet at the FOOT (left wall, 67" up); fridge outlet behind the fridge (6" up); 2 left-counter outlets between the left lowers and uppers (45" up)
+ // bed outlet at the HEAD (right wall between the pillows, 50" up, next to the bed dimmer); TV outlet at the FOOT (left wall, 67" up); fridge outlet behind the fridge (6" up); 2 left-counter outlets between the left lowers and uppers (45" up)
  for(const[x,y,s]of outs)plate(x,y,s);                                                  // 20 A GFCI / duplex outlets
  const dimP=(x,y,sd)=>{const f=sd*(zr-.05),i=-sd;B(x-1,y-1.375,f-.15,x+1,y+1.375,f+.15,mat(0xfbfbfb),el);B(x-.45,y-.15,f+i*.15,x-.05,y+.55,f+i*.55,mat(0xf0f0f0),el);B(x+.45,y-.9,f+i*.15,x+.65,y+.9,f+i*.2,mat(0x9a9a9a),el);B(x+.38,y-.05,f+i*.15,x+.72,y+.35,f+i*.4,mat(0xf0f0f0),el);};
  dimP(x0+163,yF+48,-1);dimP(x0+34,yF+50,1);plate(x0+95,yF+38,1);  // dimmers: door (left), bed (right wall, by your head); desk outlet       // 12 V dimmers: bed, door (door dimmer also runs the bench pods)
@@ -769,7 +769,7 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
    B(dx-1.3,1.6,zt-1.3,tx+1.3,3.9,zt+1.3,mat(0x2a2a2a),plb);}                                                                  // trap
   pipe([[wa+12,y+4,zl+16],[wa+12,4,zl+16]],DK,1.6);                                                                           // toilet: 3" straight down into the black tank
   // black-tank vent (1½" ABS, no AAV): v2 = under the truck, like the grey (no roof hole)
-  {const bx=60,bz=-(hw-1.4);   // v2: black vent goes OUT THE BOTTOM too: tank front-top -> deck underside (between crossmembers) -> box edge -> down to a screened cap, carbon filter in line
+  {const bx=60,bz=-(hw-1.4);   // black vent goes OUT THE BOTTOM too: tank front-top -> deck underside (between crossmembers) -> box edge -> down to a screened cap, carbon filter in line
    pipe([[bx,6,-(G2+24)],[bx,8,-(G2+24)],[bx,8,bz],[bx,2.5,bz]],DR,.95);
    B(bx-1.3,1.2,bz-1.3,bx+1.3,2.6,bz+1.3,mat(0x2a2a2a),plb);B(bx-1.6,4,-(G2+24)-1.2,bx+1.6,6,-(G2+24)+1.2,mat(0x3a3d40),plb);}   // cap + in-line charcoal filter
   // grey-tank vent, UNDER the truck (nothing through the box): 1½" ABS from the tank's front-top fitting up to the underside of the deck
@@ -878,7 +878,7 @@ L(`Swing doors ${fi(P.doorW)} × ${fi(P.doorH)}`,P.extL+8,yDeck+P.doorH+8,0);
 
 // ---- Toggles ----
 const T=[['roof','Roof',false],['left','Left wall',false],['right','Right wall',false],['front','Front wall',false],
- ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Wet bath',true],['kit','Kitchen',true],['bath','Drawer stack',true],['tout','Drawers out',false],['ns','Drawer out',false],['sdo','Crawl door open',false],['chas','Chassis (approx.)',true],['bike','Gold Wing',false],['doors','Doors',true],['top','Solar',true],['ms','Mini split',true],['bc','Bed curtain',true],['bcc','Curtain closed',false],['elec','Electrical',true],['plb','Plumbing',true],['fin','Paneling (walls + ceiling)',false],['ins','Insulation + studs',false],['flr','Floor layers',true],['seal','Seals',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
+ ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Wet bath',true],['kit','Kitchen',true],['bath','Drawer stack',true],['tout','Drawers out',false],['ns','Drawer out',false],['sdo','Crawl door open',false],['chas','Chassis (approx.)',true],['doors','Doors',true],['top','Solar',true],['ms','Mini split',true],['bc','Bed curtain',true],['bcc','Curtain closed',false],['elec','Electrical',true],['plb','Plumbing',true],['fin','Paneling (walls + ceiling)',false],['ins','Insulation + studs',false],['flr','Floor layers',true],['seal','Seals',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
  for(const k of['roof','left','right','front','struct','grid','lbl','bed','drw','sys','shw','kit','bath','bike','chas','ms','bc','top','elec','plb'])if(G[k])G[k].visible=s[k];
  G.bcC.visible=s.bcc;G.bcO.visible=!s.bcc;

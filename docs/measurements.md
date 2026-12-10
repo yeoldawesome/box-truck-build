@@ -1,6 +1,6 @@
 # Measurements to take on the real box
 
-Fill in, then update `P` in `viewer/index.html` and `cad/box.scad`.
+Fill in, then update `P` in `index.html` and `cad/box.scad`.
 
 | Measurement | Value |
 |---|---|

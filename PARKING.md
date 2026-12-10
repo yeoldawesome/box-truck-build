@@ -1,12 +1,12 @@
 # Parking plan — where the box truck sleeps
 
-Free and cheap overnight options for the v2 box truck, with Arizona in mind. Rules change store by store and city by city: **always check the spot, ask permission on private property, and obey signs.**
+Free and cheap overnight options for the box truck, with Arizona in mind. Rules change store by store and city by city: **always check the spot, ask permission on private property, and obey signs.**
 
 ## The rules that keep spots open
 - **Park, don't camp.** One night, arrive late, leave early. No chairs, grills or awnings outside, no trash left behind. The roll-up door stays down.
 - **Ask first** on private property: go in, ask the manager, note their name, and buy something.
 - **Park out of the way:** edge of the lot, away from the store front, never in truck-only spaces.
-- **Quiet power:** v2 runs on batteries + solar with no generator, so you can run the mini-split all night without noise.
+- **Quiet power:** it runs on batteries + solar with no generator, so you can run the mini-split all night without noise.
 - **Stealth helps:** with no windows, nothing glows at night. Park so the entry door faces away from traffic, and nose-out so you can leave easily.
 
 ## Options, cheapest first
