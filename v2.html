@@ -436,7 +436,8 @@ const bike=G.bike=grp('bike');
 {const zr=zi-tw,yt=yF+finH-.25,cab=mat(0xf3f1ec),door=mat(0xe4dfd5),hnd=mat(0x2b2b2b,{metalness:.6});
  for(const a of[X0+2,X0+38]){B(a,yt-12,zr-12,a+36,yt,zr,cab,bed);
   for(const d of[0,18])B(a+d+.1,yt-11.9,zr-12.75,a+d+17.9,yt-.1,zr-12,door,bed);
-  for(const d of[15.5,19.5])B(a+d,yt-11,zr-13.5,a+d+1,yt-8,zr-12.75,hnd,bed);}}
+  for(const d of[15.5,19.5])B(a+d,yt-11,zr-13.5,a+d+1,yt-8,zr-12.75,hnd,bed);}
+ B(X0+2,yt-12.25,zr-11,X0+74,yt-12.05,zr-9.5,mat(0xfff4d6,{emissive:0xffe3a0,emissiveIntensity:1.2}),bed);}   // warm COB LED strip under both head cabinets (bed dimmer)
 // ---- v2 DESK on the right wall where the pantry was (77–113"): 36 x 20 top at 29", on 2 Everbilt 20 x 13 heavy-duty brackets
 //      (no legs: knee room + the under-bed storage door can swing under it); outlet 38" up; folding stool tucks under.
 {const zr=zi-tw,px=X0+P.bedW+1,y=yF,top=mat(0xc9a06b,{roughness:.6}),stl=mat(0xf2f2f2,{metalness:.3});
@@ -517,10 +518,10 @@ const el=G.elec=grp('elec');
 }
  const plate=(x,y,side)=>B(x-1.375,y-2.25,side*(zr-.05)-.15,x+1.375,y+2.25,side*(zr-.05)+.15,mat(0xfbfbfb),el);
  const la=x0+P.bedW+55;                                                                // left-wall cabinets start (bike side)
- const outs=[[cx+44,yF+20,1],[cx+42.5,yF+44,1],[cx+50,yF+44,1],[cx-12,yF+70,1],[x0+20,yF+57,-1],[x0+38,yF+67,1],[x0+P.bedW+P.kOff+12,yF+6,1],[la+8,yF+45,-1],[la+28,yF+45,-1]];
- // TV outlet at the foot of the bed (right wall, 67" up); fridge outlet behind the fridge (6" up); 2 left-counter outlets between the left lowers and uppers (45" up)
+ const outs=[[cx+44,yF+20,1],[cx+42.5,yF+44,1],[cx+50,yF+44,1],[cx-12,yF+70,1],[x0+42,yF+50,1],[x0+38,yF+67,-1],[x0+P.bedW+P.kOff+12,yF+6,1],[la+8,yF+45,-1],[la+28,yF+45,-1]];
+ // v2: bed outlet at the HEAD (right wall between the pillows, 50" up, next to the bed dimmer); TV outlet at the FOOT (left wall, 67" up); fridge outlet behind the fridge (6" up); 2 left-counter outlets between the left lowers and uppers (45" up)
  for(const[x,y,s]of outs)plate(x,y,s);                                                  // 20 A GFCI / duplex outlets
- for(const[x,y]of[[x0+163,yF+48]])plate(x,y,-1);plate(x0+20,yF+50,1);plate(x0+95,yF+38,1);  // dimmers: door (left), bed (right wall, by your head); desk outlet       // 12 V dimmers: bed, door (door dimmer also runs the bench pods)
+ for(const[x,y]of[[x0+163,yF+48]])plate(x,y,-1);plate(x0+34,yF+50,1);plate(x0+95,yF+38,1);  // dimmers: door (left), bed (right wall, by your head); desk outlet       // 12 V dimmers: bed, door (door dimmer also runs the bench pods)
  // 12 V lighting (yellow): bedroom + living circuits, fridge feed (orange)
  const Y=0xf2c230,O2=0xe07a1f,K=0x222222;
  // 12 V lighting, all concealed: fuse block -> into the cab-wall cavity (xc) -> left-wall cavity -> up to a run just under the
@@ -529,7 +530,7 @@ const el=G.elec=grp('elec');
  const xc=xF+P.stud/2,yb=yCeil-4,yl=yDeck+P.doorH-4,yc1=yCeil-.55,yc2=yCeil-1;
  W([[fb+1.5,yF+14,3],[fb+4,yF+14,3],[fb+4,yF+26.5,3],[xc,yF+26.5,3],[xc,yF+26.5,-cav],[xc,yb,-cav],[x0+70,yb,-cav]],Y);                  // bedroom circuit along the left wall
  for(const x of[40,70])W([[x0+x,yb,-cav],[x0+x,yc1,-cav],[x0+x,yc1,20]],Y);                          // bedroom drops: across the ceiling to both pods
- W([[x0+20,yb,-cav],[x0+20,yc1,-cav],[x0+20,yc1,cav],[x0+20,yF+50,cav]],Y);                                                            // bed dimmer leg
+ W([[x0+34,yb,-cav],[x0+34,yc1,-cav],[x0+34,yc1,cav],[x0+34,yF+50,cav]],Y);W([[x0+34,yF+79.5,cav],[x0+30,yF+79.5,cav],[x0+30,yF+80.6,zr-11]],Y);   // bed dimmer (head side) + feed to the LED strip under the head cabinets                                                            // bed dimmer leg
  W([[fb+1.5,yF+14.5,5],[fb+4.5,yF+14.5,5],[fb+4.5,yF+26,5],[xc,yF+26,5],[xc,yF+25.8,5],[xc,yF+25.8,-cav],[xc,yl,-cav],[x0+171,yl,-cav]],Y);   // living circuit along the left wall (over the door header)
  W([[x0+P.bedW+19,yl,-cav],[x0+P.bedW+19,yc2,-cav],[x0+P.bedW+19,yc2,cav],[x0+P.bedW+19,yl,cav],[cx+60,yl,cav],[cx+60,yl-21,cav]],Y); // living: across one ceiling bay ahead of the door zone to both entry pods, then down the right wall to the under-cabinet strip
  W([[x0+P.bedW+72,yl,-cav],[x0+P.bedW+72,yc2,-cav],[x0+P.bedW+72,yc2,-16]],Y);   // side bench: 2 pods over it, on the living circuit (door dimmer)                                    // rear pods: on from the living run along the right wall, up past the door track in split loom, across one ceiling bay
@@ -580,9 +581,9 @@ const el=G.elec=grp('elec');
  W([[x0+38,yF+17,-cav],[la+8,yF+17,-cav],[la+8,yF+45,-cav]],0xc0392b);                 // left counter: new dedicated 20 A circuit, 12/2 — panel -> low in the left-wall cavity -> GFCI at la+12
  W([[la+8,yF+41,-cav],[la+28,yF+41,-cav],[la+28,yF+45,-cav]],0xc0392b);                 // GFCI LOAD -> 2nd receptacle (protected), drilled through the studs above the cabinet top
  W([[x0+38,yF+10.5,cav],[x0+P.bedW+P.kOff+12,yF+10.5,cav],[x0+P.bedW+P.kOff+12,yF+6,cav]],K); // general 15 A: on along the right-wall cavity (behind the shower) to the fridge outlet
- W([[x0+38,yF+18.5,-cav],[x0+34.5,yF+18.5,-cav],[x0+34.5,yF+10.5,-cav],[x0+34.5,yF+10.5,cav],[x0+38,yF+10.5,cav],[x0+38,yF+67,cav]],K); // general 15 A branch: under the bed floor to the TV outlet
+ W([[x0+38,yF+18.5,-cav],[x0+38,yF+67,-cav]],K);W([[x0+38,yF+18.5,-cav],[x0+34.5,yF+18.5,-cav],[x0+34.5,yF+10.5,-cav],[x0+34.5,yF+10.5,cav],[x0+42,yF+10.5,cav],[x0+42,yF+50,cav]],K); // general 15 A branch: under the bed floor to the TV outlet
  W([[x0+20,yF+12,-cav],[x0+20,yF+57,-cav]],K);
- W([[x0+20,yF+12,-cav],[x0+30,yF+12,-cav]],K);   // bed outlet feed
+ 
  // shore power: Furrion F30INS 30 A inlet (≈ 4 x 4.5 face) on the left wall outside, 10/3 to the inverter charger's AC-in
  B(x0+2,yF+16,-hw-1.2,x0+6,yF+20.5,-hw,mat(0x1d1d1d),el);
  W([[x0+4,yF+18,-cav],[x0+4,yF+18,-33]],0x444444);

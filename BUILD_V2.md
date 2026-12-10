@@ -171,10 +171,11 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
    - Fridge receptacle behind the fridge, 6″ up.
    - **(v2) Left counter (20 A, 12/2):** GFCI box at **139″**, 45″ up, then its LOAD to a duplex at **159″**, 45″ up.
    - Kitchen counter GFCIs, microwave and cooktop as v1.
+   - **(v2) Bed outlets:** the bed outlet moves to the **head** (right wall, 42″ back, 50″ up, beside the bed dimmer) for phones and a lamp; the TV outlet moves to the **foot** (left wall, 38″ back, 67″ up).
    - **(v2) Desk outlet:** duplex at **95″, 38″ up** on the right wall, on the 15 A general circuit (GFCI-protected downstream of the bed/fridge GFCI or its own GFCI).
    - 10 boxes total.
 4. **12 V (v2 lighting):**
-   - **Bed circuit:** 4 pods at 36″ and 66″ back, 23⅜″ and 63⅜″ from the left wall. **(v2)** Dimmer on the **right wall** by your head at 20″, 50″ up (wire: across one ceiling bay at 20″, then down the right wall).
+   - **Bed circuit:** 4 pods at 36″ and 66″ back, 23⅜″ and 63⅜″ from the left wall. **(v2)** Dimmer on the **right wall at the head, 34″ back, 50″ up** (between the pillows, beside the bed outlet). Wire: across one ceiling bay at 34″, then down the right wall. The same dimmer runs a **warm COB LED strip under the head cabinets** (fed from the top of that drop, ≈ 6 ft of strip).
    - **Living circuit:**
      - 1 aisle pod at **95″**, 48⅜″ from the left wall. It sits over the aisle beside the wet bath.
      - Mirror sconce **inside the wet bath** at 105″, 83½″ up, under the dropped ceiling.
@@ -228,7 +229,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
    - a fixed ¾″ face behind the wet bath (34″, FRP on the bath side);
    - **right third: a hinged 23½ × 20½ storage door** (2 hinges + a magnetic catch) onto the pump/filter side of the bin.
 4. Bed curtain track.
-5. **(v2) Head cabinets:** 2 × Hampton Bay KW3612-UF (36 W × 12 D × 12 H) on the right wall over the pillows, at 2–74″ back, tops tight to the ceiling. Screw through the back rails into blocking at 81–92″. Bottoms at ≈ 81″, mattress top at 42″: ≈ 39″ to sit up, even right under them. Fit RV push latches so the doors stay shut on the road.
+5. **(v2) Head cabinets:** 2 × Hampton Bay KW3612-UF (36 W × 12 D × 12 H) on the right wall over the pillows, at 2–74″ back, tops tight to the ceiling. Screw through the back rails into blocking at 81–92″. Bottoms at ≈ 81″, mattress top at 42″: ≈ 39″ to sit up, even right under them. Fit RV push latches so the doors stay shut on the road. Stick the warm COB LED strip under their front edge (cut from the existing 16.4 ft rolls), on the bed dimmer.
 
 ### 10 — Wet bath, kitchen, side bench, wardrobe
 1. **(v2) Wet bath** (52 × 34 outside):
@@ -467,7 +468,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 
 | Circuit (5 A, Blue Sea 5026) | Fixtures | Control |
 |---|---|---|
-| Lights – bed | 4 pods over the bed | Dimmer by the bed, 16″ / 66″ up |
+| Lights – bed | 4 pods over the bed + LED strip under the head cabinets | Dimmer at the head, right wall 34″ / 50″ up |
 | Lights – living | 1 aisle pod (95″), wet-bath mirror sconce, kitchen + left under-cabinet strips | Dimmer at the entry door, 163″ / 48″ up |
 | Lights – living (cont.) | **2 pods on the ceiling over the bench at 148″**, above the stowed roll-up door | Same door dimmer (163″ / 48″ up) |
 | Fan (spare 5 A) | MaxxFan Dome Plus (built-in light) | Its own switch |
