@@ -714,8 +714,9 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
  for(const[a,b,c]of[[x0+1,y+14.5,34.3],[x0+4,y+10,42]])B(a-.7,b-.7,c-.7,a+.7,b+.7,c+.7,mat(0xc33b2b),plb);   // ball valves either side of the housing
  // cold 3/4": pump -> filter housing -> into right-wall cavity -> along to sink base
  pipe([[x0+2,y+2.3,32],[x0+1,y+2.3,32],[x0+1,y+14.5,32],[x0+1,y+14.5,37]],CW,.45);
- pipe([[x0+4,y+14.5,40.8],[x0+4,y+14.5,42],[x0+4,y+3.5,42],[x0+4,y+3.5,cw],[cx-1,y+3.5,cw],[cx-1,y+18,cw],[cx+18,y+18,cw],[cx+18,y+18,zr-2],[cx+18,y+33,zr-2]],CW,.45);   // up and over the heater opening
- pipe([[cx-1,y+3.5,cw],[cx-.5,y+3.5,cw],[cx-.5,y+3.5,hw-17],[cx+4,y+3.5,hw-17],[cx+4,y+3.5,hw-16.1]],CW);   // cold -> Girard inlet (inside end)
+ pipe([[x0+4,y+14.5,40.8],[x0+4,y+14.5,42],[x0+4,y+3.5,42],[x0+4,y+3.5,cw],[cx-1,y+3.5,cw]],CW,.45);   // trunk ends behind the fridge; the kitchen cold leaves it there
+ pipe([[cx-1,y+3.5,cw],[cx-.5,y+3.5,cw],[cx-.5,y+3.5,hw-17],[cx-.5,y+7,hw-17],[cx+18,y+7,hw-17],[cx+18,y+18,hw-17],[cx+18,y+18,zr-2],[cx+18,y+33,zr-2]],CW,.45);   // kitchen cold: into the sink base, low along the back (behind the heater) -> sink
+ pipe([[cx+4,y+7,hw-17],[cx+4,y+3.5,hw-17],[cx+4,y+3.5,hw-16.1]],CW);   // tee -> Girard cold inlet
  // Waterdrop 10UA drinking-water filter (3.6 x 3.85 x 12.3) in the sink base, front-left, on the cold line to the faucet
  B(cx+3,y+4,zr-23,cx+6.85,y+16.3,zr-19.4,mat(0xf2f2f2),plb);
  pipe([[cx+18,y+18,zr-2],[cx+18,y+18,zr-21],[cx+5,y+18,zr-21],[cx+5,y+16.3,zr-21]],CW,.25);         // cold -> filter in (filtered out -> faucet cold)
@@ -758,7 +759,7 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
  {const zl=-zr,wa=x0+P.bedW+1,lc=-cw,yx=y-1.5,xc=cx-5,xh=cx-3,G2=P.sillGap/2,gE=Math.min(x0+P.bedW-4,P.axleX-74.3)+47.5,DK=0x3a3d40;
   pipe([[xc,y+3.5,cw],[xc,yx,cw],[xc,yx,lc],[xc,y+5,lc],[wa+8,y+5,lc],[wa+8,y+8,lc],[wa+8,y+8,zl+1]],CW,.3);                  // cold: floor crossing -> left wall -> toilet stop (8" up)
   pipe([[wa+42,y+5,lc],[wa+42,y+49,lc],[wa+42,y+49,zl+.5]],CW,.3);                                                            // cold riser -> shower valve
-  pipe([[cx+14.4,y+3.5,hwz],[cx+14.4,y+16.5,hwz],[xh,y+16.5,hwz],[xh,yx,hwz],[xh,yx,lc+.6],[xh,y+6.5,lc+.6],[wa+43,y+6.5,lc+.6],[wa+43,y+50,lc+.6],[wa+43,y+50,zl+.5]],HW,.3); // hot: Girard -> floor crossing -> shower valve
+  pipe([[cx+9,y+3.5,hw-18.5],[cx+2,y+3.5,hw-18.5],[cx+2,yx,hw-18.5],[cx+2,yx,lc+.6],[cx+2,y+6.5,lc+.6],[wa+43,y+6.5,lc+.6],[wa+43,y+50,lc+.6],[wa+43,y+50,zl+.5]],HW,.3); // hot: Girard -> floor crossing -> shower valve
   pipe([[wa+42,y+49,zl+.5],[wa+42,TRK[1]+.5,zl+.5],[wa+42,TRK[1]+.5,zl+16],[wa+37,TRK[1]+.5,zl+16],[wa+37,TRK[1]-3.25,zl+16]],HW,.35);                 // valve -> above the dropped ceiling -> rain head
   // shower: pan drain -> tailpiece through the floor -> 1½" P-trap hung below the deck (outboard of the left sill, behind the black tank)
   //   -> across the box between two crossmembers, over both long-sills -> down outboard of the right sill -> forward under the crossmembers
@@ -779,7 +780,7 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
    B(vx-1.3,1.2,vz-1.3,vx+1.3,2.6,vz+1.3,mat(0x2a2a2a),plb);}                                                                 // screened vent cap, opening down
  }
  // hot 1/2": Girard outlet -> cavity -> shower valve + sink
- pipe([[cx+9,y+3.5,hw-16.1],[cx+9,y+3.5,hw-17],[cx+14.4,y+3.5,hw-17],[cx+14.4,y+3.5,hwz],[cx+21.5,y+3.5,hwz],[cx+21.5,y+18,hwz],[cx+21.5,y+18,zr-2],[cx+21.5,y+33,zr-2]],HW);
+ pipe([[cx+9,y+3.5,hw-16.1],[cx+9,y+3.5,hw-18.5],[cx+21.5,y+3.5,hw-18.5],[cx+21.5,y+30,hw-18.5],[cx+21.5,y+30,zr-2],[cx+21.5,y+33,zr-2]],HW);   // hot: Girard outlet -> straight along the sink base -> faucet
  // kitchen sink -> trap + AAV -> floor (under the fridge plinth) -> wye into the shower drain -> grey tank
  pipe([[cx+20,y+30,zr-11.5],[cx+20,y+22,zr-11.5],[cx+20,y+22,zr-20],[cx+20,y+2.1,zr-20],[sx+39,y+2.1,zr-20],[sx+39,4.6,zr-20],[sx+39,4.6,P.sillGap/2+4]],DR,.95); // sink: forward along the base toe-kick, under the fridge plinth, down through the floor between two crossmembers and a wye into the shower line to the grey tank (≥ ¼"/ft)
  B(cx+22.5,y+24,zr-6.5,cx+25.5,y+29,zr-3.5,mat(0x2a2a2a),plb);                      // Oatey Sure-Vent AAV

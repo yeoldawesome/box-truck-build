@@ -153,10 +153,10 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
 
 ### 6 — Rough-in (before insulation)
 1. **Plumbing:**
-   - ¾″ PEX trunk in the right-wall cavity from the pump to the kitchen; ½″ branches.
+   - ¾″ PEX trunk in the right-wall cavity from the pump to just behind the fridge. **(v2)** There the kitchen cold turns into the sink base and runs low along its back (7″ up, behind the heater) to the sink, with a tee down into the Girard's cold inlet. Nothing goes up and over the heater.
    - Sink drain under the counter toe-kick to the grey tank, with an AAV in the sink base.
    - **(v2) Wet-bath supplies:**
-     1. **Drop:** tee ½″ cold off the trunk, and ½″ hot off the Girard outlet. Both drop down the right-wall cavity behind the fridge, through the bottom plate, into the open floor bay (cold at ≈ 133½″, hot at ≈ 135½″).
+     1. **Drop:** tee ½″ cold off the trunk behind the fridge (≈ 133½″) and drop it through the bottom plate. **(v2)** The ½″ hot leaves the Girard's inside end, runs 7″ forward along the floor of the sink base (3½″ up, under the cabinet bottom) and drops straight through the floor at ≈ 140½″, inside the open floor bay. The sink hot tees off the same outlet and runs the other way along the sink base to the faucet.
      2. **Cross:** lay them across the box in the XPS between the sleepers. Use a continuous piece, no fittings in the floor.
      3. **Up:** up through the left wall's bottom plate into the cavity.
      4. **Forward:** run them forward **low, at 5″ (cold) and 6½″ (hot)**, under the 120 V zone. Bore through stud centres and fit a nail plate on each.
@@ -262,7 +262,7 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
    - IKEA bases, KARLBY counter cut to 72″ (sink and cooktop cut-outs), faucet with the Waterdrop 10UA filter.
    - Uppers, 1½″ below the stowed door; LED strip under them.
    - Girard in the sink base: it sits on the floor and slides through the framed 13 × 13″ opening (header at 13″) so its combustion end is flush with the skin behind the 15 × 15″ door. Cold, hot, ⅜″ LP and the 12 V lead all connect on its inside end; cut the cabinet back and bottom around it.
-   - **(v2) Nothing runs across the heater or LP-locker openings:** the cold trunk and the Girard hot line climb to 16–18″ before the counter and cross above the heater header; the kitchen 120 V runs climb to 29–31″ (above both headers) before the counter starts.
+   - **(v2) Nothing runs across the heater or LP-locker openings:** the kitchen cold and the Girard hot run inside the sink base behind / beside the heater, not through the wall; the kitchen 120 V runs climb to 29–31″ (above both headers) before the counter starts.
    - **(v2) 3-drawer stack** in the last 18″ bay on 3 pairs of KV8400 22″ slides. Fronts are 9½″, 9¾″ and 10¼″.
 4. **(v2) Side bench + table (129–167″, left wall)** — after the vinyl, step 10b:
    1. **Box:** 38 L × 20 D × 14 H. ¾″ ply front and two ends, glued and screwed to 2×2 corner cleats. No back (the wall) and no bottom (the ply subfloor). Seal the inside with poly.
