@@ -72,7 +72,7 @@ This is the complete plan for **v2**, written to be used on its own. It follows 
 | **(v2) Roof: wet-bath fan** | MaxxFan Dome Plus cut-out (to its template), **103¾″** back, **24″** from the finished left wall |
 | **(v2) Floor: kitchen drain** | 2″ hole under the fridge plinth at 116″, 20″ off the right wall |
 
-Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plus Dicor self-leveling lap sealant.
+Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl gasket plus Dicor self-leveling lap sealant.
 
 ### 3 — Under the floor
 1. **Grey tank** (30 gal): outboard of the right rail (77–113″). Hang it on steel strap or angle bolted to the crossmembers, never to the floor, with rubber isolators. Fit a 1½″ valve plus a 3″ bayonet at the curb side.
