@@ -19,7 +19,7 @@ This is the complete plan for **v2**, written to be used on its own. It follows 
 
 | Zone | Left (street) | Right (curb) |
 |---|---|---|
-| 0–76 | King bed (top at 42″), systems bay under it | ← same |
+| 0–76 | **(v2) King bed, deck at 32″** (10″ lower), head on the **right**; systems bay under it | 2 × 36″ cabinets over the head (12 D × 12 H, at the ceiling) |
 | 77–129 | **(v2) Wet bath**, 52 × 34 outside: Getpro 48 × 32 pan, Dometic 310 at the front end, shower at the rear end, 24″ folding door | **(v2) Open floor** 77–113 (no pantry) with one 36″ upper above · fridge 114–138 |
 | 129–213 | **(v2) Side bench 129–167** (38 × 20, table, short upper over it, 2 GFCI outlets) · **entry door 167–191** · **wardrobe 193½–209″** (15½ × 24, floor to 87½″, rod + shelf for jackets) | 72″ counter 138–210: sink, induction, **3-drawer stack** in the last 18″ bay |
 | Rear | Open floor inside the roll-up door (the wardrobe stops 3½″ short of it) | — |
@@ -139,7 +139,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
       - 4 studs 84½″;
       - doubled 2×2 header at 75–78″;
       - 1 cripple 9½″ to the top plate.
-   3. **Bed-side wall**: sits on the bed deck (42″) at 77″, from the deck to 87½″. 34″ plates, 3 studs 42½″.
+   3. **Bed-side wall**: sits on the bed deck (32″) at 77″, from the deck to 87½″. 34″ plates, 3 studs 52½″.
    4. **Dropped ceiling at 87½″** (finished at ≈ 87″ under the FRP):
       - 48″ ledger screwed to the left-wall studs;
       - 4 joists 32½″, ledger to aisle-wall top plate;
@@ -171,9 +171,10 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
    - Fridge receptacle behind the fridge, 6″ up.
    - **(v2) Left counter (20 A, 12/2):** GFCI box at **139″**, 45″ up, then its LOAD to a duplex at **159″**, 45″ up.
    - Kitchen counter GFCIs, microwave and cooktop as v1.
-   - 9 boxes total.
+   - **(v2) Desk outlet:** duplex at **95″, 38″ up** on the right wall, on the 15 A general circuit (GFCI-protected downstream of the bed/fridge GFCI or its own GFCI).
+   - 10 boxes total.
 4. **12 V (v2 lighting):**
-   - **Bed circuit:** 4 pods at 36″ and 66″ back, 23⅜″ and 63⅜″ from the left wall. Dimmer at 16″, 66″ up.
+   - **Bed circuit:** 4 pods at 36″ and 66″ back, 23⅜″ and 63⅜″ from the left wall. **(v2)** Dimmer on the **right wall** by your head at 20″, 50″ up (wire: across one ceiling bay at 20″, then down the right wall).
    - **Living circuit:**
      - 1 aisle pod at **95″**, 48⅜″ from the left wall. It sits over the aisle beside the wet bath.
      - Mirror sconce **inside the wet bath** at 105″, 83½″ up, under the dropped ceiling.
@@ -206,25 +207,28 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
   2. **Seams on studs:** the studs are 16″ o.c. from the bare cab wall, so rip the first sheet on each side wall to ≈ 46″ (from the finished cab-wall face to the centre of the stud at 48″). After that every 48″ seam lands on a stud.
   3. Panel adhesive on every stud, plus 1″ panel nails every 8″ on seams and every 12″ in the field. Leave ⅛″ at the ceiling and floor; trim covers it.
   4. Cut outlet and dimmer holes as you go (mark them off the photos from step 6).
-- Cut around the 9 outlet boxes and the **2 dimmer boxes** (bed, entry door).
+- Cut around the 10 outlet boxes and the **2 dimmer boxes** (bed, entry door).
 - **(v2) Inside the wet bath, no wall panel:** the left wall, bed-side wall, rear wall, aisle wall and dropped ceiling all get FRP in step 10.
 - Wall panel goes on the **outside** faces of the wet bath (aisle side and rear).
 - After the ceiling is up, cut the 2¼″ pod holes and pull the wires through.
 
 ### 9 — Bed + under-bed + power system
-1. Ledgers, doubled 2×6 header, 2×4 joists, ¾″ ply deck (top at 42″).
+1. Ledgers, doubled 2×6 header, 2×4 joists, ¾″ ply deck (**top at 32″** in v2: 10″ lower than v1, so you can sit up under the head cabinets). Under-joist clearance is 27¾″.
 2. **Systems bay:**
    - Fresh tank: T-10000 50 × 26 × 18, centred against the cab wall on cleats + 2 straps.
    - Pump and HF-150A filter at the curb end. Hang the filter on its bracket on the cab wall (head ≈ 16″ up, bowl 3½″ off the floor so it can be unscrewed), with a ¾″ ball valve on each side.
    - 3 × 280 Ah batteries from 27″ back under a ply lid.
-   - Inverter charger and fuse centre on the cab wall; MPPTs and the 120 V panel on the left wall.
+   - Inverter charger on the cab wall left of the tank (it's 26½″ tall, still fits under the joists).
+   - **(v2) Fuse board:** the cab wall above the tank is now too short for it, so the Class-T, main switch, shunt, both bus bars, MEGA fuses and the Blue Sea 5026 go on a ¾″ ply board (34 × 16) on two 2×2 legs, **just aft of the batteries (≈ 38″ back), facing the crawl door**, rows at 12–24″ up. Every fuse and the main switch are within arm's reach from the crawl door. Main cables run up and over the board top (26″) under the joists.
+   - MPPTs #1 and #2 and the 120 V panel on the left wall as v1; **(v2)** the 4210AN (15–22½″ up) and the PV breaker box (5–11″ up) move low on the left wall at ≈ 41–48½″, aft of the panel.
    - See [`bay2.html`](bay2.html) (v2's under-bed front, plus the filter, valves and every cable).
 3. **(v2) Under-bed front:** the wet bath closes off the left end. The middle **28¾″** and the right **24″** face the aisle:
    - **one 22″ drawer** (KV8400 slides) on top;
-   - below it, a **hinged 25½ × 21 crawl door** into the open bin and systems bay;
+   - below it, a **hinged 25½ × 12½ crawl door** into the open bin, the fuse board and the systems bay;
    - a fixed ¾″ face behind the wet bath (34″, FRP on the bath side);
-   - **right third: a hinged 23½ × 30½ storage door** (2 hinges + a magnetic catch) onto the pump/filter side of the bin.
+   - **right third: a hinged 23½ × 20½ storage door** (2 hinges + a magnetic catch) onto the pump/filter side of the bin.
 4. Bed curtain track.
+5. **(v2) Head cabinets:** 2 × Hampton Bay KW3612-UF (36 W × 12 D × 12 H) on the right wall over the pillows, at 2–74″ back, tops tight to the ceiling. Screw through the back rails into blocking at 81–92″. Bottoms at ≈ 81″, mattress top at 42″: ≈ 39″ to sit up, even right under them. Fit RV push latches so the doors stay shut on the road.
 
 ### 10 — Wet bath, kitchen, side bench, wardrobe
 1. **(v2) Wet bath** (52 × 34 outside):
@@ -235,7 +239,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
    5. **Shower:** Moen valve trim; brass nipple + rain head (face ≈ 3″ below the dropped ceiling, ≈ 80″ above the pan). Curtain rod at 99½″, across the room.
    6. **Fan:** MaxxFan Dome Plus in the ceiling box, ducted to the roof cap.
    7. **Door:** folding PVC door trimmed to the 24 × 75 opening; 1×3 casing.
-2. **(v2) Open floor + upper (77–113″ right, where the pantry was):** hang one IKEA SEKTION 36 × 15 × 20 upper on its suspension rail, top 1½″ below the stowed roll-up door (bottom ≈ 67½″), and screw its back into the blocking. The floor below stays open; the aisle there is ≈ 53″ wide.
+2. **(v2) Open floor + upper (77–113″ right, where the pantry was):** hang one IKEA SEKTION 36 × 15 × 20 upper on its suspension rail, top 1½″ below the stowed roll-up door (bottom ≈ 67½″), and screw its back into the blocking. The desk (step 6) goes under it.
 3. **Kitchen**, same as v1 except the last bay:
    - Fridge (Galanz, 120 V) on its plinth, strapped.
    - Microwave cubby.
@@ -258,6 +262,13 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
    3. **Mounting:** screw it through the side into the wall blocking at 12″ and 80″, and into the floor through the bottom. It's 24″ deep, so the aisle to the counter stays ≈ 37″ wide.
    4. **Inside:** a top shelf 12″ below the top, a closet rod just under it (about 14″ long, front to back), and 3 coat hooks on the side wall.
    5. **Door:** one ¾″ ply door 15½ × 83 on the aisle face. Hinge it on the front edge, so it swings open toward the entry door and doesn't block the aisle. Fit an RV push latch so it stays shut on the road.
+
+6. **(v2) Desk (right wall, 77–113″, where the pantry was):**
+   1. Two **Everbilt 20 × 13 heavy-duty shelf brackets** into the studs, at 81″ and 108″ back, tops at 28¼″.
+   2. ¾″ ply top 36 × 20 (cut from the side-bench sheet's spare half), edged with 1×2 pine on the front, finished with poly; screw up through the brackets. Top at 29″.
+   3. No legs, so there's knee room and the under-bed storage door can swing open under it. The 36″ upper stays above (bottom ≈ 67½″).
+   4. Outlet at 95″, 38″ up. A folding stool tucks under.
+   - With the desk the aisle there is ≈ 33″ wide.
 
 ### 10b — Vinyl plank floor (after the cabinets, before trim)
 1. Vacuum the ply, sink any proud screws, and fill dips over ⅛″ in 6 ft.
@@ -319,7 +330,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | Cap plate (track zone) | 2×3 | 93¼″ | 1 |
 | Full stud | 2×3 | 91⅞″ | 8 |
 | Short stud (track zone) | 2×3 | 84½″ | 7 |
-| Blocking: uppers (10), counter cleat (5), **(v2) upper over the open floor (3)** | 2×3 flat | 14½″ | 18 |
+| Blocking: uppers (10), counter cleat (5), **(v2) upper over the desk (3), head cabinets (5), desk brackets (2)** | 2×3 flat | 14½″ | 25 |
 
 ### Ceiling
 | Part | Material | Size | Qty |
@@ -359,7 +370,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | Door casing | 1×3 pine | 76½″ / 27″ | 2 / 1 |
 | Mirror backer | ¾″ ply | 15½ × 49½ | 1 |
 
-### Bed platform (top at 42″)
+### Bed platform (v2: top at 32″)
 | Part | Material | Size | Qty |
 |---|---|---|---|
 | Cab-wall ledger | 2×4 | 86¾″ | 1 |
@@ -368,21 +379,23 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | Joist | 2×4 | 71½″ | 5 |
 | Deck | ¾″ ply | 48 × 86¾ and 28 × 86¾ | 1 + 1 |
 
-### (v2) Under-bed front (23″ deep, 35½″ high)
+### (v2) Under-bed front (23″ deep, 25½″ high)
 | Part | Material | Size | Qty |
 |---|---|---|---|
 | Top | ¾″ ply | 23 × 86¾ | 1 |
 | Bottom deck | ¾″ ply | 22¼ × 86¾ | 1 |
-| Fixed face behind the wet bath | ¾″ ply | 34 × 35½ | 1 |
-| Right storage door (where the pantry face was) | ¾″ ply | 23½ × 30½ | 1 |
-| Face-frame stiles | 1×2 pine | 31½″ | 2 |
+| Fixed face behind the wet bath | ¾″ ply | 34 × 25½ | 1 |
+| Right storage door (where the pantry face was) | ¾″ ply | 23½ × 20½ | 1 |
+| Face-frame stiles | 1×2 pine | 21½″ | 2 |
 | Toe-kick | ¾″ ply | 4 × 28¾ | 1 |
-| Drawer front | ¾″ pine/ply | 25½ × 10¼ | 1 |
-| Crawl door | ¾″ pine/ply | 25½ × 21 | 1 |
-| Drawer sides | ½″ ply | 22 × 8 | 2 |
-| Drawer front/back (box) | ½″ ply | 23¾ × 8 | 2 |
+| Drawer front | ¾″ pine/ply | 25½ × 8½ | 1 |
+| Crawl door | ¾″ pine/ply | 25½ × 12½ | 1 |
+| Drawer sides | ½″ ply | 22 × 6 | 2 |
+| Drawer front/back (box) | ½″ ply | 23¾ × 6 | 2 |
 | Drawer bottom | ½″ ply | 23¾ × 21½ | 1 |
 | Battery lid, tank cleats | as v1 | | |
+| **(v2)** Fuse board | ¾″ ply | 34 × 16 | 1 |
+| **(v2)** Fuse-board legs | 2×2 | 16″ | 2 |
 
 ### Kitchen
 | Part | Material | Size | Qty |
@@ -395,6 +408,8 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | **(v2)** Drawer-stack front/back | ½″ ply | 14½ × 6 / × 7 / × 8 | 2 / 2 / 2 |
 | **(v2)** Drawer-stack bottoms | ½″ ply | 15½ × 21½ | 3 |
 | Fresh-tank cleats | ¾″ ply strip | 2 × 26 / 2 × 50 | 2 / 1 |
+| **(v2)** Desk top | ¾″ ply | 36 × 20 | 1 |
+| **(v2)** Desk edge | 1×2 pine | 36″ | 1 |
 
 ### (v2) Wardrobe (15½ × 24 × 87½)
 | Part | Material | Size | Qty |
@@ -443,7 +458,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 ### 2×2 / 2×3 totals (v2)
 | Stock (8 ft) | Uses | Qty |
 |---|---|---|
-| 2×3 | walls, cab wall, all blocking | **58** |
+| 2×3 | walls, cab wall, all blocking | **60** |
 | 2×2 | 15 ceiling joists, wet-bath framing ≈ 13, bench cleats, spares | **36** |
 | ¾″ BC ply | bed deck + under-bed (5), side bench (1), wardrobe (2) | **8** |
 | ½″ ply | under-bed drawer + 3-drawer stack | **1** |
@@ -464,16 +479,16 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | Group | Low | High |
 |---|---|---|
 | Power | 3,671 | 4,902 |
-| Electrical | 910 | 970 |
+| Electrical | 918 | 985 |
 | HVAC | 1,322 | 1,522 |
 | Kitchen | 2,553 | 2,659 |
 | Plumbing | 2,391 | 2,719 |
 | Propane | 407 | 507 |
 | Bath | 1,241 | 1,322 |
-| Shell | 2,503 | 2,908 |
-| Bed & storage | 573 | 737 |
+| Shell | 2,509 | 2,916 |
+| Bed & storage | 806 | 1,002 |
 | Seating | 180 | 253 |
 | Safety & misc | 343 | 645 |
-| **Total (required)** | **≈ 16,100** | **≈ 19,150** |
+| **Total (required)** | **≈ 16,350** | **≈ 19,450** |
 
 Every line has a link in [`docs/Box Truck Budget v2.csv`](docs/Box%20Truck%20Budget%20v2.csv).

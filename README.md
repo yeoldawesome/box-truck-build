@@ -2,7 +2,7 @@
 
 3D model of the 18 ft cargo box on a 2003 International 4200, as the base for a tiny-home conversion. Box only — no cab or chassis.
 
-**Main design: v2** — [3D model](https://yeoldawesome.github.io/box-truck-build/) · [notes](V2.md) · [build plan + cut list](BUILD_V2.md) · [budget](docs/Box%20Truck%20Budget%20v2.csv) · [parking plan](PARKING.md) (≈ $16,100–19,150). The rest of this README describes v1 (bike layout, `v1.html`), which v2 reuses for the shell and power system.
+**Main design: v2** — [3D model](https://yeoldawesome.github.io/box-truck-build/) · [notes](V2.md) · [build plan + cut list](BUILD_V2.md) · [budget](docs/Box%20Truck%20Budget%20v2.csv) · [parking plan](PARKING.md) (≈ $16,350–19,450). The rest of this README describes v1 (bike layout, `v1.html`), which v2 reuses for the shell and power system.
 
 ## Contents
 
@@ -10,7 +10,7 @@
 |---|---|
 | `BUILD.md` | Build instructions: order of work, opening positions, full cut list (shown by `details.html?doc=build`). |
 | `bay.html` | Detailed 3D guide to the under-bed systems bay: every battery, fuse, controller and cable, tap for spec — the viewer's **Under-bed systems →** button. |
-| `v2.html`, `V2.md` | **18 ft v2**: same parts re-organised — 48 × 32 wet bath with a plumbed Dometic 310 + 40 gal black tank (no bath sink), open floor where the pantry was, side bench + table, wardrobe by the entry door, no bike (≈ $17,200–20,450) (budget: `budget.html?v=2`, `docs/Box Truck Budget v2.csv`) |
+| `v2.html`, `V2.md` | **18 ft v2**: same parts re-organised — 48 × 32 wet bath with a plumbed Dometic 310 + 40 gal black tank (no bath sink), desk where the pantry was, lowered bed with cabinets over the head, side bench + table, wardrobe by the entry door, no bike (≈ $17,200–20,450) (budget: `budget.html?v=2`, `docs/Box Truck Budget v2.csv`) |
 | `bay2.html` | v2 under-bed systems bay: same gear as `bay.html` with v2's front (one drawer + crawl door, fixed face behind the wet bath, right-hand storage door) |
 | `PARKING.md` | Parking plan: free/cheap overnight spots (BLM, LTVA, Walmart, truck stops, rest areas, malls), Arizona city rules, season plan, dump routine — `details.html?doc=parking` |
 | `BUILD_V2.md` | **v2 full build plan + cut list** (wet bath, side bench + table, wardrobe, bench lights), standalone — `details.html?doc=build2` |

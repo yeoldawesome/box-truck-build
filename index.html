@@ -99,7 +99,7 @@ const P={
  //  floor   2x4 sleepers on flat (1.5 x 3.5) @16" o.c., 1-1/2" Owens Corning FOAMULAR 250 XPS between, 3/4" ply subfloor
  // Bed: King 76 x 80 mattress turned sideways (80" across the box) at the cab end, centred side to side.
  //  Platform: 3/4" ply on 2x4 joists @16" (cab-wall ledger -> doubled 2x6 header), 2x3 ledgers on side walls
- bedW:76, bedL:80, matt:10, bedH:42,
+ bedW:76, bedL:80, matt:10, bedH:32,
  // Right side after the bed: shower (36) | fridge (kOff from bed edge) | 72" counter to the rear doors (toilet drawer at its rear end)
  kOff:38, ctrL:72, wallT:2.125,
  axleX:140,   // rear axle centre from box front: NTEA rule of thumb puts 60-70% of the body ahead of the axle (133-155"); measure yours
@@ -141,7 +141,8 @@ const rows=[
  ['Under-bed front','Middle ≈ 29″ faces the aisle: 1 wide drawer over a 27 × 20 crawl door into the open bin + systems bay'],
  ['Wet bath','48 × 32 acrylic pan (Getpro G-SB4832R), FRP floor-to-ceiling, toilet + rain-head shower (no sink — use the kitchen sink), folding door, 12 V exhaust fan'],
  ['Seating','Side bench on the left wall, 129–167″ (38 × 20, seat 18″, ≈ 5 cu ft under the lid) facing the kitchen + 16 × 30 table on a folding leg — seats 2; 2 pods over it on the door switch; rear floor left open'],
- ['Storage','Wardrobe by the entry door (rod + shelf), 36″ upper over the open floor on the right, bench box + 15″ upper, kitchen bases + uppers + drawer stack, under-bed drawer + right-hand door + crawl bin'],
+ ['Storage','2 × 36″ cabinets over the bed head (right wall), wardrobe by the entry door, 36″ upper over the desk, bench box + 15″ upper, kitchen bases + uppers + drawer stack, under-bed drawer + right-hand door + crawl bin'],
+ ['Desk','36 × 20 at 29″ on the right wall (77–113″), steel brackets, outlet, folding stool'],
  ['Mirror','48″ × 14″ shatterproof acrylic in the wet bath, beside the toilet'],
  ['Fresh / grey / black','100 / 30 / 40 gal'],
  ['Battery','3 × LiTime 280 Ah = 840 Ah 12 V LiFePO4 (10.75 kWh)'],
@@ -295,8 +296,8 @@ const bed=G.bed=grp('bed');
  const R_=(w,h,d,r,m,x,y,z)=>{const o=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,r),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;bed.add(o)};
  const xc=(x0+x1)/2;
  R_(P.bedW,P.matt,P.bedL,2,soft(0xf2f0ea),xc,yB+P.matt/2,0);             // mattress, centred across box
- for(const dx of[-19,19])R_(30,5,19,2.2,soft(0xffffff),xc+dx,yB+P.matt+2.5,-P.bedL/2+11); // king pillows, head on left wall
- R_(P.bedW-2,1.5,P.bedL*.62,.7,soft(0x5f7f8f),xc,yB+P.matt+.75,P.bedL*.19);              // duvet
+ for(const dx of[-19,19])R_(30,5,19,2.2,soft(0xffffff),xc+dx,yB+P.matt+2.5,P.bedL/2-11); // king pillows, head on the RIGHT wall (cabinets above)
+ R_(P.bedW-2,1.5,P.bedL*.62,.7,soft(0x5f7f8f),xc,yB+P.matt+.75,-P.bedL*.19);              // duvet
 }
 
 // ---- Water + 12 V systems under the bed, shower beside it (real products, catalogue dims in inches) ----
@@ -314,7 +315,7 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
  B(x0+26.5,y+10.25,-40,x0+37,y+11,40,M.ply,sys);                                       // 3/4" ply battery lid on cleats: covers the terminals so you can crawl over
  // 2x EPEver Tracer 6415AN 150 V / 60 A MPPT (13.39 x 9.29 x 4.69) + 1x EPEver Tracer 4210AN 100 V / 40 A for the 5th panel, left wall above the batteries
  for(const mx of[9,19.3])B(x0+mx,y+14,-zr,x0+mx+9.29,y+27.39,-zr+4.69,mat(0x2f6fb0),sys);
- B(x0+9,y+28.5,-zr,x0+16.5,y+36,-zr+3.5,mat(0x2f6fb0),sys);                               // EPEver 4210AN (approx. size) above MPPT 1 (gear starts 9" aft so the inverter doesn't block it)
+ B(x0+41,y+15,-zr,x0+48.5,y+22.5,-zr+3.5,mat(0x2f6fb0),sys);                               // EPEver 4210AN (approx. size) above MPPT 1 (gear starts 9" aft so the inverter doesn't block it)
  // LiTime 3000 W 12 V pure-sine inverter charger (16.54 H x 7.28 x 7.09; 5-45 A charger, auto transfer), on the cab wall
  B(x0,y+10,-38.5,x0+7.09,y+26.54,-31.22,mat(0x2b2f33),sys);                 // on cab wall, left of the fuse centre
  // Black tank (v2): RecPro H1064003, 40 gal, 63 x 24 x 8, OUTBOARD OF THE LEFT RAIL directly under the toilet, ahead of the rear duals
@@ -430,23 +431,35 @@ const bike=G.bike=grp('bike');
  B(b-3,y+44,zl+d+.75,b-2,y+50,zl+d+1.5,hnd,kit);                                 // pull + push latch
 }
 // (v2: the mirror is in the wet bath, over its sink)
+// ---- v2 HEAD-END CABINETS: 2 x Hampton Bay KW3612-UF (36 W x 12 D x 12 H) on the RIGHT wall over the pillows, tops at the ceiling.
+//      Bed deck 32", mattress top 42", cabinet bottoms ≈ 81" -> ≈ 39" to sit up even right under them (6'3" = ~38" sitting height).
+{const zr=zi-tw,yt=yF+finH-.25,cab=mat(0xf3f1ec),door=mat(0xe4dfd5),hnd=mat(0x2b2b2b,{metalness:.6});
+ for(const a of[X0+2,X0+38]){B(a,yt-12,zr-12,a+36,yt,zr,cab,bed);
+  for(const d of[0,18])B(a+d+.1,yt-11.9,zr-12.75,a+d+17.9,yt-.1,zr-12,door,bed);
+  for(const d of[15.5,19.5])B(a+d,yt-11,zr-13.5,a+d+1,yt-8,zr-12.75,hnd,bed);}}
+// ---- v2 DESK on the right wall where the pantry was (77–113"): 36 x 20 top at 29", on 2 Everbilt 20 x 13 heavy-duty brackets
+//      (no legs: knee room + the under-bed storage door can swing under it); outlet 38" up; folding stool tucks under.
+{const zr=zi-tw,px=X0+P.bedW+1,y=yF,top=mat(0xc9a06b,{roughness:.6}),stl=mat(0xf2f2f2,{metalness:.3});
+ B(px,y+28.25,zr-20,px+36,y+29,zr,top,kit);B(px,y+27.5,zr-20,px+36,y+28.25,zr-19.25,mat(0xb08a5a),kit);
+ for(const dx of[4,31]){B(px+dx,y+15.25,zr-1.2,px+dx+1,y+28.25,zr,stl,kit);B(px+dx,y+27.25,zr-19,px+dx+1,y+28.25,zr,stl,kit);}
+ B(px+12,y,zr-15,px+24,y+17,zr-3,mat(0x4a4f55),kit);}                                   // folding stool, tucked under
 // ---- v2 under-bed front: the wet bath (left) sits against the bed front; the middle ≈ 29" has a drawer + crawl door, the right third a hinged storage door
 //      faces the aisle: 1 clothes drawer on top (KV8400 22" slides) + a 27 x 20 hinged crawl door below into the open bin
 //      (systems access, fuse centre). The left and right thirds are fixed panels; reach them through the crawl door.
 const drw=G.drw=grp('drw');
-{const x0=X0,zr=zi-tw,y=yF,xb=x0+P.bedW-23,xf=x0+P.bedW,top=y+35.5,pine=mat(0xd9b27a,{roughness:.7}),car=mat(0xe8dcc6),hnd=mat(0x2b2b2b,{metalness:.6});
+{const x0=X0,zr=zi-tw,y=yF,xb=x0+P.bedW-23,xf=x0+P.bedW,top=y+25.5,pine=mat(0xd9b27a,{roughness:.7}),car=mat(0xe8dcc6),hnd=mat(0x2b2b2b,{metalness:.6});
  const za=-zr+34,zb=zr-24,cw=zb-za;                                      // opening between the wet bath and the right-hand storage door
  B(xb,top-.75,-zr,xf,top,zr,car,drw);B(xb,y+3.25,-zr,xf-.75,y+4,zr,car,drw);  // top + bottom deck
  B(xf-.75,y,-zr,xf,top,za,car,drw);                                            // fixed face behind the wet bath
  B(xf-.75,y,zb,xf,y+4,zr,car,drw);B(xf-.75,top-.75,zb,xf,top,zr,car,drw);       // right third (no pantry now): toe-kick + top rail
- {const rd=new THREE.Group();drw.add(rd);B(xf-.75,y+4.1,zb+.2,xf,top-.85,zr-.2,pine,rd);B(xf,y+18,zb+2.2,xf+.9,y+24,zb+3,hnd,rd);} // hinged storage door, 23½ x 30½
+ {const rd=new THREE.Group();drw.add(rd);B(xf-.75,y+4.1,zb+.2,xf,top-.85,zr-.2,pine,rd);B(xf,y+12,zb+2.2,xf+.9,y+18,zb+3,hnd,rd);} // hinged storage door, 23½ x 30½
  for(const z of[za,zb-1.5])B(xf-.75,y+4,z,xf,top,z+1.5,pine,drw);               // stiles
  B(xf-3.75,y,za,xf-3,y+4,zb,car,drw);                                          // toe kick
  {const ns=new THREE.Group();drw.add(ns);G.ns=ns;const bb=xf-.75-22;            // top drawer ('Nightstand out' = drawer out)
-  B(bb,y+25.6,za+2,xf-.75,y+34,za+2.5,M.ply,ns);B(bb,y+25.6,zb-2.5,xf-.75,y+34,zb-2,M.ply,ns);B(bb,y+25.6,za+2,xf-.75,y+26.1,zb-2,M.ply,ns);
-  B(xf-.75,y+25.1,za+1.6,xf,y+35.4,zb-1.6,pine,ns);B(xf,y+29.8,(za+zb)/2-3,xf+.9,y+30.6,(za+zb)/2+3,hnd,ns);}
+  B(bb,y+17.5,za+2,xf-.75,y+24,za+2.5,M.ply,ns);B(bb,y+17.5,zb-2.5,xf-.75,y+24,zb-2,M.ply,ns);B(bb,y+17.5,za+2,xf-.75,y+18,zb-2,M.ply,ns);
+  B(xf-.75,y+17,za+1.6,xf,y+25.4,zb-1.6,pine,ns);B(xf,y+20.8,(za+zb)/2-3,xf+.9,y+21.6,(za+zb)/2+3,hnd,ns);}
  {const sd=new THREE.Group();sd.position.set(xf,0,zb-1.6);drw.add(sd);G.sd=sd;   // crawl door, hinged on the right
-  B(-.75,y+4.1,-(cw-3.2),0,y+24.9,0,pine,sd);B(0,y+13,-(cw-3.2)+2.5,.9,y+19,-(cw-3.2)+3.3,hnd,sd);}
+  B(-.75,y+4.1,-(cw-3.2),0,y+16.6,0,pine,sd);B(0,y+8,-(cw-3.2)+2.5,.9,y+13,-(cw-3.2)+3.3,hnd,sd);}
 }
 
 // ---- Openings (v2): Lippert 24x72 entry door only — no windows ----
@@ -486,15 +499,16 @@ const el=G.elec=grp('elec');
  // DC fuse centre on the cab wall above the fresh tank (reach it by crawling through the storage door):
  //  row y 31-34: Class-T 400 A -> manual main battery switch (Blue Sea m-Series, on/off) -> LiTime 500 A monitor shunt
  //  row y 22-29: + bus bar with MEGA fuse holders | - bus bar | Blue Sea 5026 fuse block
- const blu=mat(0x2f6fb0),dk=mat(0x1d1d1d);
- B(x0,yF+27,-23.5,x0+2,yF+28.6,-12.5,mat(0xb33a2e),el);                                       // + bus bar (approx. 11 x 1.6 x 2)
- for(let i=0;i<5;i++)B(x0,yF+22.5,-23.5+i*2.3,x0+2.2,yF+26,-21.8+i*2.3,mat(0x2b2b2b),el);      // 5 MEGA fuse holders (approx.)
- B(x0,yF+22.5,-9.5,x0+2,yF+24.1,-1.5,mat(0x222222),el);                                        // - bus bar (approx.)
- B(x0,yF+22,1,x0+1.5,yF+25.31,7.5,dk,el);                                                       // Blue Sea 5026 12-circuit block
- B(x0,yF+31,-22,x0+2.5,yF+33.5,-16.5,mat(0x8a1c1c),el);                                         // Class-T fuse + holder (approx.)
- B(x0,yF+30.5,-15,x0+2.5,yF+34.25,-11,mat(0xc33b2b),el);                                        // manual battery switch (Blue Sea m-Series, approx.)
- B(x0+3,yF+31.8,-13.2,x0+3.6,yF+33,-12.2,mat(0xf2c230),el);                                     // manual knob / lock-out
- B(x0,yF+31.2,-9,x0+1.6,yF+33,-4.3,dk,el);                                                      // LiTime 500 A monitor shunt (approx.)
+ const blu=mat(0x2f6fb0),dk=mat(0x1d1d1d),fb=x0+38.75;                                       // v2: fuse board just aft of the batteries (bed is 10" lower)
+ B(fb-.75,yF+10,-25,fb,yF+26,9,M.ply||mat(0xd8b583),el);                                            // 3/4" ply fuse board on 2x2 legs, screwed to the floor + battery-lid cleat
+ B(fb,yF+17,-23.5,fb+2,yF+18.6,-12.5,mat(0xb33a2e),el);                                             // + bus bar
+ for(let i=0;i<5;i++)B(fb,yF+12.5,-23.5+i*2.3,fb+2.2,yF+16,-21.8+i*2.3,mat(0x2b2b2b),el);           // 5 MEGA fuse holders
+ B(fb,yF+12.5,-9.5,fb+2,yF+14.1,-1.5,mat(0x222222),el);                                             // - bus bar
+ B(fb,yF+12,1,fb+1.5,yF+15.31,7.5,dk,el);                                                            // Blue Sea 5026
+ B(fb,yF+21,-22,fb+2.5,yF+23.5,-16.5,mat(0x8a1c1c),el);                                             // Class-T 400 A
+ B(fb,yF+20.5,-15,fb+2.5,yF+24.25,-11,mat(0xc33b2b),el);                                            // main battery switch
+ B(fb+3,yF+21.8,-13.2,fb+3.6,yF+23,-12.2,mat(0xf2c230),el);                                         // knob
+ B(fb,yF+21.2,-9,fb+1.6,yF+23,-4.3,dk,el);                                                          // monitor shunt
  B(x0+29,yF+11.5,-zr,x0+39,yF+24.2,-zr+3.75,mat(0x7d8288,{metalness:.5}),el);                  // 120 V breaker panel, left wall: Square D QO816L100DS 8-space (≈ 10 x 12.7 x 3.75)
  // bed-frame display: LiTime 500 A battery monitor screen (approx. 2.7 in square) on the front of the bed header, beside the nightstand
  {const xh=x0+P.bedW,ym=yF+P.bedH-.75-2.75;
@@ -506,42 +520,42 @@ const el=G.elec=grp('elec');
  const outs=[[cx+44,yF+20,1],[cx+42.5,yF+44,1],[cx+50,yF+44,1],[cx-12,yF+70,1],[x0+20,yF+57,-1],[x0+38,yF+67,1],[x0+P.bedW+P.kOff+12,yF+6,1],[la+8,yF+45,-1],[la+28,yF+45,-1]];
  // TV outlet at the foot of the bed (right wall, 67" up); fridge outlet behind the fridge (6" up); 2 left-counter outlets between the left lowers and uppers (45" up)
  for(const[x,y,s]of outs)plate(x,y,s);                                                  // 20 A GFCI / duplex outlets
- for(const[x,y]of[[x0+20,yF+66],[x0+163,yF+48],])plate(x,y,-1);       // 12 V dimmers: bed, door (door dimmer also runs the bench pods)
+ for(const[x,y]of[[x0+163,yF+48]])plate(x,y,-1);plate(x0+20,yF+50,1);plate(x0+95,yF+38,1);  // dimmers: door (left), bed (right wall, by your head); desk outlet       // 12 V dimmers: bed, door (door dimmer also runs the bench pods)
  // 12 V lighting (yellow): bedroom + living circuits, fridge feed (orange)
  const Y=0xf2c230,O2=0xe07a1f,K=0x222222;
  // 12 V lighting, all concealed: fuse block -> into the cab-wall cavity (xc) -> left-wall cavity -> up to a run just under the
  // top plate -> at each pod x, up through the top plate and ACROSS the ceiling between two joists (parallel to them, in a channel
  // cut in the foam) -> pods. No ceiling run crosses a joist.
  const xc=xF+P.stud/2,yb=yCeil-4,yl=yDeck+P.doorH-4,yc1=yCeil-.55,yc2=yCeil-1;
- W([[x0+1.5,yF+25,3],[xc,yF+25,3],[xc,yF+25,-cav],[xc,yb,-cav],[x0+70,yb,-cav]],Y);                  // bedroom circuit along the left wall
+ W([[fb+1.5,yF+14,3],[fb+4,yF+14,3],[fb+4,yF+26.5,3],[xc,yF+26.5,3],[xc,yF+26.5,-cav],[xc,yb,-cav],[x0+70,yb,-cav]],Y);                  // bedroom circuit along the left wall
  for(const x of[40,70])W([[x0+x,yb,-cav],[x0+x,yc1,-cav],[x0+x,yc1,20]],Y);                          // bedroom drops: across the ceiling to both pods
- W([[x0+20,yb,-cav],[x0+20,yF+66,-cav]],Y);                                                            // bed dimmer leg
- W([[x0+1.5,yF+25,5],[xc,yF+25,5],[xc,yF+25.8,5],[xc,yF+25.8,-cav],[xc,yl,-cav],[x0+171,yl,-cav]],Y);   // living circuit along the left wall (over the door header)
+ W([[x0+20,yb,-cav],[x0+20,yc1,-cav],[x0+20,yc1,cav],[x0+20,yF+50,cav]],Y);                                                            // bed dimmer leg
+ W([[fb+1.5,yF+14.5,5],[fb+4.5,yF+14.5,5],[fb+4.5,yF+26,5],[xc,yF+26,5],[xc,yF+25.8,5],[xc,yF+25.8,-cav],[xc,yl,-cav],[x0+171,yl,-cav]],Y);   // living circuit along the left wall (over the door header)
  W([[x0+P.bedW+19,yl,-cav],[x0+P.bedW+19,yc2,-cav],[x0+P.bedW+19,yc2,cav],[x0+P.bedW+19,yl,cav],[cx+60,yl,cav],[cx+60,yl-21,cav]],Y); // living: across one ceiling bay ahead of the door zone to both entry pods, then down the right wall to the under-cabinet strip
  W([[x0+P.bedW+72,yl,-cav],[x0+P.bedW+72,yc2,-cav],[x0+P.bedW+72,yc2,-16]],Y);   // side bench: 2 pods over it, on the living circuit (door dimmer)                                    // rear pods: on from the living run along the right wall, up past the door track in split loom, across one ceiling bay
  W([[x0+P.bedW+29,yl,-cav],[x0+P.bedW+29,yF+83.5,-cav]],Y);                              // mirror sconce
  W([[x0+P.bedW+55,yl,-cav],[x0+P.bedW+55,yDeck+P.doorH-16.6,-cav]],Y);                              // left upper LED strip
  W([[x0+163,yl,-cav],[x0+163,yF+48,-cav]],Y);
- W([[x0+1.5,yF+22,5.5],[xc,yF+22,5.5],[xc,yF+21,5.5],[xc,yF+21,31],[x0+7,yF+21,31],[x0+7,yF+4.6,31]],O2);                              // pump 15 A
- W([[x0+1.5,yF+22,7],[xc,yF+22,7],[xc,yF+27,7],[xc,yF+27,cav-.3],[cx+7,yF+27,cav-.3],[cx+7,yF+12.6,cav-.3]],O2);                              // Girard 5 A
+ W([[fb+1.5,yF+13,5.5],[fb+5,yF+13,5.5],[fb+5,yF+4.6,5.5],[fb+5,yF+4.6,31],[x0+7,yF+4.6,31]],O2);                              // pump 15 A
+ W([[fb+1.5,yF+12.5,7],[fb+5.5,yF+12.5,7],[fb+5.5,yF+26,7],[fb+5.5,yF+26,cav-.3],[cx+7,yF+26,cav-.3],[cx+7,yF+12.6,cav-.3]],O2);                              // Girard 5 A
  const RD=mat(0xb3261e),hv=(pts,r=.55)=>{for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]];
    B(Math.min(a[0],b[0])-r,Math.min(a[1],b[1])-r,Math.min(a[2],b[2])-r,Math.max(a[0],b[0])+r,Math.max(a[1],b[1])+r,Math.max(a[2],b[2])+r,RD,el);}};
  // battery bank (2/0) -> Class-T -> main switch -> + bus bar; negatives -> shunt -> - bus bar. Up over the fresh tank to the cab wall.
- hv([[x0+29.5,yF+9.5,-19],[x0+29.5,yF+32.2,-19],[x0+2.5,yF+32.2,-19]]);
- hv([[x0+29.5,yF+9.5,-6],[x0+29.5,yF+32,-6],[x0+1.6,yF+32,-6]]);
- hv([[x0+2.5,yF+32.2,-16.5],[x0+2.5,yF+32.2,-15]],.3);hv([[x0+3,yF+30.5,-12.6],[x0+3,yF+28.7,-12.6]],.3); // T-fuse -> switch -> + bus bar
- hv([[x0+3.2,yF+28,-20],[x0+8,yF+28,-20],[x0+8,yF+28,-34],[x0+8,yF+24,-34],[x0+7.1,yF+24,-34]]); // MEGA 400 A -> inverter charger (2/0)
- hv([[x0+3.2,yF+23,-1],[x0+3.2,yF+23,1]],.3);                                                    // MEGA 100 A -> Blue Sea 5026
- hv([[x0+2,yF+23.8,-40],[x0+2,yF+26,-40],[x0+2,yF+26,-12]],.35);                                 // MPPTs -> MEGA holders
+ hv([[x0+29.5,yF+9.5,-19],[x0+29.5,yF+22.2,-19],[fb,yF+22.2,-19]]);                                 // battery + -> Class-T (board)
+ hv([[x0+29.5,yF+9.5,-6],[x0+29.5,yF+22,-6],[fb,yF+22,-6]]);                                       // battery - -> shunt
+ hv([[fb+2.5,yF+22.2,-16.5],[fb+2.5,yF+22.2,-15]],.3);hv([[fb+3,yF+20.5,-12.6],[fb+3,yF+18.7,-12.6]],.3); // T-fuse -> switch -> + bus
+ hv([[fb+2.2,yF+14,-20],[fb+4,yF+14,-20],[fb+4,yF+26.5,-20],[x0+8,yF+26.5,-20],[x0+8,yF+26.5,-34],[x0+8,yF+14,-34],[x0+7.1,yF+14,-34]]); // MEGA 400 A -> inverter (2/0, over the batteries under the joists)
+ hv([[fb+2.2,yF+13,-1],[fb+2.2,yF+13,1]],.3);                                                      // MEGA 100 A -> 5026
+ hv([[x0+24,yF+14,-38.6],[x0+24,yF+26.8,-38.6],[fb+4.5,yF+26.8,-38.6],[fb+4.5,yF+26.8,-22],[fb+4.5,yF+15,-22],[fb+2.2,yF+15,-22]],.35); // MPPTs -> MEGA holders
  // ---- SOLAR (PV) WIRING. 10 AWG PV wire, MC4 at the panels. Three strings, one per charge controller:
  //   String A = front-left + front-right panels in series (2S, ≈ 100 V cold Voc) -> PV breaker A -> EPEver 6415AN #1
  //   String B = rear-left + rear-right panels in series (2S)                    -> PV breaker B -> EPEver 6415AN #2
  //   String C = 5th (crosswise) panel alone (≈ 50 V cold Voc)                    -> PV breaker C -> EPEver 4210AN
  //   Home runs ride under the panels along the street-side roof edge to one cable-entry gland over the cab-wall corner,
  //   drop inside the left-wall cavity (ahead of everything else in that wall), and land in a 3-pole DC PV breaker box above MPPT 2.
- {const yw=yTop+1.2,RD=0xc0392b,BK=0x1a1a1a,JP=0x777777,gx=5,yb=yF+33.5,pb=x0+20.4,zw=-zr+1.6;
+ {const yw=yTop+1.2,RD=0xc0392b,BK=0x1a1a1a,JP=0x777777,gx=5,yb=yF+11.5,pb=x0+41.9,zw=-zr+1.6;
   B(2.5,yTop,-46.6,8.5,yTop+2.4,-43.2,mat(0x2b2f33),el);                                          // roof cable-entry gland (e.g. Scanstrut DS-H10 type)
-  B(x0+19.5,yF+29,-zr,x0+27,yF+35,-zr+3,mat(0xe9eaec),el);                                         // DC PV breaker box: 3 x 20 A DC breakers (+ legs)
+  B(x0+41,yF+5,-zr,x0+48.5,yF+11,-zr+3,mat(0xe9eaec),el);                                         // DC PV breaker box: 3 x 20 A DC breakers (+ legs)
   const run=(xa,za,zEdge,xg,c)=>W([[xa,yw,za],[xa,yw,zEdge],[xg,yw,zEdge],[xg,yw,-cav],[xg,yb,-cav],[pb+(xg-gx)*1.1,yb,-cav],[pb+(xg-gx)*1.1,yb,zw]],c);
   // string A (panels x 8-87): series jumper FL- -> FR+, home runs FL+ / FR-
   W([[46,yw,-20],[46,yw,20]],JP);run(47.5,-20,-43.6,gx,RD);run(49,20,-43.0,gx+.6,BK);
@@ -550,14 +564,14 @@ const el=G.elec=grp('elec');
   // string C (5th panel, x 169-209, junction box at its centre)
   run(188.5,0,-41.2,gx+2.4,RD);run(190,0,-40.6,gx+3,BK);
   // breaker box -> controllers (short leads on the wall face)
-  W([[x0+20.9,yF+29,zw],[x0+20.9,yF+28,zw],[x0+13.6,yF+28,zw],[x0+13.6,yF+27.4,zw]],RD);                    // A -> 6415AN #1
-  W([[x0+23.2,yF+29,zw],[x0+23.2,yF+27.4,zw]],RD);                                                    // B -> 6415AN #2
-  W([[x0+19.5,yF+32,zw],[x0+16.5,yF+32,zw]],RD);}                                                    // C -> 4210AN
+  W([[x0+42.4,yF+11,-zr+4.2],[x0+42.4,yF+12.5,-zr+4.2],[x0+13.6,yF+12.5,-zr+4.2],[x0+13.6,yF+14,-zr+4.2]],RD);   // A -> 6415AN #1 (in front of the panel)
+  W([[x0+44.7,yF+11,-zr+4.6],[x0+44.7,yF+13,-zr+4.6],[x0+24,yF+13,-zr+4.6],[x0+24,yF+14,-zr+4.6]],RD);              // B -> 6415AN #2
+  W([[x0+47,yF+11,zw],[x0+47,yF+15,zw]],RD);}                                                                     // C -> 4210AN (just above the breaker box)
  // monitor display cable: shunt on the cab wall -> under the platform -> bed header
- W([[x0+1.6,yF+33,-6.5],[x0+1.6,yF+36.6,-6.5],[x0+P.bedW-3.5,yF+36.6,-6.5],[x0+P.bedW-3.5,yF+38.5,-6.5],[x0+P.bedW-3.5,yF+38.5,-27],[x0+P.bedW-.2,yF+38.5,-27]],0x9aa0a6);
+ W([[fb+1.6,yF+23,-6.5],[fb+1.6,yF+26.6,-6.5],[x0+P.bedW-3.5,yF+26.6,-6.5],[x0+P.bedW-3.5,yF+28.5,-6.5],[x0+P.bedW-3.5,yF+28.5,-27],[x0+P.bedW-.2,yF+28.5,-27]],0x9aa0a6);
  // 120 V: inverter-charger AC-out -> breaker panel on the left wall (10/3); mini split on its own 15 A breaker -> left wall -> cab-wall cavity -> head
  W([[x0+7.1,yF+12.5,-34],[x0+9,yF+12.5,-34],[x0+9,yF+12.5,-40],[x0+30,yF+12.5,-40]],0x444444);
- W([[x0+34,yF+24,-41],[x0+34,yF+24,-cav],[x0+34,yF+36,-cav],[xc,yF+36,-cav],[xc,yCeil-tc-8,-cav],[xc,yCeil-tc-8,12],[x0+.5,yCeil-tc-8,12]],0x1f6f4a); // mini split 15 A
+ W([[x0+34,yF+24,-41],[x0+34,yF+24,-cav],[x0+34,yF+26,-cav],[xc,yF+26,-cav],[xc,yCeil-tc-8,-cav],[xc,yCeil-tc-8,12],[x0+.5,yCeil-tc-8,12]],0x1f6f4a); // mini split 15 A
  // 120 V (black): kitchen circuit across under-bed floor, then in right-wall cavity; general circuit in left wall, over the door
  W([[x0+38,yF+14,-cav],[x0+33,yF+14,-cav],[x0+33,yF+10,-cav],[x0+33,yF+10,cav],[x0+33,yF+12,cav],[cx+50,yF+12,cav],[cx+50,yF+44,cav]],K);
  W([[cx+42.5,yF+12,cav],[cx+42.5,yF+44,cav]],K);                                                   // kitchen counter GFCI #2 (same 20 A circuit)
@@ -704,11 +718,11 @@ L('Sealed propane locker (outside access)',CX+33,yF+28,zi-tw-8);
 L('Girard tankless',xF+tw+54,yF+16,zi-tw-8);
 L('Entry door 24×72 (moved fwd)',xF+tw+179,yF+80,-zi+tw+2);
 L('Microwave',xF+tw+P.bedW+P.kOff+12,yF+76,zi-tw-14);
-L('DC fuse centre',xF+tw+4,yF+32,-4);
+L('DC fuse board (behind the crawl door)',xF+tw+42,yF+29,-8);
 L('120 V panel',xF+tw+46,yF+27,-zi+tw+4);
 L('Truck fuel tank (approx.)',15,-36,-31);
 L('Rear duals (approx.)',P.axleX,-40,40);
-L('Drawer',xF+tw+P.bedW,yF+38,2);
+L('Drawer',xF+tw+P.bedW,yF+28,2);
 L('Crawl door → bin + systems',xF+tw+P.bedW,yF+16,2);
 L('TV outlet (foot of bed)',xF+tw+38,yF+80,zi-tw-4);
 L('3-drawer stack',CX+P.ctrL-10,yF+24,zi-tw-30);
@@ -723,8 +737,9 @@ L('Induction cooktop',xF+tw+P.bedW+P.kOff+24.6+44,yF+42,zi-tw-12);
 L('Fridge',xF+tw+P.bedW+50,yF+64,zi-tw-14);
 L('Kitchen 74″',xF+tw+P.bedW+100,yF+40,zi-tw-12);
 L('30 gal grey (outboard right)',xF+tw+P.bedW+20,-10,P.sillGap/2+15);
-L('3×280 Ah + inverter',xF+tw+20,yF+32,-zi+tw+6);
-L('Open floor + 36″ upper',xF+tw+P.bedW+19,yF+50,zi-tw-12);
+L('3×280 Ah + inverter',xF+tw+20,yF+24,-zi+tw+6);
+L('Desk 36×20 @ 29″',xF+tw+P.bedW+19,yF+34,zi-tw-12);
+L('Cabinets over the head',xF+tw+38,yF+finH+3,zi-tw-6);
 L(`Swing doors ${fi(P.doorW)} × ${fi(P.doorH)}`,P.extL+8,yDeck+P.doorH+8,0);
 
 // ---- Toggles ----
