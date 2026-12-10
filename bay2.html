@@ -87,8 +87,8 @@ import {CSS2DRenderer,CSS2DObject} from 'https://cdn.jsdelivr.net/npm/three@0.16
 const ZW=43.375,CAV=44.94,BED=76,UND=27.75,DECK=32;   // v2: bed 10" lower than v1
 const view=document.getElementById('view');
 const scene=new THREE.Scene();
-const cam=new THREE.PerspectiveCamera(40,1,1,2000);
-const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
+const cam=new THREE.PerspectiveCamera(40,1,2,2000);
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true,logarithmicDepthBuffer:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
 view.appendChild(ren.domElement);
 const lr=new CSS2DRenderer();lr.domElement.style.cssText='position:absolute;inset:0;pointer-events:none';view.appendChild(lr.domElement);
 const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
@@ -263,9 +263,9 @@ cable([FB(1.7,31.2,-8.5),FB(1.7,24.1,-8.5)],R20,0x1b1b1b,DCW,'Shunt → − bus'
 cable([[39.85,12.5,-22.55],[43,12.5,-22.55],[43,26.8,-22.55],[8.6,26.8,-22.55],[8.6,26.8,-36.5],[8.6,11.4,-36.5],[7.9,11.4,-36.5]],R20,0xc62828,DCW,'Inverter + (2/0)','MEGA 400 A → inverter charger DC +. 2/0 AWG, over the batteries.',{txt:'2/0 inverter +',t:.45});
 cable([[39.75,12.5,-7.8],[43.6,12.5,-7.8],[43.6,26.4,-7.8],[9.4,26.4,-7.8],[9.4,26.4,-33.3],[9.4,11.4,-33.3],[7.9,11.4,-33.3]],R20,0x1b1b1b,DCW,'Inverter − (2/0)','− bus → inverter charger DC −. 2/0 AWG.');
 const CT=[[1,12.5,14,R6,'MPPT 1 + (6 AWG)'],[2,22.8,14,R6,'MPPT 2 + (6 AWG)']];
-CT.forEach(([i,xt,yt,r,n],k)=>{const z=-23.5+i*2.15+.95,yy=25.6-k*.5,zz=-37.6+k*.5;
- cable([[39.85,12.5,z],[42.2+k*.4,12.5,z],[42.2+k*.4,yy,z],[xt,yy,z],[xt,yy,zz],[xt,27.6,zz],[xt,27.6,zf+1.2]],r,0xc62828,DCW,n,'Controller battery + from its MEGA fuse on the + bus bar.');
- cable([[39.75,12.5,-6+k*.9],[42.6+k*.4,12.5,-6+k*.9],[42.6+k*.4,yy-.3,-6+k*.9],[xt+.6,yy-.3,-6+k*.9],[xt+.6,yy-.3,zz+.25],[xt+.6,27.4,zz+.25],[xt+.6,27.4,zf+1.2]],r,0x1b1b1b,DCW,n.replace('+','−'),'Controller battery − to the − bus bar.');});
+CT.forEach(([i,xt,yt,r,n],k)=>{const z=-23.5+i*2.15+.95,yy=26.5;
+ cable([[39.85,12.5,z],[42.2+k*.4,12.5,z],[42.2+k*.4,yy,z],[xt,yy,z],[xt,27.4,z],[xt,27.4,zf+1.2]],r,0xc62828,DCW,n,'Controller battery + from its MEGA fuse on the + bus bar.');
+ cable([[39.75,12.5,-6+k*.9],[42.6+k*.4,12.5,-6+k*.9],[42.6+k*.4,yy,-6+k*.9],[xt+.6,yy,-6+k*.9],[xt+.6,27.4,-6+k*.9],[xt+.6,27.4,zf+1.2]],r,0x1b1b1b,DCW,n.replace('+','−'),'Controller battery − to the − bus bar.');});
 cable([[39.85,12.5,-15.1],[43.9,12.5,-15.1],[43.9,18.5,-15.1],[43.9,18.5,zf+4],[44,18.5,zf+3.6]],R8,0xc62828,DCW,'MPPT 3 + (8 AWG)','MEGA 40 A → 4210AN battery +. 8 AWG, a short run now that both sit aft of the batteries.');
 cable([[39.75,12.5,-3.3],[44.3,12.5,-3.3],[44.3,17.5,-3.3],[44.3,17.5,zf+4],[44.4,17.5,zf+3.6]],R8,0x1b1b1b,DCW,'MPPT 3 − (8 AWG)','4210AN battery − → − bus bar.');
 label('6/8 AWG to controllers (fused 60/60/40 A)',26,25.2,-30,DCW,'w');
@@ -279,19 +279,19 @@ cable([[39.55,23,-5.5],[39.55,26.6,-5.5],[BED-3.5,26.6,-5.5],[BED-3.5,28.5,-5.5]
 tag(box(BED,27.1,-31.4,BED+.35,29.9,-28.6,M.lcd,BR12),'Battery monitor screen','LiTime 500 A monitor display (≈ 2.7″) flush in the bed header.');
 // 120 V
 cable([[4,18,-ZW-2.8],[4,18,-38.5]],.25,0x3d3d3d,AC,'Shore → inverter AC-in (10/3)','30 A inlet → inverter charger AC input. 10/3 with ground.',{txt:'10/3 shore in',t:.3});
-cable([[7.1,12.6,-34.6],[8.2,12.6,-34.6],[8.2,12.6,-38.2],[29.5,12.6,-38.2],[29.5,12.6,-41],[30.2,12.6,-41]],.25,0x3d3d3d,AC,'Inverter AC-out → panel (10/3)','Inverter charger AC output → 30 A main breaker. 10/3.',{txt:'10/3 AC out → panel',t:.6});
+cable([[7.1,12.6,-34.6],[8.2,12.6,-34.6],[8.2,12.6,-38.2],[30.5,12.6,-38.2],[30.5,10.6,-38.2],[30.5,10.6,-41.5],[30.5,11.7,-41.5]],.25,0x3d3d3d,AC,'Inverter AC-out → panel (10/3)','Inverter charger AC output → 30 A main breaker. 10/3.',{txt:'10/3 AC out → panel',t:.6});
 const ac=[['Counter GFCI 20 A',.2,0xe6c229,32.5,13.5],['Cooktop 20 A',.2,0xe6c229,33.5,11.6],['Microwave 20 A',.2,0xe6c229,35,15],['General 15 A (bed head, TV, desk GFCI, fridge)',.18,0xf2f2f2,36.5,10.4]];
-ac.forEach(([n,r,c,x,y],k)=>cable([[31.5+k*1.6,24,zf+1.8],[31.5+k*1.6,24.8,zf+1.8],[31.5+k*1.6,24.8,-CAV],[x,24.8,-CAV],[x,y,-CAV],[x,y,CAV],[x,y,CAV+.01]],r,c,AC,n,(r>.19?'12/2':'14/2')+' NM-B: panel → left-wall cavity → across under the bed → right wall / outlets. Nail plates where it crosses studs.'));
-cable([[37,24,zf+1.8],[37,26,zf+1.8],[37,26,-CAV],[35,UND-1,-CAV],[-1.25,UND-1,-CAV],[-1.25,DECK+3,-CAV]],.18,0xf2f2f2,AC,'Mini split 15 A','14/2 NM-B: panel → left-wall cavity → cab-wall cavity → up to the mini-split head over the bed.');
+ac.forEach(([n,r,c,x,y],k)=>{const xa=31.5+k*1.6;cable([[xa,24,zf+1.8],[xa,24.8,zf+1.8],[xa,24.8,-CAV],[xa,29.5,-CAV],[xa,29.5,CAV],[xa,y,CAV]],r,c,AC,n,(r>.19?'12/2':'14/2')+' NM-B: panel → left-wall cavity → up and across through ¾″ holes drilled mid-height in the bed joists → right-wall cavity → outlets. Nail plates where it crosses studs.')});
+cable([[37,24,zf+1.8],[37,25.4,zf+1.8],[37,25.4,-CAV],[37,30.5,-CAV],[-1.25,30.5,-CAV],[-1.25,DECK+3,-CAV]],.18,0xf2f2f2,AC,'Mini split 15 A','14/2 NM-B: panel → left-wall cavity → cab-wall cavity → up to the mini-split head over the bed.');
 label('120 V circuits across under the bed',34,16.5,0,AC,'w');
 cable([[38,22,zf+1.8],[39.5,22,zf+1.8],[39.5,17,-CAV],[BED,17,-CAV]],.2,0xc0392b,AC,'Left counter GFCI 20 A','12/2 NM-B: panel → low in the left-wall cavity → aft past the bed to the left-wall cabinets → up to a 20 A GFCI 45″ up, then on to a 2nd receptacle on the GFCI LOAD side. For the kettle / toaster / coffee maker on the bike-side counter.',{txt:'left counter 20 A →',t:.8});
 // PV
-const pvs=[['A',5,0],['B',5.6,1],['C',6.2,2]];
+const pvs=[['A',7,0],['B',7.6,1],['C',8.2,2]];
 pvs.forEach(([s,x,k])=>{const xb=41.8+k*2.3+.5;
- cable([[x,DECK+3,-CAV],[x,12-k*.4,-CAV],[xb,12-k*.4,-CAV],[xb,12-k*.4,zf+3.2]],R10,0xf39c12,PV,'PV string '+s+' (+/−)','10 AWG PV wire pair from the roof gland, down the left-wall cavity → PV breaker '+s+'.');});
-label('PV from roof (10 AWG)',5.6,DECK+4.5,-CAV,PV,'w');
-cable([[42.3,6.5,zf+3.3],[42.3,6.5,zf+5.3],[13.6,6.5,zf+5.3],[13.6,14,zf+5.3]],R10,0xf39c12,PV,'Breaker A → MPPT 1','10 AWG PV leads.');
-cable([[44.6,6.5,zf+3.3],[44.6,6,zf+5.7],[24,6,zf+5.7],[24,14,zf+5.7]],R10,0xf39c12,PV,'Breaker B → MPPT 2','10 AWG PV leads.');
+ cable([[x,DECK+3,-CAV],[x,12-k*.4,-CAV],[xb,12-k*.4,-CAV],[xb,8,-CAV],[xb,8,zf+1]],R10,0xf39c12,PV,'PV string '+s+' (+/−)','10 AWG PV wire pair from the roof gland, down the left-wall cavity → through the wall into the back of PV breaker '+s+'.');});
+label('PV from roof (10 AWG)',7.6,DECK+4.5,-CAV,PV,'w');
+cable([[42.3,6.5,zf+3.3],[42.3,6.5,zf+5.3],[13.6,6.5,zf+5.3],[13.6,6.5,zf+2.8],[13.6,14,zf+2.8]],R10,0xf39c12,PV,'Breaker A → MPPT 1','10 AWG PV leads.');
+cable([[44.6,6,zf+3.3],[44.6,6,zf+5.7],[24,6,zf+5.7],[24,6,zf+2.6],[24,14,zf+2.6]],R10,0xf39c12,PV,'Breaker B → MPPT 2','10 AWG PV leads.');
 cable([[46.9,11,zf+3.2],[46.9,15,zf+3.2]],R10,0xf39c12,PV,'Breaker C → MPPT 3','10 AWG PV leads.');
 
 // ---------- toggles ----------

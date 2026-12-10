@@ -153,7 +153,7 @@ const rows=[
  ['120 V circuits','Main 30 A · counter GFCI 20 · cooktop 20 · microwave 20 · left counter GFCI 20 · mini split 15 · general 15 (bed, TV, fridge)'],
  ['Cooktop','True Induction TI-2BN, 2-burner 120 V'],
  ['Counter','72″ IKEA KARLBY: sink, 2-burner induction, 3-drawer stack in the last bay'],
- ['Lighting','8 × 12 V LED pods: 4 bed, 1 aisle, 2 over the side bench (ceiling, above the stowed door); mirror sconce, fan light, 2 LED strips; 2 dimmers (bed, door)'],
+ ['Lighting','8 × 12 V dimmable LED pods (Dream Lighting 2.75″ warm white): 4 bed, 1 aisle, 2 over the side bench (ceiling, above the stowed door); mirror sconce, fan light, 2 LED strips; 2 wall dimmers — RecPro on/off toggle + side slide dimmer (bed, door)'],
  ['DC fuses','Fridge, pump, water heater, lights each on own fuse'],
  ['120 V outlets','9 (2 at kitchen counter, cooktop, microwave, bed, TV, fridge, 2 over the side bench — GFCI on both counters)'],
  ['Heat','Mini split heat pump only (low-ambient model)'],
@@ -166,18 +166,18 @@ document.getElementById('spec').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>$
 // ---- Scene ----
 const host=document.getElementById('view');
 const scene=new THREE.Scene();
-const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true,logarithmicDepthBuffer:true});
 ren.setPixelRatio(Math.min(devicePixelRatio,2));
 ren.shadowMap.enabled=true;
 host.appendChild(ren.domElement);
 const lr=new CSS2DRenderer();lr.domElement.style.cssText='position:absolute;inset:0;pointer-events:none';host.appendChild(lr.domElement);
-const cam=new THREE.PerspectiveCamera(40,1,1,5000);
+const cam=new THREE.PerspectiveCamera(40,1,3,5000);
 const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
 const C=new THREE.Vector3(P.extL/2,yTop/2,0);ctl.target.copy(C);
 
 scene.add(new THREE.HemisphereLight(0xffffff,0x8a8f96,1.1));
 const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(P.extL*.3,300,180);sun.castShadow=true;
-Object.assign(sun.shadow.camera,{left:-200,right:200,top:200,bottom:-200,far:800});sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-200,right:200,top:200,bottom:-200,far:800});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.35;
 sun.target.position.copy(C);scene.add(sun,sun.target);
 
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(1200,1200),new THREE.ShadowMaterial({opacity:.18}));
@@ -250,14 +250,14 @@ for(const s of[-1,1])B(xRear-P.doorH-2,yDeck+P.doorH,s*(P.doorW/2)-(s>0?1.5:0),x
 const parts=[];const lay=grp('lay');
 const A=(side,kind,...a)=>{const m=B(...a,lay);parts.push({m,side,kind});return m};
 // floor: seal the deck first, then 2x4-on-flat sleepers across, 1-1/2" XPS between, 3/4" ply
-A(null,'ins',xF,yDeck+.13,-zi,xRear,yDeck+P.fur-.02,zi,M.xps);
-for(let x=xF+1;x<xRear-P.furW;x+=P.OC)A(null,'ins',x,yDeck,-zi,x+P.furW,yDeck+P.fur,zi,M.fur);
+A(null,'ins',xF+.1,yDeck+.13,-zi+.45,xRear-.1,yDeck+P.fur-.2,zi-.45,M.xps);
+for(let x=xF+1;x<xRear-P.furW;x+=P.OC)A(null,'ins',x,yDeck,-zi+.4,x+P.furW,yDeck+P.fur,zi-.4,M.fur);
 A(null,'fin',xF,yDeck+P.fur,-zi,xRear,yF,zi,M.ply);
 A(null,'fin',xF+tw+P.bedW,yF,-zi+tw,xRear,yF+.2,zi-tw,M.vinyl);   // 12 mil click vinyl plank (Highland Lake) over the living floor, bed front to the rear doors
 // side walls: 2x3 studs vertical, plates, pink between, pine planks — all cut around openings
 for(const s of[-1,1]){const side=s<0?'left':'right',zo=s*zi,zs=s*(zi-P.stud),zp=s*(zi-tw),H=[...HOLES[side],TRK],HJ=HOLES[side];
  const S=(r,za,zb,m,kind)=>{for(const q of cut(r,H))A(side,kind,q[0],q[1],za,q[2],q[3],zb,typeof m==='function'?m(q):m)};
- S([xF,yF,xRear,yCeil],zo-s*.1,zs+s*.02,M.pink,'ins');                             // Owens Corning R-13 PINK, compressed into 2x3 cavity
+ S([xF,yF+P.studW+.1,xRear,yCeil-P.studW-.1],zo-s*.15,zs+s*.3,M.pink,'ins');                             // Owens Corning R-13 PINK, compressed into 2x3 cavity
  S([xF,yF,xRear,yF+P.studW],zo,zs,M.fur,'ins');S([xF,yCeil-P.studW,xRear,yCeil],zo,zs,M.fur,'ins');
  const xs=[];for(let x=xF;x<xRear-P.studW;x+=P.OC)xs.push(x);xs.push(xRear-P.studW);
  for(const x of xs)S([x,yF+P.studW,x+P.studW,yCeil-P.studW],zo,zs,M.fur,'ins');
@@ -266,7 +266,7 @@ for(const s of[-1,1]){const side=s<0?'left':'right',zo=s*zi,zs=s*(zi-P.stud),zp=
   A(side,'ins',h[0],h[3],zo,h[2],h[3]+P.studW,zs,M.fur);if(h[1]>yF+1)A(side,'ins',h[0],h[1]-P.studW,zo,h[2],h[1],zs,M.fur);}
  S([xF,yF,xRear,yCeil],zs,zp,q=>plank(false,(q[2]-q[0])/4,1),'fin');}
 // front (cab) wall, 2x3 studs between side-wall panels
-{const z=zi-tw,x1=xF+P.stud;A('front','ins',xF+.1,yF,-z,x1-.02,yCeil,z,M.pink);
+{const z=zi-tw,x1=xF+P.stud;A('front','ins',xF+.15,yF+P.studW+.1,-z,x1-.3,yCeil-P.studW-.1,z,M.pink);
  A('front','ins',xF,yF,-z,x1,yF+P.studW,z,M.fur);A('front','ins',xF,yCeil-P.studW,-z,x1,yCeil,z,M.fur);
  const zs=[];for(let q=-z;q<z-P.studW;q+=P.OC)zs.push(q);zs.push(z-P.studW);
  for(const q of zs)A('front','ins',xF,yF+P.studW,q,x1,yCeil-P.studW,q+P.studW,M.fur);
@@ -378,7 +378,7 @@ const kit=G.kit=grp('kit');
  for(const zz of[zr-18,zr-7])B(cx+40.5,y+36.31,zz-3.5,cx+48.5,y+36.33,zz+3.5,mat(0x3a3f46),kit);
  // Girard GSWH-2 tankless LP water heater (12.5 x 12.5 x 15.5) in the sink base against the right wall; 13 x 13 exterior cut-out
  B(cx+1,y,zr-15.5,cx+13.5,y+12.5,zr,mat(0x9aa0a6,{metalness:.5}),kit);
- B(cx+.75,y-.25,hw,cx+13.75,y+12.75,hw+.3,mat(0x30353a),kit);
+ B(cx+.75,y-.25,hw,cx+13.75,y+12.75,hw+.3,mat(0x30353a),G.right);
  // IKEA SEKTION uppers, 15" deep, 20" tall, tops held 1.5" below the stowed roll-up door; open microwave cubby over the fridge;
  // over the counter 36x15x30 + 18x15x30 + 18x15x30 (rear). 
  const yc=yDeck+P.doorH-1.5,cab=mat(0xf3f1ec),door=mat(0xe4dfd5);   // yc = top of the uppers (under the door)
@@ -521,7 +521,8 @@ const el=G.elec=grp('elec');
  const outs=[[cx+44,yF+20,1],[cx+42.5,yF+44,1],[cx+50,yF+44,1],[cx-12,yF+70,1],[x0+42,yF+50,1],[x0+38,yF+67,-1],[x0+P.bedW+P.kOff+12,yF+6,1],[la+8,yF+45,-1],[la+28,yF+45,-1]];
  // v2: bed outlet at the HEAD (right wall between the pillows, 50" up, next to the bed dimmer); TV outlet at the FOOT (left wall, 67" up); fridge outlet behind the fridge (6" up); 2 left-counter outlets between the left lowers and uppers (45" up)
  for(const[x,y,s]of outs)plate(x,y,s);                                                  // 20 A GFCI / duplex outlets
- for(const[x,y]of[[x0+163,yF+48]])plate(x,y,-1);plate(x0+34,yF+50,1);plate(x0+95,yF+38,1);  // dimmers: door (left), bed (right wall, by your head); desk outlet       // 12 V dimmers: bed, door (door dimmer also runs the bench pods)
+ const dimP=(x,y,sd)=>{const f=sd*(zr-.05),i=-sd;B(x-1,y-1.375,f-.15,x+1,y+1.375,f+.15,mat(0xfbfbfb),el);B(x-.45,y-.15,f+i*.15,x-.05,y+.55,f+i*.55,mat(0xf0f0f0),el);B(x+.45,y-.9,f+i*.15,x+.65,y+.9,f+i*.2,mat(0x9a9a9a),el);B(x+.38,y-.05,f+i*.15,x+.72,y+.35,f+i*.4,mat(0xf0f0f0),el);};
+ dimP(x0+163,yF+48,-1);dimP(x0+34,yF+50,1);plate(x0+95,yF+38,1);  // dimmers: door (left), bed (right wall, by your head); desk outlet       // 12 V dimmers: bed, door (door dimmer also runs the bench pods)
  // 12 V lighting (yellow): bedroom + living circuits, fridge feed (orange)
  const Y=0xf2c230,O2=0xe07a1f,K=0x222222;
  // 12 V lighting, all concealed: fuse block -> into the cab-wall cavity (xc) -> left-wall cavity -> up to a run just under the
@@ -615,7 +616,7 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
   const c=new THREE.Mesh(new THREE.CylinderGeometry(6.1,6.1,18,24),mat(0xf2f2f2));c.position.set(lx+lw/2,y+9.6,zr-ld/2);plb.add(c);
   B(lx+lw/2-1.5,y+18.6,zr-ld/2-1.5,lx+lw/2+1.5,y+20.4,zr-ld/2+1.5,mat(0x8a8f96,{metalness:.7}),plb);           // valve
   B(lx+2,y+19,zr-4,lx+5,y+22,zr-1,mat(0x8a8f96,{metalness:.7}),plb);                                          // two-stage regulator
-  B(lx+.5,y+.75,hw,lx+lw-.5,y+lh-.5,hw+.3,mat(0x30353a),plb);                                                  // exterior access door (gasketed)
+  B(lx+.5,y+.75,hw,lx+lw-.5,y+lh-.5,hw+.3,mat(0x30353a),G.right);                                                  // exterior access door (gasketed)
   B(lx+3,y-2.25,zr-6,lx+8,y,zr-3,mat(0x30353a),plb);                                                          // floor vent to outside
   pipe([[lx+3.5,y+20.5,zr-2.5],[lx-.5,y+20.5,zr-2.5],[lx-.5,y+1.5,zr-2.5],[cx+15,y+1.5,zr-2.5],[cx+15,y+6,zr-2.5],[cx+13.5,y+6,zr-2.5]],0xd4a017,.25);   // ⅜" LP line -> Girard
  }                                      // cold -> Girard inlet (sink base)

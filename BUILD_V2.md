@@ -27,7 +27,7 @@ This is the complete plan for **v2**, written to be used on its own. It follows 
 ## Tools
 
 - **Cutting:** circular saw with a track or straightedge, jigsaw, oscillating multi-tool, a metal blade or nibbler for the box skin.
-- **Drilling:** drill/driver and impact; ¾–1″ spade/auger bits; hole saws 1½″, 2″, **2¼″ (pod lights)**, 3½″ and 4″.
+- **Drilling:** drill/driver and impact; ¾–1″ spade/auger bits; hole saws 1½″, 2″, **2⅛″ (pod lights)**, 3½″ and 4″.
 - **Plumbing:** PEX crimp tool, ABS saw and cement, caulk gun.
 - **Electrical:** wire strippers, a 2/0 lug crimper, a multimeter.
 - **Layout:** level, square, chalk line, tape.
@@ -131,7 +131,7 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
        - towel hooks at ≈ 120″, 70″ up.
    - **Cab wall:** mini-split head; bed ledgers.
 3. **Ceiling:** 2×2 joists across, 16″ o.c., from the cab wall.
-   - **(v2)** Pod lights: no blocks needed; the pods clip into the ceiling panel. Cut 2¼″ holes after panelling, between joists.
+   - **(v2)** Pod lights: no blocks needed; the pods clip into the ceiling panel. Cut 2⅛″ holes after panelling, between joists.
 4. **Fridge plinth** (3″). **(v2)** There's no shower platform: the pan sits on the subfloor.
 5. **(v2) Wet-bath walls** (2×2), on the subfloor, before panelling. Studs screw to the floor through the bottom plate and to the box ceiling joists through blocking.
    1. **Rear wall** at 127–129″: 34″ plates, 3 studs 84½″.
@@ -189,6 +189,7 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
      - Mirror sconce **inside the wet bath** at 105″, 83½″ up, under the dropped ceiling.
      - Under-cabinet strips.
      - Dimmer at the door, 163″, 48″ up.
+   - **Dimmers (both circuits):** RecPro RP-1150 — a normal on/off toggle with a slide dimmer beside it, no remote. 12 V high-side PWM, 10 A. Wire: + from the 5 A fuse → IN, OUT → light +, light − to the negative bus. Back box ≈ 1¾ × 1⅝ × ¾″ deep, screw holes 2¼″ apart: cut the panel opening to fit and screw to the blocking. Every pod on the run must be dimmable (the Dream Lighting pods are).
    - **Side-bench lights (on the living circuit — the door switch runs them):**
      1. Wire: a branch off the living run, which runs along the left wall at ≈ 85″ up.
      2. Up to the ceiling: at **148″**, up through the cap plate (this part of the wall is in the roll-up door's track zone). Run the 8″ of open wall above it in split loom, tucked behind the track brackets.
@@ -219,7 +220,7 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
 - Cut around the 10 outlet boxes and the **2 dimmer boxes** (bed, entry door).
 - **(v2) Inside the wet bath, no wall panel:** the left wall, bed-side wall, rear wall, aisle wall and dropped ceiling all get FRP in step 10.
 - Wall panel goes on the **outside** faces of the wet bath (aisle side and rear).
-- After the ceiling is up, cut the 2¼″ pod holes and pull the wires through.
+- After the ceiling is up, cut the 2⅛″ pod holes and pull the wires through.
 
 ### 9 — Bed + under-bed + power system
 1. Ledgers, doubled 2×6 header, 2×4 joists, ¾″ ply deck (**top at 32″** in v2: 10″ lower than v1, so you can sit up under the head cabinets). Under-joist clearance is 27¾″.
@@ -263,7 +264,7 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
    4. **Cushions:** 4″ foam: seat 16 × 37 at the front, back 17 × 37 standing against the wall, held by 2 strips of hook-and-loop. No backrest frame is needed; the wall is the back.
    5. **Table:** 16 × 30 pine top, with a 1×2 cleat (12″) under its back edge. It hooks onto a matching cleat on the bench front at 28½″ and stands on one Class A Customs folding leg. It leaves about 25″ to walk past the counter. It stows behind the seat cushion for travel.
    6. **Upper:** Hampton Bay **KW3615-UF** (36 × 12 × **15**), top 1½″ below the stowed roll-up door, so the bottom is at ≈ 72½″. That gives a 6′3″ person ≈ 15″ of headroom over a seated head. LED strip under it.
-   7. **Over the bench there are only 3 plates:** the GFCI at 139″ and the duplex at 159″ (45″ up, just above the back cushion), and the overhead-light switch (Facon dimmer) at 163″, 48″ up, right inside the entry door. That one switch runs the aisle pod, the 2 bench pods and the under-cabinet strips.
+   7. **Over the bench there are only 3 plates:** the GFCI at 139″ and the duplex at 159″ (45″ up, just above the back cushion), and the overhead-light switch (RecPro toggle + slide dimmer) at 163″, 48″ up, right inside the entry door. That one switch runs the aisle pod, the 2 bench pods and the under-cabinet strips.
    8. Wire the 2 bench pods, then test.
 5. **(v2) Wardrobe by the entry door (left wall, 193½–209″):**
    1. **Box:** ¾″ ply, 15½ W × 24 D × 87½ H. 2 sides 24 × 87½, top and bottom 14 × 24. The bottom sits on a 3½″ toe-kick, and the left wall is the back.
@@ -481,14 +482,14 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
 | Lights – living (cont.) | **2 pods on the ceiling over the bench at 148″**, above the stowed roll-up door | Same door dimmer (163″ / 48″ up) |
 | Fan (spare 5 A) | MaxxFan Dome Plus (built-in light) | Its own switch |
 
-7 Acegoo pods are used out of the 12 bought (2 six-packs), leaving 5 spare. The bench lights need no extra switch, just about 30 ft of the 14/2 already on the list.
+7 Dream Lighting dimmable pods are used out of the 12 bought (2 six-packs), leaving 5 spare. The bench lights need no extra switch, just about 30 ft of the 14/2 already on the list.
 
 ## Budget (v2)
 
 | Group | Low | High |
 |---|---|---|
 | Power | 3,671 | 4,902 |
-| Electrical | 932 | 1,002 |
+| Electrical | 988 | 1,058 |
 | HVAC | 1,322 | 1,522 |
 | Kitchen | 2,553 | 2,659 |
 | Plumbing | 2,396 | 2,724 |
@@ -498,6 +499,6 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
 | Bed & storage | 806 | 1,002 |
 | Seating | 180 | 253 |
 | Safety & misc | 343 | 645 |
-| **Total (required)** | **≈ 16,350** | **≈ 19,450** |
+| **Total (required)** | **≈ 16,400** | **≈ 19,500** |
 
 Every line has a link in [`docs/Box Truck Budget v2.csv`](docs/Box%20Truck%20Budget%20v2.csv).
