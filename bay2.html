@@ -136,20 +136,21 @@ box(BED-3,DECK-.75-5.5,-ZW,BED,DECK-.75,ZW,M.ply,PL);                           
 box(0,DECK-.75,-ZW,BED,DECK,ZW,mat(0xd8b583,{transparent:true,opacity:.55}),PL);       // deck
 tag(PL,'Bed platform','¾″ ply deck at 42″; 2×4 joists 71½″ (5); doubled 2×6 header 86¾″; 2×4 cab-wall ledger.');
 
-// ---------- v2 front (x 53-76): the wet bath (left) and pantry (right) sit against the bed front, so only the middle 28¾" faces the aisle ----------
+// ---------- v2 front (x 53-76): the wet bath (left) sits against the bed front; middle 28¾" = drawer + crawl door; right third = hinged storage door ----------
 const CB=grp('cab');
 {const xb=53,xf=BED,top=35.5,za=-ZW+34,zb=ZW-24,fr=mat(0xe0b27a),frp=mat(0xf2f2ee,{roughness:.35});
  box(xb,top-.75,-ZW,xf,top,ZW,M.ply,CB);box(xb,3.25,-ZW,xf-.75,4,ZW,M.ply,CB);                     // top + bottom deck
  tag(box(xf-.75,0,-ZW,xf,top,za,M.ply,CB),'Fixed face behind the wet bath','¾″ ply, 34 × 35½. White FRP on the wet-bath side (the bath\'s front wall); screw it to the bed header + floor cleat. Reach the space behind it through the crawl door.');
  box(xf,4,-ZW+1,xf+.1,top,za-1,frp,CB);
- tag(box(xf-.75,0,zb,xf,top,ZW,M.ply,CB),'Fixed face behind the pantry','¾″ ply, 24 × 35½ — the pantry\'s bottom sits on the floor in front of it.');
+ box(xf-.75,0,zb,xf,4,ZW,M.ply,CB);box(xf-.75,top-.75,zb,xf,top,ZW,M.ply,CB);
+ tag(box(xf-.75,4.1,zb+.2,xf,top-.85,ZW-.2,fr,CB),'Right storage door','23½ × 30½ hinged door (no pantry in front of it any more): opens onto the right side of the bin — water pump, HF-150A filter and its shut-offs are right behind it.');
  for(const z of[za,zb-1.5])box(xf-.75,4,z,xf,top,z+1.5,mat(0xd9b27a),CB);                          // 1x2 stiles
  box(xf-3.75,0,za,xf-3,4,zb,M.ply,CB);                                                            // toe-kick
  const dr=new THREE.Group();CB.add(dr);box(xf-.75,25.1,za+1.6,xf,35.4,zb-1.6,fr,dr);box(xf-22.75,25.6,za+2,xf-.75,34,zb-2,mat(0xcfa56f,{transparent:true,opacity:.6}),dr);
  tag(dr,'Clothes drawer','25½ × 10¼ front, ½″ ply box 23¾ W × 22 D × 8 H on Knape & Vogt KV8400 22″ RV stay-close slides.');
- tag(box(xf-.75,4.1,za+1.6,xf,24.9,zb-1.6,fr,CB),'Crawl door','25½ × 21 hinged door (pantry side) into the open bin. No back wall: crawl straight through to the batteries, fuse centre, pump and the water filter\'s shut-offs.');
+ tag(box(xf-.75,4.1,za+1.6,xf,24.9,zb-1.6,fr,CB),'Crawl door','25½ × 21 hinged door into the open bin. No back wall: crawl straight through to the batteries, fuse centre, pump and the water filter\'s shut-offs.');
  label('Drawer',xf+1,30,(za+zb)/2,CB);label('Crawl door → bin + systems',xf+1,14,(za+zb)/2,CB);
- label('Wet bath behind',xf+1,20,-ZW+17,CB);label('Pantry behind',xf+1,20,ZW-12,CB);}
+ label('Wet bath behind',xf+1,20,-ZW+17,CB);label('Storage door',xf+1,20,ZW-12,CB);}
 
 // ---------- water ----------
 const WA=grp('water');

@@ -62,7 +62,7 @@ body.nopan #show{display:inline-flex;align-items:center}
  <aside id="pan">
   <button id="hide" type="button" aria-label="Hide menu" title="Hide menu">✕</button>
   <h1>18 ft box — v2 (wet bath, no bike)</h1>
-  <p class="sub">Same parts as v1, re-organised: king bed up front, wet bath with a plumbed toilet, full kitchen, floor-to-ceiling pantry, no bike. Drag to orbit, pinch to zoom. <a href="v1.html" style="color:inherit">v1 (bike layout) →</a></p>
+  <p class="sub">Same parts as v1, re-organised: king bed up front, wet bath with a plumbed toilet, full kitchen, open floor where the pantry was, no bike. Drag to orbit, pinch to zoom. <a href="v1.html" style="color:inherit">v1 (bike layout) →</a></p>
   <table id="spec"></table>
   <div class="tg" id="tg"></div>
   <div class="btns">
@@ -141,7 +141,7 @@ const rows=[
  ['Under-bed front','Middle ≈ 29″ faces the aisle: 1 wide drawer over a 27 × 20 crawl door into the open bin + systems bay'],
  ['Wet bath','48 × 32 acrylic pan (Getpro G-SB4832R), FRP floor-to-ceiling, toilet + rain-head shower (no sink — use the kitchen sink), folding door, 12 V exhaust fan'],
  ['Seating','Side bench on the left wall, 129–167″ (38 × 20, seat 18″, ≈ 5 cu ft under the lid) facing the kitchen + 16 × 30 table on a folding leg — seats 2; 2 pods over it on the door switch; rear floor left open'],
- ['Storage','36 × 24 floor-to-ceiling pantry (right), 15½ × 24 × 87½ wardrobe by the entry door (rod + shelf), bench box + 15″ upper, kitchen bases + uppers + drawer stack, under-bed drawer + bin'],
+ ['Storage','Wardrobe by the entry door (rod + shelf), 36″ upper over the open floor on the right, bench box + 15″ upper, kitchen bases + uppers + drawer stack, under-bed drawer + right-hand door + crawl bin'],
  ['Mirror','48″ × 14″ shatterproof acrylic in the wet bath, beside the toilet'],
  ['Fresh / grey / black','100 / 30 / 40 gal'],
  ['Battery','3 × LiTime 280 Ah = 840 Ah 12 V LiFePO4 (10.75 kWh)'],
@@ -326,12 +326,12 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
  B(gx,-2,P.sillGap/2+3,gx+47.5,6,P.sillGap/2+27.5,mat(0x8a8f94),sys);
   // dump: 1-1/2" valve at the tank's rear corner -> 3" bayonet at the curb side, just ahead of the rear wheels
   const m=mat(0x6b6f73);B(gx+44,-1.5,P.sillGap/2+27.5,gx+47,1.5,hw-2,m,sys);B(gx+43.5,-2,hw-5,gx+47.5,2,hw-3.5,mat(0x222222),sys);}
- // ---- v2 right side: floor-to-ceiling PANTRY where v1 had the shower: 36 W x 24 D, 3/4 ply carcass, 2 doors, 6 adjustable shelves
- {const px=x0+P.bedW+1,pw=36,pd=24,yt=yF+finH,cab=mat(0xf3f1ec),door=mat(0xe4dfd5),hnd=mat(0x2b2b2b,{metalness:.6});
-  B(px,y,zr-pd,px+pw,yt,zr,cab,shw);
-  for(const d of[0,pw/2])B(px+d+.15,y+3.6,zr-pd-.75,px+d+pw/2-.15,yt-1,zr-pd,door,shw);
-  for(const d of[pw/2-2.5,pw/2+1.5])B(px+d,y+38,zr-pd-1.5,px+d+1,y+46,zr-pd-.75,hnd,shw);
-  B(px,y,zr-pd-.75,px+pw,y+3.5,zr-pd-.1,mat(0x30353a),shw);}                                   // toe kick
+ // ---- v2 right side (77–113"): OPEN FLOOR (no pantry). One IKEA SEKTION 36x15x20 upper on the wall, top 1-1/2" under the stowed
+ //      roll-up door line like the kitchen uppers, so the floor below stays clear.
+ {const px=x0+P.bedW+1,yc=yDeck+P.doorH-1.5,cab=mat(0xf3f1ec),door=mat(0xe4dfd5),hnd=mat(0x2b2b2b,{metalness:.6});
+  B(px,yc-20,zr-15,px+36,yc,zr,cab,shw);
+  for(const d of[0,18])B(px+d+.1,yc-19.9,zr-15.75,px+d+17.9,yc-.1,zr-15,door,shw);
+  for(const d of[15.5,19.5])B(px+d,yc-19,zr-16.5,px+d+1,yc-15,zr-15.75,hnd,shw);}
  // ---- v2 left side: WET BATH 52 x 34 outside (48 x 32 Getpro G-SB4832R acrylic pan, right/rear drain), bed-side wall at the bed front,
  //      2x2 + pine walls outside, white FRP floor-to-ceiling inside + on the ceiling; 24" folding door centred on the aisle wall.
  //      Dometic 310 at the FRONT end (over the black tank), 14 x 48 mirror on the outside wall (no sink: use the kitchen's), shower at the REAR end
@@ -430,20 +430,22 @@ const bike=G.bike=grp('bike');
  B(b-3,y+44,zl+d+.75,b-2,y+50,zl+d+1.5,hnd,kit);                                 // pull + push latch
 }
 // (v2: the mirror is in the wet bath, over its sink)
-// ---- v2 under-bed front: the wet bath (left) and pantry (right) sit right against the bed front, so only the middle ≈ 29"
+// ---- v2 under-bed front: the wet bath (left) sits against the bed front; the middle ≈ 29" has a drawer + crawl door, the right third a hinged storage door
 //      faces the aisle: 1 clothes drawer on top (KV8400 22" slides) + a 27 x 20 hinged crawl door below into the open bin
 //      (systems access, fuse centre). The left and right thirds are fixed panels; reach them through the crawl door.
 const drw=G.drw=grp('drw');
 {const x0=X0,zr=zi-tw,y=yF,xb=x0+P.bedW-23,xf=x0+P.bedW,top=y+35.5,pine=mat(0xd9b27a,{roughness:.7}),car=mat(0xe8dcc6),hnd=mat(0x2b2b2b,{metalness:.6});
- const za=-zr+34,zb=zr-24,cw=zb-za;                                      // aisle opening between the wet bath and the pantry
+ const za=-zr+34,zb=zr-24,cw=zb-za;                                      // opening between the wet bath and the right-hand storage door
  B(xb,top-.75,-zr,xf,top,zr,car,drw);B(xb,y+3.25,-zr,xf-.75,y+4,zr,car,drw);  // top + bottom deck
- B(xf-.75,y,-zr,xf,top,za,car,drw);B(xf-.75,y,zb,xf,top,zr,car,drw);           // fixed faces behind the wet bath / pantry
+ B(xf-.75,y,-zr,xf,top,za,car,drw);                                            // fixed face behind the wet bath
+ B(xf-.75,y,zb,xf,y+4,zr,car,drw);B(xf-.75,top-.75,zb,xf,top,zr,car,drw);       // right third (no pantry now): toe-kick + top rail
+ {const rd=new THREE.Group();drw.add(rd);B(xf-.75,y+4.1,zb+.2,xf,top-.85,zr-.2,pine,rd);B(xf,y+18,zb+2.2,xf+.9,y+24,zb+3,hnd,rd);} // hinged storage door, 23½ x 30½
  for(const z of[za,zb-1.5])B(xf-.75,y+4,z,xf,top,z+1.5,pine,drw);               // stiles
  B(xf-3.75,y,za,xf-3,y+4,zb,car,drw);                                          // toe kick
  {const ns=new THREE.Group();drw.add(ns);G.ns=ns;const bb=xf-.75-22;            // top drawer ('Nightstand out' = drawer out)
   B(bb,y+25.6,za+2,xf-.75,y+34,za+2.5,M.ply,ns);B(bb,y+25.6,zb-2.5,xf-.75,y+34,zb-2,M.ply,ns);B(bb,y+25.6,za+2,xf-.75,y+26.1,zb-2,M.ply,ns);
   B(xf-.75,y+25.1,za+1.6,xf,y+35.4,zb-1.6,pine,ns);B(xf,y+29.8,(za+zb)/2-3,xf+.9,y+30.6,(za+zb)/2+3,hnd,ns);}
- {const sd=new THREE.Group();sd.position.set(xf,0,zb-1.6);drw.add(sd);G.sd=sd;   // crawl door, hinged on the pantry side
+ {const sd=new THREE.Group();sd.position.set(xf,0,zb-1.6);drw.add(sd);G.sd=sd;   // crawl door, hinged on the right
   B(-.75,y+4.1,-(cw-3.2),0,y+24.9,0,pine,sd);B(0,y+13,-(cw-3.2)+2.5,.9,y+19,-(cw-3.2)+3.3,hnd,sd);}
 }
 
@@ -631,8 +633,8 @@ const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.5});for(let i=1;i<pt
  }
  // hot 1/2": Girard outlet -> cavity -> shower valve + sink
  pipe([[cx+11,y+6,zr-1],[cx+11,y+6,hwz],[cx+21.5,y+6,hwz],[cx+21.5,y+18,hwz],[cx+21.5,y+18,zr-2],[cx+21.5,y+33,zr-2]],HW);
- // kitchen sink -> trap + AAV -> floor -> grey tank (right, under the pantry)
- pipe([[cx+20,y+30,zr-11.5],[cx+20,y+22,zr-11.5],[cx+20,y+22,zr-20],[cx+20,y+3.6,zr-20],[sx+23.5,y+2.1,zr-20],[sx+23.5,y+2.1,zr-16],[sx+23.5,4,zr-16]],DR,.95); // sink: forward along the base toe-kick, under the fridge plinth + pantry toe-kick, down between two crossmembers into the grey tank top (≥ ¼"/ft)
+ // kitchen sink -> trap + AAV -> floor (under the fridge plinth) -> wye into the shower drain -> grey tank
+ pipe([[cx+20,y+30,zr-11.5],[cx+20,y+22,zr-11.5],[cx+20,y+22,zr-20],[cx+20,y+3.6,zr-20],[sx+39,y+2.1,zr-20],[sx+39,4.6,zr-20],[sx+39,4.6,P.sillGap/2+4]],DR,.95); // sink: forward along the base toe-kick, under the fridge plinth, down through the floor between two crossmembers and a wye into the shower line to the grey tank (≥ ¼"/ft)
  B(cx+22.5,y+24,zr-6.5,cx+25.5,y+29,zr-3.5,mat(0x2a2a2a),plb);                      // Oatey Sure-Vent AAV
 }
 // ---- Chassis (APPROXIMATE — measure yours): rear axle ~140" behind box front (60-70% of an 18 ft body ahead of the axle); 11R22.5 duals (~41.6" dia); deck ~48" above ground.
@@ -720,14 +722,14 @@ L('36″ left cabinet',X0+P.bedW+73,yF+38,-zi+tw+6);
 L('Induction cooktop',xF+tw+P.bedW+P.kOff+24.6+44,yF+42,zi-tw-12);
 L('Fridge',xF+tw+P.bedW+50,yF+64,zi-tw-14);
 L('Kitchen 74″',xF+tw+P.bedW+100,yF+40,zi-tw-12);
-L('30 gal grey (under pantry)',xF+tw+P.bedW+20,-10,P.sillGap/2+15);
+L('30 gal grey (outboard right)',xF+tw+P.bedW+20,-10,P.sillGap/2+15);
 L('3×280 Ah + inverter',xF+tw+20,yF+32,-zi+tw+6);
-L('Pantry 36×24 (floor–ceiling)',xF+tw+P.bedW+19,yF+60,zi-tw-12);
+L('Open floor + 36″ upper',xF+tw+P.bedW+19,yF+50,zi-tw-12);
 L(`Swing doors ${fi(P.doorW)} × ${fi(P.doorH)}`,P.extL+8,yDeck+P.doorH+8,0);
 
 // ---- Toggles ----
 const T=[['roof','Roof',false],['left','Left wall',true],['right','Right wall',false],['front','Front wall',true],
- ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Wet bath + pantry',true],['kit','Kitchen',true],['bath','Drawer stack',true],['tout','Drawers out',false],['ns','Drawer out',false],['sdo','Crawl door open',false],['chas','Chassis (approx.)',true],['bike','Gold Wing',false],['doors','Doors',true],['top','Solar',true],['ms','Mini split',true],['bc','Bed curtain',true],['bcc','Curtain closed',false],['elec','Electrical',true],['plb','Plumbing',true],['ins','Insulation',true],['seal','Seals',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
+ ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Wet bath',true],['kit','Kitchen',true],['bath','Drawer stack',true],['tout','Drawers out',false],['ns','Drawer out',false],['sdo','Crawl door open',false],['chas','Chassis (approx.)',true],['bike','Gold Wing',false],['doors','Doors',true],['top','Solar',true],['ms','Mini split',true],['bc','Bed curtain',true],['bcc','Curtain closed',false],['elec','Electrical',true],['plb','Plumbing',true],['ins','Insulation',true],['seal','Seals',true],['fin','Paneling',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
  for(const k of['roof','left','right','front','struct','grid','lbl','bed','drw','sys','shw','kit','bath','bike','chas','ms','bc','top','elec','plb'])if(G[k])G[k].visible=s[k];
  G.bcC.visible=s.bcc;G.bcO.visible=!s.bcc;

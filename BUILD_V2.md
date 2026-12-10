@@ -20,7 +20,7 @@ This is the complete plan for **v2**, written to be used on its own. It follows 
 | Zone | Left (street) | Right (curb) |
 |---|---|---|
 | 0–76 | King bed (top at 42″), systems bay under it | ← same |
-| 77–129 | **(v2) Wet bath**, 52 × 34 outside: Getpro 48 × 32 pan, Dometic 310 at the front end, shower at the rear end, 24″ folding door | **(v2) Pantry** 36 W × 24 D, floor to ceiling, 77–113 · fridge 114–138 |
+| 77–129 | **(v2) Wet bath**, 52 × 34 outside: Getpro 48 × 32 pan, Dometic 310 at the front end, shower at the rear end, 24″ folding door | **(v2) Open floor** 77–113 (no pantry) with one 36″ upper above · fridge 114–138 |
 | 129–213 | **(v2) Side bench 129–167** (38 × 20, table, short upper over it, 2 GFCI outlets) · **entry door 167–191** · **wardrobe 193½–209″** (15½ × 24, floor to 87½″, rod + shelf for jackets) | 72″ counter 138–210: sink, induction, **3-drawer stack** in the last 18″ bay |
 | Rear | Open floor inside the roll-up door (the wardrobe stops 3½″ short of it) | — |
 
@@ -45,7 +45,7 @@ This is the complete plan for **v2**, written to be used on its own. It follows 
    - Find where the **fuel tank** on the left rail ends.
    - The 40 gal black tank (63 × 24 × 8) needs **50–113″** outboard of the left rail, ending ≥ 6″ ahead of the rear duals.
    - If the fuel tank is in the way, use a 25–30 gal black tank or move the toilet back.
-3. Right side: check the rail for exhaust or battery boxes where the grey tank hangs (77–113″, under the pantry).
+3. Right side: check the rail for exhaust or battery boxes where the grey tank hangs (77–113″).
 4. Buy the used entry door now and frame its opening to what you actually get. **(v2) No windows**: the entry door is the only side-wall opening.
 5. Weigh the empty truck; keep the conversion inside the GVWR.
 
@@ -71,12 +71,12 @@ This is the complete plan for **v2**, written to be used on its own. It follows 
 | **(v2) Shower drain, floor** | 2½″ hole at **126¾″**, 16″ from the finished left wall (to the pan's drain; keep it ≥ 1″ clear of the floor crossmember underneath) |
 | **(v2) Roof: wet-bath fan** | MaxxFan Dome Plus cut-out (to its template), **103¾″** back, **24″** from the finished left wall |
 | **(v2) Roof: black-tank vent** | 2″ hole for the 1½″ ABS, **83¾″** back, 4″ from the finished left wall |
-| **(v2) Floor: kitchen drain** | 2″ hole into the pantry footprint at 104½″, 16″ off the right wall |
+| **(v2) Floor: kitchen drain** | 2″ hole under the fridge plinth at 116″, 20″ off the right wall |
 
 Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plus Dicor self-leveling lap sealant.
 
 ### 3 — Under the floor
-1. **Grey tank** (30 gal): outboard of the right rail under the pantry (77–113″). Hang it on steel strap or angle bolted to the crossmembers, never to the floor, with rubber isolators. Fit a 1½″ valve plus a 3″ bayonet at the curb side.
+1. **Grey tank** (30 gal): outboard of the right rail (77–113″). Hang it on steel strap or angle bolted to the crossmembers, never to the floor, with rubber isolators. Fit a 1½″ valve plus a 3″ bayonet at the curb side.
 2. **(v2) Black tank** (RecPro H1064003, 40 gal): outboard of the left rail, 50–113″.
    - Mount it on angle brackets plus 2 straps, tank top tight under the crossmembers.
    - Put the 3″ valve (Valterra T1003PBC) at the rear-outboard corner.
@@ -89,7 +89,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
    5. Enter the grey tank through a 1½″ bulkhead fitting high in its **rear end wall**.
    - That's ≈ 3″ of fall over ≈ 6 ft (more than ¼″/ft). Clip it every 32″.
    - In winter, wrap the exposed trap and run in foam pipe insulation.
-4. **Kitchen sink drain:** under the counter toe-kick and fridge plinth, forward under the pantry's toe-kick, then straight down through the floor into the grey tank's top (between two crossmembers).
+4. **Kitchen sink drain:** under the counter toe-kick to the fridge plinth, then straight down through the floor at 116″ (between two crossmembers) and a 1½″ wye into the shower drain line just before the grey tank.
 5. **(v2) Grey-tank vent — under the truck, nothing through the box:**
    1. 1½″ ABS from a fitting on the tank top at its **front** end, about 6″ from the front.
    2. Up to just under the floor deck, between two crossmembers (the highest point you can reach under there).
@@ -117,7 +117,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
    - **Right wall:**
      - Kitchen uppers, 67–88″ up.
      - Counter cleat at 34½″.
-     - **(v2)** Pantry: 2 rows at 30″ and 80″ across 77–113″, plus 2×2 blocks between the ceiling joists over the pantry top.
+     - **(v2)** Upper over the open floor: a row at 67–88″ across 77–113″.
    - **Left wall (v2):**
      - Side bench 129–167″: a row at 12″ (bench back cleat) and a row at 71–74″ for the short upper.
      - Wardrobe 193½–209″: rows at 12″ and 80″ to screw its side to.
@@ -175,7 +175,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 4. **12 V (v2 lighting):**
    - **Bed circuit:** 4 pods at 36″ and 66″ back, 23⅜″ and 63⅜″ from the left wall. Dimmer at 16″, 66″ up.
    - **Living circuit:**
-     - 1 aisle pod at **95″**, 48⅜″ from the left wall. It sits between the wet bath and the pantry, in the only open ceiling there.
+     - 1 aisle pod at **95″**, 48⅜″ from the left wall. It sits over the aisle beside the wet bath.
      - Mirror sconce **inside the wet bath** at 105″, 83½″ up, under the dropped ceiling.
      - Under-cabinet strips.
      - Dimmer at the door, 163″, 48″ up.
@@ -192,7 +192,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 ### 7 — Insulation
 - R-13 kraft-faced batts in the walls; 1½″ polyiso between the ceiling joists (tape the seams).
 - Nothing in the door-track zone.
-- **(v2)** Also batt the wet-bath walls and the pantry back wall for sound. Put foam over the dropped ceiling.
+- **(v2)** Also batt the wet-bath walls for sound. Put foam over the dropped ceiling.
 
 ### 8 — Panelling
 - **(v2) Ceiling first: white-oak fluted 4 × 8 panels** (Menards 09090506, 5 sheets), flutes running lengthwise.
@@ -219,13 +219,14 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
    - 3 × 280 Ah batteries from 27″ back under a ply lid.
    - Inverter charger and fuse centre on the cab wall; MPPTs and the 120 V panel on the left wall.
    - See [`bay2.html`](bay2.html) (v2's under-bed front, plus the filter, valves and every cable).
-3. **(v2) Under-bed front:** the wet bath and pantry close off both ends. Only the middle **28¾″** faces the aisle:
+3. **(v2) Under-bed front:** the wet bath closes off the left end. The middle **28¾″** and the right **24″** face the aisle:
    - **one 22″ drawer** (KV8400 slides) on top;
    - below it, a **hinged 25½ × 21 crawl door** into the open bin and systems bay;
-   - fixed ¾″ faces behind the wet bath (34″, FRP on the bath side) and behind the pantry (24″).
+   - a fixed ¾″ face behind the wet bath (34″, FRP on the bath side);
+   - **right third: a hinged 23½ × 30½ storage door** (2 hinges + a magnetic catch) onto the pump/filter side of the bin.
 4. Bed curtain track.
 
-### 10 — Wet bath, pantry, kitchen, side bench, wardrobe
+### 10 — Wet bath, kitchen, side bench, wardrobe
 1. **(v2) Wet bath** (52 × 34 outside):
    1. Set the **Getpro G-SB4832R pan** on a mortar or foam bed per its instructions, drain at the rear end. Connect the drain to the trap below. Screw the flanges to the studs.
    2. **FRP (4 sheets):** walls from the pan flange to the ceiling, then the ceiling. Use Henry 444 with a ⅛″ notched trowel, then rivet or screw every 16″ along the seams. Fit inside-corner and division mouldings, and run white silicone along the pan flange and every inside corner.
@@ -234,11 +235,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
    5. **Shower:** Moen valve trim; brass nipple + rain head (face ≈ 3″ below the dropped ceiling, ≈ 80″ above the pan). Curtain rod at 99½″, across the room.
    6. **Fan:** MaxxFan Dome Plus in the ceiling box, ducted to the roof cap.
    7. **Door:** folding PVC door trimmed to the 24 × 75 opening; 1×3 casing.
-2. **(v2) Pantry** (36 W × 24 D, floor to ceiling, 77–113″ right):
-   - ¾″ ply sides, screwed to the wall blocking and ceiling blocks.
-   - Bottom on a 3½″ toe-kick.
-   - 3 adjustable shelves on pins (add more later).
-   - 2 full-height doors on 4 hinges, with RV push latches.
+2. **(v2) Open floor + upper (77–113″ right, where the pantry was):** hang one IKEA SEKTION 36 × 15 × 20 upper on its suspension rail, top 1½″ below the stowed roll-up door (bottom ≈ 67½″), and screw its back into the blocking. The floor below stays open; the aisle there is ≈ 53″ wide.
 3. **Kitchen**, same as v1 except the last bay:
    - Fridge (Galanz, 120 V) on its plinth, strapped.
    - Microwave cubby.
@@ -264,11 +261,11 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 
 ### 10b — Vinyl plank floor (after the cabinets, before trim)
 1. Vacuum the ply, sink any proud screws, and fill dips over ⅛″ in 6 ft.
-2. Acclimate **2 cases** for 24 h with the A/C on.
+2. Acclimate **3 cases** for 24 h with the A/C on.
 3. Lay Highland Lake 12 mil click plank lengthwise, floating, with a ¼″ gap at every wall and toe-kick.
-   - **(v2)** It covers only the **aisle and the rear floor** (≈ 38 sq ft): from the bed front, between the wet bath and the pantry, past the fridge, through the kitchen, and to the rear.
-   - The wet-bath pan, pantry, counter bases, fridge plinth, side bench and wardrobe all sit on the ply. The vinyl now also covers the open rear floor.
-4. T-molding at the rear-door sill; ¼ round along the toe-kicks, the pantry, the wet-bath outside walls and the side bench.
+   - **(v2)** It covers the **aisle, the open floor where the pantry was, and the rear floor** (≈ 44 sq ft): from the bed front, past the wet bath and fridge, through the kitchen, and to the rear.
+   - The wet-bath pan, counter bases, fridge plinth, side bench and wardrobe all sit on the ply. The vinyl now also covers the open rear floor.
+4. T-molding at the rear-door sill; ¼ round along the toe-kicks, the wet-bath outside walls and the side bench.
 
 ### 11 — Mini-split + solar + roof
 1. Mini-split head on the cab wall, condenser on its bracket; HVAC tech to vacuum and charge.
@@ -322,14 +319,13 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | Cap plate (track zone) | 2×3 | 93¼″ | 1 |
 | Full stud | 2×3 | 91⅞″ | 8 |
 | Short stud (track zone) | 2×3 | 84½″ | 7 |
-| Blocking: uppers (10), counter cleat (5), **(v2) pantry (4)** | 2×3 flat | 14½″ | 19 |
+| Blocking: uppers (10), counter cleat (5), **(v2) upper over the open floor (3)** | 2×3 flat | 14½″ | 18 |
 
 ### Ceiling
 | Part | Material | Size | Qty |
 |---|---|---|---|
 | Joist (across) | 2×2 | 86¾″ | 15 |
 | Insulation | 1½″ polyiso | 14½ × 86¾ | 14 |
-| **(v2)** Pantry-top blocks | 2×2 | 14½″ | 3 |
 
 ### (v2) Wet bath framing (2×2, room height 87½″)
 | Part | Size | Qty |
@@ -378,7 +374,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | Top | ¾″ ply | 23 × 86¾ | 1 |
 | Bottom deck | ¾″ ply | 22¼ × 86¾ | 1 |
 | Fixed face behind the wet bath | ¾″ ply | 34 × 35½ | 1 |
-| Fixed face behind the pantry | ¾″ ply | 24 × 35½ | 1 |
+| Right storage door (where the pantry face was) | ¾″ ply | 23½ × 30½ | 1 |
 | Face-frame stiles | 1×2 pine | 31½″ | 2 |
 | Toe-kick | ¾″ ply | 4 × 28¾ | 1 |
 | Drawer front | ¾″ pine/ply | 25½ × 10¼ | 1 |
@@ -387,17 +383,6 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | Drawer front/back (box) | ½″ ply | 23¾ × 8 | 2 |
 | Drawer bottom | ½″ ply | 23¾ × 21½ | 1 |
 | Battery lid, tank cleats | as v1 | | |
-
-### (v2) Pantry (36 W × 24 D × 93 H)
-| Part | Material | Size | Qty |
-|---|---|---|---|
-| Sides | ¾″ ply | 23¼ × 93 | 2 |
-| Bottom | ¾″ ply | 34½ × 22½ | 1 |
-| Adjustable shelves | ¾″ ply | 34⅜ × 22½ | 3 |
-| Doors | ¾″ ply | 17⅝ × 88⅜ | 2 |
-| Toe-kick | ¾″ ply | 34½ × 3½ | 1 |
-| Ceiling / wall cleats | 1×2 | 34½″ | 2 |
-| → **3 sheets**: (1) sides; (2) doors + toe-kick + cleats; (3) bottom + 3 shelves | | | |
 
 ### Kitchen
 | Part | Material | Size | Qty |
@@ -428,7 +413,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | Lid | ¾″ ply | 37½ × 19¼ | 1 |
 | Front | ¾″ ply | 38 × 13¼ | 1 |
 | Ends | ¾″ ply | 19¼ × 13¼ | 2 |
-| → ½ sheet ¾″ ply. Keep the other half for pantry shelves or spares. | | | |
+| → ½ sheet ¾″ ply. Keep the other half for the under-bed door or spares. | | | |
 | Corner cleats | 2×2 | 12½″ | 2 |
 | Floor cleats (front / ends) | 2×2 | 35″ / 17″ | 1 / 2 |
 | Back cleat (wall) | 2×2 | 36½″ | 1 |
@@ -453,15 +438,14 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | Left wall, rear (129–213″, door at 167–191) | 38″ + 22″, header strip 24 × 15 over the door from an offcut | 2 |
 | Right wall (0–213″, no openings) | ≈ 46″ rip + 3 × 48″ + 23″ | 5 |
 | Wet bath outside faces (52 × 87 aisle, 34 × 87 rear) | 48″ + 4″ strip; 34″ | 2 |
-| Pantry exposed side (24 × 93) | 24″ | 1 |
-| **Total** | Skip inside the wet bath (FRP) and the rear (roll-up door) | **14** |
+| **Total** | Skip inside the wet bath (FRP) and the rear (roll-up door) | **13** |
 
 ### 2×2 / 2×3 totals (v2)
 | Stock (8 ft) | Uses | Qty |
 |---|---|---|
 | 2×3 | walls, cab wall, all blocking | **58** |
-| 2×2 | 15 ceiling joists, wet-bath framing ≈ 13, pantry blocks, bench cleats | **36** |
-| ¾″ BC ply | bed deck + under-bed (5), pantry (3), side bench (1), wardrobe (2) | **11** |
+| 2×2 | 15 ceiling joists, wet-bath framing ≈ 13, bench cleats, spares | **36** |
+| ¾″ BC ply | bed deck + under-bed (5), side bench (1), wardrobe (2) | **8** |
 | ½″ ply | under-bed drawer + 3-drawer stack | **1** |
 
 ## Lighting summary (v2)
@@ -482,14 +466,14 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | Power | 3,671 | 4,902 |
 | Electrical | 910 | 970 |
 | HVAC | 1,322 | 1,522 |
-| Kitchen | 2,377 | 2,483 |
+| Kitchen | 2,553 | 2,659 |
 | Plumbing | 2,391 | 2,719 |
 | Propane | 407 | 507 |
 | Bath | 1,241 | 1,322 |
-| Shell | 2,487 | 2,895 |
-| Bed & storage | 730 | 932 |
+| Shell | 2,503 | 2,908 |
+| Bed & storage | 573 | 737 |
 | Seating | 180 | 253 |
 | Safety & misc | 343 | 645 |
-| **Total (required)** | **≈ 16,050** | **≈ 19,150** |
+| **Total (required)** | **≈ 16,100** | **≈ 19,150** |
 
 Every line has a link in [`docs/Box Truck Budget v2.csv`](docs/Box%20Truck%20Budget%20v2.csv).
