@@ -104,6 +104,10 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
 1. 2×4 sleepers flat across the box, 16″ o.c., the first 1″ off the front wall (14 total).
 2. 1½″ XPS between the sleepers; tape the seams; foam the edges.
    - **(v2)** Leave one bay open for now: the one between the sleepers at ≈ 129¾″ and 142″ from the finished cab wall. The ½″ hot and cold PEX cross the floor there to the left wall.
+   - **(v2) Cable channels under the bed (0–76″).** Nothing crosses over the batteries any more except the battery cables themselves. Cut these into the XPS before the subfloor goes down, and notch the sleepers where a channel crosses one (same depth, ⅛″ wider than the cables). Lay 1″ split-loom or ¾″ flex conduit in each channel so you can pull cable later. All measurements are from the finished cab wall and from the centreline (− = left):
+     - **DC channel (1″ down):** drops behind the fuse board at 42–45″, runs across to the left, then forward along the left side **beside** the batteries (33–41″ left of the centreline) to the inverter (at 8½–9½″) and up into the bottoms of MPPT #1 (10½–11½″) and #2 (26–27″). Carries both 2/0 inverter cables and the four 6 AWG controller cables.
+     - **12 V channel (1″ down):** from behind the fuse board at 45–46½″ left to the left wall (bed + living lights, up the left-wall cavity) and at 53″ right to the right wall (Girard, up the right-wall cavity). The pump run turns forward at 45″ and runs beside battery #3 (33″ right of centre) to the pump.
+     - **120 V channel (1¾″ down, under the others):** out the bottom of the breaker panel, aft along the left wall (41½–43″ left of centre) past the fuse board, across the box at 50½–52½″, up the right-wall cavity. Keep 120 V and 12 V in separate channels; where they cross, the 120 V goes under.
 3. Glue and screw the 23/32″ T&G Sturd-I-Floor (5 sheets), #9 screws every 8″.
 4. **(v2)** Cut the toilet hole (3½″) and the shower drain hole (2½″) now.
 5. Vinyl goes down later (step 10b), and only in the aisle and the rear floor.
@@ -172,7 +176,8 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
    - Pressure-test all supply lines at 60–80 psi for an hour.
 2. **Propane:** same as v1. 20 lb cylinder in the sealed aluminium locker in the sink base, an exterior door only, a floor vent. Leak-test. Fit the LP/CO detector.
 3. **120 V:**
-   - NM-B low in the left-wall cavity (10–22″), 12/2 for 20 A and 14/2 for 15 A, with nail plates at every stud.
+   - **(v2)** The 4 under-bed home runs (microwave, cooktop, kitchen counter, general) leave the bottom of the panel into the 120 V floor channel and come up the right-wall cavity at 50½–52½″. Mini split, TV-outlet run and left counter leave the top/side of the panel into the left-wall cavity.
+   - NM-B 12/2 (yellow) for 20 A and 14/2 (white) for 15 A, with nail plates at every stud.
    - Fridge receptacle behind the fridge, 6″ up.
    - **(v2) Left counter (20 A, 12/2):** GFCI box at **139″**, 45″ up, then its LOAD to a duplex at **159″**, 45″ up.
    - Kitchen counter GFCIs, microwave and cooktop as v1.
@@ -183,6 +188,7 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
      - Bore the studs at 10½″ and 36″ through the centre, with nail plates.
    - 10 boxes total.
 4. **12 V (v2 lighting):**
+   - **(v2)** Both light circuits come out of the 12 V floor channel and go up the left-wall cavity at 46″ back.
    - **Bed circuit:** 4 pods at 36″ and 66″ back, 23⅜″ and 63⅜″ from the left wall. **(v2)** Dimmer on the **right wall at the head, 34″ back, 50″ up** (between the pillows, beside the bed outlet). Wire: across one ceiling bay at 34″, then down the right wall. The same dimmer runs a **warm COB LED strip under the head cabinets** (fed from the top of that drop, ≈ 6 ft of strip).
    - **Living circuit:**
      - 1 aisle pod at **95″**, 48⅜″ from the left wall. It sits over the aisle beside the wet bath.
@@ -229,7 +235,7 @@ Seal every cut with butyl and sealant. The roof hole for the fan gets a butyl ga
    - Pump and HF-150A filter at the curb end. Hang the filter on its bracket on the cab wall (head ≈ 16″ up, bowl 3½″ off the floor so it can be unscrewed), with a ¾″ ball valve on each side.
    - 3 × 280 Ah batteries from 27″ back under a ply lid.
    - Inverter charger on the cab wall left of the tank (it's 26½″ tall, still fits under the joists).
-   - **(v2) Fuse board:** the cab wall above the tank is now too short for it, so the Class-T, main switch, shunt, both bus bars, MEGA fuses and the Blue Sea 5026 go on a ¾″ ply board (34 × 16) on two 2×2 legs, **just aft of the batteries (≈ 38″ back), facing the crawl door**, rows at 12–24″ up. Every fuse and the main switch are within arm's reach from the crawl door. Main cables run up and over the board top (26″) under the joists.
+   - **(v2) Fuse board:** the cab wall above the tank is now too short for it, so the Class-T, main switch, shunt, both bus bars, MEGA fuses and the Blue Sea 5026 go on a ¾″ ply board (34 × 16) on two 2×2 legs, **just aft of the batteries (≈ 38″ back), facing the crawl door**, rows at 12–24″ up. Every fuse and the main switch are within arm's reach from the crawl door. Only the battery cables (2/0 main + and −, parallel links) run on top of the batteries and over the board; every other cable leaves the board downward into the floor channels (step 4).
    - MPPTs #1 and #2 and the 120 V panel on the left wall as v1; **(v2)** the 4210AN (15–22½″ up) and the PV breaker box (5–11″ up) move low on the left wall at ≈ 41–48½″, aft of the panel.
    - See [`bay2.html`](bay2.html) (v2's under-bed front, plus the filter, valves and every cable).
 3. **(v2) Under-bed front:** the wet bath closes off the left end. The middle **28¾″** and the right **24″** face the aisle:

@@ -311,13 +311,9 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
  // Remco Aquajet 55AQUAJET-ARV variable-speed pump, 5.3 GPM / 65 psi, 10 x 4.84 x 4.55, floor beside the tank's curb-side end
  B(x0+2,y,29.7,x0+12,y+4.55,34.55,mat(0x1d1d1d),sys);               // pump on the floor beside the tank, curb side
  // 3x LiTime 12V 280Ah Plus LiFePO4 (840 Ah / 10.75 kWh), 20.55 L x 9.45 W x 8.58 H, long side across the box behind the tank
- for(let i=0;i<3;i++){const bz=-32.3+i*21.55;B(x0+27,y,bz,x0+36.45,y+8.58,bz+20.55,mat(0x2c3640),sys);}
  B(x0+26.5,y+10.25,-40,x0+37,y+11,40,M.ply,sys);                                       // 3/4" ply battery lid on cleats: covers the terminals so you can crawl over
  // 2x EPEver Tracer 6415AN 150 V / 60 A MPPT (13.39 x 9.29 x 4.69) + 1x EPEver Tracer 4210AN 100 V / 40 A for the 5th panel, left wall above the batteries
- for(const mx of[9,19.3])B(x0+mx,y+14,-zr,x0+mx+9.29,y+27.39,-zr+4.69,mat(0x2f6fb0),sys);
- B(x0+41,y+15,-zr,x0+48.5,y+22.5,-zr+3.5,mat(0x2f6fb0),sys);                               // EPEver 4210AN (approx. size) above MPPT 1 (gear starts 9" aft so the inverter doesn't block it)
  // LiTime 3000 W 12 V pure-sine inverter charger (16.54 H x 7.28 x 7.09; 5-45 A charger, auto transfer), on the cab wall
- B(x0,y+10,-38.5,x0+7.09,y+26.54,-31.22,mat(0x2b2f33),sys);                 // on cab wall, left of the fuse centre
  // Black tank (v2): RecPro H1064003, 40 gal, 63 x 24 x 8, OUTBOARD OF THE LEFT RAIL directly under the toilet, ahead of the rear duals
  {const bx=Math.min(x0+P.bedW+1-3,P.axleX-20.8-6-63);B(bx,-2,-(P.sillGap/2+27),bx+63,6,-(P.sillGap/2+3),mat(0x3a3d40),sys);
   B(bx+59,-1.5,-(hw-2),bx+62,1.5,-(P.sillGap/2+27),mat(0x6b6f73),sys);B(bx+58.5,-2,-(hw-3.5),bx+62.5,2,-(hw-5),mat(0x222222),sys);}   // 3" gate valve -> bayonet on the street side
@@ -486,8 +482,9 @@ const el=G.elec=grp('elec');
  const plates=(a,b)=>{if(a[1]!==b[1]||a[2]!==b[2]||Math.abs(Math.abs(a[2])-cav)>.01)return;const s=Math.sign(a[2]),zf=s*(zi-P.stud);
    const lo=Math.min(a[0],b[0]),hi=Math.max(a[0],b[0]);
    for(const x of studX)if(x+P.studW>lo&&x<hi)B(x,a[1]-1.5,zf,x+P.studW,a[1]+1.5,zf-s*.07,npm,el);};
- const W=(pts,c)=>{const m=mat(c,{roughness:.6});for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]];plates(a,b);
-   B(Math.min(a[0],b[0])-.3,Math.min(a[1],b[1])-.3,Math.min(a[2],b[2])-.3,Math.max(a[0],b[0])+.3,Math.max(a[1],b[1])+.3,Math.max(a[2],b[2])+.3,m,el);}};
+ const W=(pts,c,r=.15)=>{for(let i=1;i<pts.length;i++)plates(pts[i-1],pts[i]);const Q=pts.map(p=>new THREE.Vector3(...p)),path=new THREE.CurvePath(),bend=Math.max(r*3,.6);let cur=Q[0].clone();
+   for(let i=1;i<Q.length;i++){const a=Q[i-1],b=Q[i],nx=Q[i+1];if(nx){const d1=b.clone().sub(a),d2=nx.clone().sub(b),k1=Math.min(bend,d1.length()/2),k2=Math.min(bend,d2.length()/2);const p1=b.clone().sub(d1.normalize().multiplyScalar(k1)),p2=b.clone().add(d2.normalize().multiplyScalar(k2));if(cur.distanceTo(p1)>1e-3)path.add(new THREE.LineCurve3(cur.clone(),p1));path.add(new THREE.QuadraticBezierCurve3(p1,b.clone(),p2));cur=p2;}else path.add(new THREE.LineCurve3(cur.clone(),b.clone()));}
+   el.add(new THREE.Mesh(new THREE.TubeGeometry(path,Math.max(8,Math.round(path.getLength()*1.5)),r,8,false),mat(c,{roughness:.45})));};
  // fixtures
  const lit=mat(0xfff4d6,{emissive:0xffe3a0,emissiveIntensity:1.4});
  const xRL=xRear-11,pods=[[x0+P.bedW+19,5],[x0+P.bedW+72,-34],[x0+P.bedW+72,-16]];for(const z of[-20,20])for(const x of[40,70])pods.push([x0+x,z]);   // 2 pods over the side bench, on the ceiling above the stowed roll-up door (≈ 1.4" clear): hidden when it's open, lit when it's closed
@@ -500,17 +497,152 @@ const el=G.elec=grp('elec');
  // DC fuse centre on the cab wall above the fresh tank (reach it by crawling through the storage door):
  //  row y 31-34: Class-T 400 A -> manual main battery switch (Blue Sea m-Series, on/off) -> LiTime 500 A monitor shunt
  //  row y 22-29: + bus bar with MEGA fuse holders | - bus bar | Blue Sea 5026 fuse block
- const blu=mat(0x2f6fb0),dk=mat(0x1d1d1d),fb=x0+38.75;                                       // v2: fuse board just aft of the batteries (bed is 10" lower)
- B(fb-.75,yF+10,-25,fb,yF+26,9,M.ply||mat(0xd8b583),el);                                            // 3/4" ply fuse board on 2x2 legs, screwed to the floor + battery-lid cleat
- B(fb,yF+17,-23.5,fb+2,yF+18.6,-12.5,mat(0xb33a2e),el);                                             // + bus bar
- for(let i=0;i<5;i++)B(fb,yF+12.5,-23.5+i*2.3,fb+2.2,yF+16,-21.8+i*2.3,mat(0x2b2b2b),el);           // 5 MEGA fuse holders
- B(fb,yF+12.5,-9.5,fb+2,yF+14.1,-1.5,mat(0x222222),el);                                             // - bus bar
- B(fb,yF+12,1,fb+1.5,yF+15.31,7.5,dk,el);                                                            // Blue Sea 5026
- B(fb,yF+21,-22,fb+2.5,yF+23.5,-16.5,mat(0x8a1c1c),el);                                             // Class-T 400 A
- B(fb,yF+20.5,-15,fb+2.5,yF+24.25,-11,mat(0xc33b2b),el);                                            // main battery switch
- B(fb+3,yF+21.8,-13.2,fb+3.6,yF+23,-12.2,mat(0xf2c230),el);                                         // knob
- B(fb,yF+21.2,-9,fb+1.6,yF+23,-4.3,dk,el);                                                          // monitor shunt
- B(x0+29,yF+11.5,-zr,x0+39,yF+24.2,-zr+3.75,mat(0x7d8288,{metalness:.5}),el);                  // 120 V breaker panel, left wall: Square D QO816L100DS 8-space (≈ 10 x 12.7 x 3.75)
+ // v2: the whole under-bed power system — batteries, fuse board, inverter, controllers, panels and EVERY cable — is the same
+ // geometry (and colours) as the under-bed detail view, bay2.html, placed at the cab-wall face. Cables that used to cross over
+ // the batteries run in channels in the floor; only the battery cables stay on top.
+ {const UB=new THREE.Group();UB.position.set(x0,yF,0);el.add(UB);
+  const grp=()=>{const g=new THREE.Group();UB.add(g);return g},tag=o=>o,label=()=>{};
+  const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.05,...o});
+const ZW=43.375,CAV=44.94,BED=76,UND=27.75,DECK=32;   // v2: bed 10" lower than v1
+const box=(x0,y0,z0,x1,y1,z1,m,g,r=0)=>{const geo=r?new RoundedBoxGeometry(x1-x0,y1-y0,z1-z0,3,Math.min(r,(x1-x0)/2.1,(y1-y0)/2.1,(z1-z0)/2.1)):new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0);
+ const mesh=new THREE.Mesh(geo,m);mesh.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);g.add(mesh);return mesh};
+const cyl=(x,y,z,r,h,m,g,axis='y',seg=20)=>{const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg),m);mesh.position.set(x,y,z);
+ if(axis==='x')mesh.rotation.z=Math.PI/2;if(axis==='z')mesh.rotation.x=Math.PI/2;g.add(mesh);return mesh};
+// cable: axis-aligned polyline with rounded bends -> tube
+const cable=(pts,r,c,g,name,spec,lab)=>{const P=pts.map(p=>new THREE.Vector3(...p)),path=new THREE.CurvePath(),bend=Math.max(r*3,.6);
+ let cur=P[0].clone();
+ for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],nx=P[i+1];
+  if(nx){const d1=b.clone().sub(a),d2=nx.clone().sub(b),k1=Math.min(bend,d1.length()/2),k2=Math.min(bend,d2.length()/2);
+   const p1=b.clone().sub(d1.normalize().multiplyScalar(k1)),p2=b.clone().add(d2.normalize().multiplyScalar(k2));
+   if(cur.distanceTo(p1)>1e-3)path.add(new THREE.LineCurve3(cur.clone(),p1));path.add(new THREE.QuadraticBezierCurve3(p1,b.clone(),p2));cur=p2;}
+  else path.add(new THREE.LineCurve3(cur.clone(),b.clone()));}
+ const len=path.getLength(),mesh=new THREE.Mesh(new THREE.TubeGeometry(path,Math.max(8,Math.round(len*1.5)),r,10,false),mat(c,{roughness:.45}));
+ g.add(mesh);tag(mesh,name,spec);if(lab){const m=path.getPointAt(lab.t??.5);label(lab.txt,m.x,m.y+(lab.dy??1.2),m.z,g,'w')}return mesh};
+// ---------- materials ----------
+const M={ply:mat(0xd8b583,{roughness:.8}),plyE:mat(0xc9a26c,{roughness:.8}),wall:mat(0xe8d7b6,{transparent:true,opacity:.18,depthWrite:false}),
+ floor:mat(0xc7a06a,{roughness:.9,transparent:true,opacity:.5,depthWrite:false}),steel:mat(0xb7bcc2,{metalness:.8,roughness:.3}),copper:mat(0xc8834b,{metalness:.9,roughness:.3}),
+ blk:mat(0x1d1f22),red:mat(0xc62828),blue:mat(0x2f6fb0),dark:mat(0x2b2f33),white:mat(0xf1f1ee),lcd:mat(0x7fb3d5,{emissive:0x24506a,emissiveIntensity:.9}),
+ tank:mat(0xf4f4f0,{transparent:true,opacity:.55,roughness:.3}),water:mat(0x4aa3df,{transparent:true,opacity:.35}),amber:mat(0xf2a33a),yel:mat(0xf2c230),green:mat(0x2e8b57)};
+const F={'400':0x6d4c41,'100':0x1565c0,'60':0xf9a825,'40':0xf57c00,'20':0xf2d230,'15':0x1e88e5,'10':0xe53935,'5':0xd4a76a,'1':0x111111,'2':0x9e9e9e};
+
+// ---------- batteries ----------
+const BA=grp('batt');
+const BZ=[-32.3,-10.75,10.8],BX=27,BW=9.45,BH=8.58,BL=20.55,TX=BX+2.2;
+for(let i=0;i<3;i++){const z=BZ[i];
+ tag(box(BX,0,z,BX+BW,BH,z+BL,mat(0x30353c),BA,.4),'LiFePO4 battery '+(i+1),'LiTime 12V 280Ah Plus — 20.55 × 9.45 × 8.58″, 200 A BMS, low-temp charge cut-off. 3 in parallel = 840 Ah / 10.75 kWh. M8 terminals, torque per LiTime.');
+ box(BX+.6,BH,z+5,BX+BW-.6,BH+.4,z+BL-5,mat(0x22262b),BA);                              // handle
+ cyl(TX,BH+.45,z+2.2,.45,.9,M.red,BA);cyl(TX,BH+.45,z+BL-2.2,.45,.9,M.blk,BA);           // terminals
+ box(BX-.05,1.2,z+.2,BX+BW+.05,1.9,z+BL-.2,mat(0x5a5a5a),BA);                          // hold-down strap
+ label('LiTime 280 Ah #'+(i+1),BX+BW/2,BH+2.3,z+BL/2,BA);}
+// parallel links: + B1-B2-B3, - B1-B2-B3; main + off B1, main - off B3 (diagonal = balanced)
+for(let i=0;i<2;i++){cable([[TX,BH+.9,BZ[i]+2.2],[TX,BH+1.2,BZ[i]+2.2],[TX,BH+1.2,BZ[i+1]+2.2],[TX,BH+.9,BZ[i+1]+2.2]],.28,0xc62828,BA,'Parallel link +','2/0 AWG, equal-length jumpers between battery + terminals.');
+ cable([[TX,BH+.9,BZ[i]+BL-2.2],[TX,BH+1.2,BZ[i]+BL-2.2],[TX,BH+1.2,BZ[i+1]+BL-2.2],[TX,BH+.9,BZ[i+1]+BL-2.2]],.28,0x1b1b1b,BA,'Parallel link −','2/0 AWG, equal-length jumpers between battery − terminals.');}
+
+// ---------- DC fuse centre: v2 = ¾″ ply board just aft of the batteries (x ≈ 39), 10″ lower, facing the crawl door ----------
+const DC=grp('dc');
+{tag(box(-.01,20,-25,.25,36,9,M.ply,DC),'Fuse board','¾″ ply board on two 2×2 legs, screwed to the floor and to the battery-lid cleat, just aft of the batteries. Faces the crawl door, so every fuse and the main switch are within arm\'s reach (v2: the cab wall above the tank is too short with the bed 10″ lower).');
+ // Class-T
+ tag(box(0,31,-22,2.5,33.5,-16.5,mat(0x8a1c1c),DC,.2),'Class-T fuse 400 A','Blue Sea Class-T holder + 400 A fuse. Within 7″ of cable run from the battery + (as close as practical). Protects the 2/0 main.');
+ label('Class-T 400 A',1.2,34.8,-19.2,DC);
+ // switch
+ tag(box(0,30.5,-15,2.5,34.25,-11,mat(0xc33b2b),DC,.3),'Main battery switch','Blue Sea m-Series manual ON/OFF on the main +. Off = all DC loads and the inverter. Solar still feeds the bus — open the PV breakers too when servicing.');
+ cyl(2.9,32.4,-13,.9,.8,M.yel,DC,'x');label('Main switch',1.2,35.6,-13,DC);
+ // shunt
+ tag(box(0,31.2,-9,1.6,33,-4.3,M.blk,DC,.15),'Battery-monitor shunt','LiTime 500 A shunt in the main negative: battery side ← battery −, load side → − bus bar. Display cable to the screen on the bed header.');
+ for(const z of[-8.5,-4.8])cyl(1.7,32.1,z,.3,.5,M.copper,DC,'x');label('Shunt 500 A',.8,34.8,-6.6,DC);
+ // + bus bar + 6 MEGA holders
+ tag(box(0,27,-23.5,2,28.6,-10.5,M.copper,DC),'+ bus bar','600 A 4-stud copper bus bar (+), generic with cover — swapped in for the Blue Sea PowerBar to save ≈ $120. Fed from the main switch; feeds the six MEGA fuse holders.');
+ label('+ bus bar',1,30,-17,DC);
+ const MEGA=[['400','Inverter charger'],['60','MPPT 1 (string A)'],['60','MPPT 2 (string B)'],['40','MPPT 3 (5th panel)'],['100','12 V fuse block']];
+ MEGA.forEach(([a,n],i)=>{const z=-23.5+i*2.15;tag(box(0,22.5,z,2.2,26.4,z+1.9,M.dark,DC,.15),`MEGA ${a} A → ${n}`,`MEGA fuse holder, ${a} A fuse, on the + bus bar → ${n}.`);
+  box(2.2,23.2,z+.3,2.45,25.7,z+1.6,mat(F[a]),DC);cyl(1.1,26.9,z+.95,.18,.6,M.copper,DC);});
+ label('MEGA fuses: 400·60·60·40·100',1,21.4,-17.5,DC);
+ // - bus bar
+ tag(box(0,22.5,-9.5,2,24.1,-1.5,M.copper,DC),'− bus bar','600 A 4-stud copper bus bar (−), generic with cover. Every negative lands here; only the shunt connects it to the battery −.');
+ for(let k=0;k<5;k++)cyl(2.1,23.3,-8.7+k*1.7,.22,.5,M.steel,DC,'x');label('− bus bar',1,25.2,-5.5,DC);
+ // Blue Sea 5026
+ tag(box(0,22,1,1.6,25.31,7.5,M.blk,DC,.15),'12 V fuse block','Blue Sea 5026, 12 circuits with negative bus. Pump 15 · Girard 5 · lights bed 5 · lights living 5 · monitor 1 · spares. Fed 100 A from the + bus, − to the − bus.');
+ const FZ=['20','15','5','5','5','1','2','2','5','5','10','10'];
+ FZ.forEach((a,k)=>box(1.6,23.9,1.25+k*.5,1.95,24.9,1.6+k*.5,mat(F[a]),DC));
+ label('Blue Sea 5026 (12 circuits)',.8,26.6,4.3,DC);}
+
+DC.position.set(38.75,-10,0);
+
+// ---------- inverter charger (cab wall, left of the tank) ----------
+const INV=grp('inv');
+{tag(box(0,10,-38.5,7.09,26.54,-31.22,mat(0x2b2f33),INV,.5),'Inverter charger','LiTime 3000 W 12 V pure sine inverter charger, 16.54 × 7.28 × 7.09″. 5–45 A adjustable charger, auto transfer. DC: 2/0 to MEGA 400 A and − bus. AC in: shore 10/3. AC out: 10/3 to the 120 V panel. Leave 4″ clear for airflow.');
+ for(let k=0;k<6;k++)box(7.09,13+k*2,-38.2,7.4,14+k*2,-31.5,M.steel,INV);
+ box(7.1,22,-36.8,7.2,25,-33,M.lcd,INV);label('Inverter charger 3000 W',3.5,28,-34.9,INV);
+ cyl(7.5,11.4,-36.5,.45,.8,M.red,INV,'x');cyl(7.5,11.4,-33.3,.45,.8,M.blk,INV,'x');}
+
+// ---------- left wall: MPPTs, PV breakers, 120 V panel, shore inlet ----------
+const LW=grp('lw');
+const zf=-ZW,MP=[[9,14,'EPEver Tracer 6415AN #1','150 V / 60 A MPPT, 13.39 × 9.29 × 4.69″. PV: string A (2 panels in series). Battery: 6 AWG to MEGA 60 A.'],
+ [19.3,14,'EPEver Tracer 6415AN #2','150 V / 60 A MPPT. PV: string B (2 in series). Battery: 6 AWG to MEGA 60 A.']];
+MP.forEach(([x,y,n,s])=>{const g=new THREE.Group();LW.add(g);box(x,y,zf,x+9.29,y+13.39,zf+4.69,M.blue,g,.4);
+ for(let k=0;k<7;k++)box(x+.8+k*1.2,y+1,zf+4.69,x+1.3+k*1.2,y+12.4,zf+5,M.steel,g);
+ box(x+2.5,y+9,zf+5,x+6.8,y+11.5,zf+5.05,M.lcd,g);tag(g,n,s);label(n.replace('EPEver Tracer ',''),x+4.6,y+15,zf+3,LW);});
+{const g=new THREE.Group();LW.add(g);box(41,15,zf,48.5,22.5,zf+3.5,M.blue,g,.3);box(42.2,19.5,zf+3.5,47.3,21.3,zf+3.55,M.lcd,g);
+ tag(g,'EPEver Tracer 4210AN','100 V / 40 A MPPT for the 5th panel alone (≈ 55 V cold). Battery: 8 AWG to MEGA 40 A. v2: low on the left wall aft of the 120 V panel.');label('4210AN',44.7,24,zf+2,LW);}
+{const g=new THREE.Group();LW.add(g);box(41,5,zf,48.5,11,zf+3,mat(0xe9eaec),g,.3);
+ for(let k=0;k<3;k++){box(41.8+k*2.3,6.5,zf+3,43.6+k*2.3,9.8,zf+3.4,M.dark,g);box(42.3+k*2.3,8,zf+3.4,43.1+k*2.3,9.2,zf+3.8,M.red,g);}
+ tag(g,'PV breaker box','3 × 20 A DC breakers, one per string — your solar disconnect. PV in from the roof (left-wall cavity), out to the three controllers.');label('PV breakers A·B·C',44.7,3,zf+2,LW);}
+{const g=new THREE.Group();LW.add(g);box(29,11.5,zf,39,24.2,zf+3.75,mat(0x7d8288,{metalness:.5}),g,.3);
+ const BR=[['30','Main'],['20','Counter GFCI'],['20','Cooktop'],['20','Microwave'],['20','Left counter GFCI'],['15','Mini split'],['15','General'],['—','spare']];
+ BR.forEach(([a,n],k)=>{if(a==='—')return;box(31,23-k*1.4,zf+3.75,37,24-k*1.4,zf+4.15,M.blk,g);box(33.3,23.2-k*1.4,zf+4.15,34.6,23.8-k*1.4,zf+4.45,mat(a==='30'?0xc62828:0xdddddd),g);});
+ tag(g,'120 V breaker panel','Square D QO816L100DS, 8-space load centre (≈ 10 W × 12.7 H × 3.75 D). 30 A main ← inverter AC out. Breakers: 20 A kitchen counter GFCI · 20 A cooktop · 20 A microwave · 20 A left counter GFCI · 15 A mini split · 15 A general (bed, TV, fridge) · 1 spare.');
+ label('120 V panel',34,25.5,zf+2,LW);}
+{const g=new THREE.Group();LW.add(g);cyl(4,18,-ZW-3.4,1.6,1.2,mat(0xf2f2f2),g,'z');
+ tag(g,'Shore inlet','Furrion 30 A inlet on the left wall exterior, ≈ 4″ back from the cab wall, 18″ up. 10/3 to the inverter charger AC-in. Plug into a campsite 30 A pedestal, or a house outlet through a 15 A→30 A dogbone.');label('30 A shore inlet',4,15.3,-ZW-3,LW);}
+
+// ---------- cables ----------
+const DCW=grp('dcw'),BR12=grp('br12'),AC=grp('ac'),PV=grp('pv');
+const R20=.28,R6=.17,R8=.14,R4=.2,R10=.12;
+// v2: board face at x 39 (components x 39–41.6), rows 10" lower than v1. Cables go OVER the board top (26") and the batteries, under the joists (27¾").
+const FB=(x,y,z)=>[x+38.75,y-10,z];
+const FL=-1.1,FA=-1.75;   // in-floor channels: 12 V + DC at 1.1" below the finished floor, 120 V at 1.75" (crosses under the DC)
+cable([[TX,BH+.9,BZ[0]+2.2],[TX,26.6,BZ[0]+2.2],[TX,26.6,-24],[41.6,26.6,-24],[41.6,22.2,-24],[41.6,22.2,-22]],R20,0xc62828,DCW,'Main + (2/0)','Battery #1 + → Class-T 400 A on the fuse board. 2/0 AWG, ≈ 2 ft.',{txt:'2/0 main +',t:.35});
+cable([FB(2.6,32.2,-16.5),FB(2.6,32.2,-15)],R20,0xc62828,DCW,'Class-T → switch','2/0 AWG jumper.');
+cable([FB(1.5,30.5,-12.4),FB(1.5,28.6,-12.4)],R20,0xc62828,DCW,'Switch → + bus','2/0 AWG jumper.');
+cable([[TX,BH+.9,BZ[2]+BL-2.2],[TX,26.9,BZ[2]+BL-2.2],[TX,26.9,-4.8],[40.45,26.9,-4.8],[40.45,23,-4.8]],R20,0x1b1b1b,DCW,'Main − (2/0)','Battery #3 − → shunt (battery side). 2/0 AWG. Taking + off #1 and − off #3 balances the bank.',{txt:'2/0 main −',t:.3});
+cable([FB(1.7,31.2,-8.5),FB(1.7,24.1,-8.5)],R20,0x1b1b1b,DCW,'Shunt → − bus','2/0 AWG jumper.');
+cable([[39.85,12.5,-22.55],[42.5,12.5,-22.55],[42.5,FL,-22.55],[42.5,FL,-36.5],[8.6,FL,-36.5],[8.6,11.4,-36.5],[7.9,11.4,-36.5]],R20,0xc62828,DCW,'Inverter + (2/0)','MEGA 400 A → inverter charger DC +. 2/0 AWG: down behind the fuse board into a channel in the floor, along the left side BESIDE the batteries (not over them), up at the inverter.',{txt:'2/0 inverter + (in floor)',t:.55});
+cable([[39.75,12.5,-7.8],[41.8,12.5,-7.8],[41.8,FL,-7.8],[41.8,FL,-33.3],[9.4,FL,-33.3],[9.4,11.4,-33.3],[7.9,11.4,-33.3]],R20,0x1b1b1b,DCW,'Inverter − (2/0)','− bus → inverter charger DC −. 2/0 AWG, in the floor channel beside the + cable.');
+const MPC=[[43.2,-39,10.5,'MPPT 1 +',0xc62828,-20.4],[43.7,-39.6,11.3,'MPPT 1 −',0x1b1b1b,-6],[44.2,-40.2,26,'MPPT 2 +',0xc62828,-18.25],[44.7,-40.8,26.8,'MPPT 2 −',0x1b1b1b,-5.1]];
+MPC.forEach(([xr,zl,xd,n,c,z0])=>{const p=c===0xc62828;cable([[p?39.85:39.75,12.5,z0],[xr,12.5,z0],[xr,FL,z0],[xr,FL,zl],[xd,FL,zl],[xd,14.6,zl]],R6,c,DCW,n+' (6 AWG)',(p?'MEGA 60 A → controller battery +':'Controller battery − → − bus bar')+'. 6 AWG: down behind the fuse board, in the floor beside the batteries, up into the bottom of the controller.');});
+cable([[39.85,12.5,-15.1],[43.9,12.5,-15.1],[43.9,18.5,-15.1],[43.9,18.5,zf+4],[44,18.5,zf+3.6]],R8,0xc62828,DCW,'MPPT 3 + (8 AWG)','MEGA 40 A → 4210AN battery +. 8 AWG, a short run now that both sit aft of the batteries.');
+cable([[39.75,12.5,-3.3],[44.3,12.5,-3.3],[44.3,17.5,-3.3],[44.3,17.5,zf+4],[44.4,17.5,zf+3.6]],R8,0x1b1b1b,DCW,'MPPT 3 − (8 AWG)','4210AN battery − → − bus bar.');
+label('6 AWG to controllers (in the floor)',26,1.5,-40,DCW,'w');
+cable([FB(1.1,22.5,-12.35),FB(1.1,21.6,-12.35),FB(1.1,21.6,2),FB(1,22,2)],.2,0xc62828,DCW,'5026 feed (4 AWG)','MEGA 100 A → Blue Sea 5026 +. 4 AWG.');
+cable([FB(.65,22,7),FB(.65,21.2,7),FB(.65,21.2,-2),FB(.65,22.5,-2)],.2,0x1b1b1b,DCW,'5026 negative (4 AWG)','5026 negative bus → − bus bar. 4 AWG.');
+const pzP=32;const brs=[['Girard 5 A','14 AWG → right-wall cavity → water heater.'],['Lights (bed) 5 A','16 AWG → cab-wall cavity → ceiling → bed pods + bed dimmer on the right wall.'],['Lights (living) 5 A','16 AWG → left wall → ceiling.'],['Monitor 1 A','display power.']];
+const P12=0xe0569b;
+cable([[39.55,15.3,1.6],[53,15.3,1.6],[53,FL,1.6],[53,FL,45.7],[53,20,45.7],[BED,20,45.7]],.1,P12,BR12,'Girard 5 A','14 AWG: down behind the fuse board, across in the floor to the right wall, up the right-wall cavity → aft to the Girard water heater.');
+cable([[39.55,15.3,2.7],[45.8,15.3,2.7],[45.8,FL,2.7],[45.8,FL,-45.7],[45.8,DECK+3,-45.7]],.1,P12,BR12,'Lights (bed) 5 A','16 AWG: across in the floor to the left wall, up the left-wall cavity → ceiling → 4 bed pods, head-cabinet strip, bed dimmer.');
+cable([[39.55,15.3,3.8],[46.4,15.3,3.8],[46.4,FL,3.8],[46.4,FL,-45.7],[46.4,DECK+3,-45.7]],.1,P12,BR12,'Lights (living) 5 A','16 AWG: across in the floor to the left wall, up the left-wall cavity → over the door → living pods, strips, sconce, door dimmer.');
+cable([[39.55,15.3,4.9],[40.8,15.3,4.9],[40.8,21.8,4.9],[40.8,21.8,-4.6],[40.1,21.8,-4.6]],.08,P12,BR12,'Monitor 1 A','Battery-monitor power: 5026 → shunt, on the board.');
+label('12 V branches (in the floor)',49,1.5,-20,BR12,'w');
+cable([[39.55,13,7.8],[45.2,13,7.8],[45.2,FL,7.8],[45.2,FL,33],[12.4,FL,33],[12.4,2.3,33],[11.6,2.3,33]],.12,0xe0569b,BR12,'Pump 15 A','14 AWG duplex: 5026 → down behind the fuse board → in the floor beside battery #3 → up at the pump.',{txt:'Pump 15 A',t:.55});
+cable([[39.55,23,-5.5],[39.55,26.6,-5.5],[BED-3.5,26.6,-5.5],[BED-3.5,28.5,-5.5],[BED-3.5,28.5,-30],[BED-.2,28.5,-30]],.08,0x9aa0a6,BR12,'Monitor display cable','LiTime monitor: shunt → under the platform → screen in the bed header.');
+// 120 V
+cable([[4,18,-ZW-2.8],[4,18,-38.5]],.25,0x3d3d3d,AC,'Shore → inverter AC-in (10/3)','30 A inlet → inverter charger AC input. 10/3 with ground.',{txt:'10/3 shore in',t:.3});
+cable([[7.1,12.6,-34.6],[8.2,12.6,-34.6],[8.2,12.6,-38.2],[30.5,12.6,-38.2],[30.5,10.6,-38.2],[30.5,10.6,-41.5],[30.5,11.7,-41.5]],.25,0x3d3d3d,AC,'Inverter AC-out → panel (10/3)','Inverter charger AC output → 30 A main breaker. 10/3.',{txt:'10/3 AC out → panel',t:.6});
+const ac=[['Microwave 20 A',.2,0xe6c229,50.6,15],['Cooktop 20 A',.2,0xe6c229,51.2,13.5],['Counter GFCI 20 A',.2,0xe6c229,51.8,12],['General 15 A (bed head, TV, desk GFCI, fridge)',.18,0xf2f2f2,52.4,10.5]];
+ac.forEach(([n,r,c,x,y],k)=>{const xa=31.5+k*1.6,zl=-41.6-k*.5;cable([[xa,11.5,zl],[xa,FA,zl],[x,FA,zl],[x,FA,CAV],[x,y,CAV]],r,c,AC,n,(r>.19?'12/2':'14/2')+' NM-B: out the bottom of the panel → in the floor along the left wall, aft of the batteries + fuse board → across in the floor → up the right-wall cavity → outlets. Nail plates where it crosses studs.')});
+cable([[38,24.2,-42.3],[38,26.4,-42.3],[38,26.4,-CAV],[38,DECK+3,-CAV]],.18,0xf2f2f2,AC,'General 15 A → TV outlet','14/2 NM-B, 2nd conductor on the general breaker (QO breakers take two): panel top → left-wall cavity → TV outlet at the foot of the bed, 67″ up.');
+cable([[37,24,zf+1.8],[37,25.4,zf+1.8],[37,25.4,-45.7],[37,30.5,-45.7],[-1.25,30.5,-45.7],[-1.25,DECK+3,-45.7]],.18,0xf2f2f2,AC,'Mini split 15 A','14/2 NM-B: panel → left-wall cavity → cab-wall cavity → up to the mini-split head over the bed.');
+label('120 V circuits (in the floor)',52,1.5,10,AC,'w');
+cable([[38,22,zf+1.8],[39.5,22,zf+1.8],[39.5,22,-CAV],[39.5,17,-CAV],[BED,17,-CAV]],.2,0xe6c229,AC,'Left counter GFCI 20 A','12/2 NM-B: panel → low in the left-wall cavity → aft past the bed to the left-wall cabinets → up to a 20 A GFCI 45″ up, then on to a 2nd receptacle on the GFCI LOAD side. For the kettle / toaster / coffee maker on the bike-side counter.',{txt:'left counter 20 A →',t:.8});
+// PV
+const pvs=[['A',1,0],['B',1.6,1],['C',2.2,2]];
+pvs.forEach(([s,x,k])=>{const xb=41.8+k*2.3+.5;
+ cable([[x,DECK+3,-CAV],[x,11.2+k*.4,-CAV],[xb,11.2+k*.4,-CAV],[xb,8,-CAV],[xb,8,zf+1]],R10,0xf39c12,PV,'PV string '+s+' (+/−)','10 AWG PV wire pair from the roof gland, down the left-wall cavity → through the wall into the back of PV breaker '+s+'.');});
+label('PV from roof (10 AWG)',1.6,DECK+4.5,-CAV,PV,'w');
+cable([[42.3,6.5,zf+3.3],[42.3,6.5,zf+5.3],[13.6,6.5,zf+5.3],[13.6,6.5,zf+2.8],[13.6,14,zf+2.8]],R10,0xf39c12,PV,'Breaker A → MPPT 1','10 AWG PV leads.');
+cable([[44.6,6,zf+3.3],[44.6,6,zf+5.7],[24,6,zf+5.7],[24,6,zf+2.6],[24,14,zf+2.6]],R10,0xf39c12,PV,'Breaker B → MPPT 2','10 AWG PV leads.');
+cable([[46.9,11,zf+3.2],[46.9,15,zf+3.2]],R10,0xf39c12,PV,'Breaker C → MPPT 3','10 AWG PV leads.');
+
+ }
  // bed-frame display: LiTime 500 A battery monitor screen (approx. 2.7 in square) on the front of the bed header, beside the nightstand
  {const xh=x0+P.bedW,ym=yF+P.bedH-.75-2.75;
   B(xh,ym-1.36,-31.36,xh+.3,ym+1.36,-28.64,mat(0x222428),el);                                   // monitor screen bezel
@@ -518,76 +650,41 @@ const el=G.elec=grp('elec');
 }
  const plate=(x,y,side)=>B(x-1.375,y-2.25,side*(zr-.05)-.15,x+1.375,y+2.25,side*(zr-.05)+.15,mat(0xfbfbfb),el);
  const la=x0+P.bedW+55;                                                                // left-wall cabinets start (bike side)
- const outs=[[cx+44,yF+20,1],[cx+42.5,yF+44,1],[cx+50,yF+44,1],[cx-12,yF+70,1],[x0+42,yF+50,1],[x0+38,yF+67,-1],[x0+P.bedW+P.kOff+12,yF+6,1],[la+8,yF+45,-1],[la+28,yF+45,-1]];
+ const outs=[[cx+40,yF+20,1],[cx+42.5,yF+44,1],[cx+50,yF+44,1],[cx-12,yF+70,1],[x0+42,yF+50,1],[x0+38,yF+67,-1],[x0+P.bedW+P.kOff+12,yF+6,1],[la+8,yF+45,-1],[la+28,yF+45,-1]];
  // v2: bed outlet at the HEAD (right wall between the pillows, 50" up, next to the bed dimmer); TV outlet at the FOOT (left wall, 67" up); fridge outlet behind the fridge (6" up); 2 left-counter outlets between the left lowers and uppers (45" up)
  for(const[x,y,s]of outs)plate(x,y,s);                                                  // 20 A GFCI / duplex outlets
  const dimP=(x,y,sd)=>{const f=sd*(zr-.05),i=-sd;B(x-1,y-1.375,f-.15,x+1,y+1.375,f+.15,mat(0xfbfbfb),el);B(x-.45,y-.15,f+i*.15,x-.05,y+.55,f+i*.55,mat(0xf0f0f0),el);B(x+.45,y-.9,f+i*.15,x+.65,y+.9,f+i*.2,mat(0x9a9a9a),el);B(x+.38,y-.05,f+i*.15,x+.72,y+.35,f+i*.4,mat(0xf0f0f0),el);};
  dimP(x0+163,yF+48,-1);dimP(x0+34,yF+50,1);plate(x0+95,yF+38,1);  // dimmers: door (left), bed (right wall, by your head); desk outlet       // 12 V dimmers: bed, door (door dimmer also runs the bench pods)
- // 12 V lighting (yellow): bedroom + living circuits, fridge feed (orange)
- const Y=0xf2c230,O2=0xe07a1f,K=0x222222;
- // 12 V lighting, all concealed: fuse block -> into the cab-wall cavity (xc) -> left-wall cavity -> up to a run just under the
- // top plate -> at each pod x, up through the top plate and ACROSS the ceiling between two joists (parallel to them, in a channel
- // cut in the foam) -> pods. No ceiling run crosses a joist.
+ // wall + ceiling runs, coloured like the detail view: 12 V branches pink, 12/2 yellow, 14/2 white, PV orange. They pick up where the
+ // under-bed cables leave the floor: lights up the LEFT-wall cavity at 45.8″ / 46.4″, 120 V up the RIGHT-wall cavity at 50.6–52.4″.
+ const P12=0xe0569b,YEL=0xe6c229,WH=0xf2f2f2,PVO=0xf39c12,zB=45.7,zC=44.1;
  const xc=xF+P.stud/2,yb=yCeil-4,yl=yDeck+P.doorH-4,yc1=yCeil-.55,yc2=yCeil-1;
- W([[fb+1.5,yF+14,3],[fb+4,yF+14,3],[fb+4,yF+26.5,3],[xc,yF+26.5,3],[xc,yF+26.5,-cav],[xc,yb,-cav],[x0+70,yb,-cav]],Y);                  // bedroom circuit along the left wall
- for(const x of[40,70])W([[x0+x,yb,-cav],[x0+x,yc1,-cav],[x0+x,yc1,20]],Y);                          // bedroom drops: across the ceiling to both pods
- W([[x0+34,yb,-cav],[x0+34,yc1,-cav],[x0+34,yc1,cav],[x0+34,yF+50,cav]],Y);W([[x0+34,yF+79.5,cav],[x0+30,yF+79.5,cav],[x0+30,yF+80.6,cav],[x0+30,yF+80.6,zr-10.3]],Y);   // bed dimmer (head side) + feed to the LED strip under the head cabinets                                                            // bed dimmer leg
- W([[fb+1.5,yF+14.5,5],[fb+4.5,yF+14.5,5],[fb+4.5,yF+26,5],[xc,yF+26,5],[xc,yF+25.8,5],[xc,yF+25.8,-cav],[xc,yl,-cav],[x0+171,yl,-cav]],Y);   // living circuit along the left wall (over the door header)
- W([[x0+P.bedW+19,yl,-cav],[x0+P.bedW+19,yc2,-cav],[x0+P.bedW+19,yc2,cav],[x0+P.bedW+19,yl,cav],[cx+60,yl,cav],[cx+60,yDeck+P.doorH-21.8,cav],[cx+60,yDeck+P.doorH-21.8,zr-13.2]],Y); // living: across one ceiling bay ahead of the door zone to both entry pods, then down the right wall to the under-cabinet strip
- W([[x0+P.bedW+72,yl,-cav],[x0+P.bedW+72,yc2,-cav],[x0+P.bedW+72,yc2,-16]],Y);   // side bench: 2 pods over it, on the living circuit (door dimmer)                                    // rear pods: on from the living run along the right wall, up past the door track in split loom, across one ceiling bay
- W([[x0+P.bedW+29,yl,-cav],[x0+P.bedW+29,yF+83.5,-cav]],Y);                              // mirror sconce
- W([[x0+P.bedW+55,yl,-cav],[x0+P.bedW+55,yDeck+P.doorH-16.8,-cav],[x0+P.bedW+55,yDeck+P.doorH-16.8,-zr+9.75]],Y);                              // left upper LED strip
- W([[x0+163,yl,-cav],[x0+163,yF+48,-cav]],Y);
- W([[fb+1.5,yF+13,5.5],[fb+5,yF+13,5.5],[fb+5,yF+4.6,5.5],[fb+5,yF+4.6,33.5],[x0+7,yF+4.6,33.5]],O2);   // along the floor just outboard of battery #3                              // pump 15 A
- W([[fb+1.5,yF+12.5,7],[fb+5.5,yF+12.5,7],[fb+5.5,yF+26,7],[fb+5.5,yF+26,cav-.3],[cx+7,yF+26,cav-.3],[cx+7,yF+12.6,cav-.3]],O2);                              // Girard 5 A
- const RD=mat(0xb3261e),hv=(pts,r=.55)=>{for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]];
-   B(Math.min(a[0],b[0])-r,Math.min(a[1],b[1])-r,Math.min(a[2],b[2])-r,Math.max(a[0],b[0])+r,Math.max(a[1],b[1])+r,Math.max(a[2],b[2])+r,RD,el);}};
- // battery bank (2/0) -> Class-T -> main switch -> + bus bar; negatives -> shunt -> - bus bar. Up over the fresh tank to the cab wall.
- hv([[x0+29.5,yF+9.5,-19],[x0+29.5,yF+22.2,-19],[fb,yF+22.2,-19]]);                                 // battery + -> Class-T (board)
- hv([[x0+29.5,yF+9.5,-6],[x0+29.5,yF+22,-6],[fb,yF+22,-6]]);                                       // battery - -> shunt
- hv([[fb+2.5,yF+22.2,-16.5],[fb+2.5,yF+22.2,-15]],.3);hv([[fb+3,yF+20.5,-12.6],[fb+3,yF+18.7,-12.6]],.3); // T-fuse -> switch -> + bus
- hv([[fb+2.2,yF+14,-20],[fb+4,yF+14,-20],[fb+4,yF+26.5,-20],[x0+8,yF+26.5,-20],[x0+8,yF+26.5,-34],[x0+8,yF+14,-34],[x0+7.1,yF+14,-34]]); // MEGA 400 A -> inverter (2/0, over the batteries under the joists)
- hv([[fb+2.2,yF+13,-1],[fb+2.2,yF+13,1]],.3);                                                      // MEGA 100 A -> 5026
- hv([[x0+24,yF+14,-38.6],[x0+24,yF+26.8,-38.6],[fb+4.5,yF+26.8,-38.6],[fb+4.5,yF+26.8,-22],[fb+4.5,yF+15,-22],[fb+2.2,yF+15,-22]],.35); // MPPTs -> MEGA holders
- // ---- SOLAR (PV) WIRING. 10 AWG PV wire, MC4 at the panels. Three strings, one per charge controller:
- //   String A = front-left + front-right panels in series (2S, ≈ 100 V cold Voc) -> PV breaker A -> EPEver 6415AN #1
- //   String B = rear-left + rear-right panels in series (2S)                    -> PV breaker B -> EPEver 6415AN #2
- //   String C = 5th (crosswise) panel alone (≈ 50 V cold Voc)                    -> PV breaker C -> EPEver 4210AN
- //   Home runs ride under the panels along the street-side roof edge to one cable-entry gland over the cab-wall corner,
- //   drop inside the left-wall cavity (ahead of everything else in that wall), and land in a 3-pole DC PV breaker box above MPPT 2.
- {const yw=yTop+1.2,RD=0xc0392b,BK=0x1a1a1a,JP=0x777777,gx=5,yb=yF+11.5,pb=x0+41.9,zw=-zr+1.6;
-  B(2.5,yTop,-46.6,8.5,yTop+2.4,-43.2,mat(0x2b2f33),el);                                          // roof cable-entry gland (e.g. Scanstrut DS-H10 type)
-  B(x0+41,yF+5,-zr,x0+48.5,yF+11,-zr+3,mat(0xe9eaec),el);                                         // DC PV breaker box: 3 x 20 A DC breakers (+ legs)
-  const run=(xa,za,zEdge,xg,c)=>W([[xa,yw,za],[xa,yw,zEdge],[xg,yw,zEdge],[xg,yw,-cav],[xg,yb,-cav],[pb+(xg-gx)*1.1,yb,-cav],[pb+(xg-gx)*1.1,yb,zw]],c);
-  // string A (panels x 8-87): series jumper FL- -> FR+, home runs FL+ / FR-
-  W([[46,yw,-20],[46,yw,20]],JP);run(47.5,-20,-43.6,gx,RD);run(49,20,-43.0,gx+.6,BK);
-  // string B (panels x 88.5-167.5)
-  W([[127,yw,-20],[127,yw,20]],JP);run(128.5,-20,-42.4,gx+1.2,RD);run(130,20,-41.8,gx+1.8,BK);
-  // string C (5th panel, x 169-209, junction box at its centre)
-  run(188.5,0,-41.2,gx+2.4,RD);run(190,0,-40.6,gx+3,BK);
-  // breaker box -> controllers (short leads on the wall face)
-  W([[x0+42.4,yF+11,-zr+4.2],[x0+42.4,yF+12.5,-zr+4.2],[x0+13.6,yF+12.5,-zr+4.2],[x0+13.6,yF+14,-zr+4.2]],RD);   // A -> 6415AN #1 (in front of the panel)
-  W([[x0+44.7,yF+11,-zr+4.6],[x0+44.7,yF+13,-zr+4.6],[x0+24,yF+13,-zr+4.6],[x0+24,yF+14,-zr+4.6]],RD);              // B -> 6415AN #2
-  W([[x0+47,yF+11,zw],[x0+47,yF+15,zw]],RD);}                                                                     // C -> 4210AN (just above the breaker box)
- // monitor display cable: shunt on the cab wall -> under the platform -> bed header
- W([[fb+1.6,yF+23,-6.5],[fb+1.6,yF+26.6,-6.5],[x0+P.bedW-3.5,yF+26.6,-6.5],[x0+P.bedW-3.5,yF+28.5,-6.5],[x0+P.bedW-3.5,yF+28.5,-27],[x0+P.bedW-.2,yF+28.5,-27]],0x9aa0a6);
- // 120 V: inverter-charger AC-out -> breaker panel on the left wall (10/3); mini split on its own 15 A breaker -> left wall -> cab-wall cavity -> head
- W([[x0+7.1,yF+12.5,-34],[x0+9,yF+12.5,-34],[x0+9,yF+12.5,-40],[x0+30,yF+12.5,-40]],0x444444);
- W([[x0+34,yF+24,-41],[x0+34,yF+24,-cav],[x0+34,yF+26,-cav],[xc,yF+26,-cav],[xc,yCeil-tc-8,-cav],[xc,yCeil-tc-8,12],[x0+.5,yCeil-tc-8,12]],0x1f6f4a); // mini split 15 A
- // 120 V (black): kitchen circuit across under-bed floor, then in right-wall cavity; general circuit in left wall, over the door
- W([[x0+38,yF+14,-cav],[x0+33,yF+14,-cav],[x0+33,yF+10,-cav],[x0+33,yF+10,cav],[x0+33,yF+12,cav],[cx+50,yF+12,cav],[cx+50,yF+44,cav]],K);
- W([[cx+42.5,yF+12,cav],[cx+42.5,yF+44,cav]],K);                                                   // kitchen counter GFCI #2 (same 20 A circuit)
- W([[x0+38,yF+20,-cav],[x0+31.5,yF+20,-cav],[x0+31.5,yF+11.5,-cav],[x0+31.5,yF+11.5,cav],[x0+31.5,yF+13.5,cav],[cx+44,yF+13.5,cav],[cx+44,yF+20,cav]],0x7a4a1e); // cooktop: dedicated 20 A, 12 AWG
- W([[x0+38,yF+22,-cav],[x0+30.5,yF+22,-cav],[x0+30.5,yF+13,-cav],[x0+30.5,yF+13,cav],[x0+30.5,yF+15,cav],[cx-12,yF+15,cav],[cx-12,yF+70,cav]],0x5b2a86); // microwave: dedicated 20 A, 12 AWG
- W([[x0+38,yF+17,-cav],[la+8,yF+17,-cav],[la+8,yF+45,-cav]],0xc0392b);                 // left counter: new dedicated 20 A circuit, 12/2 — panel -> low in the left-wall cavity -> GFCI at la+12
- W([[la+8,yF+41,-cav],[la+28,yF+41,-cav],[la+28,yF+45,-cav]],0xc0392b);                 // GFCI LOAD -> 2nd receptacle (protected), drilled through the studs above the cabinet top
- W([[x0+38,yF+10.5,cav],[x0+94,yF+10.5,cav],[x0+94,yF+36,cav],[x0+96,yF+36,cav],[x0+96,yF+10.5,cav],[x0+P.bedW+P.kOff+12,yF+10.5,cav],[x0+P.bedW+P.kOff+12,yF+6,cav]],K); // v2: up into the DESK box (15 A GFCI, 38" up; feed-through on the LINE side so the fridge isn't on the GFCI) and back down, on to the fridge // general 15 A: on along the right-wall cavity (behind the shower) to the fridge outlet
- W([[x0+38,yF+18.5,-cav],[x0+38,yF+67,-cav]],K);W([[x0+38,yF+18.5,-cav],[x0+34.5,yF+18.5,-cav],[x0+34.5,yF+10.5,-cav],[x0+34.5,yF+10.5,cav],[x0+42,yF+10.5,cav],[x0+42,yF+50,cav]],K); // general 15 A branch: under the bed floor to the TV outlet
- W([[x0+20,yF+12,-cav],[x0+20,yF+57,-cav]],K);
- 
- // shore power: Furrion F30INS 30 A inlet (≈ 4 x 4.5 face) on the left wall outside, 10/3 to the inverter charger's AC-in
- B(x0+2,yF+16,-hw-1.2,x0+6,yF+20.5,-hw,mat(0x1d1d1d),el);
- W([[x0+4,yF+18,-cav],[x0+4,yF+18,-33]],0x444444);
+ W([[x0+45.8,yF+35,-zB],[x0+45.8,yb,-zB],[x0+45.8,yb,-cav],[x0+34,yb,-cav]],P12,.1);W([[x0+45.8,yb,-cav],[x0+70,yb,-cav]],P12,.1);   // bedroom circuit
+ for(const x of[40,70])W([[x0+x,yb,-cav],[x0+x,yc1,-cav],[x0+x,yc1,20]],P12,.1);                          // bedroom drops: across the ceiling to both pods
+ W([[x0+34,yb,-cav],[x0+34,yc1,-cav],[x0+34,yc1,cav],[x0+34,yF+50,cav]],P12,.1);W([[x0+34,yF+79.5,cav],[x0+30,yF+79.5,cav],[x0+30,yF+80.6,cav],[x0+30,yF+80.6,zr-10.3]],P12,.1);   // bed dimmer + head-cabinet strip
+ W([[x0+46.4,yF+35,-zB],[x0+46.4,yl,-zB],[x0+46.4,yl,-cav],[x0+171,yl,-cav]],P12,.1);   // living circuit along the left wall (over the door header)
+ W([[x0+P.bedW+19,yl,-cav],[x0+P.bedW+19,yc2,-cav],[x0+P.bedW+19,yc2,cav],[x0+P.bedW+19,yl,cav],[cx+60,yl,cav],[cx+60,yDeck+P.doorH-21.8,cav],[cx+60,yDeck+P.doorH-21.8,zr-13.2]],P12,.1); // aisle pod + kitchen strip
+ W([[x0+P.bedW+72,yl,-cav],[x0+P.bedW+72,yc2,-cav],[x0+P.bedW+72,yc2,-16]],P12,.1);   // side-bench pods
+ W([[x0+P.bedW+29,yl,-cav],[x0+P.bedW+29,yF+83.5,-cav]],P12,.1);                              // mirror sconce
+ W([[x0+P.bedW+55,yl,-cav],[x0+P.bedW+55,yDeck+P.doorH-16.8,-cav],[x0+P.bedW+55,yDeck+P.doorH-16.8,-zr+9.75]],P12,.1);   // left upper LED strip
+ W([[x0+163,yl,-cav],[x0+163,yF+48,-cav]],P12,.1);                                                   // door dimmer
+ W([[x0+76,yF+20,zB],[cx+7,yF+20,zB],[cx+7,yF+16,zB]],P12,.1);                                      // Girard 5 A, on from the under-bed run
+ // SOLAR: one 10 AWG PV pair per string (orange), roof -> cable-entry gland over the cab-wall corner -> left-wall cavity -> PV breakers (under the bed)
+ {const yw=yTop+1.2,JP=0x777777;
+  B(2.5,yTop,-46.6,8.5,yTop+2.4,-43.2,mat(0x2b2f33),el);                                          // roof cable-entry gland
+  const run=(xa,za,zEdge,xg)=>W([[xa,yw,za],[xa,yw,zEdge],[xg,yw,zEdge],[xg,yw,-cav],[xg,yF+35,-cav]],PVO,.12);
+  W([[46,yw,-20],[46,yw,20]],JP,.12);run(47.5,-20,-41.2,x0+1);       // string A: front pair in series
+  W([[127,yw,-20],[127,yw,20]],JP,.12);run(128.5,-20,-42.4,x0+1.6);  // string B: rear pair in series
+  run(188.5,0,-43.6,x0+2.2);}                                         // string C: 5th panel
+ // 120 V, on from the under-bed runs
+ W([[x0-1.25,yF+35,-zB],[x0-1.25,yCeil-tc-8,-zB],[x0-1.25,yCeil-tc-8,12],[x0+.5,yCeil-tc-8,12]],WH,.18);   // mini split 15 A -> head unit over the bed
+ W([[x0+38,yF+35,-cav],[x0+38,yF+67,-cav]],WH,.18);                                                       // general -> TV outlet
+ W([[x0+51.8,yF+12,cav],[cx+50,yF+12,cav],[cx+50,yF+44,cav]],YEL,.2);W([[cx+42.5,yF+12,cav],[cx+42.5,yF+44,cav]],YEL,.2);   // kitchen counter GFCI + 2nd receptacle
+ W([[x0+51.2,yF+13.5,cav],[cx+40,yF+13.5,cav],[cx+40,yF+20,cav]],YEL,.2);                                // cooktop 20 A (outlet under the cooktop, 40″ into the counter)
+ W([[x0+50.6,yF+15,cav],[cx-12,yF+15,cav],[cx-12,yF+70,cav]],YEL,.2);                                     // microwave 20 A
+ W([[x0+52.4,yF+10.5,cav],[x0+94,yF+10.5,cav],[x0+94,yF+10.5,zC],[x0+94,yF+36,zC],[x0+96,yF+36,zC],[x0+96,yF+10.5,zC],[x0+96,yF+10.5,cav],[x0+P.bedW+P.kOff+12,yF+10.5,cav],[x0+P.bedW+P.kOff+12,yF+6,cav]],WH,.18); // general: desk GFCI (fridge on its LINE side) -> fridge
+ W([[x0+52.4,yF+10.5,cav],[x0+52.4,yF+10.5,zB],[x0+42,yF+10.5,zB],[x0+42,yF+50,zB]],WH,.18);             // general -> bed-head outlet
+ W([[x0+76,yF+17,-cav],[la+8,yF+17,-cav],[la+8,yF+45,-cav]],YEL,.2);W([[la+8,yF+41,-cav],[la+28,yF+41,-cav],[la+28,yF+45,-cav]],YEL,.2);   // left counter GFCI 20 A + protected 2nd receptacle
 }
 // ---- Plumbing: 3/4" PEX trunk + 1/2" branches run in the right-wall cavity (warm side), 1-1/2" ABS drains ----
 const plb=G.plb=grp('plb');
