@@ -2,7 +2,7 @@
 
 3D model of the 18 ft cargo box on a 2003 International 4200, as the base for a tiny-home conversion. Box only — no cab or chassis.
 
-**Main design: v2** — [3D model](https://yeoldawesome.github.io/box-truck-build/) · [notes](V2.md) · [build plan + cut list](BUILD_V2.md) · [budget](docs/Box%20Truck%20Budget%20v2.csv) (≈ $16,950–20,050). The rest of this README describes v1 (bike layout, `v1.html`), which v2 reuses for the shell and power system.
+**Main design: v2** — [3D model](https://yeoldawesome.github.io/box-truck-build/) · [notes](V2.md) · [build plan + cut list](BUILD_V2.md) · [budget](docs/Box%20Truck%20Budget%20v2.csv) (≈ $16,850–19,900). The rest of this README describes v1 (bike layout, `v1.html`), which v2 reuses for the shell and power system.
 
 ## Contents
 

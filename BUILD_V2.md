@@ -129,7 +129,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
        - towel hooks at ≈ 120″, 70″ up.
    - **Cab wall:** mini-split head; bed ledgers.
 3. **Ceiling:** 2×2 joists across, 16″ o.c., from the cab wall.
-   - **(v2)** Pod-light blocks: no block is needed, since the pods screw into the pine. Cut 2¼″ holes after panelling, between joists.
+   - **(v2)** Pod lights: no blocks needed; the pods clip into the ceiling panel. Cut 2¼″ holes after panelling, between joists.
 4. **Fridge plinth** (3″). **(v2)** There's no shower platform: the pan sits on the subfloor.
 5. **(v2) Wet-bath walls** (2×2), on the subfloor, before panelling. Studs screw to the floor through the bottom plate and to the box ceiling joists through blocking.
    1. **Rear wall** at 127–129″: 34″ plates, 3 studs 84½″.
@@ -195,7 +195,13 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 - **(v2)** Also batt the wet-bath walls and the pantry back wall for sound. Put foam over the dropped ceiling.
 
 ### 8 — Panelling
-- Ceiling first (lengthwise), then walls (vertical). In the track zone the walls stop at the cap plate.
+- **(v2) Ceiling first: white-oak fluted 4 × 8 panels** (Menards 09090506, 5 sheets), flutes running lengthwise.
+  1. Snap a line down the middle of the joists. Lay sheet ends on joist centres (16″ o.c. from the cab wall, so every 96″ end lands on a joist).
+  2. Layout: 2 rows of a full 48″ sheet + a 38¾″ rip (86¾″ wide), then a 20¾″ end row cut from the 5th sheet.
+  3. Panel adhesive on every joist, plus 1⅝″ trim-head screws into each joist every 8″, set in a flute groove so they hide. A helper or two T-braces makes this a lot easier.
+  4. The roll-up door stows about 2″ below the ceiling at the rear: check it still clears with the panel up before you finish the rear row.
+  - **Check in the store:** these panels are often ¼″ MDF or hardboard at about 30–35 lb a sheet. Screws at every joist matter in a truck that bounces. Keep them out of the wet bath; it has its own FRP ceiling.
+- Then the walls (vertical pine). In the track zone the walls stop at the cap plate.
 - Cut around the 9 outlet boxes and the **2 dimmer boxes** (bed, entry door).
 - **(v2) Inside the wet bath, no pine:** the left wall, bed-side wall, rear wall, aisle wall and dropped ceiling all get FRP in step 10.
 - Pine goes on the **outside** faces of the wet bath (aisle side and rear).
@@ -427,8 +433,16 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | Seat foam | 4″ HD foam | 16 × 37 | 1 |
 | Back foam | 4″ HD foam | 17 × 37 | 1 |
 
-### Panelling (5/16″ pine T&G)
-Walls ≈ 94⅞″ planks (87½″ in the track zone), ceiling lengthwise. **(v2)** Skip the walls inside the wet bath (FRP there). Add the wet bath's two outside faces (≈ 52 × 87 + 34 × 87) and the pantry's exposed side (24 × 93). About 630 sq ft with waste: **16 boxes**.
+### Ceiling (v2: white-oak fluted panel, Menards 09090506)
+| Piece | Size | Qty |
+|---|---|---|
+| Full sheet | 48 × 96 | 2 |
+| Rip | 38¾ × 96 | 2 (from 2 sheets; 9¼″ offcuts spare) |
+| End row | 48 × 20¾ and 38¾ × 20¾ | 1 each (both from the 5th sheet) |
+| → **5 sheets** for the 212¾ × 86¾ ceiling | | |
+
+### Wall panelling (5/16″ pine T&G)
+Walls ≈ 94⅞″ planks (87½″ in the track zone). **(v2)** The ceiling is fluted panel, not pine. Skip the walls inside the wet bath (FRP there). Add the wet bath's two outside faces (≈ 52 × 87 + 34 × 87) and the pantry's exposed side (24 × 93). About 490 sq ft with waste: **12 boxes**.
 
 ### 2×2 / 2×3 totals (v2)
 | Stock (8 ft) | Uses | Qty |
@@ -460,10 +474,10 @@ Walls ≈ 94⅞″ planks (87½″ in the track zone), ceiling lengthwise. **(v2
 | Plumbing | 2,391 | 2,719 |
 | Propane | 407 | 507 |
 | Bath | 1,241 | 1,322 |
-| Shell | 3,390 | 3,770 |
+| Shell | 3,271 | 3,661 |
 | Bed & storage | 730 | 932 |
 | Seating | 180 | 253 |
 | Safety & misc | 343 | 645 |
-| **Total (required)** | **≈ 16,950** | **≈ 20,050** |
+| **Total (required)** | **≈ 16,850** | **≈ 19,900** |
 
 Every line has a link in [`docs/Box Truck Budget v2.csv`](docs/Box%20Truck%20Budget%20v2.csv).

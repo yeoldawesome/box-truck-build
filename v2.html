@@ -132,7 +132,7 @@ const rows=[
  ['Finished height',`${fi(finH)} (${cm(finH)})`],
  ['Finished floor area',`${(finL*finW/144).toFixed(1)} ft² (${(finL*finW*0.00064516).toFixed(1)} m²)`],
  ['Walls: 2×3 + pink R-13 + pine',`${tw}″ (≈ R-10, batt compressed)`],
- ['Ceiling: 2×2 + pine',`${tc}″ (R-${(P.joist*P.rIn).toFixed(1)})`],
+ ['Ceiling: 2×2 + white-oak fluted 4×8 panels',`${tc}″ (R-${(P.joist*P.rIn).toFixed(1)})`],
  ['Floor: 2×4-on-flat sleepers + 1½″ XPS + ¾″ ply',`${tf}″ (R-${(P.fur*P.rX).toFixed(1)})`],
  ['King bed platform top',`${fi(P.bedH)} above floor`],
  ['Headroom over mattress',`${fi(finH-P.bedH-P.matt)}`],
@@ -154,10 +154,10 @@ const rows=[
  ['Counter','72″ IKEA KARLBY: sink, 2-burner induction, 3-drawer stack in the last bay'],
  ['Lighting','8 × 12 V LED pods: 4 bed, 1 aisle, 2 over the side bench (ceiling, above the stowed door); mirror sconce, fan light, 2 LED strips; 2 dimmers (bed, door)'],
  ['DC fuses','Fridge, pump, water heater, lights each on own fuse'],
- ['120 V outlets','9 (2 at kitchen counter, cooktop, microwave, bed, TV, fridge, 2 at left counter — GFCI on both counters)'],
+ ['120 V outlets','9 (2 at kitchen counter, cooktop, microwave, bed, TV, fridge, 2 over the side bench — GFCI on both counters)'],
  ['Heat','Mini split heat pump only (low-ambient model)'],
  ['Bed curtain','Insulated curtain closes the bed nook (~195 cu ft) so the mini split cools just the bed at night'],
- ['Rear doors','Double swing-out, 88″ × 91¼″ opening'],
+ ['Rear door','Roll-up, 88″ × 91¼″ opening (stows under the ceiling)'],
  ['Shore power','30 A inlet + 15 A dogbone for house outlets']
 ];
 document.getElementById('spec').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
@@ -206,6 +206,13 @@ const plank=(h,rx,ry)=>{const c=document.createElement('canvas');c.width=c.heigh
  g.fillStyle='#7a4f27';h?g.fillRect(0,0,64,2):g.fillRect(0,0,2,64);
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;t.repeat.set(rx,ry);
  return new THREE.MeshStandardMaterial({map:t,roughness:.7})};
+// v2 ceiling: white-oak fluted panel texture, one ~1.2" flute per tile, grooves run lengthwise (along the box)
+const flute=(rx,ry)=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
+ g.fillStyle='#d9bc90';g.fillRect(0,0,64,64);
+ for(let i=0;i<10;i++){g.fillStyle=`rgba(150,105,60,${.04+Math.random()*.06})`;g.fillRect(0,Math.random()*64,64,1)}
+ g.fillStyle='#3a2c20';g.fillRect(0,0,64,14);
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.repeat.set(rx,ry);
+ return new THREE.MeshStandardMaterial({map:t,roughness:.75})};
 // box from min/max corners
 const B=(a0,b0,c0,a1,b1,c1,m,g)=>{const[x0,x1]=[Math.min(a0,a1),Math.max(a0,a1)],[y0,y1]=[Math.min(b0,b1),Math.max(b0,b1)],[z0,z1]=[Math.min(c0,c1),Math.max(c0,c1)];
  const s=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);
@@ -274,7 +281,7 @@ for(const s of[-1,1]){const side=s<0?'left':'right',zo=s*zi,zs=s*(zi-P.stud),zp=
  for(const q of C([xF+tw,-z,xRear,z]))A('roof','ins',q[0],y0+.02,q[1],q[2],yCeil-.1,q[3],M.foam);
  for(let x=xF+tw;x<xRear-P.joistW;x+=P.OC)for(const q of C([x,-z,x+P.joistW,z]))A('roof','ins',q[0],y0,q[1],q[2],yCeil,q[3],M.fur);
  A('roof','ins',xRear-P.joistW,y0,-z,xRear,yCeil,z,M.fur);
- for(const q of C([xF+tw,-z,xRear,z]))A('roof','fin',q[0],yCeil-tc,q[1],q[2],y0,q[3],plank(true,1,(q[3]-q[1])/4));}
+ for(const q of C([xF+tw,-z,xRear,z]))A('roof','fin',q[0],yCeil-tc,q[1],q[2],y0,q[3],flute(1,(q[3]-q[1])/1.2));}   // v2: white-oak fluted 4x8 panels, flutes lengthwise
 
 // ---- King bed platform at cab end ----
 const bed=G.bed=grp('bed');
