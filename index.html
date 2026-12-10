@@ -365,7 +365,7 @@ const kit=G.kit=grp('kit');
  B(fx,y+46,zr-25.8,fx+23.6,y+46.2,zr-25.7,mat(0x444444),kit);                         // freezer / fridge door split
  for(const z of[zr-27.5,zr-1.5])B(fx,y,z,fx+23.625,y+3,z+1.5,M.ply,kit);B(fx,y,zr-27.5,fx+1.5,y+3,zr,M.ply,kit); // 3" plinth: sink drain runs under the fridge
  const cx=fx+24.6,cL=P.ctrL,cd=25.625;                                                 // KARLBY (98-3/8" slab) cut to 72"
- B(cx,y,zr-cd+1,cx+cL,y+34.5,zr,mat(0xe9e5dc),kit);                                   // base cabinets 34.5"
+ B(cx+.02,y+.05,zr-cd+1,cx+cL-.02,y+34.5,zr-.15,mat(0xe9e5dc),kit);                                   // base cabinets 34.5"
  B(cx,y+34.5,zr-cd,cx+cL,y+36,zr,mat(0xb98a54),kit);                                  // KARLBY oak 1-1/2"
  B(cx+8.5,y+35.9,zr-cd+3,cx+8.5+23,y+36.05,zr-cd+3+17,mat(0x8e9499,{metalness:.8,roughness:.25}),kit); // 23 x 17 sink
  B(cx+19.25,y+36,zr-3,cx+20.75,y+40,zr-1.5,mat(0x8e9499,{metalness:.8}),kit);         // faucet (below sill)
@@ -401,7 +401,7 @@ const bike=G.bike=grp('bike');
 {const zl=-(zi-tw),y=yF,a=X0+P.bedW+53,b=a+38,bd=20,pine=mat(0xd9b27a,{roughness:.7}),cush=mat(0x5b6b7a,{roughness:.9}),
   cab=mat(0xf3f1ec),door=mat(0xe4dfd5),hnd=mat(0x2b2b2b,{metalness:.6}),blk=mat(0x2b2b2b,{metalness:.6});
  B(a,y,zl,b,y+14,zl+bd,cab,kit);                                         // bench box (painted to match the cabinets), lift-up lid (≈ 5 cu ft inside)
- B(a,y,zl+bd-.01,b,y+3.5,zl+bd+.01,mat(0x30353a),kit);                   // dark toe strip so the box reads against the floor
+ B(a,y,zl+bd,b,y+3.5,zl+bd+.08,mat(0x30353a),kit);                   // dark toe strip so the box reads against the floor
  B(a+.5,y+14,zl+4,b-.5,y+18,zl+bd-.5,cush,kit);                          // 4" seat cushion (16" deep in front of the back cushion)
  B(a+.5,y+14,zl,b-.5,y+31,zl+4,cush,kit);                                // 4" back cushion against the wall
  const tx=a+4,tz0=zl+bd,tz1=tz0+16;
@@ -540,7 +540,7 @@ for(let i=0;i<2;i++){cable([[TX,BH+.9,BZ[i]+2.2],[TX,BH+1.2,BZ[i]+2.2],[TX,BH+1.
 
 // ---------- DC fuse centre: v2 = ¾″ ply board just aft of the batteries (x ≈ 39), 10″ lower, facing the crawl door ----------
 const DC=grp('dc');
-{tag(box(-.01,20,-25,.25,36,9,M.ply,DC),'Fuse board','¾″ ply board on two 2×2 legs, screwed to the floor and to the battery-lid cleat, just aft of the batteries. Faces the crawl door, so every fuse and the main switch are within arm\'s reach (v2: the cab wall above the tank is too short with the bed 10″ lower).');
+{tag(box(-.75,20,-25,0,36,9,M.ply,DC),'Fuse board','¾″ ply board on two 2×2 legs, screwed to the floor and to the battery-lid cleat, just aft of the batteries. Faces the crawl door, so every fuse and the main switch are within arm\'s reach (v2: the cab wall above the tank is too short with the bed 10″ lower).');
  // Class-T
  tag(box(0,31,-22,2.5,33.5,-16.5,mat(0x8a1c1c),DC,.2),'Class-T fuse 400 A','Blue Sea Class-T holder + 400 A fuse. Within 7″ of cable run from the battery + (as close as practical). Protects the 2/0 main.');
  label('Class-T 400 A',1.2,34.8,-19.2,DC);
