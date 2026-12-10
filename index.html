@@ -24,8 +24,9 @@ body.walk #view{position:fixed;inset:0;height:100dvh;z-index:20;touch-action:non
 #wbar button{min-height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--pan);color:var(--ink);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
 #wExit{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
 #whint{position:absolute;bottom:150px;left:0;right:0;text-align:center;color:#fff;font:12px Inter,system-ui,sans-serif;text-shadow:0 1px 3px #000;opacity:.85}
-#joy{position:absolute;left:24px;bottom:28px;width:116px;height:116px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);pointer-events:auto;touch-action:none}
-#knob{position:absolute;left:38px;top:38px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.75)}
+#joy2{left:auto!important;right:24px}
+.joy{position:absolute;left:24px;bottom:28px;width:116px;height:116px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);pointer-events:auto;touch-action:none}
+#walk .knob{position:absolute;left:38px;top:38px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.75)}
 </style>
 </head>
 <body>
@@ -69,7 +70,7 @@ body.nopan #show{display:inline-flex;align-items:center}
 <div id="app">
  <div id="view"><p id="msg">Loading 3D model…</p>
   <div id="walk"><div id="wbar"><button id="wExit">✕ Exit</button><button data-p="door">Door</button><button data-p="bed">Bed</button><button data-p="bath">Bath</button><button data-p="desk">Desk</button><button data-p="kit">Kitchen</button></div>
-   <div id="whint">Drag to look · stick or W A S D to walk · eyes at 69½″ (head 6′2″; sitting height on the bed)</div><div id="joy"><div id="knob"></div></div></div></div>
+   <div id="whint">Left stick: walk · right stick: look (or drag) · keys: W A S D + Q / E · eyes at 69½″</div><div id="joy" class="joy"><div class="knob"></div></div><div id="joy2" class="joy"><div class="knob"></div></div></div></div>
  <button id="show" type="button" aria-label="Show menu">☰ Menu</button>
  <aside id="pan">
   <button id="hide" type="button" aria-label="Hide menu" title="Hide menu">✕</button>
@@ -957,18 +958,21 @@ const WK={on:false,yaw:Math.PI,pitch:0,jx:0,jy:0,keys:{},prev:null,h:0};
  cv.addEventListener('pointermove',e=>{if(!WK.on||!lp||e.pointerId!==lp[2])return;WK.yaw+=(e.clientX-lp[0])*.005;WK.pitch=Math.max(-1.3,Math.min(1.3,WK.pitch+(e.clientY-lp[1])*.005));lp=[e.clientX,e.clientY,e.pointerId]});
  const up=()=>{lp=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',up);
  // move: on-screen stick (touch) or W A S D / arrows (Q / E turn)
- const joy=document.getElementById('joy'),knob=document.getElementById('knob');let jid=null;
- const jmove=e=>{const r=joy.getBoundingClientRect(),cx_=r.left+r.width/2,cy_=r.top+r.height/2;let dx=e.clientX-cx_,dy=e.clientY-cy_;const m=Math.hypot(dx,dy),M=r.width/2-20;if(m>M){dx*=M/m;dy*=M/m}
-  WK.jx=dx/M;WK.jy=dy/M;knob.style.transform=`translate(${dx}px,${dy}px)`};
- joy.addEventListener('pointerdown',e=>{jid=e.pointerId;if(joy.setPointerCapture)joy.setPointerCapture(e.pointerId);jmove(e);e.stopPropagation()});
- joy.addEventListener('pointermove',e=>{if(e.pointerId===jid)jmove(e)});
- const jend=()=>{jid=null;WK.jx=WK.jy=0;knob.style.transform=''};joy.addEventListener('pointerup',jend);joy.addEventListener('pointercancel',jend);
+ const stick=(id,set)=>{const joy=document.getElementById(id),knob=joy.firstElementChild||joy;let jid=null;
+  const mv=e=>{const r=joy.getBoundingClientRect(),cx_=r.left+r.width/2,cy_=r.top+r.height/2;let dx=e.clientX-cx_,dy=e.clientY-cy_;const m=Math.hypot(dx,dy),M=r.width/2-20;if(m>M){dx*=M/m;dy*=M/m}
+   set(dx/M,dy/M);knob.style.transform=`translate(${dx}px,${dy}px)`};
+  joy.addEventListener('pointerdown',e=>{jid=e.pointerId;if(joy.setPointerCapture)joy.setPointerCapture(e.pointerId);mv(e);e.stopPropagation()});
+  joy.addEventListener('pointermove',e=>{if(e.pointerId===jid)mv(e)});
+  const end=()=>{jid=null;set(0,0);knob.style.transform=''};joy.addEventListener('pointerup',end);joy.addEventListener('pointercancel',end)};
+ stick('joy',(x,y)=>{WK.jx=x;WK.jy=y});        // feet
+ stick('joy2',(x,y)=>{WK.lx=x;WK.ly=y});       // head
  addEventListener('keydown',e=>{if(!WK.on)return;WK.keys[e.key.toLowerCase()]=true;if(e.key==='Escape')exit()});
  addEventListener('keyup',e=>{WK.keys[e.key.toLowerCase()]=false});
  let tPrev=performance.now();
  WK.step=()=>{const t=performance.now(),dt=Math.min(.05,(t-tPrev)/1000);tPrev=t;const k=WK.keys;
   const f=-WK.jy+((k.w||k.arrowup)?1:0)-((k.s||k.arrowdown)?1:0),sd=WK.jx+((k.d||k.arrowright)?1:0)-((k.a||k.arrowleft)?1:0);
   if(k.q)WK.yaw-=1.6*dt;if(k.e)WK.yaw+=1.6*dt;
+  WK.yaw+=(WK.lx||0)*1.8*dt;WK.pitch=Math.max(-1.3,Math.min(1.3,WK.pitch-(WK.ly||0)*1.2*dt));
   const sp=40*dt,fx=Math.cos(WK.yaw),fz=Math.sin(WK.yaw),rx=-fz,rz=fx,p=cam.position;
   const nx=p.x+(fx*f+rx*sd)*sp,nz=p.z+(fz*f+rz*sd)*sp;
   if(free(nx,p.z))p.x=nx;if(free(p.x,nz))p.z=nz;
