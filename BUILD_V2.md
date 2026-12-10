@@ -46,8 +46,12 @@ This is the complete plan for **v2**, written to be used on its own. It follows 
    - The 40 gal black tank (63 × 24 × 8) needs **50–113″** outboard of the left rail, ending ≥ 6″ ahead of the rear duals.
    - If the fuel tank is in the way, use a 25–30 gal black tank or move the toilet back.
 3. Right side: check the rail for exhaust or battery boxes where the grey tank hangs (77–113″, under the pantry).
-4. Buy the used windows and entry door now, and frame every opening to what you actually get.
+4. Buy the used entry door now and frame its opening to what you actually get. **(v2) No windows**: the entry door is the only side-wall opening.
 5. Weigh the empty truck; keep the conversion inside the GVWR.
+
+### Fresh air without windows (v2)
+- **Ventilation:** the MaxxFan Dome Plus in the wet bath is the only exhaust. Leave the wet-bath door open and crack the entry door's screen door, or the roll-up door a few inches, so the fan pulls fresh air through the whole box. Run the fan whenever you cook or shower, and run the mini-split's dry mode in monsoon season.
+- **Way out:** with no windows, the only ways out are the entry door and the roll-up door. Keep the path from the bed to the entry door clear. A 14 × 14 roof escape hatch over the bed can be added later if you want a second exit from the bed area.
 
 ### 1 — Strip, clean, seal
 1. Remove the E-track you won't reuse, then degrease.
@@ -57,9 +61,7 @@ This is the complete plan for **v2**, written to be used on its own. It follows 
 ### 2 — Cut the openings
 | Opening | Position (from the bare front wall) |
 |---|---|
-| Left window, over the bed | 30¾–60¾″; 58–78″ up |
 | **(v2) Entry door, left wall** | **169¾–193¾″**; floor to 72″ (size to your door) |
-| Right window, over the sink | 146⅜–176⅜″; 41–61″ up |
 | Girard water-heater door, right | 142–155″, 13 × 13 at floor level |
 | Propane-locker door, right | 169½–183″, 1–23½″ up, plus a floor vent inside the locker |
 | Fresh fill, right | 15″ back, 24″ up |
@@ -296,10 +298,8 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | Bottom plate | 2×3 | 215½″ (96 + 96 + 23½) | 1 run |
 | Top plate (front zone) | 2×3 | 122¼″ | 1 run |
 | Cap plate (track zone, top at 87½″) | 2×3 | 93¼″ | 1 |
-| Full stud | 2×3 | 91⅞″ | 8 (incl. 2 window jambs) |
+| Full stud | 2×3 | 91⅞″ | 8 |
 | Short stud (track zone) | 2×3 | 84½″ | 7 (incl. 2 **door jambs at 167 / 191″**) |
-| Window header + sill | 2×3 | 30″ | 2 |
-| Cripples below / above window | 2×3 | 55″ / 13⅞″ | 2 / 2 |
 | Door header | 2×3 | 24″ | 1 |
 | Cripples above door | 2×3 | 12½″ | 2 |
 | **(v2)** Blocking: cabinet (6), valve (1), toilet stop (1), mirror (3), paper + hooks (2), rear dimmer (1) | 2×3 flat | 14½″ | 14 |
@@ -311,9 +311,7 @@ Seal every cut with butyl and sealant. The two roof holes get a butyl gasket plu
 | Top plate (front zone) | 2×3 | 122¼″ | 1 run |
 | Cap plate (track zone) | 2×3 | 93¼″ | 1 |
 | Full stud | 2×3 | 91⅞″ | 8 |
-| Short stud (track zone) | 2×3 | 84½″ | 7 (incl. 2 window jambs) |
-| Window header + sill | 2×3 | 30″ | 2 |
-| Cripples below / above window | 2×3 | 38″ / 23½″ | 2 / 2 |
+| Short stud (track zone) | 2×3 | 84½″ | 7 |
 | Blocking: uppers (10), counter cleat (5), **(v2) pantry (4)** | 2×3 flat | 14½″ | 19 |
 
 ### Ceiling
@@ -435,7 +433,7 @@ Walls ≈ 94⅞″ planks (87½″ in the track zone), ceiling lengthwise. **(v2
 ### 2×2 / 2×3 totals (v2)
 | Stock (8 ft) | Uses | Qty |
 |---|---|---|
-| 2×3 | walls, cab wall, all blocking | **62** |
+| 2×3 | walls, cab wall, all blocking | **58** |
 | 2×2 | 15 ceiling joists, wet-bath framing ≈ 13, pantry blocks, bench cleats | **36** |
 | ¾″ BC ply | bed deck + under-bed (5), pantry (3), side bench (1), wardrobe (2) | **11** |
 | ½″ ply | under-bed drawer + 3-drawer stack | **1** |
@@ -462,10 +460,10 @@ Walls ≈ 94⅞″ planks (87½″ in the track zone), ceiling lengthwise. **(v2
 | Plumbing | 2,391 | 2,719 |
 | Propane | 407 | 507 |
 | Bath | 1,241 | 1,322 |
-| Shell | 3,603 | 4,184 |
+| Shell | 3,390 | 3,770 |
 | Bed & storage | 730 | 932 |
 | Seating | 180 | 253 |
 | Safety & misc | 343 | 645 |
-| **Total (required)** | **≈ 17,200** | **≈ 20,450** |
+| **Total (required)** | **≈ 16,950** | **≈ 20,050** |
 
 Every line has a link in [`docs/Box Truck Budget v2.csv`](docs/Box%20Truck%20Budget%20v2.csv).

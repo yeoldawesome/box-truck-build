@@ -2,6 +2,8 @@
 
 3D model of the 18 ft cargo box on a 2003 International 4200, as the base for a tiny-home conversion. Box only — no cab or chassis.
 
+**Main design: v2** — [3D model](https://yeoldawesome.github.io/box-truck-build/) · [notes](V2.md) · [build plan + cut list](BUILD_V2.md) · [budget](docs/Box%20Truck%20Budget%20v2.csv) (≈ $16,950–20,050). The rest of this README describes v1 (bike layout, `v1.html`), which v2 reuses for the shell and power system.
+
 ## Contents
 
 | Path | What |
@@ -15,7 +17,8 @@
 | `schematic.html` | 2D one-line electrical schematic: solar, battery bank, fuses, 12 V and 120 V circuits with ratings and wire gauges. |
 | `details.html` | Renders this README as a web page — the viewer's **Project details →** button. |
 | `budget.html` | Budget breakdown page (reads the CSV; filter, category subtotals, download) — linked from the viewer's **Budget breakdown →** button. |
-| `index.html` | GitHub Pages entry (Deploy from branch `main`, root) — a copy of `viewer/index.html`, so the 3D model opens right at https://yeoldawesome.github.io/box-truck-build/ (keep the two in sync). |
+| `index.html` | **Main model = v2** (wet bath, side bench, wardrobe, no windows). GitHub Pages entry, so https://yeoldawesome.github.io/box-truck-build/ opens v2. Same file as `v2.html`. |
+| `v1.html` | v1 (bike layout), generated from `viewer/index.html` with its links pointed back at v2. |
 | `viewer/index.html` | Interactive three.js model. Open in a browser (or serve with `npx serve viewer`). Cutaway toggles, 1 ft floor grid, dimension labels. |
 | `cad/box.scad` | Same box in OpenSCAD for CAD / STL export: `openscad -o build/box.stl cad/box.scad` |
 | `docs/` | Measurements, notes, layout ideas |

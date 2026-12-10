@@ -62,7 +62,7 @@ Kitchen,Induction cooktop 2-burner 120 V,True Induction TI-2BN,1,ea,336,336,336,
 Kitchen,Countertop oak slab 98 in,"IKEA KARLBY, cut to 72 in",1,ea,259,259,259,259,Listing (Dec 2026),IKEA,https://www.ikea.com/us/en/p/karlby-countertop-oak-veneer-90335211/,,
 Kitchen,Base cabinets 30x24x30 w/ 2 doors,"IKEA SEKTION / Vallstena white (sink, cooktop, toilet bay)",3,ea,163,163,489,489,Listing (Dec 2026),IKEA,https://www.ikea.com/us/en/cat/kitchens-ka003/?page=13,,
 Kitchen,SEKTION legs 4-1/2 in (2-pack),,6,pack,6,6,36,36,Listing (Dec 2026),IKEA,https://www.ikea.com/us/en/catalog/products/30265386/,,
-Kitchen,Upper cabinet 36x15x20 w/ 2 doors (over the window),"IKEA SEKTION / Veddinge white, s29462123",1,ea,156,156,156,156,Listing (Dec 2026),IKEA,https://www.ikea.com/us/en/p/sektion-wall-cabinet-with-2-doors-white-veddinge-white-s29462123,,
+Kitchen,Upper cabinet 36x15x20 w/ 2 doors (over the sink),"IKEA SEKTION / Veddinge white, s29462123",1,ea,156,156,156,156,Listing (Dec 2026),IKEA,https://www.ikea.com/us/en/p/sektion-wall-cabinet-with-2-doors-white-veddinge-white-s29462123,,
 Kitchen,Upper cabinets 18x15x20 w/ door,"IKEA SEKTION / Veddinge white, s09465976",2,ea,87,87,174,174,Listing (Dec 2026),IKEA,https://www.ikea.com/us/en/p/sektion-wall-cabinet-white-veddinge-white-s09465976/,,
 Kitchen,SEKTION suspension rail 84 in (uppers),IKEA 602.615.27; also screw each cabinet back into the blocking for the road,1,ea,20,20,20,20,Listing (Dec 2026),IKEA,https://www.ikea.com/us/en/p/sektion-suspension-rail-galvanized-60261527/,,
 Kitchen,Stainless sink ~23 x 17,Cheshire HCH-SBMP 18 ga,1,ea,115,115,115,115,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/CHESHIRE-23-in-Undermount-Single-Bowl-18-Gauge-Stainless-Steel-Kitchen-Sink-with-Bottom-Grid-HCH-SBMP/332242993,,
@@ -130,7 +130,7 @@ Shell - sealing,Polyurethane sealant 10 oz,Sikaflex-221,6,tube,20.75,20.75,124.5
 Shell - sealing,Roof seam tape 4 in x 50 ft,Eternabond RSW-4-50,1,roll,56.99,59.99,56.99,59.99,Listing (Dec 2026),Walmart,https://www.walmart.com/c/brand/eternabond-adhesive-tape,,
 Shell - sealing,Low-expansion foam,Great Stuff Window & Door,4,can,5.98,5.98,23.92,23.92,Listing (Dec 2026),Home Depot,https://homedepot.com/p/GREAT-STUFF-12-oz-Spray-Foam-Insulation-Window-and-Door-230612/202893747,,
 Shell - sealing,Foil tape 2.5 in x 60 yd,Nashua 324A,2,roll,23.97,23.97,47.94,47.94,Listing (Dec 2026),Home Depot,https://homedepot.com/p/Nashua-Tape-2-5-in-x-60-yd-324A-Premium-Foil-UL-Listed-HVAC-Tape-1207794/100048600,,
-Shell - framing,2x3 x 8 ft studs/plates,walls + cab wall + cabinet/mirror blocking,62,ea,3.31,3.64,205.22,225.68,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/2-in-x-3-in-x-8-ft-2-Select-Grade-Dimensional-Lumber-845000/100038668,,
+Shell - framing,2x3 x 8 ft studs/plates,walls + cab wall + cabinet/mirror blocking,58,ea,3.31,3.64,191.98,211.12,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/2-in-x-3-in-x-8-ft-2-Select-Grade-Dimensional-Lumber-845000/100038668,,
 Shell - framing,2x2 x 8 ft,15 ceiling joists + wet-bath + pantry walls + blocking,36,ea,2.5,3.5,90.0,126.0,Estimate,Home Depot,https://homedepot.com/p/2-in-x-2-in-x-8-ft-Premium-Whitewood-Furring-Strip-Board-7161/100002863,,
 Shell - framing,2x4 x 8 ft floor sleepers,,14,ea,3.26,3.64,45.64,50.96,Listing (Dec 2026),Home Depot (Menards $3.64),https://www.homedepot.com/s/2x4x8,,
 Shell - insulation,R-13 kraft batts 15 x 93,"Owens Corning, 106.56 sq ft bag",3,bag,84.97,84.97,254.91,254.91,Listing (Dec 2026),Lowe's,https://www.lowes.com/collections/Owens-Corning-2x4-Insulation/GR_1831,,
@@ -144,7 +144,6 @@ Shell - finish,Knotty pine 5/16 in planking,box = 3 pkgs x 6 planks ≈ 42 sq ft
 Shell - finish,Wood screws #9 x 2-1/2 (300),GRK R4,2,box,39.98,39.98,79.96,79.96,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/203533402,,
 Shell - finish,Construction adhesive 10 oz (2-pack),Loctite PL Premium,4,pack,6.48,6.48,25.92,25.92,Listing (Dec 2026),Home Depot,https://homedepot.com/p/Loctite-PL-Premium-10-oz-Polyurethane-Construction-Adhesive-2-Pack-1390595/319654545,,
 Shell - finish,"Wood glue, brad nails, poly finish for pine",,1,lot,50,90,50,90,Estimate,Home Depot,https://www.homedepot.com/s/water%20based%20polyurethane,,
-Shell - openings,RV slider window 30 x 20 (used),salvage / Marketplace,2,ea,100,200,200,400,Used market,Marketplace,https://www.facebook.com/marketplace/search/?query=rv%20window,,Measure rough openings after you buy them
 Shell - openings,RV entry door ~24 x 72 w/ screen (used),salvage / Marketplace,1,ea,200,400,200,400,Used market,Marketplace,https://www.facebook.com/marketplace/search/?query=rv%20entry%20door,,Frame the opening to the door you find
 Shell - openings,Butyl tape 1/8 x 1 in x 30 ft,RecPro gray,2,roll,15.95,15.95,31.9,31.9,Listing (Dec 2026),eBay (RecPro),https://www.ebay.com/str/recreationpro,,
 Shell - openings,Stainless screws for openings,,1,lot,10,20,10,20,Estimate,Home Depot,https://www.homedepot.com/s/stainless%2520steel%2520pan%2520head%2520sheet%2520metal%2520screws,,
@@ -170,6 +169,6 @@ Safety & misc,Smoke detector,Kidde battery,1,ea,17.97,19.97,17.97,19.97,Listing 
 Safety & misc,Fire extinguisher 2.5 lb 1-A:10-B:C,Kidde basic,1,ea,24.84,24.84,24.84,24.84,Listing (Dec 2026),Walmart,https://www.walmart.com/ip/Kidde-1A-10B-C-Recreational-Fire-Extinguisher-with-Wall-hanger-Red-3-25-x-3-25-x-13-75-2-Count/937163360,,
 Safety & misc,Contingency / small hardware,~3-5%,1,lot,300,600,300,600,Estimate,Home Depot,https://www.homedepot.com/s/hardware%2520assortment,,
 
-TOTAL (required),,,,,,,17174,20440
-TOTAL incl. recommended,,,,,,,17323,20650
+TOTAL (required),,,,,,,16961,20026
+TOTAL incl. recommended,,,,,,,17110,20235
 "Excludes: the truck, paid labour (except HVAC visit), tax, shipping, tools you don't own. Low = cheapest listing found Dec 2026; prices move."

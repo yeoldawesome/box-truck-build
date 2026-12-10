@@ -27,24 +27,25 @@ pre{overflow:auto;background:var(--pan);border:1px solid var(--line);border-radi
 </head>
 <body>
 <header>
- <b id="ttl">Box truck conversion — project details</b>
- <div class="act"><a class="btn pri" href="index.html">← 3D model</a><a class="btn" id="other" href="details.html?doc=build">Build instructions</a><a class="btn" href="budget.html">Budget breakdown</a><a class="btn" href="bay.html">Under-bed systems</a><a class="btn" href="schematic.html">Wiring schematic</a></div>
+ <b id="ttl">18 ft v2 — notes</b>
+ <div class="act"><a class="btn pri" id="bBack" href="index.html">← 3D model</a><a class="btn" id="other" href="details.html?doc=build2">v2 build plan</a><a class="btn" id="bBud" href="budget.html">Budget</a><a class="btn" id="bBay" href="bay2.html">Under-bed systems</a><a class="btn" id="bX" href="details.html?doc=readme">Project overview</a></div>
 </header>
 <main id="doc"><p class="mut">Loading…</p></main>
 <script type="module">
 import {marked} from 'https://cdn.jsdelivr.net/npm/marked@12.0.2/+esm';
-const DOC=new URLSearchParams(location.search).get('doc'),build=DOC==='build',v16=DOC==='v16',v2=DOC==='v2',b2=DOC==='build2',F=build?'BUILD.md':v16?'V16.md':v2?'V2.md':b2?'BUILD_V2.md':'README.md';
-if(v16||v2){document.title=(v16?'16 ft':'18 ft v2')+' Box Truck — notes';const t=document.getElementById('ttl');if(t)t.textContent=v16?'16 ft version — what changes':'18 ft v2 — wet bath layout';const b=document.querySelector('.act a.btn.pri');if(b)b.href=v16?'v16.html':'v2.html';}
-if(b2){document.title='18 ft v2 — Build plan & cut list';document.getElementById('ttl').textContent='v2 build plan & cut list';const b=document.querySelector('.act a.btn.pri');if(b)b.href='v2.html';
- const o=document.getElementById('other');o.textContent='v2 notes';o.href='details.html?doc=v2';}
-if(build){document.title='Box Truck Conversion — Build instructions';document.getElementById('ttl').textContent='Build instructions & cut list';
- const o=document.getElementById('other');o.textContent='Project details';o.href='details.html';}
+const DOC=new URLSearchParams(location.search).get('doc')||'v2',build=DOC==='build',v16=DOC==='v16',b2=DOC==='build2',rd=DOC==='readme',
+ F=build?'BUILD.md':v16?'V16.md':b2?'BUILD_V2.md':rd?'README.md':'V2.md';
+{const S=(id,h,t)=>{const e=document.getElementById(id);if(e){e.href=h;e.textContent=t}},T=t=>{document.title=t;document.getElementById('ttl').textContent=t};
+ if(b2){T('18 ft v2 — build plan & cut list');S('other','details.html','v2 notes');}
+ if(rd){T('Box truck conversion — project overview');S('other','details.html?doc=build2','v2 build plan');S('bX','v1.html','v1 (bike layout)');}
+ if(build){T('18 ft v1 — build instructions & cut list');S('bBack','v1.html','← v1 3D model');S('other','details.html?doc=readme','Project overview');S('bBud','budget.html?v=1','v1 budget');S('bBay','bay.html','Under-bed systems');S('bX','schematic.html','Wiring schematic');}
+ if(v16){T('16 ft version — what changes');S('bBack','v16.html','← 16 ft 3D model');S('other','details.html?doc=build','Build instructions (v1 base)');S('bBud','budget.html?v=16','16 ft budget');S('bBay','bay16.html','Under-bed systems');}}
 const SRC=[F,'../'+F,'https://raw.githubusercontent.com/yeoldawesome/box-truck-build/main/'+F];
 const el=document.getElementById('doc');
 for(const u of SRC){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;
  el.innerHTML=marked.parse(await r.text());
  for(const a of el.querySelectorAll('a[href]')){const h=a.getAttribute('href');           // repo-relative links -> GitHub
-  const MD={'README.md':'details.html','BUILD.md':'details.html?doc=build','V2.md':'details.html?doc=v2','BUILD_V2.md':'details.html?doc=build2','V16.md':'details.html?doc=v16'};
+  const MD={'README.md':'details.html?doc=readme','BUILD.md':'details.html?doc=build','V2.md':'details.html','BUILD_V2.md':'details.html?doc=build2','V16.md':'details.html?doc=v16'};
   if(MD[h]){a.href=MD[h];continue}
   if(!/^(https?:|#|mailto:)/.test(h)&&!/\.(html|csv)$/i.test(h.split(/[#?]/)[0]))a.href='https://github.com/yeoldawesome/box-truck-build/blob/main/'+h.replace(/^\.\//,'');}
  break}catch(e){}}
