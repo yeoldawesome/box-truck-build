@@ -260,6 +260,7 @@ for(let i=0;i<n;i++){const y0=yDeck+i*P.slat,y1=Math.min(y0+P.slat-.4,yDeck+P.do
  const x1=xRear-i*P.slat,x0=Math.max(x1-P.slat+.4,xRear-P.doorH);
  B(x0,yDeck+P.doorH+1,-P.doorW/2,x1,yDeck+P.doorH+2,P.doorW/2,M.door,G.doorO);}
 for(const s of[-1,1])B(xRear-P.doorH-2,yDeck+P.doorH,s*(P.doorW/2)-(s>0?1.5:0),xRear,yDeck+P.doorH+3,s*(P.doorW/2)+(s<0?1.5:0),M.steel,G.doorO); // side tracks along the ceiling
+for(const s of[-1,1])B(xRear-P.doorH-2,yDeck+P.doorH,s*(P.doorW/2)-(s>0?1.5:0),xRear,yDeck+P.doorH+3,s*(P.doorW/2)+(s<0?1.5:0),M.steel,G.doorC); // same tracks when the door is closed
 
 // ---- Conversion: insulation, framing, paneling ----
 const parts=[];const lay=grp('lay');
@@ -944,7 +945,7 @@ const WK={on:false,yaw:Math.PI,pitch:0,jx:0,jy:0,keys:{},prev:null,h:0};
  const place=k=>{const[x,z,yw]=PR[k];cam.position.set(x,eyeY(x),z);WK.h=eyeY(x);WK.yaw=yw;WK.pitch=k==='bed'?.12:0};
  const setT=o=>{for(const k in o){const e=document.getElementById('t-'+k);if(e)e.checked=o[k]}apply()};
  const enter=()=>{WK.prev=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
-  setT({fin:true,flr:true,ins:false,seal:false,lbl:false,roof:false,left:false,right:false,front:false,doors:true,open:false,grid:false,chas:false,top:false,bcc:false});
+  setT({fin:true,flr:true,ins:false,seal:false,lbl:false,roof:true,left:true,right:true,front:true,doors:true,open:false,grid:false,chas:false,top:false,bcc:false});
   WK.on=true;document.body.classList.add('walk');ctl.enabled=false;cam.fov=72;cam.near=1;cam.updateProjectionMatrix();sun.castShadow=false;amb.visible=true;place('door');
   requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))};
  const exit=()=>{WK.on=false;document.body.classList.remove('walk');setT(WK.prev||{});ctl.enabled=true;cam.fov=40;cam.near=3;cam.updateProjectionMatrix();sun.castShadow=true;amb.visible=false;go('iso');
