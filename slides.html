@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The box-truck tiny home — the plan</title>
+<style>
+:root{--bg:#f7f3ec;--ink:#1d2329;--mut:#5d6670;--acc:#d9702a;--acc2:#2f6f8f;--card:#fff;--line:#e4dccf;--good:#2e7d4f;--bad:#b3452c}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 Georgia,'Iowan Old Style','Palatino Linotype',serif;overflow:hidden;-webkit-text-size-adjust:100%}
+.sans,h1,h2,h3,.btn,nav,.kpi b,table,.tag,.foot{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+#deck{position:fixed;inset:0;display:flex;transition:transform .45s cubic-bezier(.2,.7,.2,1);touch-action:pan-y}
+section{flex:0 0 100vw;height:100%;overflow-y:auto;padding:clamp(20px,5vw,64px) clamp(18px,7vw,110px) 110px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+section>*{max-width:1100px;width:100%;margin:0 auto}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(26px,4vw,42px);line-height:1.1;letter-spacing:-.01em}
+h3{font-size:18px;margin-bottom:4px}
+.kick{font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.lead{font-size:clamp(18px,2.2vw,24px);color:var(--mut);max-width:820px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card p{font-size:16px;color:var(--mut)}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.02em}
+.kpi span{font-size:15px;color:var(--mut)}
+.good{color:var(--good)}.bad{color:var(--bad)}.acc{color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#efe7da;font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;background:#faf6ef}
+ul.ticks{padding-left:0;list-style:none;display:grid;gap:8px}
+ul.ticks li{padding-left:28px;position:relative}
+ul.ticks li::before{content:"✓";position:absolute;left:4px;color:var(--good);font-weight:700;font-family:Inter,system-ui,sans-serif}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.foot{font-size:12px;color:var(--mut)}
+.foot a{color:var(--mut)}
+svg text{font-family:Inter,system-ui,sans-serif}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 40%);z-index:5}
+nav button{min-width:48px;min-height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;color:var(--ink)}
+#dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:60vw}
+#dots i{width:9px;height:9px;border-radius:50%;background:#d6cbb8;cursor:pointer}
+#dots i.on{background:var(--acc);transform:scale(1.25)}
+#home{position:fixed;top:12px;right:12px;z-index:6;min-height:40px;font-size:14px}
+.calc label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font:600 14px Inter,system-ui,sans-serif;align-items:center}
+.calc input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--acc);height:28px}
+.calc output{font-variant-numeric:tabular-nums;color:var(--acc)}
+.bars{display:grid;gap:7px;font:13.5px/1.25 Inter,system-ui,sans-serif}.bars h4{font-size:15px;margin-top:6px}.bar{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:10px;align-items:center}.bar .t{display:flex;align-items:center;gap:6px}.bar .t i{height:16px;border-radius:3px;display:block}.bar .t span{color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}@media (max-width:600px){.bar{grid-template-columns:1fr;gap:2px}}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+@media (max-width:600px){body{font-size:16px}section{justify-content:flex-start;padding-top:64px}th,td{padding:7px 8px;font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){#deck{transition:none}}
+</style>
+</head>
+<body>
+<a class="btn" id="home" href="index.html">3D model ↗</a>
+<div id="deck">
+
+<!-- 1 -->
+<section>
+ <p class="kick">A 2–5 year plan · Arizona</p>
+ <h1>A home I own,<br>for less than rent.</h1>
+ <p class="lead">I want to turn a used 18 ft box truck into a small, well-built home — and live in it for the next 2–5 years instead of renting a one-bedroom apartment.</p>
+ <div class="row"><span class="btn" onclick="go(1)">See the plan →</span><a class="btn" href="index.html">Explore it in 3D</a></div>
+</section>
+
+<!-- 2 -->
+<section>
+ <p class="kick">The idea</p>
+ <h2>Same comforts as an apartment, in 140 sq ft I own.</h2>
+ <div class="grid">
+  <div class="card"><h3>🛏 A real bed</h3><p>King mattress across the front, with storage and all the equipment underneath. Room to sit up under the cabinets.</p></div>
+  <div class="card"><h3>🚿 A real bathroom</h3><p>Stand-up shower with hot water, a flushing toilet and an exhaust fan — in its own room with a door.</p></div>
+  <div class="card"><h3>🍳 A real kitchen</h3><p>Full-size fridge, sink, induction cooktop, microwave, a 6 ft counter and cabinets.</p></div>
+  <div class="card"><h3>❄️ Air conditioning all night</h3><p>An efficient mini-split heat pump runs off a large battery bank charged by 5 solar panels — no generator, no noise.</p></div>
+  <div class="card"><h3>💻 Desk + seating</h3><p>A desk with an outlet, a bench with a fold-down table, and a floor-to-ceiling wardrobe.</p></div>
+  <div class="card"><h3>📐 Fully planned</h3><p>Every part, wire, pipe and board is drawn in a 3D model with a step-by-step build plan and parts list.</p></div>
+ </div>
+</section>
+
+<!-- 3 floor plan -->
+<section>
+ <p class="kick">The layout</p>
+ <h2>Bed up front, kitchen and bath in the middle, door at the side.</h2>
+ <div class="card" style="padding:10px">
+ <svg viewBox="-6 -14 228 124" style="width:100%;height:auto" role="img" aria-label="Floor plan of the box truck">
+  <rect x="0" y="0" width="215.5" height="92.4" rx="2" fill="#fbf8f2" stroke="#1d2329" stroke-width="1.4"/>
+  <g font-size="5.2" fill="#1d2329">
+   <rect x="0" y="0" width="76" height="92.4" fill="#e7d7bf"/><text x="38" y="44" text-anchor="middle" font-weight="700">KING BED</text><text x="38" y="51" text-anchor="middle" font-size="3.6" fill="#5d6670">power + water systems underneath</text>
+   <rect x="77" y="0" width="52" height="34" fill="#cfe3ec"/><text x="103" y="18" text-anchor="middle" font-weight="700">WET BATH</text><text x="103" y="24" text-anchor="middle" font-size="3.6" fill="#5d6670">shower · toilet · fan</text>
+   <rect x="129" y="0" width="38" height="20" fill="#e9e1d3"/><text x="148" y="11.5" text-anchor="middle" font-size="4">BENCH + TABLE</text>
+   <rect x="167" y="-1.5" width="24" height="3" fill="#d9702a"/><text x="179" y="-4" text-anchor="middle" font-size="3.8" fill="#d9702a" font-weight="700">ENTRY DOOR</text>
+   <rect x="193.5" y="0" width="16" height="24" fill="#e9e1d3"/><text x="201.5" y="13" text-anchor="middle" font-size="3.4">WARDROBE</text>
+   <rect x="77" y="72.4" width="36" height="20" fill="#e9e1d3"/><text x="95" y="84" text-anchor="middle" font-size="4">DESK</text>
+   <rect x="113" y="66.7" width="24" height="25.7" fill="#dfe6ea"/><text x="125" y="81" text-anchor="middle" font-size="3.6">FRIDGE</text>
+   <rect x="138" y="66.7" width="72" height="25.7" fill="#efe2cc"/><text x="174" y="81" text-anchor="middle" font-weight="700">KITCHEN</text>
+   <rect x="211" y="2" width="4.5" height="88.4" fill="#d9702a" opacity=".85"/><text x="219" y="46" font-size="3.6" fill="#d9702a" font-weight="700" transform="rotate(90 219 46)" text-anchor="middle">ROLL-UP DOOR</text>
+   <text x="-3" y="46" font-size="3.6" fill="#5d6670" transform="rotate(-90 -3 46)" text-anchor="middle">CAB</text>
+  </g>
+  <g font-size="4" fill="#5d6670"><line x1="0" y1="102" x2="215.5" y2="102" stroke="#5d6670" stroke-width=".5"/><text x="107.75" y="108" text-anchor="middle">18 ft long · 7′ 8″ wide inside · 8′ 1″ tall</text></g>
+ </svg></div>
+ <p class="foot">Live interactive version with every wire and pipe: <a href="index.html">3D model</a> (tap 👣 Walk inside to look around at eye height) · <a href="bay.html">under-bed systems</a>.</p>
+</section>
+
+<!-- 4 safety -->
+<section>
+ <p class="kick">Safe and comfortable</p>
+ <h2>Built like a small house, not a camping trip.</h2>
+ <div class="two">
+  <ul class="ticks">
+   <li>Insulated walls, ceiling and floor; air conditioning and heat from a 24 SEER2 heat pump.</li>
+   <li>10.75 kWh of lithium (LiFePO4) batteries — one of the safest battery chemistries — with proper fuses, a main shut-off and a monitor.</li>
+   <li>Solar on the roof refills the batteries; shore power when parked at a hookup.</li>
+   <li>100 gallons of fresh water, filtered, with grey and black tanks underneath.</li>
+  </ul>
+  <ul class="ticks">
+   <li>Smoke alarm, carbon-monoxide alarm and a fire extinguisher.</li>
+   <li>Propane only feeds the water heater; the tank sits in a sealed locker that opens only to the outside. Cooking is electric.</li>
+   <li>Every outlet near water is GFCI-protected; all 120 V wiring follows code practice.</li>
+   <li>Insured and registered as a motorhome.</li>
+  </ul>
+ </div>
+</section>
+
+<!-- 5 build cost -->
+<section>
+ <p class="kick">What it costs up front</p>
+ <h2>About $29,000 all-in — a one-time cost for something I own.</h2>
+ <div class="kpis">
+  <div class="kpi"><b>$5k–15k</b><span>Used 2003 International 4200 box truck (≈ $11k typical)</span></div>
+  <div class="kpi"><b>$16.5k–19.6k</b><span>Every part for the build, priced from real listings</span></div>
+  <div class="kpi"><b class="acc">≈ $29k</b><span>Middle estimate, truck + build</span></div>
+ </div>
+ <div class="card" style="padding:12px 14px"><div id="budChart" class="bars" role="img" aria-label="Build budget by category"></div></div>
+ <p class="foot">Every line item with its link and price: <a href="budget.html">budget</a>. I'm doing the work myself; the only hired job is charging the mini-split.</p>
+</section>
+
+<!-- 6 rent -->
+<section>
+ <p class="kick">The alternative</p>
+ <h2>A one-bedroom in Arizona is about $1,200–1,325 a month — before utilities.</h2>
+ <div class="kpis">
+  <div class="kpi"><b>$1,236</b><span>Avg. 1-bedroom rent, Arizona (Zillow)</span></div>
+  <div class="kpi"><b>$1,325</b><span>Avg. 1-bedroom, Arizona (Apartments.com, Aug 2026)</span></div>
+  <div class="kpi"><b>$150–250</b><span>Typical monthly utilities in Phoenix</span></div>
+ </div>
+ <p class="lead">Every one of those dollars is gone at the end of the lease. After five years of rent I'd own nothing.</p>
+</section>
+
+<!-- 7 monthly -->
+<section>
+ <p class="kick">Month to month</p>
+ <h2>Living in the truck costs about half as much.</h2>
+ <div class="two">
+ <table><tr><th>Apartment (1 bedroom)</th><th class="n">/ month</th></tr>
+  <tr><td>Rent</td><td class="n">$1,200</td></tr>
+  <tr><td>Utilities (electric, water, trash)</td><td class="n">$200</td></tr>
+  <tr><td>Renter's insurance</td><td class="n">$15</td></tr>
+  <tr class="tot"><td>Total</td><td class="n bad">$1,415</td></tr></table>
+ <table><tr><th>Truck home</th><th class="n">/ month</th></tr>
+  <tr><td>Insurance (motorhome)</td><td class="n">$125</td></tr>
+  <tr><td>Diesel (≈ 200 mi a month)</td><td class="n">$150</td></tr>
+  <tr><td>Repairs fund (it's a 2003 truck)</td><td class="n">$200</td></tr>
+  <tr><td>Parking / RV stops, dumping, water</td><td class="n">$60</td></tr>
+  <tr><td>Propane (water heater only) + registration</td><td class="n">$30</td></tr>
+  <tr class="tot"><td>Total</td><td class="n good">$565</td></tr></table>
+ </div>
+ <p class="foot">Truck costs are my estimates, kept on the cautious side (full range $390–915 a month). Arizona's average motorhome policy at Progressive was $1,111 a year in 2024; diesel ≈ $5.75/gal (Dec 2026). Electricity, A/C and hot water come from the solar + batteries, so there's no power bill. Phone, food and laundry are the same either way.</p>
+</section>
+
+<!-- 8 over time -->
+<section>
+ <p class="kick">Over 2 and 5 years</p>
+ <h2>It pays for itself, and I still own the truck at the end.</h2>
+ <div class="card" style="padding:12px 14px"><div id="cmpChart" class="bars" role="img" aria-label="Total cost over 2 and 5 years, apartment versus truck"></div></div>
+ <div class="kpis">
+  <div class="kpi"><b class="good">≈ $850</b><span>saved every month</span></div>
+  <div class="kpi"><b>≈ 17 mo</b><span>break-even if I sell it at the end (at half what I put in)</span></div>
+  <div class="kpi"><b>≈ 34 mo</b><span>break-even even if it's worth nothing</span></div>
+  <div class="kpi"><b class="good">≈ $32k</b><span>ahead after 5 years (selling at 35%)</span></div>
+ </div>
+ <p class="foot">Middle estimates: $29k up front, $565/mo truck vs $1,415/mo apartment. Resale values are assumptions; try your own numbers on the next slide.</p>
+</section>
+
+<!-- 9 calculator -->
+<section>
+ <p class="kick">Try your own numbers</p>
+ <h2>Change anything — the answer updates.</h2>
+ <div class="two calc">
+  <div class="card" style="display:grid;gap:12px">
+   <label>Rent / month <output id="o_rent"></output><input id="rent" type="range" min="900" max="1800" step="25" value="1200"></label>
+   <label>Apartment utilities / month <output id="o_util"></output><input id="util" type="range" min="80" max="350" step="10" value="200"></label>
+   <label>Truck purchase <output id="o_truck"></output><input id="truck" type="range" min="5000" max="25000" step="500" value="11000"></label>
+   <label>Build parts <output id="o_build"></output><input id="build" type="range" min="14000" max="24000" step="500" value="18000"></label>
+   <label>Truck living costs / month <output id="o_run"></output><input id="run" type="range" min="300" max="1100" step="5" value="565"></label>
+   <label>Years living in it <output id="o_yrs"></output><input id="yrs" type="range" min="1" max="6" step="1" value="3"></label>
+   <label>Resale at the end (% of truck + build) <output id="o_res"></output><input id="res" type="range" min="0" max="70" step="5" value="40"></label>
+  </div>
+  <div style="display:grid;gap:12px">
+   <div class="kpi"><b id="r_apt"></b><span>Apartment total</span></div>
+   <div class="kpi"><b id="r_trk"></b><span>Truck total, after selling it</span></div>
+   <div class="kpi"><b id="r_diff"></b><span id="r_difft"></span></div>
+   <div class="kpi"><b id="r_be"></b><span>Break-even point</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 where -->
+<section>
+ <p class="kick">Where it parks</p>
+ <h2>A plan for every season, mostly free.</h2>
+ <div class="grid">
+  <div class="card"><h3>Winter: the desert</h3><p>Bureau of Land Management land is free for 14 days at a time. The La Posa long-term area by Quartzsite is $180 for the whole season (Sep 15 – Apr 15).</p></div>
+  <div class="card"><h3>Summer: up in the pines</h3><p>National Forest land around Flagstaff and Williams — cooler, free, 14-day stays. The A/C covers the hot nights in between.</p></div>
+  <div class="card"><h3>Overnights in town</h3><p>Truck stops, some Walmarts and casinos, always with permission. One night, quiet, no setup outside.</p></div>
+  <div class="card"><h3>When I need hookups</h3><p>Love's RV stops and RV parks (≈ $32–55 a night) to dump tanks, fill water and top up batteries.</p></div>
+ </div>
+ <p class="foot">Full plan with city rules and links: <a href="details.html?doc=parking">parking plan</a>.</p>
+</section>
+
+<!-- 11 risks -->
+<section>
+ <p class="kick">Honest about the risks</p>
+ <h2>What could go wrong, and what I'll do about it.</h2>
+ <table>
+  <tr><th>Concern</th><th>Plan</th></tr>
+  <tr><td>A 2003 truck will need repairs</td><td>$200 every month goes into a repair fund; a pre-purchase inspection before I buy; roadside assistance on the insurance.</td></tr>
+  <tr><td>Arizona heat</td><td>Fully insulated box, a 24 SEER2 heat pump on 10.75 kWh of batteries, and summers spent up north at elevation.</td></tr>
+  <tr><td>Where to park legally</td><td>Mostly BLM and Forest land; never residential streets; truck stops and permission-only lots in town.</td></tr>
+  <tr><td>Safety</td><td>Smoke + CO alarms, extinguisher, fused electrical, sealed propane locker, GFCI outlets.</td></tr>
+  <tr><td>Mail, laundry, address</td><td>A mail-forwarding address, laundromats, a gym membership as backup.</td></tr>
+  <tr><td>It doesn't work out</td><td>Sell it. Converted, insulated box trucks with solar have a resale market — the money isn't gone like rent is.</td></tr>
+ </table>
+</section>
+
+<!-- 12 timeline -->
+<section>
+ <p class="kick">The timeline</p>
+ <h2>Plan first, then build, then live in it.</h2>
+ <div class="grid">
+  <div class="card"><h3>1 · Done</h3><p>Full 3D design, wiring and plumbing, build plan, parts list with real prices, parking plan.</p></div>
+  <div class="card"><h3>2 · Buy the truck</h3><p>A 2003 International 4200 with an 18 ft box, inspected, title changed to motorhome.</p></div>
+  <div class="card"><h3>3 · Build</h3><p>A few months of weekends: framing, insulation, electrical, plumbing, finish — following the step-by-step plan.</p></div>
+  <div class="card"><h3>4 · Live in it 2–5 years</h3><p>Save ≈ $850 a month compared with renting, and own the home.</p></div>
+  <div class="card"><h3>5 · Then</h3><p>Sell it, or keep it as a travel home — either way I come out ahead of renting.</p></div>
+ </div>
+</section>
+
+<!-- 13 close -->
+<section>
+ <p class="kick">In short</p>
+ <h1>Lower cost every month. Something I own at the end.</h1>
+ <ul class="ticks lead" style="font-size:clamp(17px,2vw,22px)">
+  <li>≈ $850 a month less than a one-bedroom in Arizona.</li>
+  <li>A safe, insulated, air-conditioned home with a real bathroom and kitchen.</li>
+  <li>Every detail is already planned, priced and drawn.</li>
+ </ul>
+ <div class="row"><a class="btn pri" href="index.html">Walk through it in 3D</a><a class="btn" href="budget.html">Full budget</a><a class="btn" href="details.html?doc=build">Build plan</a><a class="btn" href="details.html?doc=design">Design notes</a></div>
+ <p class="foot">Sources: rent — Zillow, Apartments.com, Zumper and Rentometer Arizona 1-bedroom data (2026); utilities — EnergySage, Apartment List and GOBankingRates Phoenix estimates; truck prices — current used 2002–2005 International 4200 box-truck listings; insurance — Progressive (Arizona motorhome average, 2024); diesel — <a href="https://openvan.camp/en/tools/fuel-prices/united-states/arizona">OpenVan, Dec 2026</a>; build parts — <a href="budget.html">full budget with links</a>; parking — <a href="details.html?doc=parking">parking plan</a>. Truck running costs and resale value are estimates.</p>
+</section>
+
+</div>
+<nav><button id="prev" aria-label="Previous slide">‹</button><div id="dots"></div><button id="next" aria-label="Next slide">›</button></nav>
+<script>
+const deck=document.getElementById('deck'),S=[...deck.children],dots=document.getElementById('dots');let cur=0;
+S.forEach((_,i)=>{const d=document.createElement('i');d.title='Slide '+(i+1);d.onclick=()=>go(i);dots.appendChild(d)});
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));deck.style.transform=`translateX(${-cur*100}vw)`;[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur));history.replaceState(null,'','#'+(cur+1));S[cur].scrollTop=0}
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
+let tx=null,ty=null;deck.addEventListener('touchstart',e=>{if(e.target.closest('input'))return;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+deck.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(cur+(dx<0?1:-1))});
+addEventListener('resize',()=>go(cur));
+go((parseInt(location.hash.slice(1))||1)-1);
+
+const $=n=>'$'+Math.round(n).toLocaleString('en-US');
+const NS='http://www.w3.org/2000/svg',el=(t,a,p,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
+function bar(g,label,v,mx,c){const d=document.createElement('div');d.className='bar';d.innerHTML=`<div>${label}</div><div class="t"><i style="width:${(78*v/mx).toFixed(1)}%;background:${c}"></i><span>${$(v)}</span></div>`;g.appendChild(d)}
+// build budget by group: required items, middle of each low–high range (from the budget CSV)
+{const B=[['Power (batteries, solar, inverter)',3671,4902],['Shell (framing, insulation, panels)',2562,2990],['Kitchen',2573,2694],['Plumbing',2396,2724],['HVAC (mini-split)',1431,1672],['Bath',1241,1322],['Electrical',1105,1188],['Bed & storage',806,1002],['Safety, propane, seating, misc',876,1346]];
+ const g=document.getElementById('budChart');B.forEach(([n,lo,hi],i)=>bar(g,n,(lo+hi)/2,4300,i?'#e6a56f':'#d9702a'))}
+// 2 vs 5 years
+{const g=document.getElementById('cmpChart'),A=1415,T=565,U=29000;[[2,.5],[5,.35]].forEach(([yr,r])=>{const h=document.createElement('h4');h.textContent=yr+' years';g.appendChild(h);
+  bar(g,'Apartment',A*12*yr,85000,'#b3452c');bar(g,'Truck (keep it)',U+T*12*yr,85000,'#e6a56f');bar(g,'Truck (sell at '+Math.round(r*100)+'%)',U+T*12*yr-U*r,85000,'#2e7d4f')})}
+// calculator
+{const ids=['rent','util','truck','build','run','yrs','res'],v={};
+ const f={rent:$,util:$,truck:$,build:$,run:$,yrs:n=>n+(n==1?' year':' years'),res:n=>n+'%'};
+ function upd(){ids.forEach(k=>{v[k]=+document.getElementById(k).value;document.getElementById('o_'+k).textContent=f[k](v[k])});
+  const m=v.yrs*12,A=v.rent+v.util+15,U=v.truck+v.build,apt=A*m,trk=U+v.run*m-U*v.res/100,d=apt-trk,save=A-v.run;
+  document.getElementById('r_apt').textContent=$(apt);document.getElementById('r_trk').textContent=$(trk);
+  const rd=document.getElementById('r_diff');rd.textContent=$(Math.abs(d));rd.className=d>=0?'good':'bad';
+  document.getElementById('r_difft').textContent=d>=0?'ahead with the truck':'more than the apartment';
+  const be=save>0?Math.ceil(U*(1-v.res/100)/save):Infinity;document.getElementById('r_be').textContent=isFinite(be)?be+' months':'never';}
+ ids.forEach(k=>document.getElementById(k).addEventListener('input',upd));upd()}
+</script>
+</body>
+</html>
