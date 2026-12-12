@@ -162,13 +162,14 @@ nav button{min-width:48px;min-height:48px;border-radius:50%;border:1px solid var
   <tr class="tot"><td>Total</td><td class="n bad">$1,415</td></tr></table>
  <table><tr><th>Truck home</th><th class="n">/ month</th></tr>
   <tr><td>Insurance (motorhome, see next slide)</td><td class="n">$50</td></tr>
-  <tr><td>Diesel (≈ 200 mi a month)</td><td class="n">$150</td></tr>
-  <tr><td>Repairs fund (it's a 2003 truck)</td><td class="n">$200</td></tr>
-  <tr><td>Parking / RV stops, dumping, water</td><td class="n">$60</td></tr>
+  <tr><td>Rented parking spot near work (private land / RV lot)</td><td class="n">$300</td></tr>
+  <tr><td>Diesel (truck mostly stays parked)</td><td class="n">$40</td></tr>
+  <tr><td>Repairs fund (it's a 2003 truck)</td><td class="n">$150</td></tr>
+  <tr><td>Dumping tanks + filling water</td><td class="n">$20</td></tr>
   <tr><td>Propane (water heater only) + registration</td><td class="n">$30</td></tr>
-  <tr class="tot"><td>Total</td><td class="n good">$490</td></tr></table>
+  <tr class="tot"><td>Total</td><td class="n good">$590</td></tr></table>
  </div>
- <p class="foot">Truck costs are my estimates, kept on the cautious side; insurance is the cheap-but-sensible plan on the next slide. Diesel ≈ $5.75/gal (Dec 2026). Electricity, A/C and hot water come from the solar + batteries, so there's no power bill. Phone, food and laundry are the same either way.</p>
+ <p class="foot">Truck costs are my estimates, kept on the cautious side; insurance is the cheap-but-sensible plan on the next slide. Diesel ≈ $5.75/gal (Dec 2026). Electricity, A/C and hot water come from the solar + batteries, so there's no power bill. Phone, food, laundry and the motorcycle are the same either way.</p>
 </section>
 
 <!-- 7b insurance -->
@@ -195,15 +196,15 @@ nav button{min-width:48px;min-height:48px;border-radius:50%;border:1px solid var
 <section>
  <p class="kick">Over 2 and 5 years</p>
  <h2>It pays for itself, and I still own the truck at the end.</h2>
- <div class="card" style="border:2px solid var(--good);background:#f1f8f3"><h3 class="good" style="font-size:clamp(20px,2.6vw,26px)">After 2 years, I've broken even on an apartment.</h3><p style="color:var(--ink)">Two years of renting costs ≈ <b>$33,960</b>. Two years in the truck costs ≈ $40,760 — but I still own it. Selling it for just <b>$6,800 or more</b> (about 23% of what I put in) means I've spent no more than I would have on rent. Every month after that is ≈ $925 saved.</p></div>
+ <div class="card" style="border:2px solid var(--good);background:#f1f8f3"><h3 class="good" style="font-size:clamp(20px,2.6vw,26px)">After 2 years, I've broken even on an apartment.</h3><p style="color:var(--ink)">Two years of renting costs ≈ <b>$33,960</b>. Two years in the truck costs ≈ $43,160 — but I still own it. Selling it for <b>$9,200 or more</b> (about a third of what I put in) means I've spent no more than I would have on rent. Every month after that is ≈ $825 saved.</p></div>
  <div class="card" style="padding:12px 14px"><div id="cmpChart" class="bars" role="img" aria-label="Total cost over 2 and 5 years, apartment versus truck"></div></div>
  <div class="kpis">
-  <div class="kpi"><b class="good">≈ $925</b><span>saved every month</span></div>
-  <div class="kpi"><b>≈ 16 mo</b><span>break-even if I sell it at the end (at half what I put in)</span></div>
-  <div class="kpi"><b>≈ 32 mo</b><span>break-even even if it's worth nothing</span></div>
-  <div class="kpi"><b class="good">≈ $37k</b><span>ahead after 5 years (selling at 35%)</span></div>
+  <div class="kpi"><b class="good">≈ $825</b><span>saved every month</span></div>
+  <div class="kpi"><b>≈ 18 mo</b><span>break-even if I sell it at the end (at half what I put in)</span></div>
+  <div class="kpi"><b>≈ 35 mo</b><span>break-even even if it's worth nothing</span></div>
+  <div class="kpi"><b class="good">≈ $31k</b><span>ahead after 5 years (selling at 35%)</span></div>
  </div>
- <p class="foot">Middle estimates: $29k up front, $490/mo truck vs $1,415/mo apartment. Resale values are assumptions; try your own numbers on the next slide.</p>
+ <p class="foot">Middle estimates: $29k up front, $590/mo truck (with a rented spot) vs $1,415/mo apartment. Resale values are assumptions; try your own numbers on the next slide.</p>
 </section>
 
 <!-- 9 calculator -->
@@ -216,7 +217,7 @@ nav button{min-width:48px;min-height:48px;border-radius:50%;border:1px solid var
    <label>Apartment utilities / month <output id="o_util"></output><input id="util" type="range" min="80" max="350" step="10" value="200"></label>
    <label>Truck purchase <output id="o_truck"></output><input id="truck" type="range" min="5000" max="25000" step="500" value="11000"></label>
    <label>Build parts <output id="o_build"></output><input id="build" type="range" min="14000" max="24000" step="500" value="18000"></label>
-   <label>Truck living costs / month <output id="o_run"></output><input id="run" type="range" min="300" max="1100" step="5" value="490"></label>
+   <label>Truck living costs / month <output id="o_run"></output><input id="run" type="range" min="300" max="1100" step="5" value="590"></label>
    <label>Years living in it <output id="o_yrs"></output><input id="yrs" type="range" min="1" max="6" step="1" value="3"></label>
    <label>Resale at the end (% of truck + build) <output id="o_res"></output><input id="res" type="range" min="0" max="70" step="5" value="40"></label>
   </div>
@@ -231,15 +232,15 @@ nav button{min-width:48px;min-height:48px;border-radius:50%;border:1px solid var
 
 <!-- 10 where -->
 <section>
- <p class="kick">Where it parks</p>
- <h2>A plan for every season, mostly free.</h2>
+ <p class="kick">Keeping my job</p>
+ <h2>The truck stays put near work. The motorcycle does the driving.</h2>
  <div class="grid">
-  <div class="card"><h3>Winter: the desert</h3><p>Bureau of Land Management land is free for 14 days at a time. The La Posa long-term area by Quartzsite is $180 for the whole season (Sep 15 – Apr 15).</p></div>
-  <div class="card"><h3>Summer: up in the pines</h3><p>National Forest land around Flagstaff and Williams — cooler, free, 14-day stays. The A/C covers the hot nights in between.</p></div>
-  <div class="card"><h3>Overnights in town</h3><p>Truck stops, some Walmarts and casinos, always with permission. One night, quiet, no setup outside.</p></div>
-  <div class="card"><h3>When I need hookups</h3><p>Love's RV stops and RV parks (≈ $32–55 a night) to dump tanks, fill water and top up batteries.</p></div>
+  <div class="card"><h3>🏍 Commute on the motorcycle</h3><p>The truck only moves to dump tanks or change spots, so diesel is almost nothing and the old truck barely wears. The bike handles work, groceries and everything else around Arizona.</p></div>
+  <div class="card"><h3>🅿️ A rented spot as home base — ≈ $300/mo</h3><p>Private land or a driveway rented by the month (Hipcamp, Neighbor, Craigslist) — usually $200–600, often with water or a plug. That's the plan the numbers assume.</p></div>
+  <div class="card"><h3>☀️ Off-grid, so no hookup needed</h3><p>Solar + batteries run everything, the 100 gal water tank lasts about a week or more, and a dump station visit is a short trip. A plug helps on the hottest summer days.</p></div>
+  <div class="card"><h3>🔁 Backups</h3><p>Truck stops and permission-only lots for a night or two; free BLM land on weekends. A full RV park is a last resort — Phoenix parks run $800+/mo in summer and more in winter.</p></div>
  </div>
- <p class="foot">Full plan with city rules and links: <a href="details.html?doc=parking">parking plan</a>.</p>
+ <p class="foot">Never on residential streets (city rules ban big trucks there). Living in an RV on private land depends on the city or county: get the owner's OK and check the local rules before moving in. Full list: <a href="details.html?doc=parking">parking plan</a>.</p>
 </section>
 
 <!-- 11 risks -->
@@ -249,10 +250,11 @@ nav button{min-width:48px;min-height:48px;border-radius:50%;border:1px solid var
  <table>
   <tr><th>Concern</th><th>Plan</th></tr>
   <tr><td>A 2003 truck will need repairs</td><td>$200 every month goes into a repair fund; a pre-purchase inspection before I buy; roadside assistance added to the insurance.</td></tr>
-  <tr><td>Arizona heat</td><td>Fully insulated box, a 24 SEER2 heat pump on 10.75 kWh of batteries, and summers spent up north at elevation.</td></tr>
+  <tr><td>Arizona heat</td><td>Fully insulated box, a 24 SEER2 heat pump on 10.75 kWh of batteries, a spot with a plug-in hookup for the hottest months, and shade where I can get it.</td></tr>
   <tr><td>Where to park legally</td><td>Mostly BLM and Forest land; never residential streets; truck stops and permission-only lots in town.</td></tr>
   <tr><td>Safety</td><td>Smoke + CO alarms, extinguisher, fused electrical, sealed propane locker, GFCI outlets.</td></tr>
-  <tr><td>Mail, laundry, address</td><td>A mail-forwarding address, laundromats, a gym membership as backup.</td></tr>
+  <tr><td>Keeping my job</td><td>The truck stays in one area near work; I commute on the motorcycle. A gym membership for showers if I ever need one.</td></tr>
+  <tr><td>Mail, laundry, address</td><td>A mailbox service or family address, laundromats.</td></tr>
   <tr><td>It doesn't work out</td><td>Sell it. Converted, insulated box trucks with solar have a resale market — the money isn't gone like rent is.</td></tr>
  </table>
 </section>
@@ -265,7 +267,7 @@ nav button{min-width:48px;min-height:48px;border-radius:50%;border:1px solid var
   <div class="card"><h3>1 · Done</h3><p>Full 3D design, wiring and plumbing, build plan, parts list with real prices, parking plan.</p></div>
   <div class="card"><h3>2 · Buy the truck</h3><p>A 2003 International 4200 with an 18 ft box, inspected, title changed to motorhome.</p></div>
   <div class="card"><h3>3 · Build</h3><p>A few months of weekends: framing, insulation, electrical, plumbing, finish — following the step-by-step plan.</p></div>
-  <div class="card"><h3>4 · Live in it 2–5 years</h3><p>Save ≈ $925 a month compared with renting, and own the home.</p></div>
+  <div class="card"><h3>4 · Live in it 2–5 years</h3><p>Keep my job, save ≈ $825 a month compared with renting, and own the home.</p></div>
   <div class="card"><h3>5 · Then</h3><p>Sell it, or keep it as a travel home — either way I come out ahead of renting.</p></div>
  </div>
 </section>
@@ -275,7 +277,7 @@ nav button{min-width:48px;min-height:48px;border-radius:50%;border:1px solid var
  <p class="kick">In short</p>
  <h1>Lower cost every month. Something I own at the end.</h1>
  <ul class="ticks lead" style="font-size:clamp(17px,2vw,22px)">
-  <li>Broken even with an apartment after 2 years — then ≈ $925 a month ahead.</li>
+  <li>Broken even with an apartment after 2 years — then ≈ $825 a month ahead.</li>
   <li>About half the monthly cost of than a one-bedroom in Arizona.</li>
   <li>A safe, insulated, air-conditioned home with a real bathroom and kitchen.</li>
   <li>Every detail is already planned, priced and drawn.</li>
@@ -304,7 +306,7 @@ function bar(g,label,v,mx,c){const d=document.createElement('div');d.className='
 {const B=[['Power (batteries, solar, inverter)',3671,4902],['Shell (framing, insulation, panels)',2562,2990],['Kitchen',2573,2694],['Plumbing',2396,2724],['HVAC (mini-split)',1431,1672],['Bath',1241,1322],['Electrical',1105,1188],['Bed & storage',806,1002],['Safety, propane, seating, misc',876,1346]];
  const g=document.getElementById('budChart');B.forEach(([n,lo,hi],i)=>bar(g,n,(lo+hi)/2,4300,i?'#e6a56f':'#d9702a'))}
 // 2 vs 5 years
-{const g=document.getElementById('cmpChart'),A=1415,T=490,U=29000;[[2,.5],[5,.35]].forEach(([yr,r])=>{const h=document.createElement('h4');h.textContent=yr+' years';g.appendChild(h);
+{const g=document.getElementById('cmpChart'),A=1415,T=590,U=29000;[[2,.5],[5,.35]].forEach(([yr,r])=>{const h=document.createElement('h4');h.textContent=yr+' years';g.appendChild(h);
   bar(g,'Apartment',A*12*yr,85000,'#b3452c');bar(g,'Truck (keep it)',U+T*12*yr,85000,'#e6a56f');bar(g,'Truck (sell at '+Math.round(r*100)+'%)',U+T*12*yr-U*r,85000,'#2e7d4f')})}
 // calculator
 {const ids=['rent','util','truck','build','run','yrs','res'],v={};

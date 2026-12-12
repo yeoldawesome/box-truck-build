@@ -9,6 +9,16 @@ Free and cheap overnight options for the box truck, with Arizona in mind. Rules 
 - **Quiet power:** it runs on batteries + solar with no generator, so you can run the mini-split all night without noise.
 - **Stealth helps:** with no windows, nothing glows at night. Park so the entry door faces away from traffic, and nose-out so you can leave easily.
 
+## Home base while working
+The plan is to keep a job, so the truck stays in one area and the **motorcycle** handles the commute and errands. The truck only moves to dump tanks or change spots.
+
+| Option | Cost | Notes |
+|---|---|---|
+| **Rented spot on private land / driveway** | ≈ $200–600/mo | Hipcamp, Neighbor, Craigslist "RV spot". Often includes water or a 120 V plug (useful for summer A/C). Get the owner's OK in writing and check the city/county rules on living in an RV there. **This is what the budget assumes (≈ $300/mo).** |
+| **RV storage lot** | ≈ $50–150/mo | Cheap, but most don't allow living on site — storage only. |
+| **RV park, monthly** | ≈ $800+/mo summer, $1,200–1,900 winter (Phoenix) | Full hookups but costs as much as rent. Last resort. |
+| **Free overnight rotation** | $0 | Truck stops, permission-only lots, BLM on weekends. Works short term; hard to keep up every night with a job. |
+
 ## Options, cheapest first
 
 | Where | Cost | Typical stay | Notes |
