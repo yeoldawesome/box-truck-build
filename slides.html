@@ -303,7 +303,7 @@ const $=n=>'$'+Math.round(n).toLocaleString('en-US');
 const NS='http://www.w3.org/2000/svg',el=(t,a,p,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
 function bar(g,label,v,mx,c){const d=document.createElement('div');d.className='bar';d.innerHTML=`<div>${label}</div><div class="t"><i style="width:${(78*v/mx).toFixed(1)}%;background:${c}"></i><span>${$(v)}</span></div>`;g.appendChild(d)}
 // build budget by group: required items, middle of each low–high range (from the budget CSV)
-{const B=[['Power (batteries, solar, inverter)',3671,4902],['Shell (framing, insulation, panels)',2372,2947],['Kitchen',2573,2694],['Plumbing',2396,2724],['HVAC (mini-split)',1431,1672],['Bath',1241,1322],['Electrical',1105,1188],['Bed & storage',806,1002],['Safety, propane, seating, misc',876,1346]];
+{const B=[['Power (batteries, solar, inverter)',3671,4902],['Shell (framing, insulation, panels)',2372,2947],['Kitchen',2538,2658],['Plumbing',2396,2724],['HVAC (mini-split)',1431,1672],['Bath',1241,1322],['Electrical',1105,1188],['Bed & storage',806,1002],['Safety, propane, seating, misc',876,1346]];
  const g=document.getElementById('budChart');B.forEach(([n,lo,hi],i)=>bar(g,n,(lo+hi)/2,4300,i?'#e6a56f':'#d9702a'))}
 // 2 vs 5 years
 {const g=document.getElementById('cmpChart'),A=1415,T=590,U=29000;[[2,.5],[5,.35]].forEach(([yr,r])=>{const h=document.createElement('h4');h.textContent=yr+' years';g.appendChild(h);

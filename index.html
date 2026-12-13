@@ -437,13 +437,13 @@ const kit=G.kit=grp('kit');
  for(const a of[-24.6,-1.35])B(cx+a,y+62.6,zr-15,cx+a+.75,yc,zr,cab,kit);
  B(cx-24.6,yc-.75,zr-15,cx-.6,yc,zr,cab,kit);                                          // cubby top (open front)
  B(cx-.6,yc-20.4,zr-14,cx+72,yc-20.2,zr-12.5,mat(0xfff4d6,{emissive:0xffe3a0,emissiveIntensity:1.2}),kit); // 12 V LED strip under the uppers           // cubby side panels
- // Danby DDMW007501G1 0.7 cu ft 700 W microwave (18 W x 12.5 D x 10.5 H) on the cubby shelf
- B(cx-21.6,y+63.75,zr-13.5,cx-3.6,y+74.25,zr-1,mat(0x2d3135,{metalness:.5,roughness:.4}),kit);
- // microwave boxed in: ¾″ ply face frame round it (opening ≈ 18¾ × 11½, 1½″ deeper than the microwave front so it reads built-in; the air gaps behind
- // the frame, 1″ above and ≈ 2″ each side, stay open for its vents) + a ¾″ shelf at 77″ and a 2-door cabinet over it to the top of the cubby (≈ 22½ × 9 × 15 inside)
+ // Toshiba ML-EM09PA(BS) 0.9 cu ft 900 W microwave (18.7 W x 14.7 D x 10.7 H) on the cubby shelf, front flush with the face frame
+ B(cx-21.95,y+63.75,zr-15.2,cx-3.25,y+74.45,zr-.5,mat(0x2d3135,{metalness:.5,roughness:.4}),kit);
+ // microwave boxed in: ¾″ ply face frame round it (opening ≈ 19½ × 11½; the air gaps behind
+ // the frame, ≈ ¾″ above and ≈ 1¾″ each side, stay open for its vents) + a ¾″ shelf at 77″ and a 2-door cabinet over it to the top of the cubby (≈ 22½ × 9 × 15 inside)
  {const hn=mat(0x2b2b2b,{metalness:.6});
-  B(cx-23.85,y+63.75,zr-15.75,cx-22,y+77,zr-15,cab,kit);B(cx-3.2,y+63.75,zr-15.75,cx-1.35,y+77,zr-15,cab,kit);   // stiles
-  B(cx-22,y+75.25,zr-15.75,cx-3.2,y+77,zr-15,cab,kit);                                                     // top rail
+  B(cx-23.85,y+63.75,zr-15.75,cx-22.35,y+77,zr-15,cab,kit);B(cx-2.85,y+63.75,zr-15.75,cx-1.35,y+77,zr-15,cab,kit);   // stiles 1½″
+  B(cx-22.35,y+75.25,zr-15.75,cx-2.85,y+77,zr-15,cab,kit);                                                     // top rail
   B(cx-23.85,y+77,zr-15,cx-1.35,y+77.75,zr,cab,kit);                                                       // shelf / cabinet bottom
   for(const[x0_,x1_]of[[cx-23.85,cx-12.65],[cx-12.55,cx-1.35]]){B(x0_+.05,y+77.85,zr-15.75,x1_-.05,yc-.85,zr-15,door,kit);}   // 2 doors
   B(cx-13.4,y+80,zr-16.5,cx-13,y+83,zr-15.75,hn,kit);B(cx-12.2,y+80,zr-16.5,cx-11.8,y+83,zr-15.75,hn,kit);}   // pulls (+ RV push latches)
