@@ -164,7 +164,7 @@ const rows=[
  ['Holding tanks','Grey 30 gal outboard right (sinks + shower), black 40 gal outboard left under the toilet — both ahead of the rear duals, one 3″ dump each'],
  ['120 V circuits','Main 30 A · counter GFCI 20 · cooktop 20 · microwave 20 · left counter GFCI 20 · mini split 15 · general 15 (bed head, TV, desk GFCI, fridge)'],
  ['Cooktop','True Induction TI-2BN, 2-burner 120 V'],
- ['Counter','72″ IKEA KARLBY: sink, 2-burner induction, 3-drawer stack in the last bay'],
+ ['Counter','72″ grey laminate (8 ft top cut down): 25 × 22 drop-in sink, 2-burner induction, 3-drawer stack in the last bay'],
  ['Lighting','8 × 12 V dimmable LED pods (Dream Lighting 2.75″ warm white): 4 bed, 1 aisle, 2 over the side bench (ceiling, above the stowed door); mirror sconce, fan light, 2 LED strips; 2 wall dimmers — RecPro on/off toggle + side slide dimmer (bed, door)'],
  ['DC fuses','Pump, water heater, lights each on own fuse'],
  ['CO alarm','First Alert CO400, battery (9 V), on the right wall in the bed nook, 70″ up, under the head cabinets. No propane-leak detector: shut the propane valve when you don’t need hot water'],
@@ -404,15 +404,20 @@ const kit=G.kit=grp('kit');
  B(fx,y+3,zr-25.7,fx+23.6,y+62.7,zr,mat(0xb9bcc0,{roughness:.3,metalness:.4}),kit);       // Galanz GLR10TS5F 10 cu ft 120 V top freezer (7.42 + 2.42): 23.6 W x 25.7 D x 59.7 H, stainless look
  B(fx,y+46,zr-25.8,fx+23.6,y+46.2,zr-25.7,mat(0x444444),kit);                         // freezer / fridge door split
  for(const z of[zr-27.5,zr-1.5])B(fx,y,z,fx+23.625,y+3,z+1.5,M.ply,kit);B(fx,y,zr-27.5,fx+1.5,y+3,zr,M.ply,kit); // 3" plinth: sink drain runs under the fridge
- const cx=fx+24.6,cL=P.ctrL,cd=25.625;                                                 // KARLBY (98-3/8" slab) cut to 72"
+ const cx=fx+24.6,cL=P.ctrL,cd=25.625;                                                 // 8 ft laminate countertop (Warehouse Bargains) cut to 72"
  {const cm=mat(0xe9e5dc),zf0=zr-cd+1,zbk=zr-.15,gzc=hw-15.5;   // base cabinets as a carcass (front, toe kick, ends, bottom, back) so the heater + locker read through it
   B(cx,y+4,zf0,cx+cL,y+34.5,zf0+.75,cm,kit);                                            // face frame + doors
   B(cx,y,zf0+3,cx+cL,y+4,zf0+3.75,mat(0x30353a),kit);                                    // toe kick (3" recess)
   for(const a of[0,cL-.75])B(cx+a,y,zf0+.75,cx+a+.75,y+34.5,zbk,cm,kit);                 // end panels
   for(const q of cut([cx+.75,zf0+.75,cx+cL-.75,zbk],[[cx+.25,gzc-.5,cx+14.25,zr],[cx+25.75,zr-15.75,cx+40.75,zr]]))B(q[0],y+4,q[1],q[2],y+4.75,q[3],cm,kit);   // bottom, cut round both
   for(const q of cut([cx+.75,y,cx+cL-.75,y+34.5],[[cx+.25,y,cx+14.25,y+13.25],[cx+25.75,y,cx+40.75,y+24.25]]))B(q[0],q[1],zbk-.5,q[2],q[3],zbk,cm,kit);}   // back, cut round both                                   // base cabinets 34.5"
- B(cx,y+34.5,zr-cd,cx+cL,y+36,zr,mat(0xb98a54),kit);                                  // KARLBY oak 1-1/2"
- B(cx+8.5,y+35.9,zr-cd+3,cx+8.5+23,y+36.05,zr-cd+3+17,mat(0x8e9499,{metalness:.8,roughness:.25}),kit); // 23 x 17 sink
+ {const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#d9d8d4';g.fillRect(0,0,256,256);
+  for(let i=0;i<2600;i++){const r=Math.random(),v=r<.45?(30+Math.random()*50|0):r<.8?(110+Math.random()*50|0):(235+Math.random()*20|0);
+   g.fillStyle=`rgba(${v},${v},${v+3},${.35+Math.random()*.5})`;g.beginPath();g.ellipse(Math.random()*256,Math.random()*256,.6+Math.random()*2.6,.5+Math.random()*1.8,Math.random()*3,0,7);g.fill()}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.repeat.set(cL/18,cd/18);
+  B(cx,y+34.5,zr-cd,cx+cL,y+36,zr,new THREE.MeshStandardMaterial({map:t,roughness:.35}),kit);}   // grey granite-look laminate, 1-1/2" postformed
+ B(cx+7.5,y+36,zr-24,cx+32.5,y+36.12,zr-2,mat(0x8e9499,{metalness:.8,roughness:.25}),kit); // Karran PT-30 25 x 22 drop-in sink (rim sits on the laminate)
+ B(cx+9,y+36.12,zr-22.5,cx+31,y+36.14,zr-3.5,mat(0x5f666c,{metalness:.8,roughness:.3}),kit); // bowl opening
  B(cx+19.25,y+36,zr-3,cx+20.75,y+40,zr-1.5,mat(0x8e9499,{metalness:.8}),kit);         // faucet (below sill)
  // True Induction TI-2BN 120 V 2-burner induction cooktop, 15 W x 23 D, front/back burners, cutout 14-1/4 x 22
  B(cx+37,y+36,zr-24,cx+52,y+36.3,zr-1,mat(0x111317,{metalness:.3,roughness:.15}),kit);

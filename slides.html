@@ -131,7 +131,7 @@ nav button{min-width:48px;min-height:48px;border-radius:50%;border:1px solid var
  <h2>About $29,000 all-in — a one-time cost for something I own.</h2>
  <div class="kpis">
   <div class="kpi"><b>$5k–15k</b><span>Used 2003 International 4200 box truck (≈ $11k typical)</span></div>
-  <div class="kpi"><b>$16.3k–19.6k</b><span>Every part for the build, priced from real listings</span></div>
+  <div class="kpi"><b>$16.1k–19.4k</b><span>Every part for the build, priced from real listings</span></div>
   <div class="kpi"><b class="acc">≈ $29k</b><span>Middle estimate, truck + build</span></div>
  </div>
  <div class="card" style="padding:12px 14px"><div id="budChart" class="bars" role="img" aria-label="Build budget by category"></div></div>
@@ -303,7 +303,7 @@ const $=n=>'$'+Math.round(n).toLocaleString('en-US');
 const NS='http://www.w3.org/2000/svg',el=(t,a,p,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
 function bar(g,label,v,mx,c){const d=document.createElement('div');d.className='bar';d.innerHTML=`<div>${label}</div><div class="t"><i style="width:${(78*v/mx).toFixed(1)}%;background:${c}"></i><span>${$(v)}</span></div>`;g.appendChild(d)}
 // build budget by group: required items, middle of each low–high range (from the budget CSV)
-{const B=[['Power (batteries, solar, inverter)',3671,4902],['Shell (framing, insulation, panels)',2372,2947],['Kitchen',2538,2658],['Plumbing',2396,2724],['HVAC (mini-split)',1431,1672],['Bath',1241,1322],['Electrical',1105,1188],['Bed & storage',806,1002],['Safety, propane, seating, misc',876,1346]];
+{const B=[['Power (batteries, solar, inverter)',3671,4902],['Shell (framing, insulation, panels)',2372,2947],['Kitchen',2345,2465],['Plumbing',2396,2724],['HVAC (mini-split)',1431,1672],['Bath',1241,1322],['Electrical',1105,1188],['Bed & storage',806,1002],['Safety, propane, seating, misc',876,1346]];
  const g=document.getElementById('budChart');B.forEach(([n,lo,hi],i)=>bar(g,n,(lo+hi)/2,4300,i?'#e6a56f':'#d9702a'))}
 // 2 vs 5 years
 {const g=document.getElementById('cmpChart'),A=1415,T=590,U=29000;[[2,.5],[5,.35]].forEach(([yr,r])=>{const h=document.createElement('h4');h.textContent=yr+' years';g.appendChild(h);

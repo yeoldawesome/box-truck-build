@@ -268,7 +268,7 @@ Seal every cut with butyl and sealant. The side-wall fan hole gets butyl tape un
 3. **Kitchen:**
    - Fridge (Galanz, 120 V) on its plinth, strapped.
    - Microwave cubby, boxed in: ¾″ ply face frame round the microwave (stiles 1½″, top rail 1¾″ → opening ≈ 19½ W × 11½ H; the Toshiba is 14¾″ deep, so its door sits about flush with the frame), then a ¾″ shelf at 77″ and a **2-door cabinet above** to the cubby top (≈ 22½ W × 9 H × 15 D inside), RV push latches on the doors. Leave the gaps behind the frame (≈ ¾″ above, ≈ 1¾″ each side, ≈ ½″ behind) open for the microwave's vents. It's a tight fit: check which sides the Toshiba vents from before you close it in, and don't block those.
-   - IKEA bases, KARLBY counter cut to 72″ (sink and cooktop cut-outs), faucet with the Waterdrop 10UA filter.
+   - IKEA bases, then the **8 ft laminate top cut to 72″**. Cut it face-down with a fine-tooth blade (or tape the cut line) so the laminate doesn't chip. Use the sink's template for its cut-out and the cooktop's 14¼ × 22 cut-out, and seal every raw particleboard edge with silicone or polyurethane before anything goes in. **Drop-in sink only** (Karran PT-30 25 × 22), sitting on a bead of silicone. Iron-on end cap on the exposed end. Faucet with the Waterdrop 10UA filter.
    - Uppers, 1½″ below the stowed door; LED strip under them.
    - Girard in the sink base: it sits on the floor and slides through the framed 13 × 13″ opening (header at 13″) so its combustion end is flush with the skin behind the 15 × 15″ door. Cold, hot, ⅜″ LP and the 12 V lead all connect on its inside end; cut the cabinet back and bottom around it.
    - **Nothing runs across the heater or LP-locker openings:** the kitchen cold and the Girard hot run inside the sink base behind / beside the heater, not through the wall; the kitchen 120 V runs climb to 29–31″ (above both headers) before the counter starts.
@@ -428,7 +428,7 @@ Seal every cut with butyl and sealant. The side-wall fan hole gets butyl tape un
 | Part | Material | Size | Qty |
 |---|---|---|---|
 | Fridge plinth | 2×4 ripped to 3″ | 25¾″ / 20⅝″ | 2 / 1 |
-| Countertop | IKEA KARLBY | cut to 72″ | 1 |
+| Countertop | 8 ft laminate (grey granite look) | cut to 72″ (24″ offcut spare) | 1 |
 | Cooktop cut-out | — | 14¼ × 22 | 1 |
 | Drawer-stack fronts | ¾″ pine/ply | 18 × 9½ / 18 × 9¾ / 18 × 10¼ | 1 / 1 / 1 |
 | Drawer-stack sides | ½″ ply | 22 × 6 / 22 × 7 / 22 × 8 | 2 / 2 / 2 |
