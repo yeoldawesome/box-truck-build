@@ -213,9 +213,9 @@ Seal every cut with butyl and sealant. The side-wall fan hole gets butyl tape un
 
 ### 7 — Insulation
 - **Walls (2×3, 2½″ cavity):** either
-  - **Cheap — R-30 unfaced (Warehouse Bargains, $18.75/bag, 4 bags):** unroll a 9″ × 15″ batt and peel it by hand into **3 layers ≈ 3″ thick** (fiberglass splits along its natural layers). Each layer fills one bay snug, ≈ R-9. Wear a long-sleeve shirt, gloves, goggles and an N95.
-  - **Easy — R-13 kraft batts (3 bags):** drop-in, slightly compressed (≈ R-10), no splitting.
-  - Either way the 15″ width friction-fits the 14½″ bays. Don't stuff a full-thickness R-30 into the wall — it's 3½× too thick and will bow the panelling.
+  - **Cheap — R-11 unfaced (Warehouse Bargains, $39.14/bag, 2 bags = 32 batts):** 3½″ × 15¼″ × 105″. Trim each batt to the 91⅞″ stud height and use the offcuts in the short bays (over the doors, under the windows). It presses into the 2½″ cavity at ≈ R-9. If you run short, grab a 3rd bag.
+  - **Easy — R-13 kraft batts (Lowe's, 3 bags):** already cut to 93″, ≈ R-10 pressed in, but about $175 more.
+  - Both friction-fit the 14½″ bays. Wear long sleeves, gloves, goggles and an N95.
 - 1½″ polyiso between the ceiling joists (tape the seams).
 - Nothing in the door-track zone.
 - Also batt the wet-bath walls for sound. Put foam over the dropped ceiling.
