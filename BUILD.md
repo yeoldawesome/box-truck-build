@@ -294,8 +294,8 @@ Seal every cut with butyl and sealant. The side-wall fan hole gets butyl tape un
 
 ### 10b — Vinyl plank floor (after the cabinets, before trim)
 1. Vacuum the ply, sink any proud screws, and fill dips over ⅛″ in 6 ft.
-2. Acclimate **3 cases** for 24 h with the A/C on.
-3. Lay Highland Lake 12 mil click plank lengthwise, floating, with a ¼″ gap at every wall and toe-kick.
+2. Acclimate **2 boxes** for 24 h with the A/C on.
+3. Lay Mohawk Magnolia click plank (5 mm with attached pad, 20 mil wear layer — no separate underlayment) lengthwise, floating, with a ¼″ gap at every wall and toe-kick.
    - It covers the **aisle, the desk area, and the rear floor** (≈ 44 sq ft): from the bed front, past the wet bath and fridge, through the kitchen, and to the rear.
    - The wet-bath pan, counter bases, fridge plinth, side bench and wardrobe all sit on the ply. The vinyl now also covers the open rear floor.
 4. T-molding at the rear-door sill; ¼ round along the toe-kicks, the wet-bath outside walls and the side bench.
@@ -323,7 +323,7 @@ Seal every cut with butyl and sealant. The side-wall fan hole gets butyl tape un
 | Insulation | 1½″ XPS | 12½ × 92⅛ (+ fillers) | 13 |
 | Subfloor | 23/32″ T&G Sturd-I-Floor | full sheet × 92⅛″ | 4 |
 | Subfloor, last piece | 23/32″ T&G | rip to fit × 92⅛″ | 1 |
-| Vinyl plank | Highland Lake 12 mil, 23.77 sq ft/case | aisle + rear ≈ 38 sq ft + 10 % | **2 cases** |
+| Vinyl plank | Mohawk Magnolia 5 mm / 20 mil, 30.26 sq ft/box | aisle + rear ≈ 44 sq ft + 10 % | **2 boxes** |
 | Vinyl trim | T-molding + ¼ round | 7 ft + ≈ 40 ft | 1 lot |
 
 ### Cab wall

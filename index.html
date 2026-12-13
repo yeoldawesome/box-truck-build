@@ -269,7 +269,7 @@ const A=(side,kind,...a)=>{const m=B(...a,lay);parts.push({m,side,kind});return 
 A(null,'ins',xF+.1,yDeck+.13,-zi+.45,xRear-.1,yDeck+P.fur-.2,zi-.45,M.xps);
 for(let x=xF+1;x<xRear-P.furW;x+=P.OC)A(null,'ins',x,yDeck,-zi+.4,x+P.furW,yDeck+P.fur,zi-.4,M.fur);
 A(null,'fin',xF,yDeck+P.fur,-zi,xRear,yF,zi,M.ply);
-A(null,'fin',xF+tw+P.bedW,yF,-zi+tw,xRear,yF+.2,zi-tw,M.vinyl);   // 12 mil click vinyl plank (Highland Lake) over the living floor, bed front to the rear doors
+A(null,'fin',xF+tw+P.bedW,yF,-zi+tw,xRear,yF+.2,zi-tw,M.vinyl);   // Mohawk Magnolia 5 mm click vinyl plank (20 mil wear, attached pad)
 // side walls: 2x3 studs vertical, plates, pink between, pine planks — all cut around openings
 for(const s of[-1,1]){const side=s<0?'left':'right',zo=s*zi,zs=s*(zi-P.stud),zp=s*(zi-tw),H=[...HOLES[side],TRK],HJ=HOLES[side];
  const S=(r,za,zb,m,kind)=>{for(const q of cut(r,H))A(side,kind,q[0],q[1],za,q[2],q[3],zb,typeof m==='function'?m(q):m)};
