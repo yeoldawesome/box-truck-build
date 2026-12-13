@@ -145,7 +145,7 @@ Shell - sealing,Foil tape 2.5 in x 60 yd,Nashua 324A,2,roll,23.97,23.97,47.94,47
 Shell - framing,2x3 x 8 ft studs/plates,walls + cab wall + cabinet/mirror blocking + jambs/headers for the water-heater and LP-locker openings,64,ea,3.31,3.64,211.84,232.96,Listing (Dec 2026),Home Depot,https://www.homedepot.com/p/2-in-x-3-in-x-8-ft-2-Select-Grade-Dimensional-Lumber-845000/100038668,,
 Shell - framing,2x2 x 8 ft,15 ceiling joists + wet-bath + blocking,36,ea,2.5,3.5,90.0,126.0,Estimate,Home Depot,https://homedepot.com/p/2-in-x-2-in-x-8-ft-Premium-Whitewood-Furring-Strip-Board-7161/100002863,,
 Shell - framing,2x4 x 8 ft floor sleepers,,14,ea,3.26,3.64,45.64,50.96,Listing (Dec 2026),Home Depot (Menards $3.64),https://www.homedepot.com/s/2x4x8,,
-Shell - insulation,R-13 kraft batts 15 x 93,"Owens Corning, 106.56 sq ft bag",3,bag,84.97,84.97,254.91,254.91,Listing (Dec 2026),Lowe's,https://www.lowes.com/collections/Owens-Corning-2x4-Insulation/GR_1831,,
+Shell - insulation,"Wall batts (2x3 walls, ≈ 320 sq ft)","LOW: Owens Corning R-30 unfaced 15 in x 25 ft (RU70), 4 bags at $18.75, each 9 in batt hand-split into 3 layers of ≈ 3 in (≈ R-9 when pressed into the 2-1/2 in cavity). HIGH: Owens Corning R-13 kraft 15 x 93, 3 bags at $84.97 (Lowe's)",1,lot,75,254.91,75,254.91,In-store tag / Listing (Dec 2026),"Warehouse Bargains (R-30, clearance) / Lowe's (R-13)",https://www.lowes.com/collections/Owens-Corning-2x4-Insulation/GR_1831,,
 Shell - insulation,Polyiso 1-1/2 in 4x8 R-9.3,"ceiling, foil-faced, Johns Manville AP Foil W-N5150",4,sheet,32.92,36.99,131.68,147.96,Listing (Dec 2026),Menards (low = after 11% rebate),https://www.menards.com/main/building-materials/insulation/foam-board-insulation/johns-manville-foil-faced-polyiso-foam-insulation-4-x-8/w-n5150/p-1444438916099.htm,,
 Shell - insulation,XPS 1-1/2 in 4x8,"floor, FOAMULAR 250",4,sheet,39.14,39.14,156.56,156.56,Listing (Dec 2026),SuperArbor,https://superarbor.io/products/1631275-owens-corningr-foamularr-250-25-psi-r-7-5-extruded-polystyrene-foam-board-insulation-1-1-2-x-4-x-8-square-edge,,
 Shell - finish,Subfloor: 23/32 T&G Douglas fir underlayment plywood (Sturd-I-Floor),"5-ply, touch-sanded, T&G — glue + screw to the sleepers",5,sheet,43.48,43.48,217.4,217.4,Listing (Dec 2026),Lowe's,https://www.lowes.com/pd/23-32-CAT-PS1-09-Tongue-and-Groove-Douglas-Fir-Application-as-4-x-8/50204087,,
@@ -182,6 +182,6 @@ Safety & misc,Smoke detector,Kidde battery,1,ea,17.97,19.97,17.97,19.97,Listing 
 Safety & misc,Fire extinguisher 2.5 lb 1-A:10-B:C,Kidde basic,1,ea,24.84,24.84,24.84,24.84,Listing (Dec 2026),Walmart,https://www.walmart.com/ip/Kidde-1A-10B-C-Recreational-Fire-Extinguisher-with-Wall-hanger-Red-3-25-x-3-25-x-13-75-2-Count/937163360,,
 Safety & misc,Contingency / small hardware,~3-5%,1,lot,300,600,300,600,Estimate,Home Depot,https://www.homedepot.com/s/hardware%2520assortment,,
 
-TOTAL (required),,,,,,,16498,19588
-TOTAL incl. recommended,,,,,,,16647,19798
+TOTAL (required),,,,,,,16318,19588
+TOTAL incl. recommended,,,,,,,16467,19798
 "Excludes: the truck, paid labour (except HVAC visit), tax, shipping, tools you don't own. Low = cheapest listing found Dec 2026; prices move."

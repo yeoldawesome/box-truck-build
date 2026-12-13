@@ -212,7 +212,11 @@ Seal every cut with butyl and sealant. The side-wall fan hole gets butyl tape un
 6. Photograph every wall with a tape in frame.
 
 ### 7 — Insulation
-- R-13 kraft-faced batts in the walls; 1½″ polyiso between the ceiling joists (tape the seams).
+- **Walls (2×3, 2½″ cavity):** either
+  - **Cheap — R-30 unfaced (Warehouse Bargains, $18.75/bag, 4 bags):** unroll a 9″ × 15″ batt and peel it by hand into **3 layers ≈ 3″ thick** (fiberglass splits along its natural layers). Each layer fills one bay snug, ≈ R-9. Wear a long-sleeve shirt, gloves, goggles and an N95.
+  - **Easy — R-13 kraft batts (3 bags):** drop-in, slightly compressed (≈ R-10), no splitting.
+  - Either way the 15″ width friction-fits the 14½″ bays. Don't stuff a full-thickness R-30 into the wall — it's 3½× too thick and will bow the panelling.
+- 1½″ polyiso between the ceiling joists (tape the seams).
 - Nothing in the door-track zone.
 - Also batt the wet-bath walls for sound. Put foam over the dropped ceiling.
 

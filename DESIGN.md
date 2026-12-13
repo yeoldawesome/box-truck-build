@@ -92,10 +92,10 @@ The bed, tank and batteries all sit at the cab end, so the **front axle** is the
 | Plumbing | 2,396–2,724 |
 | Propane | 333–428 |
 | Bath | 1,241–1,322 |
-| Shell | 2,523–2,930 |
+| Shell | 2,370–2,950 |
 | Bed & storage | 806–1,002 |
 | Seating | 180–253 |
 | Safety & misc | 363–665 |
-| **Total** | **≈ 16,500–19,600** |
+| **Total** | **≈ 16,300–19,600** |
 
 Every line, with its link and date, is in [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv).
