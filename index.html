@@ -208,7 +208,7 @@ const M={
  foam:new THREE.MeshStandardMaterial({color:0xc6cace,roughness:.35,metalness:.7}),
  fur:new THREE.MeshStandardMaterial({color:0xe4c592,roughness:.8}),
  ply:new THREE.MeshStandardMaterial({color:0xcfa66b,roughness:.85}),
- vinyl:new THREE.MeshStandardMaterial({color:0xa98559,roughness:.55}),
+ vinyl:new THREE.MeshStandardMaterial({color:0xd4ab88,roughness:.6}),
  pink:new THREE.MeshStandardMaterial({color:0xf2a7bd,roughness:1}),
  xps:new THREE.MeshStandardMaterial({color:0xf5b8c8,roughness:.9}),
  cld:new THREE.MeshStandardMaterial({color:0x2a2d31,roughness:.5,metalness:.5}),
@@ -229,6 +229,22 @@ const flute=(rx,ry)=>{const c=document.createElement('canvas');c.width=c.height=
  g.fillStyle='#3a2c20';g.fillRect(0,0,64,14);
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.repeat.set(rx,ry);
  return new THREE.MeshStandardMaterial({map:t,roughness:.75})};
+// Mohawk Magnolia click vinyl: light natural oak, ~7.5 x 48 in planks, staggered end joints.
+// One tile = 96 in long (u, along the box, 2 planks per row) x 4 planks wide (v).
+const oakFloor=(L,W)=>{const c=document.createElement('canvas');c.width=1024;c.height=256;const g=c.getContext('2d');
+ const rows=4,rh=256/rows,cols=['#d8b090','#d0a582','#dcb798','#cda07e','#d5ab8a','#d9b393','#cfa685','#d6ae8c'];
+ const seg=(x0,x1,f)=>{for(const k of [-1024,0,1024]){const a=Math.max(0,x0+k),b=Math.min(1024,x1+k);if(b>a)f(a,b)}};
+ for(let r=0;r<rows;r++){const y=r*rh,off=[0,.25,.625,.875][r]*1024;
+  for(let p=0;p<2;p++){const x0=off+p*512,col=cols[r*2+p];
+   seg(x0,x0+512,(a,b)=>{g.fillStyle=col;g.fillRect(a,y,b-a,rh)});
+   for(let i=0;i<12;i++){const yy=y+3+Math.random()*(rh-6),w=.7+Math.random()*1.8,amp=Math.random()*3,ph=Math.random()*6,al=.05+Math.random()*.1;
+    g.strokeStyle=`rgba(${125+Math.random()*25|0},${82+Math.random()*18|0},58,${al})`;g.lineWidth=w;
+    for(const k of [0,-1024]){g.beginPath();for(let x=0;x<=512;x+=16){const X=x0+x+k,Y=yy+Math.sin(x/90+ph)*amp;x?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke()}}
+   if(Math.random()<.6){const kx=((x0+60+Math.random()*390)%1024),ky=y+rh*(.3+Math.random()*.4);g.fillStyle='rgba(100,64,42,.6)';g.beginPath();g.ellipse(kx,ky,6,2.6,0,0,7);g.fill()}
+   g.fillStyle='rgba(95,72,56,.6)';g.fillRect(((x0%1024)+1024)%1024,y,1.5,rh)}
+  g.fillStyle='rgba(95,72,56,.6)';g.fillRect(0,y,1024,1.5)}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.repeat.set(L/96,W/30);
+ return new THREE.MeshStandardMaterial({map:t,roughness:.6})};
 // box from min/max corners
 const B=(a0,b0,c0,a1,b1,c1,m,g)=>{const[x0,x1]=[Math.min(a0,a1),Math.max(a0,a1)],[y0,y1]=[Math.min(b0,b1),Math.max(b0,b1)],[z0,z1]=[Math.min(c0,c1),Math.max(c0,c1)];
  const s=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);
@@ -269,7 +285,7 @@ const A=(side,kind,...a)=>{const m=B(...a,lay);parts.push({m,side,kind});return 
 A(null,'ins',xF+.1,yDeck+.13,-zi+.45,xRear-.1,yDeck+P.fur-.2,zi-.45,M.xps);
 for(let x=xF+1;x<xRear-P.furW;x+=P.OC)A(null,'ins',x,yDeck,-zi+.4,x+P.furW,yDeck+P.fur,zi-.4,M.fur);
 A(null,'fin',xF,yDeck+P.fur,-zi,xRear,yF,zi,M.ply);
-A(null,'fin',xF+tw+P.bedW,yF,-zi+tw,xRear,yF+.2,zi-tw,M.vinyl);   // Mohawk Magnolia 5 mm click vinyl plank (20 mil wear, attached pad)
+A(null,'fin',xF+tw+P.bedW,yF,-zi+tw,xRear,yF+.2,zi-tw,oakFloor(xRear-(xF+tw+P.bedW),2*(zi-tw)));   // Mohawk Magnolia 5 mm click vinyl plank (20 mil wear, attached pad)
 // side walls: 2x3 studs vertical, plates, pink between, pine planks — all cut around openings
 for(const s of[-1,1]){const side=s<0?'left':'right',zo=s*zi,zs=s*(zi-P.stud),zp=s*(zi-tw),H=[...HOLES[side],TRK],HJ=HOLES[side];
  const S=(r,za,zb,m,kind)=>{for(const q of cut(r,H))A(side,kind,q[0],q[1],za,q[2],q[3],zb,typeof m==='function'?m(q):m)};
