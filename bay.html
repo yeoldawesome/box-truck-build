@@ -137,7 +137,7 @@ box(0,UND,-ZW,1.5,DECK-.75,ZW,M.plyE,PL);                                       
 for(const z of[-25.9,-9.9,6.1,22.1,38.1])box(1.5,UND,z-.75,BED-3,DECK-.75,z+.75,M.plyE,PL);
 box(BED-3,DECK-.75-5.5,-ZW,BED,DECK-.75,ZW,M.ply,PL);                                  // doubled 2x6 header
 box(0,DECK-.75,-ZW,BED,DECK,ZW,mat(0xd8b583,{transparent:true,opacity:.55}),PL);       // deck
-tag(PL,'Bed platform','¾″ ply deck at 42″; 2×4 joists 71½″ (5); doubled 2×6 header 86¾″; 2×4 cab-wall ledger.');
+tag(PL,'Bed platform','¾″ ply deck at 32″; 2×4 joists 71½″ (5); doubled 2×6 header 86¾″; 2×4 cab-wall ledger.');
 
 // ---------- front (x 53-76): the wet bath (left) sits against the bed front; middle 28¾" = drawer + crawl door; right third = hinged storage door ----------
 const CB=grp('cab');
@@ -163,7 +163,8 @@ const WA=grp('water');
  label('Fresh tank 100 gal (Class A T-10000)',T.w/2,T.h+1.5,-10,WA);
  for(const z of[Z0-.2,Z1+.2])box(-.1,0,z-.75,T.w+.1,2,z+.75,M.ply,WA);           // hold-down cleats
  for(const z of[-12,12])box(-.1,T.h,z-.6,T.w+.1,T.h+.15,z+.6,mat(0x333333),WA);     // straps
- cyl(13,T.h+.6,20,1.1,1.2,M.white,WA);cyl(6,T.h+.4,-20,.5,.8,M.white,WA);              // fill + vent fittings
+ cyl(9,T.h+.6,20,1.2,1.2,M.white,WA);cyl(9,T.h+.4,17,.7,.8,M.white,WA);
+ tag(put('waterFill','z+',5.875,21.5,45.25,12.125,26.5,48.75,WA),'Water fill inlet','B&B Molders BM38MR locking gravity inlet: 6¼ × 5″ flange, 3⅛ × 4⅜″ cut-out, 2¾″ deep. Right wall exterior, 12″ back from the bare front wall, centre 24″ above the floor. Hose + vent barbs on the back.');label('Water fill inlet',9,28,48,WA);              // fill + vent fittings
  for(const y of[4,8,13])cyl(T.w-.1,y,Z0+3,.25,.5,M.dark,WA,'x');                        // level probes
  label('Level probes',T.w+1,10,Z0+3,WA);
  // pump on the floor beside the tank's curb-side end, against the cab wall
@@ -178,8 +179,8 @@ const WA=grp('water');
  label('Shut-offs',2.5,8,44.5,WA);
  cable([[2.5,2.3,pz],[1,2.3,pz],[1,14.5,pz],[1,14.5,36.2]],.44,0x2e86de,WA,'Pump → filter','¾″ PEX: pump outlet → up → filter housing inlet.');
  cable([[4,14.5,40.8],[4,14.5,42],[4,3.5,42],[4,3.5,44.14],[BED,3.5,44.14]],.44,0x2e86de,WA,'Cold trunk','¾″ PEX: filter outlet → into the right-wall cavity → aft to the kitchen and the Girard water heater (½″ branches); at ≈ 138″ a ½″ cold + hot pair drop into the floor and cross to the left wall for the wet bath (shower valve + toilet). Drinking water gets a second filter (Waterdrop 10UA) under the sink.',{txt:'¾″ PEX cold',t:.5});
- cable([[13.2,24,ZW+3],[13.2,24,20],[13,24,20],[13,T.h-.2,20]],.6,0x9aa0a6,WA,'Fill hose','1½″ fill hose: exterior gravity-fill inlet on the right wall (≈ 15″ back, 24″ up) → tank top fill fitting. Fill through a Camco TastePURE 40043 hose filter on the end of your drinking-water hose.',{txt:'Fill',t:.3});
- cable([[6,T.h-.1,-20],[6,30,-20],[6,30,-CAV]],.25,0x9aa0a6,WA,'Tank vent','⅝″ vent hose from the tank top to a vent fitting on the left wall, run uphill the whole way.');}
+ cable([[9,23.4,45.2],[9,23.4,20],[9,T.h-.2,20]],.75,0xe8eaec,WA,'Fill hose','1¼″ drinking-water-safe fill hose: BM38MR inlet → tank top fill fitting, downhill the whole way. Fill through a Camco TastePURE 40043 hose filter on the end of your drinking-water hose.',{txt:'Fill',t:.3});
+ cable([[9,25.5,45.2],[9,25.5,17],[9,T.h-.1,17]],.3,0x9aa0a6,WA,'Tank vent','½″ vent hose from the tank top to the vent barb on the fill inlet (check the barb size on the one you get), uphill the whole way. No second hole in the wall.');}
 
 // ---------- batteries ----------
 const BA=grp('batt');
@@ -242,8 +243,8 @@ MP.forEach(([x,y,n,s])=>{const g=new THREE.Group();LW.add(g);put('mppt','z+',x,y
  put('loadctr','z+',29,11.5,zf,39,24.2,zf+3.75,g,{breakers:BR});
  tag(g,'120 V breaker panel','Square D QO816L100DS, 8-space load centre (≈ 10 W × 12.7 H × 3.75 D). 30 A main ← inverter AC out. Breakers: 20 A kitchen counter GFCI · 20 A cooktop · 20 A microwave · 20 A left counter GFCI · 15 A mini split · 15 A general (bed, TV, fridge) · 1 spare.');
  label('120 V panel',34,25.5,zf+2,LW);}
-{const g=new THREE.Group();LW.add(g);cyl(4,18,-ZW-3.4,1.6,1.2,mat(0xf2f2f2),g,'z');
- tag(g,'Shore inlet','Furrion 30 A inlet on the left wall exterior, ≈ 4″ back from the cab wall, 18″ up. 10/3 to the inverter charger AC-in. Plug into a campsite 30 A pedestal, or a house outlet through a 15 A→30 A dogbone.');label('30 A shore inlet',4,15.3,-ZW-3,LW);}
+{const g=new THREE.Group();LW.add(g);put('shoreInlet','z-',2.25,16.25,-49.2,5.75,20.5,-45.5,g);
+ tag(g,'Shore inlet','Furrion 431862 30 A twist-lock inlet on the left wall exterior, ≈ 4″ back from the cab wall, 18″ up. 10/3 to the inverter charger AC-in. Plug into a campsite 30 A pedestal, or a house outlet through a 15 A→30 A dogbone.');label('30 A shore inlet',4,15.3,-ZW-3,LW);}
 
 // ---------- cables ----------
 const DCW=grp('dcw'),BR12=grp('br12'),AC=grp('ac'),PV=grp('pv');
@@ -280,7 +281,7 @@ cable([[13.8,.1,35.5],[13.8,FL,35.5],[47.6,FL,35.5],[47.6,FL,-10.4],[BED,FL,-10.
 cable([[39.55,23,-5.5],[39.55,26.6,-5.5],[BED-3.5,26.6,-5.5],[BED-3.5,28.5,-5.5],[BED-3.5,28.5,-30],[BED-.2,28.5,-30]],.08,0x9aa0a6,BR12,'Monitor display cable','LiTime monitor: shunt → under the platform → screen in the bed header.');
 tag(box(BED,27.1,-31.4,BED+.35,29.9,-28.6,M.lcd,BR12),'Battery monitor screen','LiTime 500 A monitor display (≈ 2.7″) flush in the bed header.');
 // 120 V
-cable([[4,18,-ZW-2.8],[4,18,-38.5]],.25,0x3d3d3d,AC,'Shore → inverter AC-in (10/3)','30 A inlet → inverter charger AC input. 10/3 with ground.',{txt:'10/3 shore in',t:.3});
+cable([[4,18,-45.45],[4,18,-38.5]],.25,0x3d3d3d,AC,'Shore → inverter AC-in (10/3)','30 A inlet → inverter charger AC input. 10/3 with ground.',{txt:'10/3 shore in',t:.3});
 cable([[7.1,12.6,-34.6],[8.2,12.6,-34.6],[8.2,12.6,-38.2],[30.5,12.6,-38.2],[30.5,10.6,-38.2],[30.5,10.6,-41.5],[30.5,11.7,-41.5]],.25,0x3d3d3d,AC,'Inverter AC-out → panel (10/3)','Inverter charger AC output → 30 A main breaker. 10/3.',{txt:'10/3 AC out → panel',t:.6});
 const ac=[['Microwave 20 A',.2,0xe6c229,50.6,15],['Cooktop 20 A',.2,0xe6c229,51.2,13.5],['Counter GFCI 20 A',.2,0xe6c229,51.8,12],['General 15 A (bed head, TV, desk GFCI, fridge)',.18,0xf2f2f2,52.4,10.5]];
 ac.forEach(([n,r,c,x,y],k)=>{const xa=31.5+k*1.6,zl=-41.6-k*.5;cable([[xa,11.5,zl],[xa,FA,zl],[x,FA,zl],[x,FA,CAV],[x,y,CAV]],r,c,AC,n,(r>.19?'12/2':'14/2')+' NM-B: out the bottom of the panel → in the floor along the left wall, aft of the batteries + fuse board → across in the floor → up the right-wall cavity → outlets. Nail plates where it crosses studs.')});

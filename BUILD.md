@@ -64,8 +64,8 @@ The complete build, in order. The wiring is in [`schematic.html`](schematic.html
 | **Entry door, left wall** | **169¾–193¾″**; floor to 72″ (size to your door) |
 | Girard water-heater door, right | 142–155″, 13 × 13 at floor level |
 | Propane-locker door, right | 169½–183″, 1–23½″ up, plus a floor vent inside the locker |
-| Fresh fill, right | 15″ back, 24″ up |
-| Shore inlet, left | 7″ back, 18″ up |
+| Fresh fill inlet, right | 3⅛ W × 4⅜ H cut-out for the B&B BM38MR (6¼ × 5 flange), centre **12″ back, 24″ up** — between studs; the old 15″ spot landed on the stud at 16″ |
+| Shore inlet, left | Round hole for the Furrion 431862 (3½″ square flange; ≈ 2½″ hole — measure yours before cutting), centre 7″ back, 18″ up |
 | Mini-split line set, front wall | 8–11″ right of centre, 83″ up |
 | **Toilet drop, floor** | 3½″ hole at **91¾″**, 16″ from the finished left wall (check it against your toilet's template) |
 | **Shower drain, floor** | 2½″ hole at **126¾″**, 16″ from the finished left wall (to the pan's drain; keep it ≥ 1″ clear of the floor crossmember underneath) |

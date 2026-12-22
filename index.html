@@ -62,6 +62,7 @@ details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:32px;di
 #hide{position:absolute;top:8px;right:8px;min-height:32px;width:32px;padding:0;font-size:18px;line-height:1;border-radius:6px;border:1px solid var(--line);background:var(--pan);color:var(--ink);cursor:pointer}
 #show{position:absolute;top:12px;left:12px;z-index:5;display:none;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--pan);color:var(--ink);font:600 14px Inter,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
 body.nopan #pan{display:none}
+#wbar [aria-pressed=false]{opacity:.55;text-decoration:line-through}
 #pan h1{padding-right:36px}
 @media(max-width:600px){#pan{position:relative}}
 body.nopan #show{display:inline-flex;align-items:center}
@@ -69,7 +70,7 @@ body.nopan #show{display:inline-flex;align-items:center}
 </style>
 <div id="app">
  <div id="view"><p id="msg">Loading 3D model…</p>
-  <div id="walk"><div id="wbar"><button id="wExit">✕ Exit</button><button data-p="door">Door</button><button data-p="bed">Bed</button><button data-p="bath">Bath</button><button data-p="desk">Desk</button><button data-p="kit">Kitchen</button></div>
+  <div id="walk"><div id="wbar"><button id="wExit">✕ Exit</button><button data-p="door">Door</button><button data-p="bed">Bed</button><button data-p="bath">Bath</button><button data-p="desk">Desk</button><button data-p="kit">Kitchen</button><button data-l="liv" aria-pressed="true">💡 Main</button><button data-l="bed" aria-pressed="true">💡 Bed</button><button data-l="fan" aria-pressed="true">💡 Bath fan</button></div>
    <div id="whint">Left stick: walk · right stick: look (or drag) · keys: W A S D + Q / E · eyes at 69½″</div><div id="joy" class="joy"><div class="knob"></div></div><div id="joy2" class="joy"><div class="knob"></div></div></div></div>
  <button id="show" type="button" aria-label="Show menu">☰ Menu</button>
  <aside id="pan">
@@ -79,7 +80,7 @@ body.nopan #show{display:inline-flex;align-items:center}
   <details id="specD"><summary>Dimensions &amp; specs</summary><table id="spec"></table></details>
   <div class="tg" id="tg"></div>
   <div class="btns">
-   <button data-v="iso">Cutaway</button><button data-v="out">Outside</button><button data-v="rear">Rear</button><button data-v="top">Plan</button><button data-v="side">Side</button><button id="walkBtn" style="background:var(--acc);color:#fff;border-color:var(--acc)">👣 Walk inside</button>
+   <button data-v="iso">Cutaway</button><button data-v="out">Outside</button><button data-v="shore">Shore power</button><button data-v="water">Water fill</button><button data-v="rear">Rear</button><button data-v="top">Plan</button><button data-v="side">Side</button><button id="walkBtn" style="background:var(--acc);color:#fff;border-color:var(--acc)">👣 Walk inside</button>
   </div>
   <div class="btns"><a class="blink" href="slides.html" style="background:var(--acc);color:#fff;border-color:var(--acc)">▶ The pitch (slides) →</a><a class="blink" href="details.html?doc=design">Design notes →</a><a class="blink" href="details.html?doc=build">Build plan →</a><a class="blink" href="budget.html">Budget →</a><a class="blink" href="bay.html">Under-bed systems →</a><a class="blink" href="schematic.html">Wiring schematic →</a><a class="blink" href="details.html?doc=parking">Parking plan →</a></div>
   <details><summary>Assumptions</summary>
@@ -166,7 +167,7 @@ const rows=[
  ['120 V circuits','Main 30 A · counter GFCI 20 · cooktop 20 · microwave 20 · left counter GFCI 20 · mini split 15 · general 15 (bed head, TV, desk GFCI, fridge)'],
  ['Cooktop','True Induction TI-2BN, 2-burner 120 V'],
  ['Counter','72″ grey laminate (8 ft top cut down): 25 × 22 drop-in sink, 2-burner induction, 3-drawer stack in the last bay'],
- ['Lighting','8 × 12 V dimmable LED pods (Dream Lighting 2.75″ warm white): 4 bed, 1 aisle, 2 over the side bench (ceiling, above the stowed door); mirror sconce, fan light, 2 LED strips; 2 wall dimmers — RecPro on/off toggle + side slide dimmer (bed, door)'],
+ ['Lighting','7 × 12 V dimmable LED pods (Dream Lighting 2.75″ warm white): 4 bed, 1 aisle, 2 over the side bench (ceiling, above the stowed door); mirror sconce, fan light, 3 LED strip runs; 2 wall dimmers — RecPro on/off toggle + side slide dimmer (bed, door)'],
  ['DC fuses','Pump, water heater, lights each on own fuse'],
  ['CO alarm','First Alert CO400, battery (9 V), on the right wall in the bed nook, 70″ up, under the head cabinets. No propane-leak detector: shut the propane valve when you don’t need hot water'],
  ['Pump switch + water-heater panel','Wet-bath aisle wall by the door, 48″ up — reach both from the bed. Pump: lighted rocker (JR Products 37212525) driving a 40 A relay at the pump. Water heater: Girard’s digital control panel — on/off, set 95–124 °F, shows the outlet water temperature'],
@@ -175,7 +176,8 @@ const rows=[
  ['Heat','Mini split heat pump only (low-ambient model)'],
  ['Bed curtain','Insulated curtain closes the bed nook (~195 cu ft) so the mini split cools just the bed at night'],
  ['Rear door','Roll-up, 88″ × 91¼″ opening (stows under the ceiling)'],
- ['Shore power','30 A inlet + 15 A dogbone for house outlets']
+ ['Shore power','Furrion 30 A twist-lock inlet, street side (7″ back, 18″ above the floor) → 10/3 → inverter charger; 25 ft cord + 15 A dogbone for house outlets'],
+ ['Water fill','B&B Molders BM38MR locking gravity inlet, curb side (12″ back, 24″ above the floor) → 1¼″ hose down to the 100 gal tank, ½″ vent back to the inlet. Fill through a Camco TastePURE hose filter']
 ];
 document.getElementById('spec').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
 
@@ -213,6 +215,8 @@ const GY=yDeck-48;
 
 const M={skin:K.skin,roof:K.white,steel:KIT.mat(0x2b2f34,{roughness:.55,metalness:.5}),deck:K.oak,frame:K.alu,door:KIT.mat(0xe9ebec,{roughness:.4,metalness:.1}),
  foam:KIT.mat(0xd3d7da,{roughness:.28,metalness:.85}),fur:K.stud,ply:K.ply,pink:K.pink,xps:KIT.mat(0xf3a9be,{roughness:.85}),seal:KIT.mat(0x8d9196,{roughness:.7})};
+let SHORE;const LIT={bed:K.lit.clone(),liv:K.lit.clone(),fan:K.lit.clone()},FIX=[];   // lamp lenses per switch; FIX = every real light fixture, read by walk mode
+const strip=(c,x0,y0,z0,x1,y1,z1,g)=>{B(x0,y0,z0,x1,y1,z1,LIT[c],g);FIX.push({t:'strip',c,x0,x1,y:y0-.1,z:(z0+z1)/2})};
 const plank=()=>K.pine;   // American Pacific 4 x 8 Rustic Pine panel, world-space UVs so boards line up across cut pieces
 // box from min/max corners
 const B=(a0,b0,c0,a1,b1,c1,m,g)=>{const[x0,x1]=[Math.min(a0,a1),Math.max(a0,a1)],[y0,y1]=[Math.min(b0,b1),Math.max(b0,b1)],[z0,z1]=[Math.min(c0,c1),Math.max(c0,c1)];
@@ -233,7 +237,7 @@ B(xRear,yDeckBot,-hw,P.extL,yDeck,hw,M.frame,G.rear); // rear sill/threshold
 // walls + roof
 B(0,yDeckBot,-hw,P.frontWall,yCeil,hw,M.skin,G.front);
 for(const q of cut([P.frontWall,yDeckBot,xRear,yCeil],HOLES.left))B(q[0],q[1],-hw,q[2],q[3],-hw+P.wall,M.skin,G.left);
-for(const q of cut([P.frontWall,yDeckBot,xRear,yCeil],HOLES.right))B(q[0],q[1],hw-P.wall,q[2],q[3],hw,M.skin,G.right);
+for(const q of cut([P.frontWall,yDeckBot,xRear,yCeil],[...HOLES.right,[X0+7.45,yF+21.85,X0+10.55,yF+26.15]]))B(q[0],q[1],hw-P.wall,q[2],q[3],hw,M.skin,G.right);
 B(0,yCeil,-hw,P.extL,yTop,hw,M.roof,G.roof).castShadow=false;   // roof skin (no cut-outs)
 // rear frame: corner posts + header
 const pw=(P.extW-P.doorW)/2;
@@ -361,7 +365,7 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
   put('pleat','x+',wa+21.5,y+10,zl+1,wa+23.5,yt-6.4,zl+9,shw,{waves:5,m:K.shc});   // curtain, pulled to the wall
   // MaxxFan Dome Plus 00-03810W through the LEFT (outside) wall, high over the toilet (no roof hole): 6¼″ round cut-out, 87″ back, 80″ up
   {const fx=wa+10,fy=y+80,gw=mat(0xf2f2ee,{roughness:.5});
-   put('fanIn','z+',fx-4.53,fy-4.53,zl+.15,fx+4.53,fy+4.53,zl+1.15,shw);   // inside grille + LED
+   put('fanIn','z+',fx-4.53,fy-4.53,zl+.15,fx+4.53,fy+4.53,zl+1.15,shw,{lit:LIT.fan});FIX.push({t:'fan',c:'fan',x:fx,y:fy,z:zl+1.3});   // inside grille + LED
    const sl=new THREE.Mesh(new THREE.CylinderGeometry(3.15,3.15,hw-zi+tw+.2,24,1,true),mat(0x8e949a,{side:THREE.DoubleSide,metalness:.4}));sl.rotation.x=Math.PI/2;sl.position.set(fx,fy,(zl-hw)/2);shw.add(sl);   // sleeve through the wall (shows from outside too)
    put('dome','z-',fx-4.53,fy-4.53,-hw-2.94,fx+4.53,fy+4.53,-hw,G.left);   // exterior dome: 9-1/16" dia, 2-15/16" proud when closed
   }
@@ -402,7 +406,7 @@ const kit=G.kit=grp('kit');
   B(cx-24.6,y+63,zr-15,cx-.6,y+63.75,zr,cab,kit);                                    // cubby shelf above fridge
  for(const a of[-24.6,-1.35])B(cx+a,y+62.6,zr-15,cx+a+.75,yc,zr,cab,kit);
  B(cx-24.6,yc-.75,zr-15,cx-.6,yc,zr,cab,kit);                                          // cubby top (open front)
- B(cx-.6,yc-20.4,zr-14,cx+72,yc-20.2,zr-12.5,K.lit,kit); // 12 V LED strip under the uppers           // cubby side panels
+ strip('liv',cx-.6,yc-20.4,zr-14,cx+72,yc-20.2,zr-12.5,kit); // 12 V LED strip under the uppers           // cubby side panels
  // Toshiba ML-EM09PA(BS) 0.9 cu ft 900 W microwave (18.7 W x 14.7 D x 10.7 H) on the cubby shelf, front flush with the face frame
  put('microwave','z-',cx-21.95,y+63.75,zr-15.3,cx-3.25,y+74.45,zr-.6,kit);
  // microwave boxed in: ¾″ ply face frame round it (opening ≈ 19½ × 11½; the air gaps behind
@@ -437,7 +441,7 @@ const bike=G.bike=grp('bike');
  B(tx+9,y+27,tz0-1,tx+21,y+29.25,tz0,blk,kit);                           // cleat on the bench front
  const yt=yDeck+P.doorH-1.5;                                             // upper: top 1-1/2" below the stowed roll-up door
  put('cabinet','z+',a+1,yt-15,zl,a+37,yt,zl+12,kit);   // Hampton Bay KW3615-UF 36 x 12 x 15
- B(a+1,yt-15.4,zl+9,a+37,yt-15.2,zl+10.5,K.lit,kit); // LED strip under the upper
+ strip('liv',a+1,yt-15.4,zl+9,a+37,yt-15.2,zl+10.5,kit); // LED strip under the upper
 }
 // ---- WARDROBE: left wall, rear of the entry door (193½–209"), 15½ W x 24 D, 87½" tall (top 1½" under the stowed roll-up door,
 //      clear of its ceiling tracks), back 3½" short of the rear frame so the roll-up door's vertical track and rollers clear it.
@@ -456,7 +460,7 @@ const bike=G.bike=grp('bike');
 //      Bed deck 32", mattress top 42", cabinet bottoms ≈ 81" -> ≈ 39" to sit up even right under them (6'3" = ~38" sitting height).
 {const zr=zi-tw,yt=yF+finH-.25,cab=K.lacq,door=K.lacq,hnd=K.blkM;
  for(const a of[X0+2,X0+38])put('cabinet','z-',a,yt-12,zr-12.75,a+36,yt,zr,bed);
- B(X0+2,yt-12.25,zr-11,X0+74,yt-12.05,zr-9.5,K.lit,bed);}   // warm COB LED strip under both head cabinets (bed dimmer)
+ strip('bed',X0+2,yt-12.25,zr-11,X0+74,yt-12.05,zr-9.5,bed);}   // warm COB LED strip under both head cabinets (bed dimmer)
 // ---- DESK on the right wall where the pantry was (77–113"): 36 x 20 top at 29", on 2 Everbilt 20 x 13 heavy-duty brackets
 //      (no legs: knee room + the under-bed storage door can swing under it); outlet 38" up; folding stool tucks under.
 {const zr=zi-tw,px=X0+P.bedW+1,y=yF,top=K.top;
@@ -508,10 +512,9 @@ const el=G.elec=grp('elec');
    for(let i=1;i<Q.length;i++){const a=Q[i-1],b=Q[i],nx=Q[i+1];if(nx){const d1=b.clone().sub(a),d2=nx.clone().sub(b),k1=Math.min(bend,d1.length()/2),k2=Math.min(bend,d2.length()/2);const p1=b.clone().sub(d1.normalize().multiplyScalar(k1)),p2=b.clone().add(d2.normalize().multiplyScalar(k2));if(cur.distanceTo(p1)>1e-3)path.add(new THREE.LineCurve3(cur.clone(),p1));path.add(new THREE.QuadraticBezierCurve3(p1,b.clone(),p2));cur=p2;}else path.add(new THREE.LineCurve3(cur.clone(),b.clone()));}
    el.add(new THREE.Mesh(new THREE.TubeGeometry(path,Math.max(8,Math.round(path.getLength()*1.5)),r,8,false),mat(c,{roughness:.45})));};
  // fixtures
- const lit=mat(0xfff4d6,{emissive:0xffe3a0,emissiveIntensity:1.4});
  const xRL=xRear-11,pods=[[x0+P.bedW+19,5],[x0+P.bedW+72,-34],[x0+P.bedW+72,-16]];for(const z of[-20,20])for(const x of[40,70])pods.push([x0+x,z]);   // 2 pods over the side bench, on the ceiling above the stowed roll-up door (≈ 1.4" clear): hidden when it's open, lit when it's closed
- put('sconce','z+',x0+P.bedW+26.5,yF+82.2,-zr+.15,x0+P.bedW+31.5,yF+86.6,-zr+4.2,el);   // 12 V reading-light sconce over the wet-bath mirror
- for(const[x,z]of pods)put('pod','z+',x-1.375,yLt-.2,z-1.375,x+1.375,yLt+.4,z+1.375,el);
+ put('sconce','z+',x0+P.bedW+26.5,yF+82.2,-zr+.15,x0+P.bedW+31.5,yF+86.6,-zr+4.2,el,{lit:LIT.liv});FIX.push({t:'sconce',c:'liv',x:x0+P.bedW+29,y:yF+83.8,z:-zr+3.3});   // 12 V reading-light sconce over the wet-bath mirror
+ pods.forEach(([x,z],i)=>{const c=i<3?'liv':'bed';put('pod','z+',x-1.375,yLt-.2,z-1.375,x+1.375,yLt+.4,z+1.375,el,{lit:LIT[c]});FIX.push({t:'pod',c,x,y:yLt-.35,z})});
  // DC distribution (fuse centre on the cab wall):
  //  + bus bar (Blue Sea 600 A PowerBar) -> MEGA fuse holders: inverter 400 A | MPPT 1 60 A | MPPT 2 60 A | MPPT 3 40 A | 5026 100 A
  //  - bus bar (Blue Sea 600 A PowerBar): all negatives, via the LiTime monitor shunt
@@ -606,8 +609,8 @@ MP.forEach(([x,y,n,s])=>{const g=new THREE.Group();LW.add(g);put('mppt','z+',x,y
  put('loadctr','z+',29,11.5,zf,39,24.2,zf+3.75,g,{breakers:BR});
  tag(g,'120 V breaker panel','Square D QO816L100DS, 8-space load centre (≈ 10 W × 12.7 H × 3.75 D). 30 A main ← inverter AC out. Breakers: 20 A kitchen counter GFCI · 20 A cooktop · 20 A microwave · 20 A left counter GFCI · 15 A mini split · 15 A general (bed, TV, fridge) · 1 spare.');
  label('120 V panel',34,25.5,zf+2,LW);}
-{const g=new THREE.Group();LW.add(g);cyl(4,18,-ZW-3.4,1.6,1.2,mat(0xf2f2f2),g,'z');
- tag(g,'Shore inlet','Furrion 30 A inlet on the left wall exterior, ≈ 4″ back from the cab wall, 18″ up. 10/3 to the inverter charger AC-in. Plug into a campsite 30 A pedestal, or a house outlet through a 15 A→30 A dogbone.');label('30 A shore inlet',4,15.3,-ZW-3,LW);}
+{const g=SHORE=new THREE.Group();LW.add(g);put('shoreInlet','z-',2.25,16.25,-49.2,5.75,20.5,-45.5,g);
+ tag(g,'Shore inlet','Furrion 431862 30 A twist-lock inlet on the left wall exterior, ≈ 4″ back from the cab wall, 18″ up. 10/3 to the inverter charger AC-in. Plug into a campsite 30 A pedestal, or a house outlet through a 15 A→30 A dogbone.');label('30 A shore inlet',4,15.3,-ZW-3,LW);}
 
 // ---------- cables ----------
 const DCW=grp('dcw'),BR12=grp('br12'),AC=grp('ac'),PV=grp('pv');
@@ -644,7 +647,7 @@ cable([[12.9,.8,35.2],[12.3,.8,35.2],[12.3,2.3,35.2],[12.3,2.3,33],[11.6,2.3,33]
 cable([[13.8,.1,35.5],[13.8,FL,35.5],[47.6,FL,35.5],[47.6,FL,-10.4],[85,FL,-10.4],[85,48,-10.4]],.11,0xe0569b,BR12,'Pump switch loop (18 AWG)','18/2 from the pump relay coil → up inside the wet-bath aisle wall to the pump switch.');
 cable([[39.55,23,-5.5],[39.55,26.6,-5.5],[BED-3.5,26.6,-5.5],[BED-3.5,28.5,-5.5],[BED-3.5,28.5,-30],[BED-.2,28.5,-30]],.08,0x9aa0a6,BR12,'Monitor display cable','LiTime monitor: shunt → under the platform → screen in the bed header.');
 // 120 V
-cable([[4,18,-ZW-2.8],[4,18,-38.5]],.25,0x3d3d3d,AC,'Shore → inverter AC-in (10/3)','30 A inlet → inverter charger AC input. 10/3 with ground.',{txt:'10/3 shore in',t:.3});
+cable([[4,18,-45.45],[4,18,-38.5]],.25,0x3d3d3d,AC,'Shore → inverter AC-in (10/3)','30 A inlet → inverter charger AC input. 10/3 with ground.',{txt:'10/3 shore in',t:.3});
 cable([[7.1,12.6,-34.6],[8.2,12.6,-34.6],[8.2,12.6,-38.2],[30.5,12.6,-38.2],[30.5,10.6,-38.2],[30.5,10.6,-41.5],[30.5,11.7,-41.5]],.25,0x3d3d3d,AC,'Inverter AC-out → panel (10/3)','Inverter charger AC output → 30 A main breaker. 10/3.',{txt:'10/3 AC out → panel',t:.6});
 const ac=[['Microwave 20 A',.2,0xe6c229,50.6,15],['Cooktop 20 A',.2,0xe6c229,51.2,13.5],['Counter GFCI 20 A',.2,0xe6c229,51.8,12],['General 15 A (bed head, TV, desk GFCI, fridge)',.18,0xf2f2f2,52.4,10.5]];
 ac.forEach(([n,r,c,x,y],k)=>{const xa=31.5+k*1.6,zl=-41.6-k*.5;cable([[xa,11.5,zl],[xa,FA,zl],[x,FA,zl],[x,FA,CAV],[x,y,CAV]],r,c,AC,n,(r>.19?'12/2':'14/2')+' NM-B: out the bottom of the panel → in the floor along the left wall, aft of the batteries + fuse board → across in the floor → up the right-wall cavity → outlets. Nail plates where it crosses studs.')});
@@ -713,13 +716,31 @@ cable([[46.9,11,zf+3.2],[46.9,15,zf+3.2]],R10,0xf39c12,PV,'Breaker C → MPPT 3'
  W([[x0+76,yF+17,-cav],[la+8,yF+17,-cav],[la+8,yF+45,-cav]],YEL,.2);W([[la+8,yF+41,-cav],[la+28,yF+41,-cav],[la+28,yF+45,-cav]],YEL,.2);   // left counter GFCI 20 A + protected 2nd receptacle
 }
 // ---- Plumbing: 3/4" PEX trunk + 1/2" branches run in the right-wall cavity (warm side), 1-1/2" ABS drains ----
+// ---- Hook-ups: the fill inlet + shore inlet closed (shut), or open with the cord and hose connected (hook) ----
+const shut=G.shut=grp('shut'),hook=G.hook=grp('hook');
+{const x=X0+4,y=yF+18,z=-hw,a=KIT.asm(),px=x+78,pz=-122,w=KIT.asm(),fx=X0+9,fy=yF+23.4,sx=fx+70,sz=122;
+ put('shoreInlet','z-',x-1.75,yF+16.25,z-1.2,x+1.75,yF+20.5,z+2.5,hook,{open:true});
+ // Camco 55191 30 A cord: locking connector -> ground -> campsite pedestal
+ a.cyl(x,y,z-1.9,1.2,3.2,K.blk,'z',24);a.cyl(x,y,z-.75,1.45,.7,K.yel,'z',24);a.cyl(x,y,z-4.2,.62,1.6,K.blk,'z',16);
+ a.tube([[x,y,z-4.6],[x+.5,y-1.5,z-9],[x+2,y-14,z-12],[x+4,GY+14,z-14],[x+8,GY+1.4,z-19],[x+20,GY+.5,z-34],[x+40,GY+.5,z-40],[x+60,GY+.5,z-52],[px-3,GY+1.5,pz+12],[px,GY+16,pz+10],[px,GY+30,pz+8.5],[px,GY+33.5,pz+6]],.42,K.blk,.5,8);
+ a.box(px-3,GY,pz-2.5,px+3,GY+28,pz+2.5,K.greyP,.3);a.box(px-5,GY+26,pz-3.5,px+5,GY+46,pz+3.5,K.greyP,.6);a.box(px-4.2,GY+30,pz+3.4,px+4.2,GY+44.5,pz+3.7,K.dark,.1);
+ a.cyl(px,GY+34,pz+4.4,1.25,1.6,K.blk,'z',20);a.cyl(px,GY+34,pz+3.8,1.6,.3,K.white,'z',24);a.box(px-1.1,GY+37.5,pz+3.6,px+1.1,GY+39.5,pz+4,K.blk);a.decal(px,GY+42,pz+3.73,5,2,KIT.word('30 AMP',{c:'#fff'}),{alpha:true});
+ hook.add(a.done());
+ // drinking-water hose -> Camco TastePURE 40043 -> flexible hose protector -> fill neck
+ w.tube([[fx,fy,hw-1.6],[fx,fy,hw+2],[fx,fy-1.2,hw+4.4],[fx,fy-5,hw+5]],.42,K.blue,.5,8);w.cyl(fx,fy-5.4,hw+5,.62,1,K.brass,'y',12);w.cyl(fx,fy-9.4,hw+5,1.25,7,K.blue,'y',28);w.cyl(fx,fy-9.4,hw+5,1.27,3,K.white,'y',28);w.cyl(fx,fy-13.4,hw+5,.62,1,K.brass,'y',12);
+ w.tube([[fx,fy-13.8,hw+5],[fx+.5,GY+22,hw+6],[fx+2,GY+8,hw+7],[fx+7,GY+.8,hw+12],[fx+20,GY+.5,hw+26],[fx+38,GY+.5,hw+34],[fx+56,GY+.5,hw+50],[sx-2,GY+2,sz-9],[sx,GY+14,sz-8],[sx,GY+24,sz-6.5]],.42,K.white,.5,8);
+ w.box(sx-1.75,GY,sz-1.75,sx+1.75,GY+36,sz+1.75,K.stud,.1);w.cyl(sx,GY+30,sz-3,.45,3,K.brass,'z',14);w.cyl(sx,GY+27.5,sz-5.2,.45,5,K.brass,'y',14);w.cyl(sx,GY+24.6,sz-6,.62,1,K.brass,'y',12);w.cyl(sx,GY+31.8,sz-4.2,1.1,.3,K.red,'y',20);w.cyl(sx,GY+31,sz-4.2,.2,1.6,K.brass,'y',10);
+ hook.add(w.done());}
 const plb=G.plb=grp('plb');
 const pipeTo=(g)=>(pts,c,r=.35)=>{const m=mat(c,{roughness:.38}),a=KIT.asm(),V=p=>new THREE.Vector3(...p);   // round PEX / ABS with elbows; tools/check records every run
  for(let i=1;i<pts.length;i++){const p=V(pts[i-1]),q=V(pts[i]),d=q.clone().sub(p),e=a.cyl(...p.clone().add(q).multiplyScalar(.5).toArray(),r,d.length(),m,'y',12);e.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
   if(i<pts.length-1)a.add(new THREE.SphereGeometry(r*1.18,12,8),m,...pts[i]);}g.add(a.done())};
 {const x0=X0,zr=zi-tw,y=yF,cx=CX,sx=x0+P.bedW+1,pipe=pipeTo(plb),cw=zi-P.stud+.45,hwz=zi-.5;
  const CW=0x2f7fd8,HW=0xd8402f,DR=0x6b6f73;
- pipe([[x0+13,y+24,hw],[x0+13,y+24,20],[x0+13,y+18,20]],0xbfc4c8,.6);             // exterior fill -> tank top (Camco TastePURE filter on the fill hose, outside)
+ pipe([[x0+9,y+23.4,hw-2.8],[x0+9,y+23.4,20],[x0+9,y+18,20]],0xe8eaec,.75);          // 1-1/4" fill hose: BM38MR inlet -> tank top
+ pipe([[x0+9,y+25.5,hw-2.8],[x0+9,y+25.5,17],[x0+9,y+18,17]],0x9aa0a6,.3);           // 1/2" vent, tank top -> inlet vent barb
+ for(const[z,r]of[[20,1.2],[17,.7]])plb.add((()=>{const a=KIT.asm();a.cyl(x0+9,y+18.4,z,r,.9,K.plastic,'y',6);return a.done()})());
+ const fill=(g,o)=>put('waterFill','z+',x0+5.875,y+21.5,hw-2.75,x0+12.125,y+26.5,hw+.75,g,o);fill(shut);fill(hook,{open:true});
  pipe([[x0+23,y+1.2,25],[x0+23,y+1.2,32],[x0+12,y+1.2,32]],CW,.45);                 // tank outlet (curb-side end, low) -> strainer -> pump
  // Culligan HF-150A 10" filter housing (5 micron sediment cartridge) on the floor beside the pump, after the pump, before the cold trunk
  put('filter','x+',x0+1.7,y+3.5,36.2,x0+6.3,y+16,40.8,plb);B(x0,y+14.5,35.5,x0+.6,y+17,41.5,mat(0x8a8f96,{metalness:.6}),plb); // bowl hangs 3.5" off the floor on a cab-wall bracket so it can be unscrewed
@@ -889,9 +910,10 @@ L(`Roll-up door ${fi(P.doorW)} × ${fi(P.doorH)}`,P.extL+8,yDeck+P.doorH+8,0);
 
 // ---- Toggles ----
 const T=[['roof','Roof',false],['left','Left wall',false],['right','Right wall',false],['front','Front wall',false],
- ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Wet bath',true],['kit','Kitchen',true],['bath','Drawer stack',true],['tout','Drawers out',false],['ns','Drawer out',false],['sdo','Crawl door open',false],['chas','Chassis (approx.)',true],['cab','Truck cab',true],['doors','Doors',true],['top','Solar',false],['ms','Mini split',true],['bc','Bed curtain',true],['bcc','Curtain closed',false],['elec','Electrical',true],['plb','Plumbing',true],['fin','Paneling (walls + ceiling)',false],['ins','Insulation + studs',false],['flr','Floor layers (subfloor, foam, vinyl)',false],['seal','Seals',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
+ ['bed','Bed',true],['drw','Drawers',true],['sys','Water + 12 V',true],['shw','Wet bath',true],['kit','Kitchen',true],['bath','Drawer stack',true],['tout','Drawers out',false],['ns','Drawer out',false],['sdo','Crawl door open',false],['chas','Chassis (approx.)',true],['cab','Truck cab',true],['hook','Hooked up (power + water)',false],['doors','Doors',true],['top','Solar',false],['ms','Mini split',true],['bc','Bed curtain',true],['bcc','Curtain closed',false],['elec','Electrical',true],['plb','Plumbing',true],['fin','Paneling (walls + ceiling)',false],['ins','Insulation + studs',false],['flr','Floor layers (subfloor, foam, vinyl)',false],['seal','Seals',true],['struct','Frame',true],['grid','1 ft grid',true],['open','Door open',true],['lbl','Labels',false]];
 const apply=()=>{const s=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
  for(const k of['roof','left','right','front','struct','grid','lbl','bed','drw','sys','shw','kit','bath','bike','chas','ms','bc','top','elec','plb'])if(G[k])G[k].visible=s[k];
+ G.hook.visible=s.hook;G.shut.visible=!s.hook;SHORE.visible=!s.hook;
  G.bcC.visible=s.bcc;G.bcO.visible=!s.bcc;
  G.ns.position.x=s.ns?20:0;G.sd.rotation.y=s.sdo?-Math.PI/2:0;G.bath.position.z=s.tout?-20:0;
  G.doorO.visible=s.open&&s.doors;G.doorC.visible=!s.open&&s.doors;   // roll-up door + its ceiling tracks
@@ -903,46 +925,55 @@ document.getElementById('tg').addEventListener('change',apply);apply();
 
 // ---- Views ----
 const CV=new THREE.Vector3(62,yTop*.36,0);   // truck centre incl. cab
-const V={iso:[P.extL*1.14,yTop*2.25,P.extW*3.05],out:[-250,75,-300],rear:[P.extL+300,yDeck+50,60],top:[P.extL/2,560,1],side:[62,yTop/2,560]};
+const V={iso:[P.extL*1.14,yTop*2.25,P.extW*3.05],out:[-250,75,-300],shore:[150,62,-262],water:[150,62,262],rear:[P.extL+300,yDeck+50,60],top:[P.extL/2,560,1],side:[62,yTop/2,560]};
+const TG={shore:[38,0,-72],water:[38,0,72]};     // close-ups look at the inlet, not the whole truck
 const SH=['roof','left','right','front','top'];let shell=null;                  // Outside = close the box up; any other view puts your toggles back
 const fit=()=>Math.max(1,1.35/cam.aspect);                                      // pull back on narrow (phone) screens
 const go=k=>{const t=q=>document.getElementById('t-'+q);
- if(k==='out'&&!shell){shell=Object.fromEntries([...SH,'open'].map(q=>[q,t(q).checked]));for(const q of SH)t(q).checked=true;t('open').checked=false;apply()}
- else if(k!=='out'&&shell){for(const q in shell)t(q).checked=shell[q];shell=null;apply()}
- sun.position.set(...(k==='out'?[-330,300,-240]:[P.extL*.75,330,230]));ren.shadowMap.needsUpdate=true;
- const c=k==='top'?C:CV;ctl.target.copy(c);cam.position.set(...V[k]).sub(c).multiplyScalar(fit()).add(c);ctl.update()};
+ const cl=k==='out'||k in TG;if(cl&&!shell){shell=Object.fromEntries([...SH,'open','hook'].map(q=>[q,t(q).checked]));for(const q of SH)t(q).checked=true;t('open').checked=false;apply()}
+ else if(!cl&&shell){for(const q in shell)t(q).checked=shell[q];shell=null;apply()}
+ if(cl){t('hook').checked=k!=='out';apply()}
+ sun.position.set(...(k==='out'||k==='shore'?[-330,300,-240]:[P.extL*.75,330,230]));ren.shadowMap.needsUpdate=true;
+ const c=k==='top'?C:TG[k]?new THREE.Vector3(...TG[k]):CV;ctl.target.copy(c);cam.position.set(...V[k]).sub(c).multiplyScalar(fit()).add(c);ctl.update()};
 document.querySelector('.btns').addEventListener('click',e=>{const k=e.target.dataset.v;if(k)go(k)});
 const size=()=>{const w=host.clientWidth,h=host.clientHeight;ren.setSize(w,h);lr.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};
 new ResizeObserver(size).observe(host);size();go('iso');
 window.__ok=true;document.getElementById('msg')?.remove();
 // ---- Walk inside: first person; top of head 6'2" (74″), eyes ≈ 4½″ lower = 69½″ above the finished floor; sitting height on the bed ----
+const POD=2600;   // one pod's brightness (scene units); every other fixture is scaled from it
 const WK={on:false,yaw:Math.PI,pitch:0,jx:0,jy:0,keys:{},prev:null,h:0};
 {const zr_=zi-tw,R_=7,EYE=74-4.5,SIT=P.bedH+P.matt+31,X0w=X0;
  const OB=[[X0w+77,-zr_,X0w+79,-9.4],[X0w+127,-zr_,X0w+129,-9.4],[X0w+79,-11.4,X0w+91,-9.4],[X0w+115,-11.4,X0w+127,-9.4],   // wet-bath walls (door 91–115)
   [CX-24.6,zr_-25.7,CX+P.ctrL,zr_],[X0w+77,zr_-20,X0w+113,zr_],[X0w+P.bedW+53,-zr_,X0w+P.bedW+91,-zr_+20],[X0w+193.5,-zr_,xRear-3.5,-zr_+24]];   // fridge+counter, desk, bench, wardrobe
- const PR={door:[X0w+179,-zr_+14,Math.PI],bed:[X0w+42,0,0],bath:[X0w+106,-24,Math.PI/2],desk:[X0w+95,6,Math.PI/2],kit:[CX+30,6,Math.PI/2]};
- // walk-mode light: 2800 K pods + LED strips as real lights (shadows rendered once), then a reflection probe shot inside the box so the
- // wood, steel and counter pick up the actual room
- const lamps=new THREE.Group();lamps.visible=false;scene.add(lamps);
- const lamp=(x,y,z,k,sh,d=0)=>{const l=new THREE.PointLight(0xfff1e2,k*.8,d,2);l.position.set(x,y,z);if(sh){l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.bias=-.002;l.shadow.normalBias=.6;l.shadow.radius=4;l.shadow.camera.near=1.5;l.shadow.camera.far=260}lamps.add(l)};
- const yL=yCeil-tc-5;lamp(X0w+55,yL,-4,3600,1);lamp(X0w+P.bedW+19,yL,6,3000,1);lamp(X0w+P.bedW+72,yL,-6,3600,1);lamp(X0w+P.bedW+112,yL,4,2600,1);
- lamp(CX+38,yDeck+P.doorH-24,zr_-13,420,0,70);lamp(X0w+P.bedW+72,yDeck+P.doorH-19,-zr_+10,260,0,60);lamp(X0w+38,yF+78,zr_-10,200,0,60);lamp(X0w+P.bedW+24,yF+82,-zr_+13,1500,0,50);
+ const PR={door:[X0w+179,-zr_+14,Math.PI],bed:[X0w+42,0,0],bath:[X0w+106,-24,Math.PI/2],desk:[X0w+95,-1,Math.PI/2],kit:[CX+34,-14,Math.PI/2]};
+ // walk-mode light comes only from the fixtures in FIX, at their modelled positions: 7 identical pods, mirror sconce, fan LED, 3 strip runs,
+ // on three switches (bed dimmer, door dimmer, the fan's own). Then a reflection probe shot inside the box supplies the bounce.
+ const lamps=new THREE.Group();lamps.visible=false;scene.add(lamps);const sw={bed:true,liv:true,fan:true},BULB=[];
+ const spot=(c,x,y,z,dx,dy,dz,k,ang,far,sh)=>{const l=new THREE.SpotLight(0xffead2,k,far,ang,.75,2);l.position.set(x,y,z);l.target.position.set(x+dx,y+dy,z+dz);
+  if(sh){l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.bias=-.0015;l.shadow.normalBias=.5;l.shadow.radius=3;l.shadow.camera.near=1;l.shadow.camera.far=260}lamps.add(l,l.target);BULB.push([c,l])};
+ const cp_=ren.capabilities;let nSh=Math.max(3,Math.min(9,(cp_.maxVaryings||15)-10,(cp_.maxTextures||16)-6));   // shadow maps this GPU can bind at once
+ for(const f of FIX.filter(f=>f.t!=='strip').sort((a,b)=>(a.c==='bed')-(b.c==='bed')))
+  f.t==='pod'?spot(f.c,f.x,f.y,f.z,0,-1,0,POD,1.3,0,nSh-->0):f.t==='sconce'?spot(f.c,f.x,f.y,f.z,0,-1,.35,POD*.5,1.15,0,nSh-->0):spot(f.c,f.x,f.y,f.z,0,-.5,1,POD*.5,1.3,0,nSh-->0);
+ for(const f of FIX)if(f.t==='strip'){const L=f.x1-f.x0,n=L>50?3:2;for(let i=0;i<n;i++)spot(f.c,f.x0+L*(i+.5)/n,f.y,f.z,0,-1,0,POD*.11*L/36/n*2,1.4,60,false)}
+ const night=new THREE.HemisphereLight(0x8fa6c8,0x2a2f38,.12);lamps.add(night);
+ const lightsOn=()=>{for(const[c,l]of BULB)l.intensity=sw[c]?(l.userData.k??=l.intensity):(l.userData.k??=l.intensity,0);night.visible=!(sw.bed||sw.liv||sw.fan);
+  for(const c in LIT)LIT[c].emissiveIntensity=WK.on?(sw[c]?5:0):2.2};
  let probe=null;const shoot=()=>{const rt=new THREE.WebGLCubeRenderTarget(128,{type:THREE.HalfFloatType}),cc=new THREE.CubeCamera(1,600,rt);cc.position.set(X0w+P.bedW+58,yF+52,6);scene.add(cc);
   scene.environment=null;for(let i=0;i<2;i++){cc.update(ren,scene);const t=pmrem.fromCubemap(rt.texture);if(probe)probe.dispose();probe=t;scene.environment=t.texture}   // 2 bounces
   scene.remove(cc);rt.dispose()};
  const free=(x,z)=>{if(x<X0w+R_||x>xRear-R_||Math.abs(z)>zr_-R_)return false;for(const[a,b,c,d]of OB)if(x>a-R_&&x<c+R_&&z>b-R_&&z<d+R_)return false;return true};
  const eyeY=x=>yF+(x<X0w+P.bedW?SIT:EYE);
- const place=k=>{const[x,z,yw]=PR[k];cam.position.set(x,eyeY(x),z);WK.h=eyeY(x);WK.yaw=yw;WK.pitch=k==='bed'?.12:0};
+ const place=k=>{const[x,z,yw]=PR[k];cam.position.set(x,eyeY(x),z);WK.h=eyeY(x);WK.yaw=yw;WK.pitch={bed:-.12,kit:-.5,desk:-.4,door:-.1}[k]||0};
  const setT=o=>{for(const k in o){const e=document.getElementById('t-'+k);if(e)e.checked=o[k]}apply()};
  const enter=()=>{if(shell)go('iso');WK.prev=Object.fromEntries(T.map(([k])=>[k,document.getElementById('t-'+k).checked]));
-  setT({fin:true,flr:true,ins:false,seal:false,lbl:false,roof:true,left:true,right:true,front:true,doors:true,open:false,grid:false,chas:false,top:false,bcc:false});
-  WK.on=true;document.body.classList.add('walk');ctl.enabled=false;cam.fov=72;cam.near=1;cam.updateProjectionMatrix();sun.visible=false;lamps.visible=true;ren.toneMappingExposure=1.45;ren.shadowMap.needsUpdate=true;shoot();place('door');
+  setT({fin:true,flr:true,ins:false,seal:false,lbl:false,roof:true,left:true,right:true,front:true,doors:true,open:false,grid:false,chas:false,top:false,bcc:false,hook:false});
+  WK.on=true;document.body.classList.add('walk');ctl.enabled=false;cam.fov=72;cam.near=1;cam.updateProjectionMatrix();sun.visible=false;lamps.visible=true;ren.toneMappingExposure=1.8;ren.shadowMap.needsUpdate=true;lightsOn();shoot();place('door');if(matchMedia('(pointer:coarse)').matches)ren.setPixelRatio(Math.min(devicePixelRatio,1.5));
   requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))};
- const exit=()=>{WK.on=false;document.body.classList.remove('walk');setT(WK.prev||{});ctl.enabled=true;cam.fov=40;cam.near=3;cam.updateProjectionMatrix();sun.visible=true;lamps.visible=false;ren.toneMappingExposure=1.55;scene.environment=skyEnv;ren.shadowMap.needsUpdate=true;go('iso');
+ const exit=()=>{WK.on=false;document.body.classList.remove('walk');setT(WK.prev||{});ctl.enabled=true;cam.fov=40;cam.near=3;cam.updateProjectionMatrix();sun.visible=true;lamps.visible=false;lightsOn();ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMappingExposure=1.55;scene.environment=skyEnv;ren.shadowMap.needsUpdate=true;go('iso');
   requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))};
  document.getElementById('walkBtn').addEventListener('click',enter);
  document.getElementById('wExit').addEventListener('click',exit);
- document.getElementById('wbar').addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.p;if(k)place(k)});
+ document.getElementById('wbar').addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.p;if(k)place(k);const c=e.target.dataset&&e.target.dataset.l;if(c){sw[c]=!sw[c];e.target.setAttribute('aria-pressed',sw[c]);lightsOn();shoot()}});
  // look: drag anywhere on the view
  let lp=null;const cv=ren.domElement;
  cv.addEventListener('pointerdown',e=>{if(!WK.on)return;lp=[e.clientX,e.clientY,e.pointerId]});

@@ -117,7 +117,7 @@ box(900,520,120,250,'120 V panel','QO 8-space','30 A main');
 const AC=[['Counter GFCI (2)','20 A','12/2'],['Cooktop','20 A','12/2'],['Microwave','20 A','12/2'],['Side-bench GFCI (2)','20 A','12/2'],['Mini split','15 A','14/2'],['Bed·TV·fridge·desk','15 A','14/2']];
 AC.forEach(([n,a,g],k)=>{const y=600+k*28;wire([[1020,y],[1060,y]],'ac');brk(1040,y,'');T(1068,y+4,`${a}  ${n}`);gauge(1196,y+4,g,'ac');});
 // shore
-box(30,820,170,40,'30 A shore inlet','');wire([[200,840],[780,840],[780,610]],'ac');gauge(470,832,'10/3 (AC in)','ac');
+box(30,820,170,40,'30 A shore inlet (Furrion)','');wire([[200,840],[780,840],[780,610]],'ac');gauge(470,832,'10/3 (AC in)','ac');
 
 // legend
 const L=[['pos','DC +'],['neg','DC −'],['pv','Solar PV'],['b12','12 V branch'],['ac','120 V AC']];

@@ -22,8 +22,8 @@ The aisle beside the wet bath is about 33″ wide at the desk (≈ 27″ at the 
 | Part | Product | Notes |
 |---|---|---|
 | Pan | Getpro G-SB4832R, 48 × 32 acrylic, right-hand drain ($325.69, Home Depot) | Drain at the **rear** end. Set it on a mortar/foam bed per the instructions. |
-| Toilet | Dometic 310 gravity flush, ceramic ($283.60, Home Depot) | Front end of the pan, facing the rear. Its 3″ outlet drops straight through the pan, subfloor and floor into the black tank. |
-| Black tank | RecPro H1064003, 40 gal, 63 × 24 × 8, left drain ($324.95) | Outside the left frame rail, 50–113″ back, directly under the toilet and about 6″ ahead of the rear wheels. Separate 3″ dump valve. |
+| Toilet | Dometic 310 gravity flush, ceramic ($270–310, Home Depot / rvtoiletparts.com) | Front end of the pan, facing the rear. Its 3″ outlet drops straight through the pan, subfloor and floor into the black tank. |
+| Black tank | RecPro H1064003, 40 gal, 63 × 24 × 8, left drain ($190–325, RecPro) | Outside the left frame rail, 50–113″ back, directly under the toilet and about 6″ ahead of the rear wheels. Separate 3″ dump valve. |
 | Black vent | 1½″ ABS from the tank top, under the floor to the box edge, down to a screened cap, through an in-line charcoal filter (no roof hole) | A black tank can't use a one-way air-admittance valve; it needs an open vent. |
 | Sink | **None** — wash up at the kitchen sink, about 6 ft away | The 14 × 48 acrylic mirror goes on the wall beside the toilet. |
 | Shower | Moen valve + 12″ rain head | About 27 × 32 of standing room behind the toilet. Valve on the outside wall at the rear end; rain head on a ceiling drop; curtain rod just past the toilet. |
@@ -62,11 +62,11 @@ The aisle beside the wet bath is about 33″ wide at the desk (≈ 27″ at the 
 
 ## Systems
 
-- **Power:** 3 × LiTime 280 Ah LiFePO4 (840 Ah / 10.75 kWh), LiTime 3000 W inverter-charger, 5 used ≈ 400 W panels in 3 strings → 2 × EPEver 6415AN + 1 × 4210AN through a PV breaker box, 30 A shore inlet. Fuse board (Class-T, main switch, shunt, 600 A bus bars, MEGA fuses, Blue Sea 5026) just aft of the batteries, reached through the crawl door.
+- **Power:** 3 × LiTime 280 Ah LiFePO4 (840 Ah / 10.75 kWh), LiTime 3000 W inverter-charger, 5 used ≈ 400 W panels in 3 strings → 2 × EPEver 6415AN + 1 × 4210AN through a PV breaker box, 30 A shore inlet (Furrion 431862, street side, 7″ back, 18″ up). Fuse board (Class-T, main switch, shunt, 600 A bus bars, MEGA fuses, Blue Sea 5026) just aft of the batteries, reached through the crawl door.
 - **Wiring:** only the battery cables run on top of the batteries. Inverter, controller, 12 V and 120 V runs drop behind the fuse board into ENT-lined channels in the floor (12 V/DC 1″ down, 120 V 1¾″ down) and come up in the wall cavities. Kitchen 120 V runs climb to 29–31″ before the counter so they pass over the heater and locker openings. Cable colours in the models: + red, − black, 12 V pink, 12/2 yellow, 14/2 white, PV orange.
 - **Propane safety:** battery CO alarm (First Alert CO400) in the bed nook. There's no propane-leak detector, so shut the cylinder valve when you don't need hot water (propane only feeds the water heater; the cooktop is induction), and leak-test every fitting at install and each season.
-- **Lights:** 12 V dimmable recessed pods (Dream Lighting 2.75″ warm white) — 4 over the bed, 1 aisle, 2 over the bench — plus a mirror sconce, the fan light and 2 LED strips. Two wall dimmers (RecPro RP-1150: on/off toggle with a side slide dimmer, no remotes): one at the bed head, one at the entry door.
-- **Water:** 100 gal fresh tank against the cab wall, Remco Aquajet pump (switched from a lighted rocker on the wet-bath aisle wall by the door, 48″ up — reachable from the bed — through a 40 A relay at the pump), Culligan HF-150A filter with a shut-off each side; ¾″ PEX trunk in the right-wall cavity. The kitchen cold and the heater's hot lines run inside the sink base; the wet-bath hot + cold cross inside the floor at ≈ 133–141″. Grey 30 gal (outboard right) and black 40 gal (outboard left), both vented under the truck.
+- **Lights:** 12 V dimmable recessed pods (Dream Lighting 2.75″ warm white) — 4 over the bed, 1 aisle, 2 over the bench — plus a mirror sconce, the fan light and 3 LED strip runs. Two wall dimmers (RecPro RP-1150: on/off toggle with a side slide dimmer, no remotes): one at the bed head, one at the entry door.
+- **Water:** 100 gal fresh tank against the cab wall, filled through a locking gravity inlet (B&B Molders BM38MR, curb side, 12″ back, 24″ up; 1¼″ hose + ½″ vent), Remco Aquajet pump (switched from a lighted rocker on the wet-bath aisle wall by the door, 48″ up — reachable from the bed — through a 40 A relay at the pump), Culligan HF-150A filter with a shut-off each side; ¾″ PEX trunk in the right-wall cavity. The kitchen cold and the heater's hot lines run inside the sink base; the wet-bath hot + cold cross inside the floor at ≈ 133–141″. Grey 30 gal (outboard right) and black 40 gal (outboard left), both vented under the truck.
 - **Climate:** Pioneer Quantum Ultra 9,000 BTU 23 SEER2 mini split heat pump over the bed; an insulated curtain closes the bed nook so it only cools that space at night.
 
 ## Weight (estimate)
@@ -87,17 +87,17 @@ The bed, tank and batteries all sit at the cab end, so the **front axle** is the
 
 | Group | $ |
 |---|---|
-| Power | 3,671–4,902 |
-| Electrical | 1,106–1,189 |
-| HVAC | 1,322–1,522 |
-| Kitchen | 2,345–2,465 |
-| Plumbing | 2,396–2,724 |
+| Power | 3,899–5,292 |
+| Electrical | 1,105–1,188 |
+| HVAC | 1,207–1,567 |
+| Kitchen | 2,338–2,465 |
+| Plumbing | 2,279–2,814 |
 | Propane | 333–428 |
-| Bath | 1,241–1,322 |
-| Shell | 2,370–2,950 |
+| Bath | 1,227–1,348 |
+| Shell | 2,332–2,886 |
 | Bed & storage | 806–1,002 |
 | Seating | 180–253 |
 | Safety & misc | 363–665 |
-| **Total** | **≈ 16,100–19,400** |
+| **Total** | **≈ 16,100–19,900** |
 
 Every line, with its link and date, is in [`docs/Box Truck Budget.csv`](docs/Box%20Truck%20Budget.csv).

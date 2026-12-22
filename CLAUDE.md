@@ -28,7 +28,8 @@ Site: https://yeoldawesome.github.io/box-truck-build/ (GitHub Pages, `main`). v1
 - `W(pts,c,r)` draws tube cables. Colours: 12 V pink `0xe0569b`, 12/2 yellow `0xe6c229`, 14/2 white `0xf2f2f2`, PV orange `0xf39c12`, + red `0xc62828`, − black `0x1b1b1b`.
 - `put(name,face,x0,y0,z0,x1,y1,z1,group,opts)` places a product from `products.js` in a world envelope; `face` = where its front points (`z-` right wall, `z+` left wall, `x+` cab wall). The envelope is what the collision check reads, so keep it at the catalogue size.
 - Textured materials carry `userData.tile` (inches per repeat) and get world-space UVs in `B`/`put` — don't set `repeat`.
-- Shadows are static (`shadowMap.autoUpdate=false`): set `ren.shadowMap.needsUpdate=true` after moving anything. Walk mode swaps the sun for pod lights and shoots a reflection probe inside the box.
+- Shadows are static (`shadowMap.autoUpdate=false`): set `ren.shadowMap.needsUpdate=true` after moving anything. Walk mode turns the sun off and lights the box only from `FIX` (pods, sconce, fan LED, `strip()` runs), each at its modelled position and on a switch (`LIT.bed/liv/fan`); then it shoots a reflection probe for the bounce. Add a fixture = draw it + push it to `FIX`. `POD` sets overall brightness.
+- Shore inlet + water fill: closed versions show normally (`shut`, `SHORE`), open ones with the cord/hose live in `hook` ("Hooked up" toggle, Shore power / Water fill views).
 - Truck: front bumper x = −113, front axle x ≈ −73 (BBC 107″, BA 39.9″, 4300 family). Cab body lines are approximate.
 - Avoid z-fighting: log depth buffer is on; inset coplanar faces a little.
 
@@ -41,4 +42,4 @@ bash tools/check/chkM.sh | grep -v "e0569b \[50\|W e6c229 \[56\|W e6c229 \[80\|e
 The check stubs three.js (`mockA.mjs`, `stub.js`) and only verifies geometry + that the script runs. To see it, Playwright + Chromium does render WebGL headless with `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`; if jsdelivr is blocked, route its URLs to `npm i three@0.160.0`. `tools/check/sizes.js` lists any product mesh that leaves its catalogue size.
 
 ## Current totals (Dec 2026)
-Required build ≈ $16,100–19,400 (CSV: 16,093–19,360). Truck ≈ $5–15k (assume $11k).
+Required build ≈ $16,100–19,900 (CSV: 16,069–19,911). Truck ≈ $5–15k (assume $11k).

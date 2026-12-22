@@ -157,7 +157,7 @@ const P={
  pleat(W,H,D,o={}){const n=Math.max(24,Math.round(W*4)),am=D/2-.05,w=o.waves||Math.max(2,Math.round(W/3)),g=new THREE.PlaneGeometry(W,H,n,6),p=g.attributes.position;        // hanging fabric
   for(let i=0;i<p.count;i++){const u=(p.getX(i)+W/2)/W,v=(p.getY(i)+H/2)/H;p.setZ(i,Math.sin(u*w*6.2832)*am*(.75+.25*(1-v))+Math.sin(u*w*2.3+v*2)*am*.12)}g.translate(W/2,H/2,D/2);g.computeVertexNormals();const a=asm();a.add(g,o.m||M.curt);return a.done()},
  fold(W,H,D){const a=asm(),n=7,p=W/n;for(let i=0;i<n;i++){const b=a.box(-.12,0,-D/2,.12,H,D/2,M.white,.1);b.position.x=p*(i+.5);b.rotation.y=(i%2?1:-1)*.32}a.box(W-.3,H*.45,D*.3,W+.25,H*.45+5,D*.7,M.greyP,.15);return a.done()},   // PVC folding door, stacked
- fanIn(W,H,D){const a=asm(),R=W/2;a.ring(R,R,D*.4,R-.55,.5,M.white,'z',44);a.cyl(R,R,.12,3.1,.2,M.blk,'z',36);for(let i=1;i<6;i++)a.ring(R,R,D*.5,i*.6,.07,M.plastic,'z',30);for(let i=0;i<6;i++){const t=i*Math.PI/6,b=a.box(-3.1,-.08,0,3.1,.08,.12,M.plastic);b.position.set(R,R,D*.5);b.rotation.z=t}a.cyl(R,R,D*.62,.9,.35,M.lit,'z');return a.done()},
+ fanIn(W,H,D,o={}){const a=asm(),R=W/2;a.ring(R,R,D*.4,R-.55,.5,M.white,'z',44);a.cyl(R,R,.12,3.1,.2,M.blk,'z',36);for(let i=1;i<6;i++)a.ring(R,R,D*.5,i*.6,.07,M.plastic,'z',30);for(let i=0;i<6;i++){const t=i*Math.PI/6,b=a.box(-3.1,-.08,0,3.1,.08,.12,M.plastic);b.position.set(R,R,D*.5);b.rotation.z=t}a.cyl(R,R,D*.62,.9,.35,o.lit||M.lit,'z');return a.done()},
  dome(W,H,D){const a=asm(),R=W/2;a.lathe([[R,0],[R,.35],[R*.9,.5],[R*.9,D*.45],[R*.97,D*.5],[R*.93,D*.72],[R*.6,D*.95],[0,D]],M.white,R,R,0).rotation.x=Math.PI/2;return a.done()},   // MaxxFan Dome lid, 9-1/16 dia
  mirror(W,H,D){const a=asm();for(let i=0;i<4;i++)a.box(.03,i*H/4+.03,0,W-.03,(i+1)*H/4-.03,D,M.mirror);return a.done()},
  // ---------- electrical small parts ----------
@@ -168,8 +168,8 @@ const P={
  rocker(W,H,D){const a=asm(),c=W/2;a.box(0,0,0,W,H,D*.35,M.blk,.08);a.box(c-.32,H/2-.62,D*.3,c+.32,H/2+.62,D,M.redL,.1);a.decal(c,H-.3,D*.36,W*.8,.22,word('WATER PUMP',{c:'#ddd'}),{alpha:true,px:120});return a.done()},
  ucp(W,H,D){const a=asm();a.box(0,0,0,W,H,D,M.white,.15);a.decal(W/2,H*.64,D+.01,W*.72,H*.4,word('115°F',{bg:'#0c1a24',c:'#8fdcff',w:500}),{glow:.8});for(const s of[-1,0,1])a.cyl(W/2+s,H*.22,D+.03,.28,.08,M.greyP,'z',16);return a.done()},
  alarm(W,H,D){const a=asm();a.box(0,0,0,W,H,D,M.white,.45);for(let i=0;i<5;i++)a.box(W*.5,H*.25+i*.36,D-.02,W*.88,H*.25+.14+i*.36,D+.01,M.greyP);a.cyl(W*.25,H*.5,D,.5,.1,M.plastic,'z');a.cyl(W*.25,H*.78,D,.09,.06,M.grn,'z',10);a.decal(W*.68,H*.82,D+.01,1.8,.36,word('FIRST ALERT',{c:'#8a1f1f'}),{alpha:true,px:90});return a.done()},
- pod(W,H,D){const a=asm(),R=W/2;a.lathe([[1.05,.1],[1.08,0],[R,0],[R,.12],[R-.1,.2],[1.05,.2]],M.blkM,R,0,R);a.cyl(R,.14,R,1.05,.08,M.lit,'y',28);a.cyl(R,H/2+.1,R,1.03,H-.2,M.dark);return a.done()},   // Dream Lighting 2.75" recessed, black shell
- sconce(W,H,D){const a=asm(),c=W/2;a.box(c-1.1,0,0,c+1.1,H,.5,M.blkM,.12);a.tube([[c,H*.7,.4],[c,H*.85,D*.4],[c,H*.8,D*.6]],.16,M.blkM);const q=a.cyl(c,H*.62,D*.68,.95,1.7,M.blkM,'y',24,.7);q.rotation.x=-.25;a.cyl(c,H*.62-.86,D*.68-.2+.42,.8,.06,M.lit);return a.done()},
+ pod(W,H,D,o={}){const a=asm(),R=W/2;a.lathe([[1.05,.1],[1.08,0],[R,0],[R,.12],[R-.1,.2],[1.05,.2]],M.blkM,R,0,R);a.cyl(R,.14,R,1.05,.08,o.lit||M.lit,'y',28);a.cyl(R,H/2+.1,R,1.03,H-.2,M.dark);return a.done()},   // Dream Lighting 2.75" recessed, black shell
+ sconce(W,H,D,o={}){const a=asm(),c=W/2;a.box(c-1.1,0,0,c+1.1,H,.5,M.blkM,.12);a.tube([[c,H*.7,.4],[c,H*.85,D*.4],[c,H*.8,D*.6]],.16,M.blkM);const q=a.cyl(c,H*.62,D*.68,.95,1.7,M.blkM,'y',24,.7);q.rotation.x=-.25;a.cyl(c,H*.62-.86,D*.68-.2+.42,.8,.06,o.lit||M.lit);return a.done()},
  monitor(W,H,D){const a=asm();a.box(0,0,0,W,H,D,M.blk,.2);a.decal(W/2,H/2,D+.01,W*.82,H*.78,(g,w,h)=>{g.fillStyle='#071019';g.fillRect(0,0,w,h);g.fillStyle='#6fe08a';g.font=`700 ${h*.36}px Arial`;g.textAlign='center';g.fillText('87%',w/2,h*.42);g.fillStyle='#9fd4f5';g.font=`${h*.17}px Arial`;g.fillText('13.3 V',w/2,h*.65);g.fillText('+42 A',w/2,h*.86)},{glow:.9,px:70});return a.done()},
  // ---------- power bay ----------
  battery(W,H,D,o={}){const a=asm(),h=H;                                          // LiTime 12V 280Ah Plus (W = 20.55 long side, terminals on the back edge)
@@ -205,6 +205,22 @@ const P={
  filter(W,H,D){const a=asm(),R=W/2;a.lathe([[0,0],[R*.7,0],[R*.8,.4],[R*.86,H*.74],[R*.94,H*.76],[R*.94,H*.8],[0,H*.8]],mat(0x2464a8,{transparent:true,opacity:.72,roughness:.15}),R,0,D/2);a.cyl(R,H*.4,D/2,1.2,H*.66,M.white,'y',20);a.cyl(R,H*.89,D/2,R*.98,H*.18,M.blk,'y',12);a.cyl(R,H*.99,D/2,.35,H*.03,M.red);return a.done()},
  // ---------- openings ----------
  girardDoor(W,H,D){const a=asm();a.box(0,0,0,W,H,D*.45,M.white,.25);a.box(.9,.9,D*.4,W-.9,H-.9,D*.8,M.white,.3);for(let i=0;i<8;i++)a.box(2.4,2.2+i*.72,D*.78,W-2.4,2.55+i*.72,D*.84,M.blk);a.cyl(W/2,H*.66,D*.8,1.9,.12,M.galv,'z',30);a.cyl(W/2,H*.66,D*.84,1.35,.1,M.blk,'z',30);a.box(W/2-.8,H-1.9,D*.78,W/2+.8,H-1.2,D,M.galv,.15);a.decal(W/2,1.5,D*.81,3.6,.5,word('GIRARD',{c:'#555'}),{alpha:true});return a.done()},
+ // B&B Molders BM38MR gravity water inlet: 6-1/4 W x 5 H flange, 3-1/8 x 4-3/8 cut-out, 2-3/4 deep, key lock. z=2.75 is the truck skin. o.open = door up, cap off
+ waterFill(W,H,D,o={}){const a=asm(),f=2.75,m=M.white,x0=W/2-1.55,x1=W/2+1.55,y0=H/2-2.15,y1=H/2+2.15,c=W/2;
+  a.ext(rrect(0,0,W,H,.6),.22,m,0,0,f,'z',.05,[rrect(x0+.1,y0+.1,x1-.1,y1-.1,.35)]);for(const x of[.5,W-.5])for(const y of[.5,H-.5])a.cyl(x,y,f+.23,.16,.06,M.galv,'z',10);
+  a.box(x0,y0,.7,x0+.1,y1,f,m);a.box(x1-.1,y0,.7,x1,y1,f,m);a.box(x0,y0,.7,x1,y0+.1,f,m);a.box(x0,y1-.1,.7,x1,y1,f,m);a.box(x0,y0,.6,x1,y1,.7,m);
+  a.cyl(c,H/2-.6,.35,.62,.7,m,'z',20);a.cyl(c-.05,H/2+1.5,.35,.25,.7,m,'z',12);                      // hose + vent barbs behind the dish
+  a.ring(c,H/2-.6,.85,.72,.13,m,'z',28);a.cyl(c,H/2-.6,.73,.6,.06,M.blk,'z',24);for(let i=-1;i<2;i++)a.box(c-.45,H/2+1.45+i*.18,.7,c+.45,H/2+1.52+i*.18,.76,M.dark);
+  if(o.open){a.box(.9,H-.5,f+.2,W-.9,H-.2,f+4.4,m,.1);a.box(c-.5,H-.55,f+3.4,c+.5,H-.5,f+4,M.dark);
+   a.tube([[c+.7,H/2-.9,1.2],[c+1.2,H/2-1.6,f+.4],[c+1.3,-.6,f+.7]],.05,M.blk);a.cyl(c+1.3,-1,f+.7,.72,.5,M.blue,'z',24)}
+  else{a.box(.9,.3,f+.2,W-.9,H-.3,D,m,.12);a.box(1.2,H-.32,f+.1,W-1.2,H-.1,D-.1,m,.08);a.cyl(c,.95,D,.36,.12,M.chrome,'z',20);a.box(c-.04,.75,D+.05,c+.04,1.15,D+.075,M.blk);a.decal(c,H*.58,D+.012,3.4,1.3,word('POTABLE|WATER ONLY',{c:'#1f5fa8'}),{alpha:true})}return a.done()},
+ // Furrion 30 A square inlet, black: 3-1/2 square flange, 4-1/4 tall with the hinge, 2-1/2 behind the skin (z=2.5). o.open = lid up
+ shoreInlet(W,H,D,o={}){const a=asm(),f=2.5,c=W/2,m=M.blk;a.cyl(c,c,f/2,1.18,f,M.dark,'z',28);a.ext(rrect(0,0,W,W,.45),.32,m,0,0,f,'z',.06,[circle(1.22,28,c,c)]);
+  a.ring(c,c,f+.32,1.28,.1,m,'z',36);for(const x of[.42,W-.42])for(const y of[.42,W-.42])a.cyl(x,y,f+.33,.17,.06,M.galv,'z',10);
+  a.cyl(c,H-.4,f+.3,.26,W*.6,m,'x',14);a.box(c-.8,W-.2,f,c+.8,H-.3,f+.3,m,.08);
+  a.cyl(c,c,f+.02,1.15,.06,M.greyP,'z',28);for(let i=0;i<3;i++){const t=i*2.094+.5,b=a.box(-.27,-.05,0,.27,.05,.42,M.brass);b.position.set(c+.68*Math.cos(t),c+.68*Math.sin(t),f+.2);b.rotation.z=t+1.571}
+  if(o.open){a.box(.15,H-.5,f+.4,W-.15,H,f+3.6,m,.2);a.ring(c,H-.52,f+2,1.2,.09,M.rubber,'y',32)}
+  else{a.box(.15,.1,f+.36,W-.15,H-.55,D,m,.3);a.box(c-.7,.02,f+.4,c+.7,.32,D+.02,m,.1);a.decal(c,W*.5,D+.012,2.1,.9,word('30A 125V|SHORE POWER',{c:'#d5d9dd'}),{alpha:true})}return a.done()},
  lpDoor(W,H,D){const a=asm();a.box(0,0,0,W,H,D*.4,M.white,.3);a.box(.8,.8,D*.35,W-.8,H-.8,D*.75,M.white,.35);for(let i=0;i<4;i++)a.box(2.4,2+i*.8,D*.74,W-2.4,2.4+i*.8,D*.79,M.blk);a.cyl(W/2,H-3.1,D*.78,.8,.2,M.chrome,'z');a.decal(W/2,H*.5,D*.76,5,2.4,word('LP GAS|NO SMOKING',{bg:'#c4161c',c:'#fff'}));return a.done()},
  rvDoor(W,H,D){const a=asm(),h=[rrect(4.5,H*.6,W-4.5,H-7,1.4)];a.ext(rrect(.9,.9,W-.9,H-.9,2.2),D*.8,M.white,0,0,D*.05,'z',.08,h);a.ext(rrect(0,0,W,H,2.6),.4,M.alu,0,0,D-.4,'z',.06,[rrect(1.2,1.2,W-1.2,H-1.2,2)]);   // Lippert 24 x 72 entry door; z=D is outside
   for(const z of[D*.02,D*.82])a.ext(rrect(3.9,H*.6-.6,W-3.9,H-6.4,1.8),.25,M.blk,0,0,z,'z',.05,h);a.box(4.4,H*.6,D*.4,W-4.4,H-7,D*.45,mat(0x35444c,{transparent:true,opacity:.62,roughness:.04,metalness:.3}));
