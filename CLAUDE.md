@@ -1,0 +1,40 @@
+# CLAUDE.md — box-truck-build
+
+Tiny-home conversion of an 18 ft box on a 2003 International 4200. Owner lives in Arizona, keeps a day job, parks near work in a rented spot (~$300/mo) and commutes by motorcycle. Goal: live in it 2–5 years instead of renting (~$1,200–1,325/mo 1BR + utilities).
+
+Site: https://yeoldawesome.github.io/box-truck-build/ (GitHub Pages, `main`). v1 and the 16 ft variant are archived on branch `archive-v1`; there is one design, no version names.
+
+## Owner preferences
+- Cheap. Real products with prices + links; in-store clearance finds (Warehouse Bargains) are fine as "In-store tag (Dec 2026)".
+- Terse, bulleted answers. Cite sources. Often on mobile.
+- Height: top of head 74″ → walk-mode eye height 69.5″.
+
+## Files
+| File | What |
+|---|---|
+| `index.html` | Main three.js model (CDN import). Toggles, walk mode (twin joysticks), spec table, schematic tags. |
+| `bay.html` | Under-bed systems close-up. **Its cable code is also ported into `index.html`** inside `{const UB=new THREE.Group();UB.position.set(x0,yF,0);…}` — edit cable routes in BOTH. |
+| `schematic.html` | Wiring schematic. |
+| `budget.html` / `docs/Box Truck Budget.csv` | Budget page reads the CSV (published copy is served as `budget.csv`). |
+| `details.html?doc=design|build|readme|parking` | Renders DESIGN.md / BUILD.md / README.md / PARKING.md. |
+| `slides.html` | Persuasion deck (rent vs truck, 2-yr break-even, insurance, calculator). Monthly truck cost $590, savings ≈ $825/mo, build ≈ $29k all-in. Keep its numbers in sync with the budget. |
+| `tools/budget.py` | Generates the CSV. Edit the `a(...)` rows here, then `python3 tools/budget.py` (prints required/total low–high). Don't hand-edit the CSV. |
+| `tools/check/` | Headless collision check for wires/pipes vs boxes (see below). |
+
+## Model conventions
+- Inches. `x0=4.4375` cab wall, `X0` bare wall, `CX=cx=x0+138.6` kitchen start, `zr=43.375` right inner wall, `hw=48` half width, `yF` floor top.
+- Bay coords map to main as `x0+x, yF+y, z`. Floor channels: `FL=-1.1` (12 V/DC), `FA=-1.75` (120 V). Wall cavity layers `zB=45.7`, `zC=44.1`.
+- `W(pts,c,r)` draws tube cables. Colours: 12 V pink `0xe0569b`, 12/2 yellow `0xe6c229`, 14/2 white `0xf2f2f2`, PV orange `0xf39c12`, + red `0xc62828`, − black `0x1b1b1b`.
+- Avoid z-fighting: log depth buffer is on; inset coplanar faces a little.
+- Floor is a procedural light-oak texture (`oakFloor`), counter a grey granite-look texture.
+
+## Checks before committing
+```bash
+python3 tools/budget.py                      # regenerate CSV, sanity-check totals
+bash tools/check/chkM.sh | grep -v "e0569b \[50\|W e6c229 \[56\|W e6c229 \[80\|e0569b \[38.4375,103\|\[142.6, 32.4, 30.5\]\|9aa0a6 \[92"
+# no output = no cable/pipe passes through a part (listed exclusions are known-OK)
+```
+WebGL can't render headless here; the check stubs three.js (`mockA.mjs`, `stub.js`) and only verifies geometry + that the script runs.
+
+## Current totals (Dec 2026)
+Required build ≈ $16,100–19,400 (CSV: 16,093–19,360). Truck ≈ $5–15k (assume $11k).

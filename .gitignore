@@ -1,3 +1,7 @@
 build/
 *.stl
 .DS_Store
+tools/check/anM.mjs
+tools/check/an.mjs
+tools/check/geo*.json
+__pycache__/
