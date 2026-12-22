@@ -69,7 +69,7 @@ a("HVAC","Thermal blackout curtains 52 x 63 (pair)","Deconovo",1,"pair",17.77,27
 a("HVAC","Ceiling curtain track ~8 ft + carriers","",1,"set",25,50,E,AMZ,"https://www.amazon.com/s?k=ceiling+curtain+track+8+ft")
 a("HVAC","Magnetic edge strips + weighted hem tape","",1,"set",10,25,E,AMZ,"https://www.amazon.com/s?k=magnetic+curtain+edge+strip")
 # ---- Kitchen
-a("Kitchen","Fridge 120 V 10 cu ft top freezer (7.42 + 2.42)","Galanz GLR10TS5F, 23.6 x 25.7 x 59.7, Energy Star",1,"ea",479.99,527.99,L,"Home Depot","https://www.homedepot.com/p/p/308964936")
+a("Kitchen","Fridge 120 V 10 cu ft top freezer (7.42 + 2.42)","Galanz GLR10TS5F, 23.6 x 25.7 x 59.7 case (61.85 to top of hinge), Energy Star",1,"ea",479.99,527.99,L,"Home Depot","https://www.homedepot.com/p/p/308964936")
 a("Kitchen","Microwave surround + cabinet above: hardware","2 pairs overlay hinges, 2 pulls, 2 RV push latches; face frame, shelf and 2 doors cut from 3/4 BC ply offcuts",1,"set",20,35,E,"Home Depot","")
 a("Kitchen","Microwave 0.9 cu ft 900 W","Toshiba ML-EM09PA(BS), black stainless, 18.7 W x 14.7 D x 10.7 H (was Danby DDMW007501G1 at $104.51)",1,"ea",69,69,"In-store tag (Dec 2026)","Warehouse Bargains (clearance; retail $117.99)","https://www.toshiba-lifestyle.com/us/all-cooking-appliances/microwave-ovens/0-9-cu--ft--microwave-oven0")
 a("Kitchen","Induction cooktop 2-burner 120 V","True Induction TI-2BN",1,"ea",336,336,L,HD,"https://www.homedepot.com/p/p/306165033")

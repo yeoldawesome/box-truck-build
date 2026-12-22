@@ -58,6 +58,8 @@ The aisle beside the wet bath is about 33″ wide at the desk (≈ 27″ at the 
 - **Water heater:** Girard GSWH-2 tankless LP (12½ × 12½ × 15½) on the floor of the sink base, slid through a framed 13 × 13″ wall opening behind a 15 × 15″ exterior door. Water, LP and 12 V connect on its inside end.
 - **Propane:** 20 lb cylinder in a sealed aluminium locker (14½ W × 24 H) that runs from the sink base through a framed wall opening; the gasketed exterior door is its only opening, with a floor vent. Two-stage regulator in the locker, ⅜″ line out through a sealed bulkhead fitting.
 
+**Check before you build — fridge air gap:** the Galanz case is 59.7″ tall (61.85″ to the top of its hinge cap). On the 3″ plinth the case top is at 62.7″ and the microwave shelf starts at 63″: only ≈ 0.3″ of air above the rear 15″ of the case (the hinge is in front of the cubby, so it clears). Read the clearance in the Galanz manual; if it wants more, raise the shelf or lower the plinth.
+
 ## Systems
 
 - **Power:** 3 × LiTime 280 Ah LiFePO4 (840 Ah / 10.75 kWh), LiTime 3000 W inverter-charger, 5 used ≈ 400 W panels in 3 strings → 2 × EPEver 6415AN + 1 × 4210AN through a PV breaker box, 30 A shore inlet. Fuse board (Class-T, main switch, shunt, 600 A bus bars, MEGA fuses, Blue Sea 5026) just aft of the batteries, reached through the crawl door.

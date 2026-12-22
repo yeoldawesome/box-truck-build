@@ -1,4 +1,5 @@
-cd "$(dirname "$0")" && python3 mkanM.py && timeout 30 node anM.mjs && python3 - <<'PY'
+set -e; cd "$(dirname "$0")"; rm -f geoM.json geoM2.json   # never check stale geometry
+python3 mkanM.py && timeout 30 node anM.mjs && python3 - <<'PY'
 import json
 d=json.load(open('geoM.json'))
 skip={'lay','left','right','roof','front','struct','deck','chas','top','rear','doorO','doorC','grid','lbl'}

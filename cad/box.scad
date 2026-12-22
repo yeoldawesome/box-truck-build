@@ -110,7 +110,7 @@ module systems() {
   }
   color("Gainsboro", 0.5) blk(sx+2, zr-32, y+7+72, sx+34, zr, yCeil - tc);         // FRP above the stall lip to the ceiling (full-height shower)
   fx = x0 + bedW + 38;                                                            // Galanz GLR10TS5F 10 cu ft 120 V top freezer on a 3" plinth
-  color("Silver") blk(fx, zr-25.7, y+3, fx+23.6, zr, y+62.7);
+  color("Silver") blk(fx, zr-25.7, y+3, fx+23.6, zr, y+62.7);  // case; hinge cap to y+64.85
   cx = fx + 24.6;  ctrL = 72;                                                     // base cabinets + IKEA KARLBY cut to 72"
   color("Linen") blk(cx, zr-24.625, y, cx+ctrL, zr, y+34.5);
   color("Peru")  blk(cx, zr-25.625, y+34.5, cx+ctrL, zr, y+36);

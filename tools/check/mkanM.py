@@ -11,6 +11,9 @@ rep("const B=(a0,b0,c0,a1,b1,c1,m,g)=>{","globalThis.RB=[];globalThis.RC=[];cons
 rep(" const W=(pts,c,r=.15)=>{"," const W=(pts,c,r=.15)=>{RC.push({pts,r,g:el,name:'W '+c.toString(16)+' '+JSON.stringify(pts[0]).slice(0,40)});")
 rep("const box=(x0,y0,z0,x1,y1,z1,m,g,r=0)=>{","const box=(x0,y0,z0,x1,y1,z1,m,g,r=0)=>{RB.push({b:[x0,y0,z0,x1,y1,z1],g,src:'box'});")
 rep("const cable=(pts,r,c,g,name,spec,lab)=>{","const cable=(pts,r,c,g,name,spec,lab)=>{RC.push({pts,r,g,name});")
+PUT="const put=(name,face,x0,y0,z0,x1,y1,z1,g,o)=>{"
+rep(PUT,PUT+"RB.push({b:[x0,y0,z0,x1,y1,z1],g,src:name});")   # products: catalogue envelope
+rep("const pipeTo=(g)=>(pts,c,r=.35)=>{","const pipeTo=(g)=>(pts,c,r=.35)=>{for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]];RB.push({b:[0,1,2].map(k=>Math.min(a[k],b[k])-r).concat([0,1,2].map(k=>Math.max(a[k],b[k])+r)),g,src:'pipe'})}")
 st=open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/stub.js').read()
 tail='''
 const off=g=>{let o=[0,0,0];while(g){if(g.position){o[0]+=g.position.x||0;o[1]+=g.position.y||0;o[2]+=g.position.z||0}g=g.parent}return o};

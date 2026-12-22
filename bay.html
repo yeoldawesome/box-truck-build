@@ -79,6 +79,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
 import {RoundedBoxGeometry} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js/+esm';
 import {CSS2DRenderer,CSS2DObject} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS2DRenderer.js/+esm';
+import {RoomEnvironment} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js/+esm';
+import {makeKit} from './products.js';
 
 // ---------- coordinates (inches) ----------
 // x: from the finished cab-wall face toward the bed front (0 .. 76)
@@ -92,12 +94,13 @@ const ren=new THREE.WebGLRenderer({antialias:true,alpha:true,logarithmicDepthBuf
 view.appendChild(ren.domElement);
 const lr=new CSS2DRenderer();lr.domElement.style.cssText='position:absolute;inset:0;pointer-events:none';view.appendChild(lr.domElement);
 const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
-scene.add(new THREE.HemisphereLight(0xffffff,0x667788,1.1));
-const sun=new THREE.DirectionalLight(0xffffff,1.4);sun.position.set(120,160,90);scene.add(sun);
-const fill=new THREE.DirectionalLight(0xffffff,.5);fill.position.set(-80,60,-120);scene.add(fill);
+ren.toneMapping=THREE.ACESFilmicToneMapping;scene.environment=new THREE.PMREMGenerator(ren).fromScene(new RoomEnvironment(),.04).texture;
+const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(120,160,90);scene.add(sun);
+const fill=new THREE.DirectionalLight(0xffffff,.4);fill.position.set(-80,60,-120);scene.add(fill);
 
 const G={};const grp=(k)=>{const g=new THREE.Group();scene.add(g);G[k]=g;return g};
 const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.05,...o});
+const KIT=makeKit(THREE,RoundedBoxGeometry),put=(name,face,x0,y0,z0,x1,y1,z1,g,o)=>{const e=KIT.place(name,face,x0,y0,z0,x1,y1,z1,o);g.add(e);return e};   // same products as index.html
 const pickable=[];const INFO=new Map();
 const tag=(obj,name,spec)=>{obj.traverse(o=>{if(o.isMesh){pickable.push(o);INFO.set(o,{name,spec})}});return obj};
 const box=(x0,y0,z0,x1,y1,z1,m,g,r=0)=>{const geo=r?new RoundedBoxGeometry(x1-x0,y1-y0,z1-z0,3,Math.min(r,(x1-x0)/2.1,(y1-y0)/2.1,(z1-z0)/2.1)):new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0);
@@ -164,11 +167,11 @@ const WA=grp('water');
  for(const y of[4,8,13])cyl(T.w-.1,y,Z0+3,.25,.5,M.dark,WA,'x');                        // level probes
  label('Level probes',T.w+1,10,Z0+3,WA);
  // pump on the floor beside the tank's curb-side end, against the cab wall
- const pz=32;tag(cyl(6,2.3,pz,2.25,7,M.blk,WA,'x'),'Water pump','Remco Aquajet 55AQUAJET-ARV, variable speed, 5.3 GPM / 65 psi, 10 × 4.84 × 4.55″. On the floor beside the tank, curb side, against the cab wall. 15 A fuse on the 5026. Rubber-mount it.');
- cyl(10.7,2.3,pz,2.4,2.2,M.dark,WA,'x');label('Remco Aquajet pump',6,5.8,pz,WA);
+ const pz=32;tag(put('pump','z+',2,0,29.7,12,4.55,34.55,WA),'Water pump','Remco Aquajet 55AQUAJET-ARV, variable speed, 5.3 GPM / 65 psi, 10 × 4.84 × 4.55″. On the floor beside the tank, curb side, against the cab wall. 15 A fuse on the 5026. Rubber-mount it.');
+ label('Remco Aquajet pump',6,5.8,pz,WA);
  tag(cyl(15,2.3,pz,1.1,3.2,mat(0x9ad0f5,{transparent:true,opacity:.7}),WA,'x'),'Inlet strainer','Clear-bowl ¾″ strainer before the pump inlet — clean it at every fill.');
  cable([[T.w-3,1.2,Z1],[T.w-3,1.2,pz],[16.6,1.2,pz],[16.6,2.3,pz]],.44,0x2e86de,WA,'Tank outlet → strainer','¾″ PEX from a low 1½″ port on the curb-side end (bushed down) to the strainer and pump inlet.');
- tag(cyl(4,9.75,38.5,2.3,12.5,mat(0x2f6fb0,{transparent:true,opacity:.85}),WA),'Water filter (after pump)','Culligan HF-150A 10″ housing, ¾″ FNPT, pressure-relief button, with a Culligan P5 5-micron sediment cartridge. Every tap in the box gets filtered water. Swap the cartridge every 3–6 months or when pressure drops. Shut-off valve on each side so you can open it with the tank full.');
+ tag(put('filter','x+',1.7,3.5,36.2,6.3,16,40.8,WA),'Water filter (after pump)','Culligan HF-150A 10″ housing, ¾″ FNPT, pressure-relief button, with a Culligan P5 5-micron sediment cartridge. Every tap in the box gets filtered water. Swap the cartridge every 3–6 months or when pressure drops. Shut-off valve on each side so you can open it with the tank full.');
  label('Culligan HF-150A filter',4,19,38.5,WA);
  tag(box(0,14.5,35.5,.6,17,41.5,M.steel,WA),'Filter bracket','Steel bracket (comes with the HF-150A) screwed to the cab wall into blocking. Housing head at ≈ 16″, bowl bottom 3½″ off the floor — leave that gap so the bowl can be unscrewed and dropped out to change the cartridge.');
  for(const[x,y,z,ax,nm]of[[1,14.5,34.3,'z','Ball valve (filter in)'],[4,10,42,'y','Ball valve (filter out)']]){const v=new THREE.Group();WA.add(v);cyl(x,y,z,.75,1.8,M.steel,v,ax);box(x-.2,y+.75,z-1.6,x+.2,y+1.1,z+1.6,M.red,v);tag(v,nm,'¾″ PEX ball valve. Close both to change the HF-150A cartridge without draining the system; open slowly after and press the housing\'s red relief button to bleed air.');}
@@ -182,8 +185,7 @@ const WA=grp('water');
 const BA=grp('batt');
 const BZ=[-32.3,-10.75,10.8],BX=27,BW=9.45,BH=8.58,BL=20.55,TX=BX+2.2;
 for(let i=0;i<3;i++){const z=BZ[i];
- tag(box(BX,0,z,BX+BW,BH,z+BL,mat(0x30353c),BA,.4),'LiFePO4 battery '+(i+1),'LiTime 12V 280Ah Plus — 20.55 × 9.45 × 8.58″, 200 A BMS, low-temp charge cut-off. 3 in parallel = 840 Ah / 10.75 kWh. M8 terminals, torque per LiTime.');
- box(BX+.6,BH,z+5,BX+BW-.6,BH+.4,z+BL-5,mat(0x22262b),BA);                              // handle
+ tag(put('battery','x+',BX,0,z,BX+BW,BH,z+BL,BA),'LiFePO4 battery '+(i+1),'LiTime 12V 280Ah Plus — 20.55 × 9.45 × 8.58″, 200 A BMS, low-temp charge cut-off. 3 in parallel = 840 Ah / 10.75 kWh. M8 terminals, torque per LiTime.');
  cyl(TX,BH+.45,z+2.2,.45,.9,M.red,BA);cyl(TX,BH+.45,z+BL-2.2,.45,.9,M.blk,BA);           // terminals
  box(BX-.05,1.2,z+.2,BX+BW+.05,1.9,z+BL-.2,mat(0x5a5a5a),BA);                          // hold-down strap
  label('LiTime 280 Ah #'+(i+1),BX+BW/2,BH+2.3,z+BL/2,BA);}
@@ -197,54 +199,47 @@ tag(box(BX-.5,10.25,-40,BX+10,11,40,mat(0xd8b583,{transparent:true,opacity:.7}),
 const DC=grp('dc');
 {tag(box(-.75,20,-25,0,36,9,M.ply,DC),'Fuse board','¾″ ply board on two 2×2 legs, screwed to the floor and to the battery-lid cleat, just aft of the batteries. Faces the crawl door, so every fuse and the main switch are within arm\'s reach (the cab wall above the tank is too short with the bed at 32″).');
  // Class-T
- tag(box(0,31,-22,2.5,33.5,-16.5,mat(0x8a1c1c),DC,.2),'Class-T fuse 400 A','Blue Sea Class-T holder + 400 A fuse. Within 7″ of cable run from the battery + (as close as practical). Protects the 2/0 main.');
+ tag(put('classT','x+',0,31,-22,2.5,33.5,-16.5,DC),'Class-T fuse 400 A','Blue Sea Class-T holder + 400 A fuse. Within 7″ of cable run from the battery + (as close as practical). Protects the 2/0 main.');
  label('Class-T 400 A',1.2,34.8,-19.2,DC);
  // switch
- tag(box(0,30.5,-15,2.5,34.25,-11,mat(0xc33b2b),DC,.3),'Main battery switch','Blue Sea m-Series manual ON/OFF on the main +. Off = all DC loads and the inverter. Solar still feeds the bus — open the PV breakers too when servicing.');
- cyl(2.9,32.4,-13,.9,.8,M.yel,DC,'x');label('Main switch',1.2,35.6,-13,DC);
+ tag(put('mswitch','x+',0,30.5,-15,2.5,34.25,-11,DC),'Main battery switch','Blue Sea m-Series manual ON/OFF on the main +. Off = all DC loads and the inverter. Solar still feeds the bus — open the PV breakers too when servicing.');
+ label('Main switch',1.2,35.6,-13,DC);
  // shunt
- tag(box(0,31.2,-9,1.6,33,-4.3,M.blk,DC,.15),'Battery-monitor shunt','LiTime 500 A shunt in the main negative: battery side ← battery −, load side → − bus bar. Display cable to the screen on the bed header.');
- for(const z of[-8.5,-4.8])cyl(1.7,32.1,z,.3,.5,M.copper,DC,'x');label('Shunt 500 A',.8,34.8,-6.6,DC);
+ tag(put('shunt','x+',0,31.2,-9,1.6,33,-4.3,DC),'Battery-monitor shunt','LiTime 500 A shunt in the main negative: battery side ← battery −, load side → − bus bar. Display cable to the screen on the bed header.');
+ label('Shunt 500 A',.8,34.8,-6.6,DC);
  // + bus bar + 6 MEGA holders
- tag(box(0,27,-23.5,2,28.6,-10.5,M.copper,DC),'+ bus bar','600 A 4-stud copper bus bar (+), generic with cover — swapped in for the Blue Sea PowerBar to save ≈ $120. Fed from the main switch; feeds the six MEGA fuse holders.');
+ tag(put('busbar','x+',0,27,-23.5,2,28.6,-10.5,DC),'+ bus bar','600 A 4-stud copper bus bar (+), generic with cover — swapped in for the Blue Sea PowerBar to save ≈ $120. Fed from the main switch; feeds the six MEGA fuse holders.');
  label('+ bus bar',1,30,-17,DC);
  const MEGA=[['400','Inverter charger'],['60','MPPT 1 (string A)'],['60','MPPT 2 (string B)'],['40','MPPT 3 (5th panel)'],['100','12 V fuse block']];
- MEGA.forEach(([a,n],i)=>{const z=-23.5+i*2.15;tag(box(0,22.5,z,2.2,26.4,z+1.9,M.dark,DC,.15),`MEGA ${a} A → ${n}`,`MEGA fuse holder, ${a} A fuse, on the + bus bar → ${n}.`);
-  box(2.2,23.2,z+.3,2.45,25.7,z+1.6,mat(F[a]),DC);cyl(1.1,26.9,z+.95,.18,.6,M.copper,DC);});
+ MEGA.forEach(([a,n],i)=>{const z=-23.5+i*2.15;tag(put('mega','x+',0,22.5,z,2.2,26.4,z+1.9,DC,{a,m:mat(F[a])}),`MEGA ${a} A → ${n}`,`MEGA fuse holder, ${a} A fuse, on the + bus bar → ${n}.`);});
  label('MEGA fuses: 400·60·60·40·100',1,21.4,-17.5,DC);
  // - bus bar
- tag(box(0,22.5,-9.5,2,24.1,-1.5,M.copper,DC),'− bus bar','600 A 4-stud copper bus bar (−), generic with cover. Every negative lands here; only the shunt connects it to the battery −.');
- for(let k=0;k<5;k++)cyl(2.1,23.3,-8.7+k*1.7,.22,.5,M.steel,DC,'x');label('− bus bar',1,25.2,-5.5,DC);
+ tag(put('busbar','x+',0,22.5,-9.5,2,24.1,-1.5,DC,{neg:1}),'− bus bar','600 A 4-stud copper bus bar (−), generic with cover. Every negative lands here; only the shunt connects it to the battery −.');
+ label('− bus bar',1,25.2,-5.5,DC);
  // Blue Sea 5026
- tag(box(0,22,1,1.6,25.31,7.5,M.blk,DC,.15),'12 V fuse block','Blue Sea 5026, 12 circuits with negative bus. Pump 15 · Girard 5 · lights bed 5 · lights living 5 · monitor 1 · spares. Fed 100 A from the + bus, − to the − bus.');
- const FZ=['20','15','5','5','5','1','2','2','5','5','10','10'];
- FZ.forEach((a,k)=>box(1.6,23.9,1.25+k*.5,1.95,24.9,1.6+k*.5,mat(F[a]),DC));
+ tag(put('fuseblk','x+',0,22,1,1.6,25.31,7.5,DC,{fuses:['20','15','5','5','5','1','2','2','5','5','10','10'].map(a=>[a,mat(F[a])])}),'12 V fuse block','Blue Sea 5026, 12 circuits with negative bus. Pump 15 · Girard 5 · lights bed 5 · lights living 5 · monitor 1 · spares. Fed 100 A from the + bus, − to the − bus.');
  label('Blue Sea 5026 (12 circuits)',.8,26.6,4.3,DC);}
 
 DC.position.set(38.75,-10,0);
 
 // ---------- inverter charger (cab wall, left of the tank) ----------
 const INV=grp('inv');
-{tag(box(0,10,-38.5,7.09,26.54,-31.22,mat(0x2b2f33),INV,.5),'Inverter charger','LiTime 3000 W 12 V pure sine inverter charger, 16.54 × 7.28 × 7.09″. 5–45 A adjustable charger, auto transfer. DC: 2/0 to MEGA 400 A and − bus. AC in: shore 10/3. AC out: 10/3 to the 120 V panel. Leave 4″ clear for airflow.');
- for(let k=0;k<6;k++)box(7.09,13+k*2,-38.2,7.4,14+k*2,-31.5,M.steel,INV);
- box(7.1,22,-36.8,7.2,25,-33,M.lcd,INV);label('Inverter charger 3000 W',3.5,28,-34.9,INV);
+{tag(put('inverter','x+',0,10,-38.5,7.09,26.54,-31.22,INV),'Inverter charger','LiTime 3000 W 12 V pure sine inverter charger, 16.54 × 7.28 × 7.09″. 5–45 A adjustable charger, auto transfer. DC: 2/0 to MEGA 400 A and − bus. AC in: shore 10/3. AC out: 10/3 to the 120 V panel. Leave 4″ clear for airflow.');
+ label('Inverter charger 3000 W',3.5,28,-34.9,INV);
  cyl(7.5,11.4,-36.5,.45,.8,M.red,INV,'x');cyl(7.5,11.4,-33.3,.45,.8,M.blk,INV,'x');}
 
 // ---------- left wall: MPPTs, PV breakers, 120 V panel, shore inlet ----------
 const LW=grp('lw');
 const zf=-ZW,MP=[[9,14,'EPEver Tracer 6415AN #1','150 V / 60 A MPPT, 13.39 × 9.29 × 4.69″. PV: string A (2 panels in series). Battery: 6 AWG to MEGA 60 A.'],
  [19.3,14,'EPEver Tracer 6415AN #2','150 V / 60 A MPPT. PV: string B (2 in series). Battery: 6 AWG to MEGA 60 A.']];
-MP.forEach(([x,y,n,s])=>{const g=new THREE.Group();LW.add(g);box(x,y,zf,x+9.29,y+13.39,zf+4.69,M.blue,g,.4);
- for(let k=0;k<7;k++)box(x+.8+k*1.2,y+1,zf+4.69,x+1.3+k*1.2,y+12.4,zf+5,M.steel,g);
- box(x+2.5,y+9,zf+5,x+6.8,y+11.5,zf+5.05,M.lcd,g);tag(g,n,s);label(n.replace('EPEver Tracer ',''),x+4.6,y+15,zf+3,LW);});
-{const g=new THREE.Group();LW.add(g);box(41,15,zf,48.5,22.5,zf+3.5,M.blue,g,.3);box(42.2,19.5,zf+3.5,47.3,21.3,zf+3.55,M.lcd,g);
- tag(g,'EPEver Tracer 4210AN','100 V / 40 A MPPT for the 5th panel alone (≈ 55 V cold). Battery: 8 AWG to MEGA 40 A. Low on the left wall aft of the 120 V panel.');label('4210AN',44.7,24,zf+2,LW);}
-{const g=new THREE.Group();LW.add(g);box(41,5,zf,48.5,11,zf+3,mat(0xe9eaec),g,.3);
- for(let k=0;k<3;k++){box(41.8+k*2.3,6.5,zf+3,43.6+k*2.3,9.8,zf+3.4,M.dark,g);box(42.3+k*2.3,8,zf+3.4,43.1+k*2.3,9.2,zf+3.8,M.red,g);}
+MP.forEach(([x,y,n,s])=>{const g=new THREE.Group();LW.add(g);put('mppt','z+',x,y,zf,x+9.29,y+13.39,zf+4.69,g);tag(g,n,s);label(n.replace('EPEver Tracer ',''),x+4.6,y+15,zf+3,LW);});
+{const g=new THREE.Group();LW.add(g);put('mppt','z+',41,15,zf,50.92,22.12,zf+2.48,g);
+ tag(g,'EPEver Tracer 4210AN','100 V / 40 A MPPT, 9.92 × 7.12 × 2.48″, for the 5th panel alone (≈ 55 V cold). Battery: 8 AWG to MEGA 40 A. Low on the left wall aft of the 120 V panel.');label('4210AN',44.7,24,zf+2,LW);}
+{const g=new THREE.Group();LW.add(g);put('dinbox','z+',41,5,zf,48.5,11,zf+3.8,g);
  tag(g,'PV breaker box','3 × 20 A DC breakers, one per string — your solar disconnect. PV in from the roof (left-wall cavity), out to the three controllers.');label('PV breakers A·B·C',44.7,3,zf+2,LW);}
-{const g=new THREE.Group();LW.add(g);box(29,11.5,zf,39,24.2,zf+3.75,mat(0x7d8288,{metalness:.5}),g,.3);
+{const g=new THREE.Group();LW.add(g);
  const BR=[['30','Main'],['20','Counter GFCI'],['20','Cooktop'],['20','Microwave'],['20','Left counter GFCI'],['15','Mini split'],['15','General'],['—','spare']];
- BR.forEach(([a,n],k)=>{if(a==='—')return;box(31,23-k*1.4,zf+3.75,37,24-k*1.4,zf+4.15,M.blk,g);box(33.3,23.2-k*1.4,zf+4.15,34.6,23.8-k*1.4,zf+4.45,mat(a==='30'?0xc62828:0xdddddd),g);});
+ put('loadctr','z+',29,11.5,zf,39,24.2,zf+3.75,g,{breakers:BR});
  tag(g,'120 V breaker panel','Square D QO816L100DS, 8-space load centre (≈ 10 W × 12.7 H × 3.75 D). 30 A main ← inverter AC out. Breakers: 20 A kitchen counter GFCI · 20 A cooktop · 20 A microwave · 20 A left counter GFCI · 15 A mini split · 15 A general (bed, TV, fridge) · 1 spare.');
  label('120 V panel',34,25.5,zf+2,LW);}
 {const g=new THREE.Group();LW.add(g);cyl(4,18,-ZW-3.4,1.6,1.2,mat(0xf2f2f2),g,'z');
